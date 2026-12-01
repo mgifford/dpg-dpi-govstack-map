@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-01T09:00:45.966Z",
-  "count": 257,
+  "generated_at": "2026-12-01T19:00:57.333Z",
+  "count": 258,
   "organizations": [
     {
       "id": "drupal-association",
@@ -684,6 +684,7 @@
         "fao-digital-services-portfolio",
         "global-administrative-unit-layers-gaul-2024",
         "faolex",
+        "geoid",
         "hand-in-hand-geospatial-platform",
         "wapor"
       ],
@@ -731,7 +732,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.723Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -758,7 +759,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -787,7 +788,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -814,7 +815,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -841,7 +842,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -850,8 +851,8 @@
       }
     },
     {
-      "id": "saide",
-      "name": "Saide",
+      "id": "south-african-institution-for-distance-education-saide",
+      "name": "South African Institution for Distance Education (Saide)",
       "type": "ngo non profit",
       "website": "",
       "country": "South Africa",
@@ -868,7 +869,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -895,7 +896,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -926,7 +927,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -953,7 +954,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -983,7 +984,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1010,7 +1011,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1037,7 +1038,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1064,7 +1065,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1091,7 +1092,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1124,7 +1125,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1151,7 +1152,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1178,7 +1179,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1205,7 +1206,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1232,7 +1233,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1259,7 +1260,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1286,7 +1287,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1313,7 +1314,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1340,7 +1341,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1367,7 +1368,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1394,7 +1395,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1421,7 +1422,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1448,7 +1449,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1475,7 +1476,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1502,7 +1503,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1529,7 +1530,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1556,7 +1557,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1583,7 +1584,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1610,7 +1611,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1637,7 +1638,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1664,7 +1665,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1691,7 +1692,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1720,7 +1721,34 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-open-online-safety-tools",
+      "name": "Robust Open Online Safety Tools",
+      "type": "ngo non profit",
+      "website": "",
+      "country": "United States of America",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["coop"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1747,7 +1775,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1774,7 +1802,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1801,7 +1829,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1828,7 +1856,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1855,7 +1883,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1882,7 +1910,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1914,7 +1942,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1943,7 +1971,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1970,7 +1998,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -1997,7 +2025,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2024,7 +2052,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2053,7 +2081,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2080,7 +2108,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2107,7 +2135,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2134,7 +2162,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.724Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2165,7 +2193,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2197,7 +2225,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2224,7 +2252,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2251,34 +2279,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "eco-index",
-      "name": "Eco-Index",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "New Zealand",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["eco-index-biodiversity-dashboards"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "eco-index",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2305,7 +2306,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2332,7 +2333,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2359,7 +2360,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2386,7 +2387,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2413,7 +2414,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2440,7 +2441,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2467,7 +2468,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.041Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2494,7 +2495,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2521,7 +2522,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2548,7 +2549,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2575,7 +2576,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2602,7 +2603,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2631,7 +2632,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2658,7 +2659,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2685,7 +2686,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2714,7 +2715,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2741,7 +2742,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2768,7 +2769,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2795,7 +2796,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2822,7 +2823,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2849,7 +2850,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2876,7 +2877,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2903,7 +2904,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2930,7 +2931,34 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dara-network-inc",
+      "name": "Dara.network Inc",
+      "type": "private",
+      "website": "",
+      "country": "United States of America",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["gooeyai"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "GooeyAI",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2957,7 +2985,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2984,7 +3012,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3011,7 +3039,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3038,7 +3066,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3065,7 +3093,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3092,7 +3120,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3119,7 +3147,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3146,7 +3174,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3173,7 +3201,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3200,7 +3228,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3227,7 +3255,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3254,7 +3282,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3281,7 +3309,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3308,7 +3336,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3335,7 +3363,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3362,7 +3390,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3389,7 +3417,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3416,7 +3444,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3443,7 +3471,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3470,7 +3498,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.042Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3497,7 +3525,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3524,7 +3552,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3551,7 +3579,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3578,7 +3606,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3605,7 +3633,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3632,7 +3660,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3659,7 +3687,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3686,7 +3714,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3713,7 +3741,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3740,7 +3768,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3767,7 +3795,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3794,7 +3822,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.725Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3823,7 +3851,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.726Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3850,7 +3878,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3877,7 +3905,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3904,7 +3932,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3931,7 +3959,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3961,7 +3989,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -3988,7 +4016,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4015,7 +4043,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4042,7 +4070,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4069,7 +4097,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4096,7 +4124,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4123,7 +4151,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4150,7 +4178,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4177,7 +4205,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4204,7 +4232,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4231,7 +4259,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4258,7 +4286,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4285,7 +4313,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4312,7 +4340,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4339,7 +4367,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4366,7 +4394,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4393,7 +4421,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4402,9 +4430,9 @@
       }
     },
     {
-      "id": "opencrvs-org",
-      "name": "opencrvs.org",
-      "type": "private",
+      "id": "opencrvs-limited",
+      "name": "OpenCRVS Limited",
+      "type": "ngo non profit",
       "website": "",
       "country": "United Kingdom",
       "city": "",
@@ -4420,7 +4448,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4447,7 +4475,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4474,7 +4502,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4501,7 +4529,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4528,7 +4556,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4555,7 +4583,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4582,7 +4610,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4609,7 +4637,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4636,7 +4664,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4663,7 +4691,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4690,7 +4718,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4717,7 +4745,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4744,7 +4772,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4771,7 +4799,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4798,7 +4826,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4827,7 +4855,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4854,7 +4882,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4881,7 +4909,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.729Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4908,7 +4936,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4935,7 +4963,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4962,7 +4990,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4989,7 +5017,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5016,7 +5044,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5043,7 +5071,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5070,7 +5098,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5097,7 +5125,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5124,7 +5152,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5151,7 +5179,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5178,7 +5206,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5205,7 +5233,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5232,7 +5260,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5259,7 +5287,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5286,7 +5314,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5313,7 +5341,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5340,7 +5368,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5367,7 +5395,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5394,360 +5422,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "human-rights-measurement-initiative-charitable-trust",
-      "name": "Human Rights Measurement Initiative Charitable Trust",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "New Zealand",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["rights-tracker"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "rocky-enterprise-software-foundation",
-      "name": "Rocky Enterprise Software Foundation",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "United States of America",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["rocky-linux"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "government-of-brazil-ministry-of-management-and-innovation-in-public-services",
-      "name": "Government of Brazil - Ministry of Management and Innovation in Public Services",
-      "type": "government",
-      "website": "",
-      "country": "Brazil",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": [
-        "rural-environmental-registry-registration-module"
-      ],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "Rural-Environmental-Registry",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "impact-innovations-institute-llc",
-      "name": "Impact Innovations Institute LLC",
-      "type": "private",
-      "website": "",
-      "country": "Armenia",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["safe-you"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "safeyou-space",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "sant-suite-inc",
-      "name": "SantéSuite Inc.",
-      "type": "private",
-      "website": "",
-      "country": "Canada",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["santesuite"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "santedb",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "impact-observatory-inc",
-      "name": "Impact Observatory Inc.",
-      "type": "private",
-      "website": "",
-      "country": "United States of America",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["sentinel-2-10m-land-useland-cover-time-series"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "resolve-to-save-lives",
-      "name": "Resolve to Save Lives",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "United States of America",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["simple"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "simpledotorg",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "simula-research-laboratory",
-      "name": "Simula Research Laboratory",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "Norway",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["simpleaudit"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "kelkalot",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "united-nations-development-programme-undp",
-      "name": "United Nations Development Programme (UNDP)",
-      "type": "multilateral",
-      "website": "",
-      "country": "Indonesia",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["smile"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "smile-health",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "inria-and-fondation-inria",
-      "name": "INRIA and Fondation INRIA",
-      "type": "academic",
-      "website": "",
-      "country": "France",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["software-heritage"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "medtronic-labs",
-      "name": "Medtronic LABS",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "United States of America",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["spice"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "Medtronic-LABS",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "ssb-statistics-norway",
-      "name": "SSB, Statistics Norway",
-      "type": "government",
-      "website": "",
-      "country": "Norway",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["statbus-1"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "statisticsnorway",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "pratham-books",
-      "name": "Pratham Books",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "India",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["storyweaver"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5774,7 +5449,361 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "human-rights-measurement-initiative-charitable-trust",
+      "name": "Human Rights Measurement Initiative Charitable Trust",
+      "type": "ngo non profit",
+      "website": "",
+      "country": "New Zealand",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["rights-tracker"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rocky-enterprise-software-foundation",
+      "name": "Rocky Enterprise Software Foundation",
+      "type": "ngo non profit",
+      "website": "",
+      "country": "United States of America",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["rocky-linux"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "government-of-brazil-ministry-of-management-and-innovation-in-public-services",
+      "name": "Government of Brazil - Ministry of Management and Innovation in Public Services",
+      "type": "government",
+      "website": "",
+      "country": "Brazil",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": [
+        "rer-dsp-rural-environmental-registry-data-sharing-platform",
+        "rural-environmental-registry-registration-module"
+      ],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "Rural-Environmental-Registry",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "impact-innovations-institute-llc",
+      "name": "Impact Innovations Institute LLC",
+      "type": "private",
+      "website": "",
+      "country": "Armenia",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["safe-you"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "safeyou-space",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sant-suite-inc",
+      "name": "SantéSuite Inc.",
+      "type": "private",
+      "website": "",
+      "country": "Canada",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["santesuite"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "santedb",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "impact-observatory-inc",
+      "name": "Impact Observatory Inc.",
+      "type": "private",
+      "website": "",
+      "country": "United States of America",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["sentinel-2-10m-land-useland-cover-time-series"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-to-save-lives",
+      "name": "Resolve to Save Lives",
+      "type": "ngo non profit",
+      "website": "",
+      "country": "United States of America",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["simple"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "simpledotorg",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "simula-research-laboratory",
+      "name": "Simula Research Laboratory",
+      "type": "ngo non profit",
+      "website": "",
+      "country": "Norway",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["simpleaudit"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "kelkalot",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "united-nations-development-programme-undp",
+      "name": "United Nations Development Programme (UNDP)",
+      "type": "multilateral",
+      "website": "",
+      "country": "Indonesia",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["smile"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "smile-health",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inria-and-fondation-inria",
+      "name": "INRIA and Fondation INRIA",
+      "type": "academic",
+      "website": "",
+      "country": "France",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["software-heritage"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "medtronic-labs",
+      "name": "Medtronic LABS",
+      "type": "ngo non profit",
+      "website": "",
+      "country": "United States of America",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["spice"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "Medtronic-LABS",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ssb-statistics-norway",
+      "name": "SSB, Statistics Norway",
+      "type": "government",
+      "website": "",
+      "country": "Norway",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["statbus-1"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "statisticsnorway",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pratham-books",
+      "name": "Pratham Books",
+      "type": "ngo non profit",
+      "website": "",
+      "country": "India",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": ["storyweaver"],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5801,7 +5830,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5830,7 +5859,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5857,7 +5886,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5884,7 +5913,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5911,7 +5940,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5938,7 +5967,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5965,7 +5994,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -5992,7 +6021,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6019,7 +6048,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6046,7 +6075,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.045Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6073,7 +6102,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6100,7 +6129,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6127,7 +6156,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6154,7 +6183,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6181,7 +6210,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6208,7 +6237,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6235,7 +6264,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6262,7 +6291,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6289,7 +6318,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6318,7 +6347,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6345,7 +6374,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6372,7 +6401,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6399,7 +6428,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6426,7 +6455,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6453,7 +6482,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6480,7 +6509,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6507,7 +6536,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6534,7 +6563,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6561,7 +6590,7 @@
         "associated_projects": [
           {
             "source": "DPG API",
-            "retrieved_at": "2026-11-01T08:59:15.730Z",
+            "retrieved_at": "2026-12-01T18:59:14.046Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -6600,7 +6629,7 @@
         "associated_projects": [
           {
             "source": "EU Plus Government Scans – Technology License Data",
-            "retrieved_at": "2026-11-01T08:59:15.934Z",
+            "retrieved_at": "2026-12-01T18:59:14.359Z",
             "confidence": 0.7,
             "kind": "scraped",
             "note": "Organisation generated from gov-scan source \"eu-gov-scans\"."

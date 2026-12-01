@@ -487,11 +487,12 @@
           "fao-digital-services-portfolio",
           "global-administrative-unit-layers-gaul-2024",
           "faolex",
+          "geoid",
           "hand-in-hand-geospatial-platform",
           "wapor"
         ],
         "popup_label": "Food and Agriculture Organization of the United Nations — Rome, International",
-        "popup_detail": "Projects: OpenTenure, FAO Digital Services Portfolio, FAO Global Administrative Unit Layers, FAOLEX, Hand-in-Hand Geospatial Platform, WaPOR"
+        "popup_detail": "Projects: OpenTenure, FAO Digital Services Portfolio, FAO Global Administrative Unit Layers, FAOLEX, GeoID, Hand-in-Hand Geospatial Platform, WaPOR"
       }
     },
     {

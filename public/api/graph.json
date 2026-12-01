@@ -85,8 +85,8 @@
       "label": "openIMIS",
       "type": "project",
       "category": "Health Financing",
-      "maturity": "stagnant",
-      "activity": 10
+      "maturity": "emerging",
+      "activity": 15
     },
     {
       "id": "rapidpro",
@@ -142,7 +142,7 @@
       "type": "project",
       "category": "Health Information",
       "maturity": "emerging",
-      "activity": 20
+      "activity": 15
     },
     {
       "id": "sovereign-cloud-stack",
@@ -157,8 +157,8 @@
       "label": "Baserow",
       "type": "project",
       "category": "Digital Registries",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "mifos-payment-hub-ee",
@@ -398,7 +398,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "mature",
-      "activity": 29
+      "activity": 28
     },
     {
       "id": "biomass-prediction-model",
@@ -509,8 +509,8 @@
       "label": "CodeCarbon",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "coditeach",
@@ -557,8 +557,8 @@
       "label": "Consul Democracy",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "emerging",
+      "activity": 70
     },
     {
       "id": "convexity-humanitarian-aid-transfer-solution-chats",
@@ -567,6 +567,14 @@
       "category": "Open Software",
       "maturity": "mature",
       "activity": 0
+    },
+    {
+      "id": "coop",
+      "label": "Coop",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "cqube",
@@ -582,7 +590,7 @@
       "type": "project",
       "category": "Open Content",
       "maturity": "mature",
-      "activity": 47
+      "activity": 46
     },
     {
       "id": "credebl",
@@ -613,7 +621,7 @@
       "label": "Data Norge",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
+      "maturity": "abandoned",
       "activity": 0
     },
     {
@@ -637,8 +645,8 @@
       "label": "Database of Greek and Latin Conjectural Emendations Attested in MSS",
       "type": "project",
       "category": "Open Data",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 5
     },
     {
       "id": "decidim",
@@ -661,8 +669,8 @@
       "label": "Designsystemet",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "provenance-services-with-smart-data-agreements-using-data-exchange-protocols",
@@ -693,8 +701,8 @@
       "label": "Docs - Collaborative Text Editing",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "doptor-open-data",
@@ -711,14 +719,6 @@
       "category": "Open Software",
       "maturity": "growing",
       "activity": 75
-    },
-    {
-      "id": "eco-index-biodiversity-dashboards",
-      "label": "Eco-Index Biodiversity Dashboards",
-      "type": "project",
-      "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
     },
     {
       "id": "ekshop-marketplace",
@@ -821,7 +821,7 @@
       "label": "FarmStack",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
+      "maturity": "abandoned",
       "activity": 0
     },
     {
@@ -854,7 +854,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 10
+      "activity": 20
     },
     {
       "id": "ffqms-food-fortification-quality-management-system",
@@ -897,12 +897,20 @@
       "activity": 75
     },
     {
+      "id": "geoid",
+      "label": "GeoID",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "emerging",
+      "activity": 25
+    },
+    {
       "id": "geoprism-registry",
       "label": "GeoPrism Registry",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 15
+      "maturity": "emerging",
+      "activity": 20
     },
     {
       "id": "ghost",
@@ -918,7 +926,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "mature",
-      "activity": 71
+      "activity": 72
     },
     {
       "id": "global-healthsites-mapping-project",
@@ -955,6 +963,14 @@
     {
       "id": "godata",
       "label": "Go.Data",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "abandoned",
+      "activity": 0
+    },
+    {
+      "id": "gooeyai",
+      "label": "Gooey.AI",
       "type": "project",
       "category": "Open Software",
       "maturity": "abandoned",
@@ -1053,8 +1069,8 @@
       "label": "if me",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "emerging",
+      "activity": 63
     },
     {
       "id": "ihris",
@@ -1109,8 +1125,8 @@
       "label": "IVTToken",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "mature",
+      "activity": 3
     },
     {
       "id": "janssen-project",
@@ -1166,7 +1182,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "mature",
-      "activity": 66
+      "activity": 69
     },
     {
       "id": "la-suite-meet-simple-video-conferencing",
@@ -1310,7 +1326,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 5
+      "activity": 15
     },
     {
       "id": "modular-open-source-identity-platform",
@@ -1382,7 +1398,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 10
+      "activity": 15
     },
     {
       "id": "oobee",
@@ -1430,7 +1446,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 11
+      "activity": 5
     },
     {
       "id": "open-supply-hub",
@@ -1445,8 +1461,8 @@
       "label": "Open Sustainable Technology",
       "type": "project",
       "category": "Open Data",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "open-terms-archive",
@@ -1509,8 +1525,8 @@
       "label": "OpenHexa",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 25
     },
     {
       "id": "openmandriva-lx",
@@ -1605,8 +1621,8 @@
       "label": "Pol.is",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 55
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "potlock",
@@ -1678,7 +1694,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "emerging",
-      "activity": 23
+      "activity": 48
     },
     {
       "id": "qfield",
@@ -1737,6 +1753,14 @@
       "activity": 0
     },
     {
+      "id": "register-for-organic-agriculture",
+      "label": "Register for Organic Agriculture",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "stagnant",
+      "activity": 0
+    },
+    {
       "id": "rights-tracker",
       "label": "Rights Tracker",
       "type": "project",
@@ -1750,6 +1774,14 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "mature",
+      "activity": 0
+    },
+    {
+      "id": "rer-dsp-rural-environmental-registry-data-sharing-platform",
+      "label": "Rural Environmental Registry Data Sharing Platform",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -1789,7 +1821,7 @@
       "label": "Simple",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -1849,14 +1881,6 @@
       "activity": 0
     },
     {
-      "id": "register-for-organic-agriculture",
-      "label": "Sunbird",
-      "type": "project",
-      "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
-    },
-    {
       "id": "sunbird-lern",
       "label": "Sunbird Lern",
       "type": "project",
@@ -1910,7 +1934,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "emerging",
-      "activity": 50
+      "activity": 55
     },
     {
       "id": "synth",
@@ -1926,7 +1950,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 15
+      "activity": 10
     },
     {
       "id": "syspin",
@@ -1949,8 +1973,8 @@
       "label": "The Climate Action Data Trust",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "the-land-portal",
@@ -2006,7 +2030,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "mature",
-      "activity": 35
+      "activity": 34
     },
     {
       "id": "typo3",
@@ -2539,8 +2563,8 @@
       "country": "United States of America"
     },
     {
-      "id": "saide",
-      "label": "Saide",
+      "id": "south-african-institution-for-distance-education-saide",
+      "label": "South African Institution for Distance Education (Saide)",
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "South Africa"
@@ -2763,6 +2787,13 @@
       "country": "Nigeria"
     },
     {
+      "id": "robust-open-online-safety-tools",
+      "label": "Robust Open Online Safety Tools",
+      "type": "organization",
+      "org_type": "ngo non profit",
+      "country": "United States of America"
+    },
+    {
       "id": "creative-commons",
       "label": "Creative Commons",
       "type": "organization",
@@ -2894,13 +2925,6 @@
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "United States of America"
-    },
-    {
-      "id": "eco-index",
-      "label": "Eco-Index",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "New Zealand"
     },
     {
       "id": "element-creations-ltd",
@@ -3069,6 +3093,13 @@
       "type": "organization",
       "org_type": "multilateral",
       "country": "Switzerland"
+    },
+    {
+      "id": "dara-network-inc",
+      "label": "Dara.network Inc",
+      "type": "organization",
+      "org_type": "private",
+      "country": "United States of America"
     },
     {
       "id": "govdirectory",
@@ -3449,10 +3480,10 @@
       "country": "Belgium"
     },
     {
-      "id": "opencrvs-org",
-      "label": "opencrvs.org",
+      "id": "opencrvs-limited",
+      "label": "OpenCRVS Limited",
       "type": "organization",
-      "org_type": "private",
+      "org_type": "ngo non profit",
       "country": "United Kingdom"
     },
     {
@@ -3708,6 +3739,13 @@
       "country": "United States of America"
     },
     {
+      "id": "organika-association",
+      "label": "ORGANIKA Association",
+      "type": "organization",
+      "org_type": "ngo non profit",
+      "country": "Kosovo"
+    },
+    {
       "id": "human-rights-measurement-initiative-charitable-trust",
       "label": "Human Rights Measurement Initiative Charitable Trust",
       "type": "organization",
@@ -3797,13 +3835,6 @@
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "India"
-    },
-    {
-      "id": "organika-association",
-      "label": "ORGANIKA Association",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "Kosovo"
     },
     {
       "id": "evean-foundation",
