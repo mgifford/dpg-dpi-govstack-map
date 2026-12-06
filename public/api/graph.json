@@ -2241,6 +2241,70 @@
       "activity": 0
     },
     {
+      "id": "ohs-kotlin-fhir",
+      "label": "kotlin-fhir",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "growing",
+      "activity": 0
+    },
+    {
+      "id": "ohs-kotlin-fhirpath",
+      "label": "kotlin-fhirpath",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "growing",
+      "activity": 0
+    },
+    {
+      "id": "ohs-kotlin-multiplatform-fhir-sdk",
+      "label": "Kotlin Multiplatform FHIR SDK",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "growing",
+      "activity": 0
+    },
+    {
+      "id": "ohs-player",
+      "label": "OHS Player",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "growing",
+      "activity": 0
+    },
+    {
+      "id": "ohs-reference-client-app",
+      "label": "Reference Client App (OHS Player)",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "growing",
+      "activity": 0
+    },
+    {
+      "id": "ohs-reference-web-portal",
+      "label": "Reference Web Portal (OHS Player)",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "growing",
+      "activity": 0
+    },
+    {
+      "id": "ohs-reference-backend",
+      "label": "Reference Backend (OHS Player)",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "growing",
+      "activity": 0
+    },
+    {
+      "id": "ohs-labs",
+      "label": "ohs-labs",
+      "type": "project",
+      "category": "Open Software",
+      "maturity": "emerging",
+      "activity": 0
+    },
+    {
       "id": "drupal-association",
       "label": "Drupal Association",
       "type": "organization",
@@ -4044,6 +4108,13 @@
       "label": "EU Plus Government Scans – Technology License Data",
       "type": "organization",
       "org_type": "scan-source",
+      "country": "Unknown"
+    },
+    {
+      "id": "ohs-foundation",
+      "label": "Open Health Stack Software Foundation",
+      "type": "organization",
+      "org_type": "foundation",
       "country": "Unknown"
     }
   ],

@@ -1,7 +1,13 @@
 {
-  "generated_at": "2026-12-01T19:00:57.333Z",
+  "generated_at": "2026-12-06T12:53:37.382Z",
   "version": "0.2.0",
-  "sources": ["manual-seed", "dpg-registry", "gov-scans", "github-api"],
+  "sources": [
+    "manual-seed",
+    "dpg-registry",
+    "gov-scans",
+    "github-api",
+    "ohs-foundation"
+  ],
   "projects": [
     {
       "id": "drupal",
@@ -6871,13 +6877,15 @@
       "project_type": "DPG",
       "categories": ["Open Software"],
       "subcategories": ["library, mobile"],
-      "project_types": ["DPG"],
+      "project_types": ["DPG", "OHS"],
       "tags": [
         "library",
         "mobile",
         "data-collection",
         "healthcare",
-        "data-exchange-and-interoperability"
+        "data-exchange-and-interoperability",
+        "ohs",
+        "ohs-fhir-foundations"
       ],
       "website": "https://developers.google.com/open-health-stack/android-fhir",
       "project_page": "https://app.digitalpublicgoods.net/r/android-fhir-sdk",
@@ -7002,6 +7010,15 @@
             "confidence": 0.85,
             "kind": "inferred",
             "note": "Recomputed after GitHub activity enrichment."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "inferred",
+            "note": "Repositories hosted by the Open Health Stack Software Foundation: ohs-foundation/android-fhir (formerly google/android-fhir). Pillar: FHIR Foundations."
           }
         ]
       },
@@ -32904,8 +32921,8 @@
       "project_type": "DPG",
       "categories": ["Open Software"],
       "subcategories": ["other"],
-      "project_types": ["DPG"],
-      "tags": ["other", "healthcare"],
+      "project_types": ["DPG", "OHS"],
+      "tags": ["other", "healthcare", "ohs", "ohs-fhir-foundations"],
       "website": "https://developers.google.com/open-health-stack",
       "project_page": "https://app.digitalpublicgoods.net/r/open-health-stack",
       "repository_urls": [
@@ -33037,6 +33054,15 @@
             "confidence": 0.85,
             "kind": "inferred",
             "note": "Recomputed after GitHub activity enrichment."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "inferred",
+            "note": "Repositories hosted by the Open Health Stack Software Foundation: ohs-foundation/android-fhir (formerly google/android-fhir), ohs-foundation/fhir-data-pipes (formerly google/fhir-data-pipes), ohs-foundation/fhir-gateway (formerly google/fhir-gateway). Pillar: FHIR Foundations."
           }
         ]
       },
@@ -51628,6 +51654,1114 @@
       "accessibility_maturity": "nascent",
       "sustainability_maturity": "emerging",
       "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-kotlin-fhir",
+      "name": "kotlin-fhir",
+      "description": "A lean, fast KMP implementation of the HL7® FHIR® data model — the foundational library for all OHS components.",
+      "category": "Open Software",
+      "subcategory": "Core Library",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["Core Library"],
+      "project_types": ["OHS"],
+      "tags": [
+        "ohs",
+        "ohs-fhir-foundations",
+        "data-model",
+        "digital-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform"
+      ],
+      "website": "",
+      "project_page": "https://ohs.foundation/projects#core",
+      "repository_urls": ["https://github.com/ohs-foundation/kotlin-fhir"],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": ["FHIR"],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "growing",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Tool card \"kotlin-fhir\" on https://ohs.foundation/projects (status: Active)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/kotlin-fhir."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 20,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-kotlin-fhirpath",
+      "name": "kotlin-fhirpath",
+      "description": "KMP implementation of FHIRPath for querying and evaluating FHIR resources across platforms.",
+      "category": "Open Software",
+      "subcategory": "Core Library",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["Core Library"],
+      "project_types": ["OHS"],
+      "tags": [
+        "ohs",
+        "ohs-fhir-foundations",
+        "digital-health",
+        "fhir",
+        "fhirpath",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin",
+        "kotlin-multiplatform",
+        "open-health-stack"
+      ],
+      "website": "",
+      "project_page": "https://ohs.foundation/projects#core",
+      "repository_urls": ["https://github.com/ohs-foundation/kotlin-fhirpath"],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": ["FHIR"],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "growing",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Tool card \"kotlin-fhirpath\" on https://ohs.foundation/projects (status: Active)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/kotlin-fhirpath."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 20,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-kotlin-multiplatform-fhir-sdk",
+      "name": "Kotlin Multiplatform FHIR SDK",
+      "description": "The next-generation, multiplatform SDK for building FHIR-native apps across Android, iOS and web from a single Kotlin codebase — the successor to the Android FHIR SDK.",
+      "category": "Open Software",
+      "subcategory": "SDK",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["SDK"],
+      "project_types": ["OHS"],
+      "tags": [
+        "ohs",
+        "ohs-fhir-foundations",
+        "digital-health",
+        "fhir",
+        "forms",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform",
+        "open-health-stack",
+        "structured-data-capture",
+        "database",
+        "offline-first",
+        "sync",
+        "workflow"
+      ],
+      "website": "",
+      "project_page": "https://ohs.foundation/projects#core",
+      "repository_urls": [
+        "https://github.com/ohs-foundation/kotlin-fhir-data-capture",
+        "https://github.com/ohs-foundation/kotlin-fhir-engine",
+        "https://github.com/ohs-foundation/kotlin-fhir-workflow"
+      ],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": ["FHIR"],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "growing",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Tool card \"Kotlin Multiplatform FHIR SDK\" on https://ohs.foundation/projects (status: Active)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/kotlin-fhir-data-capture, ohs-foundation/kotlin-fhir-engine, ohs-foundation/kotlin-fhir-workflow."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 20,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-player",
+      "name": "OHS Player",
+      "description": "The reference runtime for OHS — orchestrates the building blocks into a deployable, AI-ready digital health solution.",
+      "category": "Open Software",
+      "subcategory": "Runtime",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["Runtime"],
+      "project_types": ["OHS"],
+      "tags": [
+        "ohs",
+        "ohs-player",
+        "digital-health",
+        "digital-public-goods",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin-multiplatform",
+        "open-health-stack",
+        "reference-implementation"
+      ],
+      "website": "",
+      "project_page": "https://ohs.foundation/projects#toolkit",
+      "repository_urls": ["https://github.com/ohs-foundation/ohs-player"],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": ["FHIR"],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "growing",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Tool card \"OHS Player\" on https://ohs.foundation/projects (status: Active)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/ohs-player."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 20,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-reference-client-app",
+      "name": "Reference Client App (OHS Player)",
+      "description": "A KMP-based configurable reference application built on OHS components for Android and iOS.",
+      "category": "Open Software",
+      "subcategory": "Mobile",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["Mobile"],
+      "project_types": ["OHS"],
+      "tags": [
+        "ohs",
+        "ohs-player",
+        "android",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "ios",
+        "kotlin",
+        "kotlin-multiplatform",
+        "mobile",
+        "open-health-stack",
+        "reference-implementation"
+      ],
+      "website": "",
+      "project_page": "https://ohs.foundation/projects#toolkit",
+      "repository_urls": ["https://github.com/ohs-foundation/player-reference"],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": ["FHIR"],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "growing",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Tool card \"Reference Client App\" on https://ohs.foundation/projects (status: Active)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/player-reference."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 20,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-reference-web-portal",
+      "name": "Reference Web Portal (OHS Player)",
+      "description": "A web-based management tool for healthcare organisations to manage workforce hierarchies and configuration.",
+      "category": "Open Software",
+      "subcategory": "Web",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["Web"],
+      "project_types": ["OHS"],
+      "tags": [
+        "ohs",
+        "ohs-player",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "open-health-stack",
+        "reference-implementation",
+        "web-portal"
+      ],
+      "website": "",
+      "project_page": "https://ohs.foundation/projects#toolkit",
+      "repository_urls": [
+        "https://github.com/ohs-foundation/ohs-player-reference-web-portal"
+      ],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": ["FHIR"],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "growing",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Tool card \"Reference Web Portal\" on https://ohs.foundation/projects (status: Active)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/ohs-player-reference-web-portal."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 20,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-reference-backend",
+      "name": "Reference Backend (OHS Player)",
+      "description": "Custom endpoints and access checker plugins powering all OHS Player clients.",
+      "category": "Open Software",
+      "subcategory": "Backend",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["Backend"],
+      "project_types": ["OHS"],
+      "tags": ["ohs", "ohs-player"],
+      "website": "",
+      "project_page": "https://ohs.foundation/projects#toolkit",
+      "repository_urls": [
+        "https://github.com/ohs-foundation/ohs-player-reference-backend"
+      ],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": [],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "growing",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Tool card \"Reference Backend\" on https://ohs.foundation/projects (status: Active)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/ohs-player-reference-backend."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 0,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
+    },
+    {
+      "id": "ohs-labs",
+      "name": "ohs-labs",
+      "description": "Repository for defining quick AI experiments that could be rolled into future OHS features or capabilities",
+      "category": "Open Software",
+      "subcategory": "Repository",
+      "project_type": "OHS",
+      "categories": ["Open Software"],
+      "subcategories": ["Repository"],
+      "project_types": ["OHS", "AIC"],
+      "tags": ["ohs", "ohs-ai-commons", "ai-commons"],
+      "website": "",
+      "project_page": "",
+      "repository_urls": ["https://github.com/ohs-foundation/ohs-labs"],
+      "documentation_urls": [],
+      "licenses": ["Apache-2.0"],
+      "licensing_concerns": "",
+      "governance_model": "foundation",
+      "funding_model": "unknown",
+      "standards_alignment": [],
+      "interoperability_frameworks": [],
+      "govstack_building_blocks": [],
+      "govstack_listed": false,
+      "govstack_notes": "",
+      "deployment_countries": [],
+      "steward_organizations": ["ohs-foundation"],
+      "maintainers": [],
+      "related_projects": [],
+      "sdgs": [],
+      "dpi_domains": [],
+      "maturity_level": "emerging",
+      "sustainability_score": 40,
+      "activity_score": 0,
+      "ecosystem_score": 30,
+      "accessibility_score": 0,
+      "community_health": {
+        "commits_last_12_months": 0,
+        "contributors_last_12_months": 0,
+        "issue_closure_rate": 0,
+        "median_issue_response_hours": 0,
+        "releases_last_12_months": 0,
+        "contributor_diversity_index": 0.2,
+        "governance_maturity": 50,
+        "documentation_quality": 30,
+        "onboarding_quality": 30,
+        "dependency_freshness": 30,
+        "security_advisories_open": 0,
+        "openssf_scorecard": null
+      },
+      "provenance": {
+        "description": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "scraped",
+            "note": "Repository ohs-foundation/ohs-labs in the foundation's GitHub organisation, in the AI Commons pillar by its topics (ai-commons)."
+          }
+        ],
+        "licenses": [
+          {
+            "source": "GitHub API",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.85,
+            "kind": "declared",
+            "note": "Licence GitHub detects for ohs-foundation/ohs-labs."
+          }
+        ],
+        "project_types": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.95,
+            "kind": "scraped",
+            "note": "Listed by the Open Health Stack Software Foundation; flags OHS, AIC."
+          }
+        ]
+      },
+      "last_updated": "2026-12-06T12:53:36.866Z",
+      "license_model": "open-source",
+      "maturity_scores": {
+        "code": { "score": 0, "rationale": "Derived from activity metrics." },
+        "governance": {
+          "score": 50,
+          "rationale": "Derived from governance transparency indicators."
+        },
+        "stewardship": {
+          "score": 40,
+          "rationale": "Derived from sustainability inputs until manual stewardship data is added."
+        },
+        "public_sector": {
+          "score": 0,
+          "rationale": "Estimated from known deployments."
+        },
+        "accessibility": {
+          "score": 0,
+          "rationale": "Derived from current accessibility score."
+        },
+        "sustainability": {
+          "score": 40,
+          "rationale": "Derived from sustainability score."
+        },
+        "security": {
+          "score": 100,
+          "rationale": "Derived from open security advisories."
+        },
+        "interoperability": {
+          "score": 0,
+          "rationale": "Estimated from standards and interoperability frameworks."
+        },
+        "procurement": {
+          "score": 20,
+          "rationale": "Estimated from deployments and licensing clarity."
+        },
+        "community": {
+          "score": 0,
+          "rationale": "Derived from closure rate and contributor health."
+        },
+        "documentation": {
+          "score": 30,
+          "rationale": "Derived from documentation quality."
+        }
+      },
+      "accessibility_maturity": "nascent",
+      "sustainability_maturity": "emerging",
+      "procurement_readiness": "nascent"
     }
   ],
   "organizations": [
@@ -58262,6 +59396,44 @@
             "confidence": 0.7,
             "kind": "scraped",
             "note": "Organisation generated from gov-scan source \"eu-gov-scans\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ohs-foundation",
+      "name": "Open Health Stack Software Foundation",
+      "type": "foundation",
+      "website": "https://ohs.foundation/",
+      "country": "Unknown",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": [
+        "android-fhir-sdk",
+        "open-health-stack",
+        "ohs-kotlin-fhir",
+        "ohs-kotlin-fhirpath",
+        "ohs-kotlin-multiplatform-fhir-sdk",
+        "ohs-player",
+        "ohs-reference-client-app",
+        "ohs-reference-web-portal",
+        "ohs-reference-backend",
+        "ohs-labs"
+      ],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "ohs-foundation",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "inferred",
+            "note": "Projects whose repositories the foundation hosts or lists on its projects page."
           }
         ]
       }

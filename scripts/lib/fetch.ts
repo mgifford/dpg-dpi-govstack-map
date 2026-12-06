@@ -23,6 +23,49 @@ async function readCachedJson<T>(filePath: string): Promise<T | null> {
   }
 }
 
+/**
+ * Fetch a text resource (an HTML page), caching the last good copy under data/raw/<cacheKey>.txt.
+ * On failure, returns the cached copy when allowed, otherwise null.
+ */
+export async function fetchTextWithCache(
+  url: string,
+  options: FetchJsonOptions
+): Promise<string | null> {
+  const { cacheKey, headers, timeoutMs = 15_000, allowStale = true } = options;
+
+  const filePath = path.join(RAW_DIR, `${cacheKey}.txt`);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetch(url, { headers, signal: controller.signal });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const text = await response.text();
+    await mkdir(path.dirname(filePath), { recursive: true });
+    await writeFile(filePath, text, "utf8");
+    return text;
+  } catch (error) {
+    if (allowStale) {
+      try {
+        const cached = await readFile(filePath, "utf8");
+        console.warn(
+          `[fetch] ${url} failed (${(error as Error).message}); using cached ${cacheKey}`
+        );
+        return cached;
+      } catch {
+        // no cached copy
+      }
+    }
+
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function fetchJsonWithCache<T>(
   url: string,
   options: FetchJsonOptions

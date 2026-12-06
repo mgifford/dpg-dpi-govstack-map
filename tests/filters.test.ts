@@ -177,3 +177,29 @@ describe("deriveFilterOptions", () => {
     expect(opts.countries).toContain("Bangladesh");
   });
 });
+
+describe("project type flags (OHS, AIC)", () => {
+  const flagged: Project[] = [
+    makeProject({ id: "suite", project_type: "DPG", project_types: ["DPG", "OHS"] }),
+    makeProject({ id: "labs", project_type: "OHS", project_types: ["OHS", "AIC"] }),
+    makeProject({ id: "plain", project_type: "DPG" })
+  ];
+  const state: ProjectFilterState = { ...defaultFilterState };
+
+  it("matches a flag in project_types, not only the primary project_type", () => {
+    expect(applyProjectFilters(flagged, { ...state, projectType: "OHS" }).map((p) => p.id)).toEqual(
+      ["suite", "labs"]
+    );
+    expect(applyProjectFilters(flagged, { ...state, projectType: "AIC" }).map((p) => p.id)).toEqual(
+      ["labs"]
+    );
+    expect(applyProjectFilters(flagged, { ...state, projectType: "DPG" }).map((p) => p.id)).toEqual(
+      ["suite", "plain"]
+    );
+  });
+
+  it("offers every flag as a type option", () => {
+    const opts = deriveFilterOptions({ ...emptyAtlasDataset, projects: flagged });
+    expect(opts.projectTypes).toEqual(["all", "AIC", "DPG", "OHS"]);
+  });
+});

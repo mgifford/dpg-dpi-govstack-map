@@ -97,6 +97,7 @@ GitHub Actions workflow:
 
 1. Fetches latest DPG Registry data
 2. Fetches GovStack repository metadata
+   - Scans the Open Health Stack Foundation's list of tools and flags its software `OHS`, and its AI Commons code `AIC` ([docs/OHS_INTAKE.md](docs/OHS_INTAKE.md))
 3. Fetches GitHub health metrics for all projects
 4. Calculates community health scores
 5. Enriches data with Wikidata, OpenAlex, ORCID, OpenSSF
@@ -131,6 +132,7 @@ The Atlas ingests from:
 
 - **Digital Public Goods Registry** (https://www.digitalpublicgoods.net/registry)
 - **GovStack** (https://govstack.global/)
+- **Open Health Stack Software Foundation** (https://ohs.foundation/projects and github.com/ohs-foundation): flags `OHS` and `AIC`
 - **GitHub APIs** (repository metadata, community health)
 - **MOSIP, Mojaloop, DHIS2, OpenMRS, CKAN, DKAN, Drupal, OpenSPP, OpenG2P, X-Road, OpenCRVS, Mifos, Ushahidi, Open Referral, Open311, OpenFisca, GNU Health, ODK, KoboToolbox, FOLIO, Wagtail, Decidim, Matrix, Mastodon, ActivityPub ecosystem**
 - **W3C standards projects**

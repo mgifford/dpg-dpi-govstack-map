@@ -1,0 +1,68 @@
+# Open Health Stack (OHS) Foundation scan.
+#
+# The monthly update reads the foundation's own list of tools and its GitHub
+# organisation, then flags every Atlas project whose repositories belong to
+# the foundation:
+#
+#   OHS  software from the Open Health Stack Software Foundation
+#   AIC  code in the foundation's AI Commons pillar (also flagged OHS)
+#
+# Flags go into `project_types`, next to "DPG", so a registered DPG that is
+# also OHS software keeps "DPG" as its primary `project_type`.
+# See docs/OHS_INTAKE.md for the workflow and how to review a scan.
+
+# The foundation's list of tools: one card per tool, grouped by pillar.
+projects_page: https://ohs.foundation/projects
+
+# GitHub organisation whose repositories are OHS software.
+github_org: ohs-foundation
+
+# Pillars, matched by the pillar heading on the projects page and by the
+# GitHub topics the foundation puts on its repositories.
+pillars:
+  - id: fhir-foundations
+    name: FHIR Foundations
+    section: core
+    topics: [ohs-fhir-foundations, kmp-fhir-sdk]
+    flags: [OHS]
+  - id: ohs-player
+    name: OHS Player
+    section: toolkit
+    topics: [ohs-player]
+    flags: [OHS]
+  - id: ai-commons
+    name: AI Commons
+    section: ai
+    topics: [ai-commons]
+    flags: [OHS, AIC]
+  - id: labs
+    name: OHS Labs
+    section: labs
+    topics: [ohs-labs]
+    flags: [OHS]
+
+# Repositories in the organisation that are not software tools.
+exclude_repos:
+  - .github
+  - ohs-sf-website
+
+# Repositories that moved into the organisation. GitHub redirects the old
+# address; the scan also asks the GitHub API, so this list only has to cover
+# moves the API cannot confirm (for example, a run without a token). Each was
+# checked on 2026-12-06: both addresses return the same HEAD commit, and the
+# old name is no longer listed in the organisation.
+aliases:
+  google/android-fhir: ohs-foundation/android-fhir
+  google/fhir-gateway: ohs-foundation/fhir-gateway
+  google/fhir-data-pipes: ohs-foundation/fhir-data-pipes
+  # Renamed inside the organisation; the projects page still links the old name.
+  ohs-foundation/ohs-player-reference-client-app: ohs-foundation/player-reference
+
+# Manual pillar assignments for repositories that carry no pillar topic.
+# Leave empty unless the foundation has said where a repository belongs;
+# cite the source in a comment.
+pillar_overrides: {}
+
+# Add tools from the projects page, and AI Commons repositories, that no
+# Atlas project covers yet. Set to false to only flag existing projects.
+add_missing: true

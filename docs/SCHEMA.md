@@ -32,6 +32,7 @@ The top-level data container, stored at `data/processed/atlas.json`.
 | `category`                    | `string`                                                 | Primary category (e.g., "Digital Identity", "Health") |
 | `subcategory`                 | `string`                                                 | Secondary category                                    |
 | `project_type`                | `string`                                                 | e.g., "DPG", "GovTech", "Civic Tech"                  |
+| `project_types`               | `string[]`                                               | Primary type plus flags, e.g. "DPG", "OHS" (below)    |
 | `tags`                        | `string[]`                                               | Free-form tags                                        |
 | `website`                     | `string`                                                 | Official website URL                                  |
 | `project_page`                | `string`                                                 | Registry page URL (e.g., DPG registry entry)          |
@@ -55,6 +56,19 @@ The top-level data container, stored at `data/processed/atlas.json`.
 | `accessibility_score`         | `number` (0–100)                                         | Known accessibility maturity                          |
 | `community_health`            | `CommunityHealth`                                        | Detailed health metrics (see below)                   |
 | `last_updated`                | `string` (ISO 8601)                                      | Last data refresh                                     |
+
+### Project type flags
+
+`project_types` always contains `project_type` and can add flags. The type filter, badges, CSV
+export and search index read the whole list.
+
+| Flag  | Meaning                                                 | Set by                                         |
+| ----- | ------------------------------------------------------- | ---------------------------------------------- |
+| `DPG` | Registered Digital Public Good                          | DPG registry import (`scripts/ingest-dpg.ts`)  |
+| `OHS` | Software from the Open Health Stack Software Foundation | OHS scan (`scripts/ingest-ohs.ts`)             |
+| `AIC` | Code in the foundation's AI Commons pillar, also `OHS`  | OHS scan; see [OHS_INTAKE.md](./OHS_INTAKE.md) |
+
+The scan records each flag it sets under `provenance.project_types` with source `OHS Foundation scan`.
 
 ### CommunityHealth
 

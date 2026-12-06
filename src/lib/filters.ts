@@ -1,4 +1,5 @@
 import type { AtlasDataset, Project } from "./schema";
+import { projectTypesOf } from "./project-types";
 
 type GovstackBlockFilter = Project["govstack_building_blocks"][number] | "all";
 type LicenseModelFilter = Project["license_model"] | "all";
@@ -47,7 +48,7 @@ export function applyProjectFilters(projects: Project[], state: ProjectFilterSta
     if (state.country !== "all" && !project.deployment_countries.includes(state.country)) {
       return false;
     }
-    if (state.projectType !== "all" && project.project_type !== state.projectType) {
+    if (state.projectType !== "all" && !projectTypesOf(project).includes(state.projectType)) {
       return false;
     }
     if (state.governanceModel !== "all" && project.governance_model !== state.governanceModel) {
@@ -79,7 +80,7 @@ function unique(values: string[]): string[] {
 export function deriveFilterOptions(dataset: AtlasDataset): FilterOptions {
   return {
     countries: unique(dataset.projects.flatMap((p) => p.deployment_countries)),
-    projectTypes: unique(dataset.projects.map((p) => p.project_type)),
+    projectTypes: unique(dataset.projects.flatMap((p) => projectTypesOf(p))),
     governanceModels: unique(dataset.projects.map((p) => p.governance_model)),
     licenses: unique(dataset.projects.flatMap((p) => p.licenses)),
     govstackBlocks: unique(dataset.projects.flatMap((p) => p.govstack_building_blocks)),

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T19:00:57.333Z",
-  "count": 258,
+  "generated_at": "2026-12-06T12:53:37.382Z",
+  "count": 259,
   "organizations": [
     {
       "id": "drupal-association",
@@ -6633,6 +6633,44 @@
             "confidence": 0.7,
             "kind": "scraped",
             "note": "Organisation generated from gov-scan source \"eu-gov-scans\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ohs-foundation",
+      "name": "Open Health Stack Software Foundation",
+      "type": "foundation",
+      "website": "https://ohs.foundation/",
+      "country": "Unknown",
+      "city": "",
+      "coordinates": null,
+      "associated_projects": [
+        "android-fhir-sdk",
+        "open-health-stack",
+        "ohs-kotlin-fhir",
+        "ohs-kotlin-fhirpath",
+        "ohs-kotlin-multiplatform-fhir-sdk",
+        "ohs-player",
+        "ohs-reference-client-app",
+        "ohs-reference-web-portal",
+        "ohs-reference-backend",
+        "ohs-labs"
+      ],
+      "partnerships": [],
+      "funders": [],
+      "staff": [],
+      "github_org": "ohs-foundation",
+      "linkedin": "",
+      "governance_role": "steward",
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "OHS Foundation scan",
+            "retrieved_at": "2026-12-06T12:53:36.866Z",
+            "confidence": 0.9,
+            "kind": "inferred",
+            "note": "Projects whose repositories the foundation hosts or lists on its projects page."
           }
         ]
       }

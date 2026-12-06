@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { AtlasDataset, Project } from "../../lib/schema";
 import { withBase } from "../../lib/paths";
+import ProjectTypeBadges from "../../components/ProjectTypeBadges.astro";
 
 export async function getStaticPaths() {
   let dataset: AtlasDataset;
@@ -107,7 +108,7 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
         <header style="margin-bottom: var(--space-8);">
           <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4);">
             <span class={`badge badge--${project.maturity_level}`}>{project.maturity_level}</span>
-            <span class={`badge badge--${project.project_type.toLowerCase()}`}>{project.project_type}</span>
+            <ProjectTypeBadges project={project} />
             <span class="badge" style="background: var(--color-surface); color: var(--color-text-muted); border-color: var(--color-border);">{project.category}</span>
           </div>
           <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">{project.name}</h1>

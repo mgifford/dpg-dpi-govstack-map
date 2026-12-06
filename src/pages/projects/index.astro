@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { emptyAtlasDataset, type AtlasDataset } from "../../lib/schema";
 import { deriveFilterOptions, type FilterOptions } from "../../lib/filters";
+import { projectTypeLabel, projectTypesOf } from "../../lib/project-types";
 
 let dataset: AtlasDataset;
 try {
@@ -28,6 +29,15 @@ const categoryHighlights = Array.from(
   .map(([, value]) => value)
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
   .slice(0, 6);
+
+// Flags shown as chips that preload the type filter: registry and foundation labels.
+const flagHighlights = ["DPG", "OHS", "AIC"]
+  .map((type) => ({
+    type,
+    label: projectTypeLabel(type),
+    count: projects.filter((project) => projectTypesOf(project).includes(type)).length
+  }))
+  .filter((flag) => flag.count > 0);
 
 const footprintLeaders = [...projects]
   .sort((a, b) => b.deployment_countries.length - a.deployment_countries.length || b.ecosystem_score - a.ecosystem_score)
@@ -65,6 +75,15 @@ const govstackHighlights = Array.from(
             <a class="catalog-chip" href={`?q=${encodeURIComponent(category.name)}`}>{category.name} <span aria-hidden="true">{category.count}</span></a>
           ))}
         </div>
+        {flagHighlights.length > 0 && (
+          <div class="catalog-chip-list" style="margin-top: var(--space-3);">
+            {flagHighlights.map((flag) => (
+              <a class="catalog-chip" href={`?type=${encodeURIComponent(flag.type)}`}>
+                {flag.label} ({flag.type}) <span aria-hidden="true">{flag.count}</span><span class="sr-only">, {flag.count} {flag.count === 1 ? "project" : "projects"}</span>
+              </a>
+            ))}
+          </div>
+        )}
         {govstackHighlights.length > 0 && (
           <div class="catalog-chip-list" style="margin-top: var(--space-3);">
             {govstackHighlights.map(([block, count]) => (
@@ -114,7 +133,7 @@ const govstackHighlights = Array.from(
               data-desc={project.description}
               data-tags={project.tags.join("|")}
               data-countries={project.deployment_countries.join("|")}
-              data-type={project.project_type}
+              data-types={projectTypesOf(project).join("|")}
               data-maturity={project.maturity_level}
               data-governance={project.governance_model}
               data-licenses={project.licenses.join("|")}

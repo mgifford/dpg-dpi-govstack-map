@@ -1,11 +1,13 @@
 /**
  * Monthly update orchestrator.
- * Runs: fetch DPG → fetch gov-scans → enrich GitHub → merge seed → generate datasets → search index
+ * Runs: fetch DPG → fetch gov-scans → merge seed → OHS Foundation scan (OHS/AIC flags) →
+ * enrich GitHub → generate datasets → search index
  *
  * Usage:
  *   npm run ingest
  *   GITHUB_TOKEN=xxx npm run ingest
  *   SKIP_GOV_SCANS=true npm run ingest   # skip government scan step
+ *   SKIP_OHS_SCAN=true npm run ingest    # skip the OHS Foundation scan (no OHS/AIC flags)
  */
 
 import { readFile } from "node:fs/promises";
@@ -17,6 +19,15 @@ import { fetchGovScanDataset } from "./ingest-gov-scans.js";
 import { enrichProjectsBatch } from "./enrich-github.js";
 import { generateDatasets } from "./generate-datasets.js";
 import { generateSearchIndex } from "./generate-search-index.js";
+import {
+  SCAN_PATH,
+  applyOhsScan,
+  loadOhsConfig,
+  pruneAssociations,
+  scanOhsFoundation,
+  summarizeScan,
+  withOhsOrganization
+} from "./ingest-ohs.js";
 import { writeJsonFile } from "./lib/io.js";
 import { loadManualDataset } from "./lib/manual.js";
 
@@ -87,7 +98,7 @@ async function main(): Promise<void> {
   const startTime = Date.now();
 
   // 1. Load curated manual dataset, with processed data as a fallback
-  console.log("[1/7] Loading manual phase-one dataset…");
+  console.log("[1/8] Loading manual phase-one dataset…");
   let seed: AtlasDataset;
   try {
     seed = await loadManualDataset();
@@ -97,12 +108,12 @@ async function main(): Promise<void> {
   }
 
   // 2. Fetch DPG Registry
-  console.log("[2/7] Fetching DPG Registry…");
+  console.log("[2/8] Fetching DPG Registry…");
   const dpgDataset = await fetchDpgDataset();
   console.log(`      → ${dpgDataset.projects.length} DPG projects fetched`);
 
   // 3. Fetch government website scan feeds (OSI-approved tools in production)
-  console.log("[3/7] Fetching government scan feeds…");
+  console.log("[3/8] Fetching government scan feeds…");
   const govScanDataset =
     process.env.SKIP_GOV_SCANS === "true"
       ? { projects: [], organizations: [] }
@@ -110,7 +121,7 @@ async function main(): Promise<void> {
   console.log(`      → ${govScanDataset.projects.length} gov-scan projects fetched`);
 
   // 4. Merge all sources (seed wins to preserve curated data)
-  console.log("[4/7] Merging datasets…");
+  console.log("[4/8] Merging datasets…");
   const mergedProjects = mergeProjects(
     seed.projects,
     mergeProjects(dpgDataset.projects, govScanDataset.projects)
@@ -121,17 +132,43 @@ async function main(): Promise<void> {
   );
   console.log(`      → ${mergedProjects.length} projects total`);
 
-  // 5. Enrich with GitHub metadata
-  console.log("[5/7] Enriching with GitHub metadata…");
+  // 5. Flag Open Health Stack (OHS) and AI Commons (AIC) software from the foundation's own
+  //    list of tools; add tools no project covers yet (see docs/OHS_INTAKE.md)
+  console.log("[5/8] Scanning the OHS Foundation's tools…");
+  let flaggedProjects = mergedProjects;
+  let organizations = mergedOrganizations;
+  const ohsActive = process.env.SKIP_OHS_SCAN !== "true";
+  if (ohsActive) {
+    const ohsConfig = await loadOhsConfig();
+    const ohsScan = await scanOhsFoundation({
+      config: ohsConfig,
+      atlasRepoUrls: mergedProjects.flatMap((project) => project.repository_urls)
+    });
+    const ohs = applyOhsScan(mergedProjects, ohsScan, ohsConfig);
+    flaggedProjects = ohs.projects;
+    organizations = pruneAssociations(
+      withOhsOrganization(mergedOrganizations, ohs.organization),
+      flaggedProjects
+    );
+    const ohsReport = { ...ohsScan, atlas: ohs.report };
+    await writeJsonFile(SCAN_PATH, ohsReport);
+    console.log(`      → ${summarizeScan(ohsReport)}`);
+  }
+
+  // 6. Enrich with GitHub metadata
+  console.log("[6/8] Enriching with GitHub metadata…");
   const githubEnrichment =
     process.env.SKIP_GITHUB_ENRICHMENT === "true"
-      ? { projects: mergedProjects, repositories: seed.repositories }
-      : await enrichProjectsBatch(mergedProjects);
+      ? { projects: flaggedProjects, repositories: seed.repositories }
+      : await enrichProjectsBatch(flaggedProjects);
 
-  // 6. Build final dataset
+  // 7. Build final dataset
   const activeSources = ["manual-seed", "dpg-registry"];
   if (process.env.SKIP_GOV_SCANS !== "true") {
     activeSources.push("gov-scans");
+  }
+  if (ohsActive) {
+    activeSources.push("ohs-foundation");
   }
   if (process.env.SKIP_GITHUB_ENRICHMENT !== "true") {
     activeSources.push("github-api");
@@ -142,7 +179,7 @@ async function main(): Promise<void> {
     version: seed.version,
     sources: activeSources,
     projects: githubEnrichment.projects,
-    organizations: mergedOrganizations,
+    organizations,
     people: seed.people,
     deployments: seed.deployments,
     repositories: githubEnrichment.repositories,
@@ -150,12 +187,12 @@ async function main(): Promise<void> {
     standards: seed.standards
   };
 
-  // 7. Persist updated dataset
-  console.log("[6/7] Persisting dataset…");
+  // 8. Persist updated dataset
+  console.log("[7/8] Persisting dataset…");
   await writeJsonFile(OUT_PATH, dataset);
 
-  // 8. Generate static API outputs
-  console.log("[7/7] Generating static API outputs and search index…");
+  // 9. Generate static API outputs
+  console.log("[8/8] Generating static API outputs and search index…");
   await generateDatasets(dataset);
   await generateSearchIndex(dataset);
 

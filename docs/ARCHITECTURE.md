@@ -145,6 +145,8 @@ It is designed for long-term stewardship: no databases to operate, no servers to
    a. Load existing data/processed/atlas.json (seed)
    b. Fetch DPG Registry → scripts/ingest-dpg.ts
    c. Merge: seed wins (curated data preserved); new projects appended
+   c2. Scan the Open Health Stack Foundation's tools → scripts/ingest-ohs.ts
+      - flag OHS / AIC in project_types; add uncovered tools; write data/processed/ohs-scan.json
    d. Enrich each project with GitHub repo metadata → scripts/enrich-github.ts
       - stars, forks, commit frequency, contributor count, releases
       - recalculate activity_score, sustainability_score, maturity_level

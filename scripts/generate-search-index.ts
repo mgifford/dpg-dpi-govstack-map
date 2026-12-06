@@ -17,7 +17,8 @@ export async function generateSearchIndex(dataset: AtlasDataset): Promise<void> 
     description: p.description,
     tags: p.tags.join(" "),
     category: p.category,
-    project_type: p.project_type,
+    // Primary type plus flags (DPG, OHS, AIC), so a search for "OHS" finds flagged projects
+    project_type: Array.from(new Set([p.project_type, ...p.project_types])).join(" "),
     countries: p.deployment_countries.join(" "),
     licenses: p.licenses.join(" "),
     sdgs: p.sdgs.join(" "),
