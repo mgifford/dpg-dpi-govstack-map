@@ -560,6 +560,8 @@ function newProject(input: {
   const topics = Array.from(new Set(repos.flatMap((r) => r.topics)));
   const text = `${input.name} ${input.description} ${topics.join(" ")}`;
   const category = "Open Software";
+  // The Atlas writes subcategories in lower case ("web", "backend", "library").
+  const subcategory = input.kind.toLowerCase();
   const tags = Array.from(
     new Set(["ohs", ...(input.pillar ? [pillarTag(input.pillar)] : []), ...topics])
   );
@@ -569,10 +571,10 @@ function newProject(input: {
     name: input.name,
     description: input.description,
     category,
-    subcategory: input.kind,
+    subcategory,
     project_type: "OHS",
     categories: [category],
-    subcategories: input.kind ? [input.kind] : [],
+    subcategories: subcategory ? [subcategory] : [],
     project_types: input.flags,
     tags,
     website: "",
@@ -777,7 +779,7 @@ export function applyOhsScan(
       id: uniqueId(repo.key.split("/")[1]),
       name: repo.full_name.split("/")[1],
       description: repo.description,
-      kind: "Repository",
+      kind: "",
       status: repo.archived ? "Archived" : "",
       pillar:
         repo.pillars.find((id) => scan.pillars.find((p) => p.id === id)?.flags.includes("AIC")) ??

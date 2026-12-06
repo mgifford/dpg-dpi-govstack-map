@@ -342,6 +342,15 @@ describe("applyOhsScan", () => {
     expect(byId.get("ohs-core-model")!.standards_alignment).toEqual(["FHIR"]);
   });
 
+  it("writes subcategories in the Atlas's lower case, and none for a repository without a card", () => {
+    for (const added of result.report.added) {
+      const { subcategory, subcategories } = byId.get(added.id)!;
+      expect(subcategory).toBe(subcategory.toLowerCase());
+      expect(subcategories).toEqual(subcategory ? [subcategory] : []);
+    }
+    expect(byId.get("ohs-labs")!.subcategory).toBe("");
+  });
+
   it("notes cards without code instead of adding them", () => {
     const evals = result.report.tools.find((t) => t.tool === "Evals & Benchmarks")!;
     expect(evals.note).toBe("No code linked from the card.");
