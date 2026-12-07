@@ -8,6 +8,8 @@
 :root {
   /* Primary palette */
   --color-brand: #005fcc;
+  /* Text on a --color-brand background */
+  --color-on-brand: #fff;
   --color-brand-dark: #003f8a;
   --color-brand-light: #3d90e8;
 
@@ -93,6 +95,8 @@
     --color-link-visited: #bc8cff;
     --color-brand: #58a6ff;
     --color-brand-dark: #1f6feb;
+    --color-on-brand: #0d1117;
+    --color-warning: #e3b341;
     --focus-ring: 0 0 0 3px rgba(88, 166, 255, 0.5);
   }
 }
@@ -107,6 +111,8 @@
   --color-link: #58a6ff;
   --color-link-visited: #bc8cff;
   --color-brand: #58a6ff;
+  --color-on-brand: #0d1117;
+  --color-warning: #e3b341;
   --focus-ring: 0 0 0 3px rgba(88, 166, 255, 0.5);
 }
 
@@ -165,7 +171,7 @@ body {
   z-index: 9999;
   padding: var(--space-3) var(--space-6);
   background: var(--color-brand);
-  color: #fff;
+  color: var(--color-on-brand);
   font-weight: 700;
   border-radius: var(--radius-md);
   text-decoration: none;
@@ -308,7 +314,7 @@ a:hover {
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   background: var(--color-brand);
-  color: #fff;
+  color: var(--color-on-brand);
 }
 
 /* ── Site footer ───────────────────────────────────────────── */
