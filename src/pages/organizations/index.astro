@@ -37,13 +37,10 @@ const typeOptions = typeCounts(organizations.flatMap(({ types }) =>
         and implementation organizations that sustain the phase-one Atlas cohort.
       </p>
       <p style="color: var(--color-text-muted); margin-top: var(--space-2); max-width: 72ch;">
-        Each organization lists the types of project it supports, with how many:
-        <abbr title="Digital Public Good">DPG</abbr> for projects in the DPG Registry,
-        <abbr title="Digital Public Infrastructure">DPI</abbr> for projects the Atlas places in a DPI domain,
-        <abbr title="Open Health Stack">OHS</abbr> for Open Health Stack Software Foundation software, and
-        <abbr title="AI Commons">AIC</abbr> for its experimental AI Commons work.
-        <a href={withBase("/about/")}>About the sources</a>.
-      </p>
+        Each organization lists the types of project it supports, with how many: <abbr title="Digital Public Good">DPG</abbr> for
+        projects in the DPG Registry, <abbr title="Digital Public Infrastructure">DPI</abbr> for projects the Atlas places
+        in a DPI domain, <abbr title="Open Health Stack">OHS</abbr> for Open Health Stack Software Foundation software,
+        and <abbr title="AI Commons">AIC</abbr> for its experimental AI Commons work. <a href={withBase("/about/")}>About the sources</a>.</p>
       <form id="organization-filter" hidden style="margin-top: var(--space-5);">
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;">
         <label for="organization-type" style="font-weight: 600;">Show organizations that support</label>
