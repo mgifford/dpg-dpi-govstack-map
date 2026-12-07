@@ -19,6 +19,7 @@
     "audit:health": "tsx scripts/audit/community-health-parity.ts",
     "audit:health-gaps": "tsx scripts/audit/community-health-gaps.ts",
     "audit:graph": "tsx scripts/audit/graph-integrity.ts",
+    "audit:graph-browser": "node scripts/audit/graph-browser.mjs",
     "health:enrich": "tsx scripts/enrich-community-health-signals.ts",
     "health:enrich-issues": "tsx scripts/enrich-issue-signals.ts",
     "health:enrich-deps": "tsx scripts/enrich-dependency-signals.ts",

@@ -92,6 +92,23 @@ Future hardening work:
   selectors of equal specificity lose to Leaflet's. A popup colour that uses a theme variable is only safe when the
   popup's background follows the theme too (`#8b949e` on Leaflet's white is about 2.9:1).
 
+### Graph implementation notes (`src/pages/graph.astro`, `src/components/ProjectGraph.astro`)
+
+- **Recorded relationships only.** The canvas is an enhancement over a server-rendered relationship
+  table. Similarity, complementarity and collaboration proposals are not drawn yet.
+- **Isolates are not drawn.** Entities with no recorded relationship are listed under a searchable
+  “Needs research” section. They are not deleted and are not evidence of inactivity.
+- **Keyboard exit.** The canvas no longer intercepts Tab. ArrowLeft/ArrowRight move between nodes and
+  Escape resets the view; Tab and Shift+Tab leave the canvas. The skip link opens the list view and
+  moves focus to its heading.
+- **Direction.** Reviewed directional edges use an arrow. Unreviewed directional edges are dashed and
+  say “direction not reviewed” in the list. Symmetric `aligned_with` edges have no arrow.
+- **Evidence in the list.** The list shows the predicate description, direction status, evidence and
+  curator confidence. Confidence and strength are labelled as curator-supplied, not probabilities.
+- **Axe cannot validate the canvas semantics.** `npm run audit:graph-browser` checks connected-node
+  count, edge/list parity, isolate search, Tab exit, list focus, skip link and axe. Manual screen
+  reader review is still required.
+
 ---
 
 ## Testing Strategy

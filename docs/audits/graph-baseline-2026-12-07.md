@@ -1,7 +1,8 @@
 # Graph baseline audit — 2026-12-07
 
 Status: **Phase 0 only**. This is a measurement and migration baseline for the collaboration
-discovery work. No graph data, predicates or page behaviour were changed.
+discovery work. No graph data, predicates or page behaviour were changed. See
+[Graph Phase 1](graph-phase-1-2026-12-07.md) for the first repair layer.
 
 Reproduce:
 

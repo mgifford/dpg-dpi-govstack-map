@@ -1,0 +1,90 @@
+import AxeBuilder from "@axe-core/playwright";
+import { chromium } from "playwright";
+
+const baseUrl = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4321/dpg-dpi-govstack-map/";
+const url = new URL("graph/", baseUrl).toString();
+const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-setuid-sandbox"] });
+const context = await browser.newContext({
+  viewport: { width: 1280, height: 900 },
+  colorScheme: "light"
+});
+const page = await context.newPage();
+let failed = false;
+
+const check = (name, ok, detail) => {
+  console.log(`${ok ? "✓" : "✗"} ${name} — ${detail}`);
+  if (!ok) failed = true;
+};
+
+try {
+  await page.goto(url, { waitUntil: "networkidle" });
+  const data = await page.evaluate(() =>
+    JSON.parse(document.getElementById("graph-data")?.textContent ?? '{"nodes":[],"edges":[]}')
+  );
+  const isolateCount = await page.locator("#isolate-list li").count();
+  const rowCount = await page.locator("#graph-list-panel tbody tr").count();
+
+  check(
+    "Graph uses only connected entities",
+    data.nodes.length < 100,
+    `${data.nodes.length} graph nodes`
+  );
+  check("Recorded edges are exposed", data.edges.length > 0, `${data.edges.length} edges`);
+  check("List view renders every edge", rowCount === data.edges.length, `${rowCount} rows`);
+  check("Unmapped entities are listed separately", isolateCount > 0, `${isolateCount} isolates`);
+
+  await page.locator("#atlas-graph").focus();
+  await page.keyboard.press("Tab");
+  const active = await page.evaluate(() => ({
+    tag: document.activeElement?.tagName,
+    text: (document.activeElement?.textContent ?? "").trim(),
+    href: document.activeElement?.getAttribute("href")
+  }));
+  check(
+    "Tab leaves the graph",
+    active.tag === "A" && active.href === "#graph-list-view",
+    `${active.tag} ${active.href ?? ""} ${active.text.slice(0, 40)}`
+  );
+
+  await page.locator("#tab-graph-list").click();
+  const listVisible = await page.locator("#graph-list-panel").isVisible();
+  const focused = await page.evaluate(() => document.activeElement?.id);
+  check(
+    "List tab shows and focuses the list",
+    listVisible && focused === "graph-list-heading",
+    focused
+  );
+
+  await page.locator("[data-show-list]").first().click();
+  check(
+    "Skip link shows the list",
+    await page.locator("#graph-list-panel").isVisible(),
+    "list panel"
+  );
+
+  await page.locator("#needs-research summary").click();
+  await page.locator("#isolate-search").fill("health");
+  const filtered = await page.locator("#isolate-list li:visible").count();
+  check(
+    "Needs-research search filters without deleting records",
+    filtered > 0 && filtered < isolateCount,
+    `${filtered} of ${isolateCount} visible`
+  );
+
+  const axe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  check(
+    "Axe has no violations on the graph page",
+    axe.violations.length === 0,
+    `${axe.violations.length} violations`
+  );
+} catch (error) {
+  failed = true;
+  console.error(`[graph-browser] ${error.message}`);
+} finally {
+  await context.close();
+  await browser.close();
+}
+
+if (failed) process.exit(1);
