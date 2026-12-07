@@ -149,8 +149,17 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
               <span class="stat__label">Releases (12mo)</span>
             </div>
             <div class="stat">
-              <span class="stat__value">{Math.round(project.community_health.issue_closure_rate * 100)}%</span>
-              <span class="stat__label">Issue Closure</span>
+              {project.community_health.issue_closure_rate == null ? (
+                <>
+                  <span class="stat__value" aria-hidden="true">—</span>
+                  <span class="stat__label">Issue Closure: not measured</span>
+                </>
+              ) : (
+                <>
+                  <span class="stat__value">{Math.round(project.community_health.issue_closure_rate * 100)}%</span>
+                  <span class="stat__label">Issue Closure</span>
+                </>
+              )}
             </div>
           </div>
 

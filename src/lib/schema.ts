@@ -97,7 +97,8 @@ export const projectSchema = z
     community_health: z.object({
       commits_last_12_months: z.number().min(0),
       contributors_last_12_months: z.number().min(0),
-      issue_closure_rate: z.number().min(0).max(1),
+      /** Closed issues as a share of all issues; null when no issue counts were read. */
+      issue_closure_rate: z.number().min(0).max(1).nullable(),
       median_issue_response_hours: z.number().min(0),
       releases_last_12_months: z.number().min(0),
       contributor_diversity_index: z.number().min(0).max(1),
@@ -169,8 +170,11 @@ export const projectSchema = z
         rationale: "Estimated from deployments and licensing clarity."
       },
       community: {
-        score: Math.round(project.community_health.issue_closure_rate * 100),
-        rationale: "Derived from closure rate and contributor health."
+        score: Math.round((project.community_health.issue_closure_rate ?? 0) * 100),
+        rationale:
+          project.community_health.issue_closure_rate == null
+            ? "Not measured: no issue counts were read."
+            : "Derived from closure rate and contributor health."
       },
       documentation: {
         score: project.community_health.documentation_quality,

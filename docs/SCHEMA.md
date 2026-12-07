@@ -75,8 +75,8 @@ The scan records each flag it sets under `provenance.project_types` with source 
 | Field                         | Type                    | Description                                 |
 | ----------------------------- | ----------------------- | ------------------------------------------- |
 | `commits_last_12_months`      | `number`                | Total commits in last 12 months             |
-| `contributors_last_12_months` | `number`                | Unique contributors                         |
-| `issue_closure_rate`          | `number` (0–1)          | closed / (open + closed)                    |
+| `contributors_last_12_months` | `number`                | Authors with a commit in the last 12 months |
+| `issue_closure_rate`          | `number \| null` (0–1)  | closed / (open + closed); null not measured |
 | `median_issue_response_hours` | `number`                | Median hours to first response              |
 | `releases_last_12_months`     | `number`                | Tagged releases                             |
 | `contributor_diversity_index` | `number` (0–1)          | Concentration index (1 = fully distributed) |
@@ -84,7 +84,7 @@ The scan records each flag it sets under `provenance.project_types` with source 
 | `documentation_quality`       | `number` (0–100)        | Breadth and freshness of docs               |
 | `onboarding_quality`          | `number` (0–100)        | Contributing guides, good-first-issues      |
 | `dependency_freshness`        | `number` (0–100)        | Up-to-date dependencies                     |
-| `security_advisories_open`    | `number`                | Open security advisories                    |
+| `security_advisories_open`    | `number`                | Open security advisories; 0 not collected   |
 | `openssf_scorecard`           | `number \| null` (0–10) | OpenSSF Scorecard result                    |
 
 ---
@@ -128,25 +128,25 @@ The scan records each flag it sets under `provenance.project_types` with source 
 
 Snapshot of GitHub repository metadata (collected during enrichment).
 
-| Field                     | Type             | Description                      |
-| ------------------------- | ---------------- | -------------------------------- |
-| `platform`                | `"github"`       | Currently only GitHub            |
-| `url`                     | `string`         | Repository URL                   |
-| `stars`                   | `number`         | Star count                       |
-| `forks`                   | `number`         | Fork count                       |
-| `watchers`                | `number`         | Watcher count                    |
-| `contributors`            | `number`         | Contributor count                |
-| `open_issues`             | `number`         | Open issues                      |
-| `closed_issues`           | `number`         | Closed issues                    |
-| `releases`                | `number`         | Recent releases                  |
-| `latest_release`          | `string \| null` | Latest release tag               |
-| `latest_commit`           | `string \| null` | Latest push date (ISO 8601)      |
-| `commit_frequency`        | `number`         | Average commits per week         |
-| `bus_factor`              | `number`         | Estimated bus factor             |
-| `governance_files`        | `string[]`       | Governance-related files present |
-| `code_of_conduct`         | `boolean`        | Has CODE_OF_CONDUCT.md           |
-| `contributing_guidelines` | `boolean`        | Has CONTRIBUTING.md              |
-| `security_policy`         | `boolean`        | Has SECURITY.md                  |
+| Field                     | Type                   | Description                                                                                                                                                              |
+| ------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `platform`                | `"github" \| "gitlab"` | GitHub, or GitLab and compatible forges                                                                                                                                  |
+| `url`                     | `string`               | Repository URL                                                                                                                                                           |
+| `stars`                   | `number`               | Star count                                                                                                                                                               |
+| `forks`                   | `number`               | Fork count                                                                                                                                                               |
+| `watchers`                | `number`               | Watcher count                                                                                                                                                            |
+| `contributors`            | `number`               | Contributors with an account, all time; read up to 500, so larger counts are a lower bound                                                                               |
+| `open_issues`             | `number`               | Open issues, without pull requests when read from GitHub GraphQL or GitLab issue statistics; otherwise GitHub's REST count, which includes open pull requests            |
+| `closed_issues`           | `number`               | Closed issues; 0 when not read (GitHub needs a token)                                                                                                                    |
+| `releases`                | `number`               | Recent releases                                                                                                                                                          |
+| `latest_release`          | `string \| null`       | Latest release tag                                                                                                                                                       |
+| `latest_commit`           | `string \| null`       | Latest push date (ISO 8601)                                                                                                                                              |
+| `commit_frequency`        | `number`               | Average commits per week                                                                                                                                                 |
+| `bus_factor`              | `number`               | Estimated bus factor                                                                                                                                                     |
+| `governance_files`        | `string[]`             | Community health files found at the root, `.github/` or `.gitlab/`, or `docs/`, in any letter case and with any common text extension; `PUBLICCODE.YML` at the root only |
+| `code_of_conduct`         | `boolean`              | Has a code of conduct file                                                                                                                                               |
+| `contributing_guidelines` | `boolean`              | Has a contributing guide or `publiccode.yml`                                                                                                                             |
+| `security_policy`         | `boolean`              | Has a security policy file                                                                                                                                               |
 
 ---
 

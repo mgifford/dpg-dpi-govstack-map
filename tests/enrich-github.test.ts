@@ -1,0 +1,126 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
+import path from "node:path";
+import { enrichWithGitHub } from "../scripts/enrich-github";
+import { projectSchema, type Project } from "../src/lib/schema";
+
+// A real record, pointed at a repository that only this test's fake GitHub knows.
+const atlas = JSON.parse(readFileSync(path.resolve("data/processed/atlas.json"), "utf8"));
+const project: Project = projectSchema.parse({
+  ...atlas.projects.find((p: { id: string }) => p.id === "consul-democracy"),
+  repository_urls: ["https://github.com/atlas-test-owner/atlas-test-repo"],
+  community_health: {
+    ...atlas.projects.find((p: { id: string }) => p.id === "consul-democracy").community_health,
+    commits_last_12_months: 77,
+    issue_closure_rate: null
+  }
+});
+
+const now = Date.now();
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+
+function fakeGitHub(url: string, init?: RequestInit): Response {
+  const u = new URL(url);
+  const p = u.pathname.replace("/repos/atlas-test-owner/atlas-test-repo", "");
+  if (u.pathname === "/graphql") {
+    expect(init?.method).toBe("POST");
+    return json({
+      data: { repository: { open: { totalCount: 20 }, closed: { totalCount: 180 } } }
+    });
+  }
+  if (p === "") {
+    return json({
+      stargazers_count: 10,
+      forks_count: 2,
+      watchers_count: 10,
+      open_issues_count: 31, // REST: includes open pull requests
+      pushed_at: "2026-12-01T00:00:00Z"
+    });
+  }
+  if (p === "/stats/commit_activity") return json(Array.from({ length: 52 }, () => ({ total: 5 })));
+  if (p === "/stats/contributors") {
+    return json([
+      { weeks: [{ w: (now - 7 * 86_400_000) / 1000, c: 3 }] },
+      { weeks: [{ w: (now - 500 * 86_400_000) / 1000, c: 9 }] }
+    ]);
+  }
+  if (p === "/contributors") {
+    const page = Number(u.searchParams.get("page"));
+    return json(
+      Array.from({ length: page === 1 ? 100 : 20 }, (_, i) => ({ login: `u${page}-${i}` }))
+    );
+  }
+  if (p === "/releases") return json([]);
+  if (p === "/contents") {
+    return json([
+      { name: "code_of_conduct.md", type: "file" },
+      { name: "README.md", type: "file" },
+      { name: ".github", type: "dir" },
+      { name: "src", type: "dir" }
+    ]);
+  }
+  if (p === "/contents/.github") return json([{ name: "SECURITY.md", type: "file" }]);
+  return json({ message: "Not Found" }, 404);
+}
+
+describe("enrichWithGitHub", () => {
+  beforeEach(() => {
+    vi.stubEnv("GITHUB_TOKEN", "test-token");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => fakeGitHub(url, init))
+    );
+  });
+
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    await rm(path.resolve("data/raw/github/repos/atlas-test-owner"), {
+      recursive: true,
+      force: true
+    });
+    await rm(path.resolve("data/raw/github/graphql/atlas-test-owner-atlas-test-repo-issues.json"), {
+      force: true
+    });
+  });
+
+  it("reads governance files, all contributors, issue counts and recent activity", async () => {
+    const { project: enriched, repository } = await enrichWithGitHub(project);
+
+    expect(repository?.governance_files).toEqual(["CODE_OF_CONDUCT.md", "SECURITY.md"]);
+    expect(repository?.code_of_conduct).toBe(true);
+    expect(repository?.security_policy).toBe(true);
+    expect(repository?.contributors).toBe(120);
+    expect(repository?.open_issues).toBe(20);
+    expect(repository?.closed_issues).toBe(180);
+
+    expect(enriched.community_health.commits_last_12_months).toBe(260);
+    expect(enriched.community_health.contributors_last_12_months).toBe(1);
+    expect(enriched.community_health.issue_closure_rate).toBe(0.9);
+    expect(enriched.provenance.issue_closure_rate?.[0]?.source).toBe("GitHub GraphQL API");
+    expect(() => projectSchema.parse(enriched)).not.toThrow();
+  });
+
+  it("keeps the ingested figures when statistics and issue counts are unavailable", async () => {
+    vi.stubEnv("GITHUB_TOKEN", "");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) =>
+        url.includes("/stats/") ? new Response("{}", { status: 202 }) : fakeGitHub(url, init)
+      )
+    );
+    // Skip the real waits between the retries GitHub's 202 answers trigger.
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const pending = enrichWithGitHub(project);
+    await vi.runAllTimersAsync();
+    const { project: enriched, repository } = await pending;
+    vi.useRealTimers();
+
+    expect(enriched.community_health.commits_last_12_months).toBe(77);
+    expect(enriched.community_health.issue_closure_rate).toBeNull();
+    expect(enriched.provenance.issue_closure_rate).toBeUndefined();
+    expect(repository?.open_issues).toBe(31);
+    expect(repository?.closed_issues).toBe(0);
+  });
+});

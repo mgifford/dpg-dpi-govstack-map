@@ -1,0 +1,102 @@
+/**
+ * Pure helpers that turn forge API responses into repository signals. Kept apart from the
+ * network code in enrich-github.ts so they can be tested with fixtures.
+ */
+
+/** Community health files the Atlas records, as stored in `Repository.governance_files`. */
+export const GOVERNANCE_FILES = [
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "GOVERNANCE.md",
+  "PUBLICCODE.YML"
+] as const;
+
+/** Directories, besides the root, that GitHub reads community health files from. */
+export const GITHUB_COMMUNITY_DIRS = [".github", "docs"];
+/** The same for GitLab, whose own convention is `.gitlab/`. */
+export const GITLAB_COMMUNITY_DIRS = [".gitlab", "docs"];
+
+const STEMS: Readonly<Record<string, (typeof GOVERNANCE_FILES)[number]>> = {
+  CODE_OF_CONDUCT: "CODE_OF_CONDUCT.md",
+  CONTRIBUTING: "CONTRIBUTING.md",
+  SECURITY: "SECURITY.md",
+  GOVERNANCE: "GOVERNANCE.md"
+};
+const TEXT_EXTENSIONS = new Set(["", "MD", "MARKDOWN", "RST", "TXT", "ADOC"]);
+
+/** The file names in one directory of a repository; `dir` is "" for the root. */
+export interface DirectoryListing {
+  dir: string;
+  names: string[];
+}
+
+/**
+ * Which community health files a repository has, matching names in any letter case and with any
+ * common text extension (`code_of_conduct.md`, `SECURITY.rst`, `CONTRIBUTING`). `publiccode.yml`
+ * counts only at the root, where the publiccode.yml standard puts it.
+ */
+export function detectGovernanceFiles(listings: DirectoryListing[]): string[] {
+  const found = new Set<string>();
+  for (const { dir, names } of listings) {
+    for (const name of names) {
+      const upper = name.toUpperCase();
+      if (dir === "" && (upper === "PUBLICCODE.YML" || upper === "PUBLICCODE.YAML")) {
+        found.add("PUBLICCODE.YML");
+        continue;
+      }
+      const dot = upper.lastIndexOf(".");
+      const stem = dot > 0 ? upper.slice(0, dot) : upper;
+      const extension = dot > 0 ? upper.slice(dot + 1) : "";
+      const canonical = STEMS[stem];
+      if (canonical && TEXT_EXTENSIONS.has(extension)) found.add(canonical);
+    }
+  }
+  return GOVERNANCE_FILES.filter((file) => found.has(file));
+}
+
+/** Share of issues that are closed, or null when the counts are unknown or there are no issues. */
+export function issueClosureRate(open: number | null, closed: number | null): number | null {
+  if (open == null || closed == null || open + closed === 0) return null;
+  return Math.round((closed / (open + closed)) * 100) / 100;
+}
+
+/** One author in GitHub's contributor statistics: weekly commit counts, `w` in Unix seconds. */
+export interface ContributorWeeks {
+  weeks: { w: number; c: number }[];
+}
+
+/** Authors with at least one commit in the 365 days before `now`. */
+export function recentContributorCount(stats: ContributorWeeks[], now = Date.now()): number {
+  const since = (now - 365 * 24 * 60 * 60 * 1000) / 1000;
+  return stats.filter((author) => author.weeks.some((week) => week.w >= since && week.c > 0))
+    .length;
+}
+
+/** Commits in the last 52 weeks from GitHub's weekly commit activity. */
+export function commitsInLastYear(activity: { total: number }[]): number {
+  return activity.slice(-52).reduce((sum, week) => sum + week.total, 0);
+}
+
+/**
+ * Read a paginated list page by page until a page comes back short, up to `maxPages`.
+ * Returns null when the first page cannot be read; `complete` is false when the cap stopped it,
+ * so the count is a lower bound.
+ */
+export async function collectPages<T>(
+  fetchPage: (page: number) => Promise<T[] | null>,
+  perPage: number,
+  maxPages: number
+): Promise<{ items: T[]; complete: boolean } | null> {
+  const items: T[] = [];
+  for (let page = 1; page <= maxPages; page += 1) {
+    const batch = await fetchPage(page);
+    if (!Array.isArray(batch)) {
+      if (page === 1) return null;
+      return { items, complete: false };
+    }
+    items.push(...batch);
+    if (batch.length < perPage) return { items, complete: true };
+  }
+  return { items, complete: false };
+}
