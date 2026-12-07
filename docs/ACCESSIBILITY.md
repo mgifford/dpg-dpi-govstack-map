@@ -108,6 +108,9 @@ Future hardening work:
 - **Metadata links are separate.** The page has a collapsed “Metadata links” section for links
   derived from catalogue fields. They are not drawn in the recorded canvas, and the section explains
   that they are not integration, partnership or conformance claims.
+- **Capability matrix.** `/capabilities/` uses an HTML table with row headers, a caption and textual
+  “Mapped” / “Not mapped” states. It is horizontally scrollable at narrow widths and does not use
+  colour alone. “Mapped” is not a compliance claim; “Not mapped” is not absence of capability.
 - **Axe cannot validate the canvas semantics.** `npm run audit:graph-browser` checks connected-node
   count, edge/list parity, isolate search, Tab exit, list focus, skip link and axe. Manual screen
   reader review is still required.

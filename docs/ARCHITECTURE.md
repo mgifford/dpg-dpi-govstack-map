@@ -111,6 +111,7 @@ It is designed for long-term stewardship: no databases to operate, no servers to
 │   │   ├── accessibility.astro # Accessibility statement
 │   │   ├── map.astro           # Map page
 │   │   ├── graph.astro         # Graph page
+│   │   ├── capabilities.astro  # Taxonomy and capability matrix
 │   │   ├── projects/
 │   │   │   ├── index.astro     # Projects list
 │   │   │   └── [id].astro      # Project detail (static paths from atlas.json)

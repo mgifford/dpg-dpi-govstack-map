@@ -1,0 +1,211 @@
+---
+import Base from "../layouts/Base.astro";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { emptyAtlasDataset, type AtlasDataset } from "../lib/schema";
+import { buildTaxonomy } from "../lib/graph/taxonomy";
+import { withBase } from "../lib/paths";
+
+let dataset: AtlasDataset;
+try {
+  const raw = await readFile(path.resolve("data/processed/atlas.json"), "utf8");
+  dataset = JSON.parse(raw) as AtlasDataset;
+} catch {
+  dataset = emptyAtlasDataset;
+}
+
+const taxonomy = buildTaxonomy(dataset);
+const sectors = taxonomy.themes.filter((theme) => theme.kind === "sector");
+const capabilities = taxonomy.themes.filter((theme) => theme.kind === "capability");
+const blocks = taxonomy.themes.filter((theme) => theme.kind === "building_block");
+const projectById = new Map(dataset.projects.map((project) => [project.id, project]));
+const unmapped = taxonomy.unmapped.projects
+  .map((id) => projectById.get(id))
+  .filter((project): project is NonNullable<typeof project> => project != null);
+---
+
+<Base
+  title="Capabilities and Themes"
+  description="Explore sector themes, cross-cutting practices and GovStack building-block mappings derived from exact Atlas metadata."
+  currentPage="/capabilities/"
+>
+  <div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+    <header style="margin-bottom: var(--space-8); max-width: 80ch;">
+      <h1>Capabilities and themes</h1>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
+        These themes and capability mappings are derived from <strong>exact catalogue values</strong>:
+        DPI domains, categories, subcategories, tags and GovStack building blocks. They are not
+        capability assessments, conformance findings, integration claims or partnership claims.
+      </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
+        {taxonomy.stats.projectsWithTheme} of {taxonomy.stats.projects} projects have at least one
+        mapped theme. {taxonomy.stats.projectsWithBuildingBlock} projects list a GovStack building
+        block. {taxonomy.stats.unmappedProjects} projects are unmapped and listed under
+        “Unmapped / needs research”. A missing mapping does not mean the capability is absent.
+      </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
+        Taxonomy version {taxonomy.taxonomyVersion}. Data:
+        <a href={withBase("/api/graph-capabilities.json")}>graph-capabilities.json</a> and
+        <a href={withBase("/api/graph-capabilities.csv")}>CSV matrix</a>.
+      </p>
+    </header>
+
+    <section aria-labelledby="theme-overview-heading" style="margin-bottom: var(--space-10);">
+      <h2 id="theme-overview-heading" style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">Theme overview</h2>
+      <p style="max-width: 78ch; color: var(--color-text-muted);">
+        Counts are unique projects and organizations. A project can belong to more than one theme,
+        so the counts overlap and do not add up to the catalogue total. Organization counts are
+        rollups of explicitly associated or stewarded projects, not new organization links.
+      </p>
+
+      <h3 style="margin-top: var(--space-5);">Sector themes</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Sector theme counts">
+        <table class="data-table">
+          <caption>Sector themes with unique project and organization counts</caption>
+          <thead>
+            <tr><th scope="col">Theme</th><th scope="col">Projects</th><th scope="col">Organizations</th><th scope="col">Description</th></tr>
+          </thead>
+          <tbody>
+            {sectors.map((theme) => (
+              <tr>
+                <th scope="row">{theme.label}</th>
+                <td>{taxonomy.counts[theme.id]?.projects ?? 0}</td>
+                <td>{taxonomy.counts[theme.id]?.organizations ?? 0}</td>
+                <td>{theme.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: var(--space-5);">Cross-cutting practices</h3>
+      <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 78ch;">
+        These counts come from explicit tags. An accessibility tag is not a WCAG assessment; a
+        security tag is not a security audit; a sustainability tag is not a measured outcome.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Cross-cutting practice counts">
+        <table class="data-table">
+          <caption>Cross-cutting practices with unique project and organization counts</caption>
+          <thead>
+            <tr><th scope="col">Practice</th><th scope="col">Projects</th><th scope="col">Organizations</th><th scope="col">Description</th></tr>
+          </thead>
+          <tbody>
+            {capabilities.map((theme) => (
+              <tr>
+                <th scope="row">{theme.label}</th>
+                <td>{taxonomy.counts[theme.id]?.projects ?? 0}</td>
+                <td>{taxonomy.counts[theme.id]?.organizations ?? 0}</td>
+                <td>{theme.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: var(--space-5);">GovStack building blocks</h3>
+      <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 78ch;">
+        “Mapped” means the project metadata lists the building block. It is not a compliance level,
+        implementation test or procurement endorsement.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="GovStack building block counts">
+        <table class="data-table">
+          <caption>GovStack building blocks with unique project and organization counts</caption>
+          <thead>
+            <tr><th scope="col">Building block</th><th scope="col">Projects</th><th scope="col">Organizations</th><th scope="col">Description</th></tr>
+          </thead>
+          <tbody>
+            {blocks.map((theme) => (
+              <tr>
+                <th scope="row">{theme.label}</th>
+                <td>{taxonomy.counts[theme.id]?.projects ?? 0}</td>
+                <td>{taxonomy.counts[theme.id]?.organizations ?? 0}</td>
+                <td>{theme.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section
+      id="capability-matrix"
+      aria-labelledby="matrix-heading"
+      style="margin-bottom: var(--space-10);"
+      data-capability-matrix-rows={taxonomy.matrix.rows.length}
+      data-capability-memberships={taxonomy.stats.memberships}
+    >
+      <h2 id="matrix-heading" style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">Capability matrix</h2>
+      <p style="max-width: 78ch; color: var(--color-text-muted);">
+        This pilot matrix includes the {taxonomy.matrix.rows.length} projects that list at least one
+        GovStack building block. “Mapped” is a metadata state; “Not mapped” means the catalogue has
+        no value for that project and block. It is not a statement that the capability is absent.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="GovStack building-block capability matrix">
+        <table class="data-table capability-matrix">
+          <caption>GovStack building-block metadata by project. Mapped is not a compliance claim.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              {taxonomy.matrix.columns.map((column) => (
+                <th scope="col">{column.label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {taxonomy.matrix.rows.map((row) => (
+              <tr>
+                <th scope="row"><a href={withBase(`/projects/${row.projectId}/`)}>{row.projectName}</a></th>
+                {row.cells.map((cell) => (
+                  <td>
+                    <span class={cell.state === "documented" ? "matrix-state matrix-state--mapped" : "matrix-state"}>
+                      {cell.state === "documented" ? "Mapped" : "Not mapped"}
+                    </span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="unmapped-heading">
+      <h2 id="unmapped-heading" style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">Unmapped / needs research</h2>
+      <p style="max-width: 78ch; color: var(--color-text-muted);">
+        {unmapped.length} projects have no exact match in the current taxonomy. This is a gap in the
+        Atlas metadata, not evidence that the project is inactive or lacks a capability. Search the
+        list below.
+      </p>
+      <label for="unmapped-search" style="display:block; font-weight:600; margin-bottom:var(--space-2);">Search unmapped projects</label>
+      <input id="unmapped-search" type="search" placeholder="Search by project name" style="max-width: 32rem; width:100%; padding:var(--space-2); border:1px solid var(--color-border); border-radius:var(--radius-sm);" />
+      <p id="unmapped-count" aria-live="polite" style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-2);">
+        Showing {unmapped.length} of {unmapped.length} unmapped projects.
+      </p>
+      <ul id="unmapped-list" role="list" style="margin-top:var(--space-2); max-height:32rem; overflow:auto; padding-left:var(--space-5);">
+        {unmapped.map((project) => (
+          <li data-search={`${project.name} ${project.id}`.toLowerCase()} style="margin-bottom:var(--space-1);">
+            <a href={withBase(`/projects/${project.id}/`)}>{project.name}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const search = document.getElementById("unmapped-search") as HTMLInputElement | null;
+  const list = document.getElementById("unmapped-list");
+  const count = document.getElementById("unmapped-count");
+  search?.addEventListener("input", () => {
+    const query = search.value.trim().toLowerCase();
+    let shown = 0;
+    list?.querySelectorAll<HTMLLIElement>("li[data-search]").forEach((item) => {
+      const match = query.length === 0 || (item.dataset.search ?? "").includes(query);
+      item.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (count) {
+      count.textContent = `Showing ${shown} of ${list?.querySelectorAll("li[data-search]").length ?? 0} unmapped projects.`;
+    }
+  });
+</script>

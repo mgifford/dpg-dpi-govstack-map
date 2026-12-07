@@ -1373,3 +1373,16 @@ details[open] > summary {
     font-size: 0.8em;
   }
 }
+
+/* Capability matrix */
+.capability-matrix .matrix-state {
+  display: inline-block;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.capability-matrix .matrix-state--mapped {
+  font-weight: 600;
+}

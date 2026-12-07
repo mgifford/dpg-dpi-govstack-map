@@ -18,6 +18,9 @@ const ATLAS_PATH = path.resolve("data/processed/atlas.json");
 const V2_PATH = path.resolve("public/api/graph-v2.json");
 const LEGACY_PATH = path.resolve("public/api/graph.json");
 const HTML_PATH = path.resolve("dist/graph/index.html");
+const CAPABILITIES_PATH = path.resolve("public/api/graph-capabilities.json");
+const CAPABILITIES_CSV_PATH = path.resolve("public/api/graph-capabilities.csv");
+const CAPABILITIES_HTML_PATH = path.resolve("dist/capabilities/index.html");
 
 interface PageGraphData {
   nodes: { key: string }[];
@@ -43,6 +46,9 @@ async function run(): Promise<void> {
   const actual = JSON.parse(await readFile(V2_PATH, "utf8"));
   const legacy = JSON.parse(await readFile(LEGACY_PATH, "utf8"));
   const html = await readFile(HTML_PATH, "utf8");
+  const capabilities = JSON.parse(await readFile(CAPABILITIES_PATH, "utf8"));
+  const capabilitiesCsv = await readFile(CAPABILITIES_CSV_PATH, "utf8");
+  const capabilitiesHtml = await readFile(CAPABILITIES_HTML_PATH, "utf8");
   const graph = buildGraph(dataset);
 
   check(
@@ -180,6 +186,58 @@ async function run(): Promise<void> {
     "legacy graph.json remains the untyped compatibility endpoint",
     legacy.nodes.every((node: { type?: string }) => node.type !== "standard"),
     "standards are only in graph-v2"
+  );
+  check(
+    "capabilities API is generated from the same snapshot",
+    capabilities.generated_at === dataset.generated_at &&
+      capabilities.source_snapshot.projects === dataset.projects.length &&
+      capabilities.source_snapshot.organizations === dataset.organizations.length,
+    `${capabilities.taxonomyVersion} / ${capabilities.generated_at}`
+  );
+  check(
+    "capabilities memberships are unique and evidenced",
+    new Set(
+      capabilities.memberships.map(
+        (membership: { themeId: string; entityKey: string }) =>
+          `${membership.themeId}|${membership.entityKey}`
+      )
+    ).size === capabilities.memberships.length &&
+      capabilities.memberships.every(
+        (membership: { evidenceIds: string[] }) =>
+          membership.evidenceIds.length > 0 &&
+          membership.evidenceIds.every((id: string) =>
+            capabilities.evidence.some((record: { id: string }) => record.id === id)
+          )
+      ),
+    `${capabilities.memberships.length} memberships / ${capabilities.evidence.length} evidence records`
+  );
+  check(
+    "capability matrix states are explicit",
+    capabilities.matrix.rows.length === capabilities.stats.matrixRows &&
+      capabilities.matrix.columns.length > 0 &&
+      capabilities.matrix.rows.every(
+        (row: { cells: { state: string; rawValue: string | null; evidenceId: string | null }[] }) =>
+          row.cells.every(
+            (cell) =>
+              (cell.state === "documented" && cell.rawValue != null && cell.evidenceId != null) ||
+              (cell.state === "not-mapped" && cell.rawValue == null && cell.evidenceId == null)
+          )
+      ),
+    `${capabilities.matrix.rows.length} rows × ${capabilities.matrix.columns.length} columns`
+  );
+  check(
+    "capabilities CSV has one row per matrix project",
+    capabilitiesCsv.trim().split("\n").length === capabilities.matrix.rows.length + 1,
+    `${capabilitiesCsv.trim().split("\n").length - 1} CSV rows`
+  );
+  check(
+    "capabilities page and API agree",
+    capabilitiesHtml.includes(`data-capability-matrix-rows="${capabilities.matrix.rows.length}"`) &&
+      capabilitiesHtml.includes(
+        `data-capability-memberships="${capabilities.stats.memberships}"`
+      ) &&
+      capabilitiesHtml.includes(capabilities.taxonomyVersion),
+    `${capabilities.stats.memberships} memberships / ${capabilities.stats.matrixRows} rows`
   );
   check(
     "graph-v2 matches a fresh build of the atlas",
