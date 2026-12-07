@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { AtlasDataset } from "../../lib/schema";
 import { withBase } from "../../lib/paths";
+import TypeBadges from "../../components/TypeBadges.astro";
+import { projectTypeOptionLabel, typeCounts } from "../../lib/project-types";
 
 let dataset: AtlasDataset;
 try {
@@ -13,7 +15,17 @@ try {
   dataset = { generated_at: "", version: "0.2.0", sources: [], projects: [], organizations: [], people: [], deployments: [], repositories: [], relationships: [], standards: [] };
 }
 
-const organizations = [...dataset.organizations].sort((a, b) => a.name.localeCompare(b.name));
+const projectsById = new Map(dataset.projects.map((project) => [project.id, project]));
+const organizations = [...dataset.organizations]
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .map((organization) => {
+    const linkedProjects = organization.associated_projects.flatMap((id) => projectsById.get(id) ?? []);
+    return { organization, linkedProjects, types: typeCounts(linkedProjects) };
+  });
+// How many organizations support at least one project of each type: the filter's options.
+const typeOptions = typeCounts(organizations.flatMap(({ types }) =>
+  types.map(({ type }) => ({ project_type: type, project_types: [], dpi_domains: [] }))
+));
 ---
 
 <Base title="Organizations" description="Browse steward, maintainer, nonprofit, academic, and public-interest organizations across the Atlas." currentPage="/organizations/">
@@ -24,13 +36,31 @@ const organizations = [...dataset.organizations].sort((a, b) => a.name.localeCom
         Institutional context matters as much as code activity. Browse the steward, maintainer, academic, nonprofit,
         and implementation organizations that sustain the phase-one Atlas cohort.
       </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); max-width: 72ch;">
+        Each organization lists the types of project it supports, with how many: <abbr title="Digital Public Good">DPG</abbr> for
+        projects in the DPG Registry, <abbr title="Digital Public Infrastructure">DPI</abbr> for projects the Atlas places
+        in a DPI domain, <abbr title="Open Health Stack">OHS</abbr> for Open Health Stack Software Foundation software,
+        and <abbr title="AI Commons">AIC</abbr> for its experimental AI Commons work. <a href={withBase("/about/")}>About the sources</a>.</p>
+      <form id="organization-filter" hidden style="margin-top: var(--space-5);">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;">
+        <label for="organization-type" style="font-weight: 600;">Show organizations that support</label>
+        <select id="organization-type" name="type">
+          <option value="all">All types ({organizations.length})</option>
+          {typeOptions.map(({ type, count }) => (
+            <option value={type}>{projectTypeOptionLabel(type)} ({count})</option>
+          ))}
+        </select>
+        <p id="organization-count" role="status" style="color: var(--color-text-muted);">
+          Showing all {organizations.length} organizations.
+        </p>
+        </div>
+      </form>
     </header>
 
     <div class="card-grid" role="list" aria-label="Organizations">
-      {organizations.map((organization) => {
-        const linkedProjects = dataset.projects.filter((project) => organization.associated_projects.includes(project.id));
+      {organizations.map(({ organization, linkedProjects, types }) => {
         return (
-          <article class="card" role="listitem" style="padding: var(--space-5);">
+          <article class="card" role="listitem" style="padding: var(--space-5);" data-types={types.map(({ type }) => type).join("|")}>
             <header style="margin-bottom: var(--space-4);">
               <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-2);">
                 <a href={withBase(`/organizations/${organization.id}/`)}>{organization.name}</a>
@@ -46,6 +76,12 @@ const organizations = [...dataset.organizations].sort((a, b) => a.name.localeCom
               <dd>{organization.city ? `${organization.city}, ` : ""}{organization.country}</dd>
               <dt style="font-weight: 600; color: var(--color-text-muted);">Projects</dt>
               <dd>{linkedProjects.length}</dd>
+              {types.length > 0 && (
+                <>
+                  <dt style="font-weight: 600; color: var(--color-text-muted);">Types</dt>
+                  <dd><TypeBadges items={types} /></dd>
+                </>
+              )}
             </dl>
 
             {linkedProjects.length > 0 && (
@@ -65,3 +101,44 @@ const organizations = [...dataset.organizations].sort((a, b) => a.name.localeCom
     </div>
   </div>
 </Base>
+
+<script>
+  // Filter the cards by the type of project an organization supports. Without JavaScript the form
+  // stays hidden and every organization is shown with its types.
+  const form = document.querySelector<HTMLFormElement>("#organization-filter");
+  const select = document.querySelector<HTMLSelectElement>("#organization-type");
+  const status = document.querySelector<HTMLElement>("#organization-count");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("article[data-types]"));
+
+  function apply(type: string) {
+    let shown = 0;
+    for (const card of cards) {
+      const match = type === "all" || (card.dataset.types ?? "").split("|").includes(type);
+      card.hidden = !match;
+      if (match) shown += 1;
+    }
+    if (status) {
+      status.textContent =
+        type === "all"
+          ? `Showing all ${cards.length} organizations.`
+          : `Showing ${shown} of ${cards.length} organizations that support ${type} projects.`;
+    }
+  }
+
+  if (form && select) {
+    form.hidden = false;
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const requested = new URLSearchParams(window.location.search).get("type");
+    if (requested && Array.from(select.options).some((option) => option.value === requested)) {
+      select.value = requested;
+      apply(requested);
+    }
+    select.addEventListener("change", () => {
+      apply(select.value);
+      const url = new URL(window.location.href);
+      if (select.value === "all") url.searchParams.delete("type");
+      else url.searchParams.set("type", select.value);
+      history.replaceState(null, "", url);
+    });
+  }
+</script>

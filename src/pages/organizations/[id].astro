@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { AtlasDataset, Organization } from "../../lib/schema";
 import { withBase } from "../../lib/paths";
+import TypeBadges from "../../components/TypeBadges.astro";
+import { supportTypesOf, typeCounts } from "../../lib/project-types";
 
 export async function getStaticPaths() {
   let dataset: AtlasDataset;
@@ -27,6 +29,7 @@ interface Props {
 
 const { organization, dataset } = Astro.props;
 const projects = dataset.projects.filter((project) => organization.associated_projects.includes(project.id));
+const types = typeCounts(projects);
 const inboundRelationships = dataset.relationships.filter((relationship) => relationship.source === organization.id || relationship.target === organization.id);
 const partneredOrganizations = dataset.organizations.filter((candidate) => organization.partnerships.includes(candidate.id));
 ---
@@ -72,7 +75,7 @@ const partneredOrganizations = dataset.organizations.filter((candidate) => organ
                 {projects.map((project) => (
                   <tr>
                     <td><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></td>
-                    <td>{project.project_type}</td>
+                    <td><TypeBadges items={supportTypesOf(project).map((type) => ({ type }))} /></td>
                     <td>{project.governance_model}</td>
                     <td>{project.procurement_readiness ?? "n/a"}</td>
                   </tr>
@@ -137,6 +140,12 @@ const partneredOrganizations = dataset.organizations.filter((candidate) => organ
               <dt style="font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-1);">Country</dt>
               <dd>{organization.country}</dd>
             </div>
+            {types.length > 0 && (
+              <div>
+                <dt style="font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-1);">Project types</dt>
+                <dd><TypeBadges items={types} /></dd>
+              </div>
+            )}
             {organization.city && (
               <div>
                 <dt style="font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-1);">City</dt>
