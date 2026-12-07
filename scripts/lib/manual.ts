@@ -30,7 +30,15 @@ export async function loadManualDataset(): Promise<AtlasDataset> {
       readYamlFile<unknown[]>("standards.yml")
     ]);
 
-  const projects = projectsRaw.map((project) => projectSchema.parse(project));
+  const projects = projectsRaw.map((project) => {
+    const record = project as Record<string, unknown>;
+    // A manual record that ships its own maturity scores is curated. Without the marker the
+    // monthly update would treat the scores as derived and overwrite them.
+    return projectSchema.parse({
+      ...record,
+      maturity_scores_basis: record.maturity_scores != null ? "curated" : "derived"
+    });
+  });
   const organizations = organizationsRaw.map((organization) =>
     organizationSchema.parse(organization)
   );

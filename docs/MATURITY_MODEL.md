@@ -66,6 +66,23 @@ This is intentional. A project can be technically active while still be weak in 
 
 The Atlas is therefore not claiming to reproduce the paper's maturity index verbatim. It is building on that research to create a practical evidence system for DPI and DPG discovery, comparison, and stewardship.
 
+## Community Health is not one score
+
+Community Health is presented as separate dimensions: activity, responsiveness, contributor health,
+sustainability, governance, documentation and accessibility. Each dimension carries a state, a
+source, a retrieval date, a method, confidence, sample information and limitations. Ecosystem and
+adoption (deployment breadth, standards alignment and DPG status) is shown as context, never as a
+health score.
+
+A dimension with no evidence is `not-measured` or `not-assessed`, not zero. Accessibility is an
+assessment state, not a repository-file check: `ACCESSIBILITY.md` is useful evidence but is not WCAG
+conformance, and a missing file is not a failed audit. A composite score publishes how many of its
+inputs have evidence so a missing input is not mistaken for a low score.
+
+Curated maturity scores are preserved. Derived maturity scores are refreshed from the current inputs
+during enrichment, so a project's sustainability score and sustainability maturity do not silently
+diverge. See [COMMUNITY_HEALTH_PROVENANCE_SPEC.md](./COMMUNITY_HEALTH_PROVENANCE_SPEC.md).
+
 ## Evidence Model
 
 The maturity model only works if the supporting evidence is inspectable.
@@ -132,6 +149,9 @@ Changes that only make the Atlas look richer while weakening evidence quality sh
 The maturity-model approach currently appears in:
 
 - `src/lib/schema.ts` through `maturity_scores`, maturity bands, and provenance
+- `src/lib/community-health.ts` through the per-signal assessment, coverage and state model
+- `src/pages/projects/[id].astro` and `src/components/CommunityHealthAssessment.astro` through the
+  “Why these values” panel
 - `data/manual/projects.yml` through manually curated maturity inputs
 - `scripts/enrich-github.ts` through repository-level evidence collection
 - `scripts/run-monthly-update.ts` through phased enrichment orchestration

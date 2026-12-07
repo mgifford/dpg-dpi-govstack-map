@@ -24,38 +24,41 @@ The top-level data container, stored at `data/processed/atlas.json`.
 
 ## Project
 
-| Field                         | Type                                                     | Description                                           |
-| ----------------------------- | -------------------------------------------------------- | ----------------------------------------------------- |
-| `id`                          | `string`                                                 | Unique slug identifier                                |
-| `name`                        | `string`                                                 | Display name                                          |
-| `description`                 | `string`                                                 | Plain-text description                                |
-| `category`                    | `string`                                                 | Primary category (e.g., "Digital Identity", "Health") |
-| `subcategory`                 | `string`                                                 | Secondary category                                    |
-| `project_type`                | `string`                                                 | e.g., "DPG", "GovTech", "Civic Tech"                  |
-| `project_types`               | `string[]`                                               | Primary type plus flags, e.g. "DPG", "OHS" (below)    |
-| `tags`                        | `string[]`                                               | Free-form tags                                        |
-| `website`                     | `string`                                                 | Official website URL                                  |
-| `project_page`                | `string`                                                 | Registry page URL (e.g., DPG registry entry)          |
-| `repository_urls`             | `string[]`                                               | Source code repositories                              |
-| `documentation_urls`          | `string[]`                                               | Documentation sites                                   |
-| `licenses`                    | `string[]`                                               | SPDX license identifiers                              |
-| `governance_model`            | `string`                                                 | e.g., "foundation", "academic", "community"           |
-| `funding_model`               | `string`                                                 | e.g., "grant", "government", "mixed"                  |
-| `standards_alignment`         | `string[]`                                               | Aligned standards (e.g., "FHIR", "W3C DID")           |
-| `interoperability_frameworks` | `string[]`                                               | Frameworks (e.g., "GovStack", "G2P Connect")          |
-| `deployment_countries`        | `string[]`                                               | Countries where deployed                              |
-| `steward_organizations`       | `string[]`                                               | Primary stewards                                      |
-| `maintainers`                 | `string[]`                                               | Named maintainer groups                               |
-| `related_projects`            | `string[]`                                               | IDs of related projects                               |
-| `sdgs`                        | `string[]`                                               | Aligned SDGs (e.g., "SDG-3")                          |
-| `dpi_domains`                 | `string[]`                                               | DPI domains (e.g., "digital-identity", "health")      |
-| `maturity_level`              | `emerging \| growing \| mature \| stagnant \| abandoned` | Computed from scores                                  |
-| `sustainability_score`        | `number` (0–100)                                         | Community and governance sustainability               |
-| `activity_score`              | `number` (0–100)                                         | Development activity level                            |
-| `ecosystem_score`             | `number` (0–100)                                         | Ecosystem engagement breadth                          |
-| `accessibility_score`         | `number` (0–100)                                         | Known accessibility maturity                          |
-| `community_health`            | `CommunityHealth`                                        | Detailed health metrics (see below)                   |
-| `last_updated`                | `string` (ISO 8601)                                      | Last data refresh                                     |
+| Field                         | Type                                                     | Description                                                       |
+| ----------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------- |
+| `id`                          | `string`                                                 | Unique slug identifier                                            |
+| `name`                        | `string`                                                 | Display name                                                      |
+| `description`                 | `string`                                                 | Plain-text description                                            |
+| `category`                    | `string`                                                 | Primary category (e.g., "Digital Identity", "Health")             |
+| `subcategory`                 | `string`                                                 | Secondary category                                                |
+| `project_type`                | `string`                                                 | e.g., "DPG", "GovTech", "Civic Tech"                              |
+| `project_types`               | `string[]`                                               | Primary type plus flags, e.g. "DPG", "OHS" (below)                |
+| `tags`                        | `string[]`                                               | Free-form tags                                                    |
+| `website`                     | `string`                                                 | Official website URL                                              |
+| `project_page`                | `string`                                                 | Registry page URL (e.g., DPG registry entry)                      |
+| `repository_urls`             | `string[]`                                               | Source code repositories                                          |
+| `documentation_urls`          | `string[]`                                               | Documentation sites                                               |
+| `licenses`                    | `string[]`                                               | SPDX license identifiers                                          |
+| `governance_model`            | `string`                                                 | e.g., "foundation", "academic", "community"                       |
+| `funding_model`               | `string`                                                 | e.g., "grant", "government", "mixed"                              |
+| `standards_alignment`         | `string[]`                                               | Aligned standards (e.g., "FHIR", "W3C DID")                       |
+| `interoperability_frameworks` | `string[]`                                               | Frameworks (e.g., "GovStack", "G2P Connect")                      |
+| `deployment_countries`        | `string[]`                                               | Countries where deployed                                          |
+| `steward_organizations`       | `string[]`                                               | Primary stewards                                                  |
+| `maintainers`                 | `string[]`                                               | Named maintainer groups                                           |
+| `related_projects`            | `string[]`                                               | IDs of related projects                                           |
+| `sdgs`                        | `string[]`                                               | Aligned SDGs (e.g., "SDG-3")                                      |
+| `dpi_domains`                 | `string[]`                                               | DPI domains (e.g., "digital-identity", "health")                  |
+| `maturity_level`              | `emerging \| growing \| mature \| stagnant \| abandoned` | Computed from scores                                              |
+| `sustainability_score`        | `number` (0–100)                                         | Community and governance sustainability                           |
+| `activity_score`              | `number` (0–100)                                         | Development activity level                                        |
+| `ecosystem_score`             | `number` (0–100)                                         | Ecosystem engagement breadth                                      |
+| `accessibility_score`         | `number` (0–100)                                         | Legacy phase-one field; not an accessibility assessment           |
+| `community_health`            | `CommunityHealth`                                        | Detailed health metrics and the provenance assessment (see below) |
+| `accessibility_assessment`    | `AccessibilityAssessment` (optional)                     | A real accessibility assessment recorded by a curator             |
+| `maturity_scores_basis`       | `"curated" \| "derived"`                                 | Whether maturity scores are curated or derived                    |
+| `accessibility_maturity`      | `MaturityBand \| null`                                   | Null unless an accessibility assessment exists                    |
+| `last_updated`                | `string` (ISO 8601)                                      | Last data refresh                                                 |
 
 ### Project type flags
 
@@ -72,20 +75,96 @@ The scan records each flag it sets under `provenance.project_types` with source 
 
 ### CommunityHealth
 
-| Field                         | Type                    | Description                                                                                                        |
-| ----------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `commits_last_12_months`      | `number`                | Total commits in last 12 months                                                                                    |
-| `contributors_last_12_months` | `number`                | Authors with a commit in the last 12 months                                                                        |
-| `issue_closure_rate`          | `number \| null` (0–1)  | closed / (open + closed); null not measured                                                                        |
-| `median_issue_response_hours` | `number`                | Median hours to first response                                                                                     |
-| `releases_last_12_months`     | `number`                | Tagged releases                                                                                                    |
-| `contributor_diversity_index` | `number` (0–1)          | Concentration index (1 = fully distributed)                                                                        |
-| `governance_maturity`         | `number` (0–100)        | Governance docs, processes                                                                                         |
-| `documentation_quality`       | `number` (0–100)        | Breadth and freshness of docs                                                                                      |
-| `onboarding_quality`          | `number` (0–100)        | Contributing guides, good-first-issues                                                                             |
-| `dependency_freshness`        | `number` (0–100)        | Up-to-date dependencies                                                                                            |
-| `security_advisories_open`    | `number \| null`        | Open security advisories; null when not measured. No public API lists them, so only curated records carry a number |
-| `openssf_scorecard`           | `number \| null` (0–10) | OpenSSF Scorecard result                                                                                           |
+| Field                         | Type                        | Description                                                                                                        |
+| ----------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `commits_last_12_months`      | `number`                    | Total commits in last 12 months                                                                                    |
+| `contributors_last_12_months` | `number`                    | Authors with a commit in the last 12 months                                                                        |
+| `issue_closure_rate`          | `number \| null` (0–1)      | closed / (open + closed); null not measured                                                                        |
+| `median_issue_response_hours` | `number`                    | Legacy field; 0 is a placeholder when no response sample was collected                                             |
+| `releases_last_12_months`     | `number`                    | Tagged releases                                                                                                    |
+| `contributor_diversity_index` | `number` (0–1)              | Legacy tier-based placeholder, not a computed concentration index                                                  |
+| `governance_maturity`         | `number` (0–100)            | Governance docs, processes                                                                                         |
+| `documentation_quality`       | `number` (0–100)            | Breadth and freshness of docs                                                                                      |
+| `onboarding_quality`          | `number` (0–100)            | Contributing guides, good-first-issues                                                                             |
+| `dependency_freshness`        | `number` (0–100)            | Up-to-date dependencies                                                                                            |
+| `security_advisories_open`    | `number \| null`            | Open security advisories; null when not measured. No public API lists them, so only curated records carry a number |
+| `openssf_scorecard`           | `number \| null` (0–10)     | OpenSSF Scorecard result                                                                                           |
+| `assessment`                  | `CommunityHealthAssessment` | Provenance and quality layer; authoritative for display and exports                                                |
+
+Legacy fields are retained for compatibility. Several are not authoritative any more:
+
+- `median_issue_response_hours` is a legacy field. It is 0 for records where no response-time sample
+  was collected, and the assessment shows it as `unavailable`.
+- `security_advisories_open` is null unless a source measured it. Zero is valid only when a source
+  measured zero.
+- `contributor_diversity_index` was a tier-based placeholder, not a computed concentration index.
+  The assessment shows it as `not-measured`.
+- `accessibility_score` is a phase-one field. It is not an accessibility assessment and is not
+  displayed as a score when the assessment state is `not-assessed`. See
+  [COMMUNITY_HEALTH_PROVENANCE_SPEC.md](./COMMUNITY_HEALTH_PROVENANCE_SPEC.md).
+
+### CommunityHealthAssessment
+
+| Field            | Type                         | Description                                                                                                      |
+| ---------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `version`        | `string`                     | Method version                                                                                                   |
+| `generated_at`   | `string` (ISO 8601)          | When the assessment was built                                                                                    |
+| `reference_date` | `string` (ISO date)          | Date used for freshness checks                                                                                   |
+| `snapshot`       | `CommunityHealthSnapshot`    | `state` (`fresh`, `stale`, `unavailable`), `checked_at`, `age_days`, `stale_after_days`                          |
+| `coverage`       | `CommunityHealthCoverage`    | Dimensions with evidence, measured/partial/missing signal counts, and a text label                               |
+| `dimensions`     | `CommunityHealthDimension[]` | Activity, responsiveness, contributor health, sustainability, governance, documentation, accessibility, adoption |
+
+Each dimension has `key`, `label`, `state`, `summary`, `coverage`, `in_community_health` and
+`signals`. Adoption has `in_community_health: false`. It is context, never a health score.
+
+### Community Health signal
+
+| Field           | Type                                       | Description                                                                                                    |
+| --------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `metric`        | `string`                                   | Stable metric id, e.g. `issue_closure_rate`                                                                    |
+| `label`         | `string`                                   | Human-readable label                                                                                           |
+| `dimension`     | `string`                                   | Dimension key                                                                                                  |
+| `value`         | `number \| string \| null`                 | Null when missing, not assessed, unavailable or conflicting                                                    |
+| `display`       | `string`                                   | Text shown to readers                                                                                          |
+| `state`         | `CommunityHealthState`                     | `measured`, `partial`, `not-measured`, `not-assessed`, `not-applicable`, `stale`, `conflicting`, `unavailable` |
+| `source`        | `string`                                   | Source name; required for any non-null value                                                                   |
+| `source_url`    | `string \| null`                           | Link to evidence when one exists                                                                               |
+| `retrieved_at`  | `string \| null`                           | Retrieval date; required for any non-null value                                                                |
+| `method`        | `string`                                   | How the value was measured; required for any non-null value                                                    |
+| `confidence`    | `"high" \| "medium" \| "low" \| "unknown"` | Confidence in the evidence                                                                                     |
+| `sample_size`   | `number \| null`                           | Observations behind the value                                                                                  |
+| `sample`        | `object \| null`                           | `size`, `numerator`, `denominator`, `period` (`start`, `end`), `period_label`, `bot_filtering`                 |
+| `limitations`   | `string[]`                                 | What the value does not prove                                                                                  |
+| `conflicts`     | `string[]`                                 | Specific disagreements when `state` is `conflicting`                                                           |
+| `coverage`      | `object \| null`                           | Required for composite scores; measured/partial/missing/total and label                                        |
+| `accessibility` | `AccessibilityAssessment \| null`          | Required for the accessibility metric                                                                          |
+| `notes`         | `string`                                   | Extra context, including legacy values that were not used                                                      |
+
+Schema rules enforced by Zod:
+
+- A non-null value requires a source, valid retrieval date and method.
+- A missing value cannot be `measured`; a stale value must retain its old value and date.
+- A `conflicting` value must be null and list at least two conflicts.
+- A percentage metric requires numerator, denominator, sample size and sample period.
+- A median/average with a value requires a sample size and bot-filtering note.
+- Accessibility with `assessment_status: "not-assessed"` must have a null value and state
+  `not-assessed`; an assessed record must state its WCAG target, scope, evidence URL and date.
+- A composite score with a value requires coverage.
+
+### AccessibilityAssessment
+
+| Field                    | Type                                                             | Description                       |
+| ------------------------ | ---------------------------------------------------------------- | --------------------------------- |
+| `assessment_status`      | `not-assessed \| self-declared \| third-party-audited \| tested` | Assessment state                  |
+| `wcag_target`            | `string \| null`                                                 | WCAG target and version           |
+| `scope`                  | `string \| null`                                                 | Pages or workflows tested         |
+| `assistive_technologies` | `string[]`                                                       | AT used                           |
+| `evidence_url`           | `string \| null`                                                 | Link to the report or declaration |
+| `assessment_date`        | `string \| null`                                                 | Date of the assessment            |
+| `known_barriers`         | `string[]`                                                       | Known barriers                    |
+
+`Repository.accessibility_file` only records whether `ACCESSIBILITY.md` exists. It is not WCAG
+conformance and a missing file is not a failed audit.
 
 ---
 

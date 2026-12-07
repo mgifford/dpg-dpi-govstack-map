@@ -17,6 +17,7 @@ import { atlasDatasetSchema } from "../src/lib/schema.js";
 import { fetchDpgDataset } from "./ingest-dpg.js";
 import { fetchGovScanDataset } from "./ingest-gov-scans.js";
 import { enrichProjectsBatch } from "./enrich-github.js";
+import { finalizeCommunityHealthDataset } from "../src/lib/community-health.js";
 import { generateDatasets } from "./generate-datasets.js";
 import { generateSearchIndex } from "./generate-search-index.js";
 import {
@@ -174,11 +175,18 @@ async function main(): Promise<void> {
     activeSources.push("github-api");
   }
 
+  // Refresh derived maturity scores and attach the provenance/quality assessment to every
+  // project, including projects whose enrichment was skipped or that have no repository.
+  const finalizedProjects = finalizeCommunityHealthDataset(
+    githubEnrichment.projects,
+    githubEnrichment.repositories
+  );
+
   const dataset: AtlasDataset = {
     generated_at: new Date().toISOString(),
     version: seed.version,
     sources: activeSources,
-    projects: githubEnrichment.projects,
+    projects: finalizedProjects,
     organizations,
     people: seed.people,
     deployments: seed.deployments,
@@ -189,7 +197,7 @@ async function main(): Promise<void> {
 
   // 8. Persist updated dataset
   console.log("[7/8] Persisting dataset…");
-  await writeJsonFile(OUT_PATH, dataset);
+  await writeJsonFile(OUT_PATH, dataset, { compact: true });
 
   // 9. Generate static API outputs
   console.log("[8/8] Generating static API outputs and search index…");

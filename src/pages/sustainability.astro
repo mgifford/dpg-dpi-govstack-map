@@ -4,6 +4,12 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { AtlasDataset } from "../lib/schema";
 import { withBase } from "../lib/paths";
+import {
+  COMMUNITY_HEALTH_STATE_LABELS,
+  dimensionOf,
+  finalizeCommunityHealth,
+  signalOf
+} from "../lib/community-health";
 
 let dataset: AtlasDataset;
 try {
@@ -13,7 +19,18 @@ try {
   dataset = { generated_at: "", version: "0.2.0", sources: [], projects: [], organizations: [], people: [], deployments: [], repositories: [], relationships: [], standards: [] };
 }
 
-const projects = [...dataset.projects].sort((a, b) => (b.maturity_scores?.sustainability.score ?? b.sustainability_score) - (a.maturity_scores?.sustainability.score ?? a.sustainability_score));
+const assessedProjects = new Map(
+  dataset.projects.map((project) => [
+    project.id,
+    finalizeCommunityHealth(project, dataset.repositories)
+  ])
+);
+// Alphabetical, not a ranking. Sustainability is a separate dimension, not a popularity score.
+const projects = [...dataset.projects].sort((a, b) => a.name.localeCompare(b.name));
+
+function assessed(projectId: string) {
+  return assessedProjects.get(projectId);
+}
 ---
 
 <Base title="Sustainability" description="Sustainability posture for the Digital Public Infrastructure Ecosystem Atlas and its project cohort." currentPage="/sustainability/">
@@ -37,27 +54,52 @@ const projects = [...dataset.projects].sort((a, b) => (b.maturity_scores?.sustai
 
     <section aria-labelledby="project-scores" style="margin-bottom: var(--space-10);">
       <h2 id="project-scores" style="margin-bottom: var(--space-4);">Project Sustainability Comparison</h2>
-      <div style="overflow-x: auto;">
+      <p style="margin-bottom: var(--space-4); color: var(--color-text-muted); max-width: 72ch;">
+        Rows are alphabetical, not a ranking. The sustainability score is a phase-one composite and
+        is shown with its evidence state and coverage. “Not measured” and “Not recorded” are not
+        zero and are not failures. Funding and stewardship are declared labels, not evidence of
+        financial resilience.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Project sustainability table">
         <table class="data-table" aria-label="Project sustainability maturity table">
+          <caption style="text-align: start; font-weight: 600; margin-bottom: var(--space-2);">
+            Project sustainability, stewardship and evidence states
+          </caption>
           <thead>
             <tr>
               <th scope="col">Project</th>
-              <th scope="col">Sustainability</th>
-              <th scope="col">Stewardship</th>
+              <th scope="col">Sustainability score</th>
+              <th scope="col">Evidence state</th>
+              <th scope="col">Coverage</th>
+              <th scope="col">Steward</th>
               <th scope="col">Funding</th>
               <th scope="col">Band</th>
             </tr>
           </thead>
           <tbody>
-            {projects.map((project) => (
-              <tr>
-                <th scope="row"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></th>
-                <td>{project.maturity_scores?.sustainability.score ?? project.sustainability_score}</td>
-                <td>{project.maturity_scores?.stewardship.score ?? project.sustainability_score}</td>
-                <td>{project.funding_model}</td>
-                <td>{project.sustainability_maturity ?? "n/a"}</td>
-              </tr>
-            ))}
+            {projects.map((project) => {
+              const prepared = assessed(project.id) ?? project;
+              const assessment = prepared.community_health.assessment!;
+              const sustainability = dimensionOf(assessment, "sustainability")!;
+              const scoreSignal = signalOf(assessment, "sustainability", "sustainability_score")!;
+              const steward = signalOf(assessment, "sustainability", "steward_organizations")!;
+              const funding = signalOf(assessment, "sustainability", "funding_model")!;
+              return (
+                <tr>
+                  <th scope="row"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></th>
+                  <td>{scoreSignal.display}</td>
+                  <td>
+                    <span class={`state-badge state-badge--${sustainability.state}`}>
+                      {COMMUNITY_HEALTH_STATE_LABELS[sustainability.state]}
+                    </span>
+                  </td>
+                  <td>{scoreSignal.coverage?.label ?? "Not stated"}</td>
+                  <td>{steward.display}</td>
+                  <td>{funding.display}</td>
+                  <td>{prepared.sustainability_maturity ?? "Not derived"}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

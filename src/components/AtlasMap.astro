@@ -163,7 +163,7 @@ type RuntimeMapFeature = {
 
     const map = L.map("atlas-map", {
       center: [20, 0],
-      zoom: 2,
+      zoom: 3,
       zoomControl: true,
       // Keyboard navigation enabled by default in Leaflet
     });
@@ -174,42 +174,98 @@ type RuntimeMapFeature = {
       maxZoom: 18
     }).addTo(map);
 
-    // Add markers
-    features.forEach((f: RuntimeMapFeature) => {
-      if (!f.lat || !f.lon) return;
+    // Group markers that share a coordinate. Several organisations can sit in the same city,
+    // and overlapping interactive targets fail the WCAG 2.2 target-size check. One marker per
+    // location keeps every organisation reachable from the popup and the list view.
+    const groups = new Map<string, RuntimeMapFeature[]>();
+    for (const feature of features) {
+      const key = `${feature.lat},${feature.lon}`;
+      groups.set(key, [...(groups.get(key) ?? []), feature]);
+    }
 
+    const escapeHtml = (value: string) =>
+      value.replace(/[&<>"']/g, (character) => {
+        const entities: Record<string, string> = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        };
+        return entities[character];
+      });
+
+    const popupFor = (group: RuntimeMapFeature[], baseUrl: string): string => {
+      if (group.length === 1) {
+        const f = group[0];
+        return `
+          <div style="max-width: 220px;">
+            <h3 style="margin: 0 0 4px; font-size: 14px;">${escapeHtml(f.name)}</h3>
+            <p style="margin: 0 0 4px; font-size: 12px; color: #666;">${escapeHtml(f.popup_label)}</p>
+            <p style="margin: 0; font-size: 12px;">${escapeHtml(f.popup_detail)}</p>
+            ${f.entity_type === "project" ? `<a href="${baseUrl}projects/${f.id}/" style="font-size:12px;display:block;margin-top:6px;">View project →</a>` : ""}
+          </div>
+        `;
+      }
+
+      const items = group
+        .map((f) => {
+          const link =
+            f.entity_type === "project"
+              ? `<a href="${baseUrl}projects/${f.id}/" style="font-size:12px;display:block;margin-top:4px;">View project →</a>`
+              : "";
+          return `<li style="margin-bottom:8px;">
+            <strong>${escapeHtml(f.name)}</strong><br />
+            <span style="font-size:12px;color:#666;">${escapeHtml(f.popup_label)}</span><br />
+            <span style="font-size:12px;">${escapeHtml(f.popup_detail)}</span>
+            ${link}
+          </li>`;
+        })
+        .join("");
+
+      return `
+        <div style="max-width: 260px;">
+          <h3 style="margin: 0 0 6px; font-size: 14px;">${group.length} organisations at this location</h3>
+          <ul style="margin: 0; padding-left: 18px;">${items}</ul>
+        </div>
+      `;
+    };
+
+    for (const group of groups.values()) {
+      const first = group[0];
+      const label =
+        group.length === 1 ? first.name : `${group.length} organisations at this location`;
+
+      // The outer 24×24 box is the touch target (WCAG 2.2 target size); the visible dot
+      // stays 14×14 so the map does not become visually crowded.
       const icon = L.divIcon({
         className: "",
         html: `<div style="
-          width: 14px; height: 14px;
-          background: ${f.entity_type === "organization" ? "#005fcc" : "#166534"};
-          border: 2px solid #fff;
-          border-radius: 50%;
-          box-shadow: 0 1px 3px rgba(0,0,0,.4);
-        " role="img" aria-label="${f.name}"></div>`,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7]
+          width: 24px; height: 24px;
+          display: flex; align-items: center; justify-content: center;
+        ">
+          <div style="
+            width: 14px; height: 14px;
+            background: ${first.entity_type === "organization" ? "#005fcc" : "#166534"};
+            border: 2px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,.4);
+          " role="img" aria-label="${escapeHtml(label)}"></div>
+        </div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
       });
 
-      const marker = L.marker([f.lat, f.lon], {
+      const marker = L.marker([first.lat, first.lon], {
         icon,
-        title: f.name,  // tooltip on hover
-        alt: f.name,    // accessible name
-        keyboard: true  // keyboard focusable
+        title: label, // tooltip on hover
+        alt: label, // accessible name
+        keyboard: true // keyboard focusable
       });
 
-      // Accessible popup
-      const popupContent = `
-        <div style="max-width: 220px;">
-          <h3 style="margin: 0 0 4px; font-size: 14px;">${f.name}</h3>
-          <p style="margin: 0 0 4px; font-size: 12px; color: #666;">${f.popup_label}</p>
-          <p style="margin: 0; font-size: 12px;">${f.popup_detail}</p>
-          ${f.entity_type === "project" ? `<a href="${baseUrl}projects/${f.id}/" style="font-size:12px;display:block;margin-top:6px;">View project →</a>` : ""}
-        </div>
-      `;
-      marker.bindPopup(popupContent, { maxWidth: 240 });
+      marker.bindPopup(popupFor(group, baseUrl), { maxWidth: 280 });
       marker.addTo(map);
-    });
+    }
 
     // Announce zoom changes to screen readers
     const srStatus = document.createElement("div");

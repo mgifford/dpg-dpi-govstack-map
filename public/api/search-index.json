@@ -68466,7 +68466,7 @@
       "name": "Drupal",
       "category": "Government Platforms",
       "project_type": "Government OSS",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "mosip": {
       "name": "MOSIP",
@@ -68478,19 +68478,19 @@
       "name": "DHIS2",
       "category": "Health Information",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "openmrs": {
       "name": "OpenMRS",
       "category": "Health Information",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "openspp": {
       "name": "OpenSPP",
       "category": "Social Protection",
       "project_type": "GovTech",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "ckan": {
       "name": "CKAN",
@@ -68508,19 +68508,19 @@
       "name": "Mojaloop",
       "category": "Financial Inclusion",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "x-road": {
       "name": "X-Road",
       "category": "Interoperability",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "opencrvs": {
       "name": "OpenCRVS",
       "category": "Civil Registration",
       "project_type": "DPG",
-      "maturity_level": "mature"
+      "maturity_level": "growing"
     },
     "openimis": {
       "name": "openIMIS",
@@ -68532,7 +68532,7 @@
       "name": "RapidPro",
       "category": "Citizen Engagement",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "bahmni": {
       "name": "Bahmni",
@@ -68544,7 +68544,7 @@
       "name": "DIGIT",
       "category": "Government Platforms",
       "project_type": "GovTech",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "sunbird": {
       "name": "Sunbird",
@@ -68556,7 +68556,7 @@
       "name": "OpenG2P",
       "category": "Social Protection",
       "project_type": "GovTech",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "openemis": {
       "name": "OpenEMIS",
@@ -68568,7 +68568,7 @@
       "name": "OpenLMIS",
       "category": "Health Information",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "sovereign-cloud-stack": {
       "name": "Sovereign Cloud Stack",
@@ -68580,7 +68580,7 @@
       "name": "Baserow",
       "category": "Digital Registries",
       "project_type": "GovTech",
-      "maturity_level": "mature"
+      "maturity_level": "growing"
     },
     "mifos-payment-hub-ee": {
       "name": "Mifos Payment Hub Enterprise Edition",
@@ -68592,19 +68592,19 @@
       "name": "Camunda Platform",
       "category": "Workflow Automation",
       "project_type": "GovTech",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "diia-engine": {
       "name": "Diia.Engine",
       "category": "Government Platforms",
       "project_type": "GovTech",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "prozorro-sale": {
       "name": "Prozorro.Sale",
       "category": "Public Procurement",
       "project_type": "GovTech",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "odk": {
       "name": "ODK",
@@ -68628,7 +68628,7 @@
       "name": "OpenSRP",
       "category": "Health Information",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "openfn": {
       "name": "OpenFn",
@@ -68640,19 +68640,19 @@
       "name": "CommCare",
       "category": "Health Information",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "openelis-global": {
       "name": "OpenELIS Global",
       "category": "Health Information",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "ushahidi": {
       "name": "Ushahidi",
       "category": "Civic Technology",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "opentenure": {
       "name": "OpenTenure",
@@ -68664,7 +68664,7 @@
       "name": "Apache Fineract",
       "category": "Financial Inclusion",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "aam-digital": {
       "name": "Aam Digital",

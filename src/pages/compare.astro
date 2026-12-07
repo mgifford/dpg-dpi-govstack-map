@@ -2,8 +2,13 @@
 import Base from "../layouts/Base.astro";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import type { AtlasDataset } from "../lib/schema";
+import type { AtlasDataset, CommunityHealthDimensionKey, Project } from "../lib/schema";
 import { withBase } from "../lib/paths";
+import {
+  COMMUNITY_HEALTH_STATE_LABELS,
+  dimensionOf,
+  finalizeCommunityHealth
+} from "../lib/community-health";
 
 let dataset: AtlasDataset;
 try {
@@ -13,7 +18,15 @@ try {
   dataset = { generated_at: "", version: "0.2.0", sources: [], projects: [], organizations: [], people: [], deployments: [], repositories: [], relationships: [], standards: [] };
 }
 
-const projects = [...dataset.projects].sort((a, b) => (b.maturity_scores?.governance.score ?? 0) - (a.maturity_scores?.governance.score ?? 0));
+// Rows are alphabetical, not a ranking. The assessment is recomputed from the same snapshot the
+// JSON and CSV exports use, so a missing value is never shown as zero.
+const assessedProjects = new Map(
+  dataset.projects.map((project) => [
+    project.id,
+    finalizeCommunityHealth(project, dataset.repositories)
+  ])
+);
+const projects = [...dataset.projects].sort((a, b) => a.name.localeCompare(b.name));
 const dimensions = [
   ["code", "Code"],
   ["governance", "Governance"],
@@ -27,6 +40,37 @@ const dimensions = [
   ["community", "Community"],
   ["documentation", "Documentation"]
 ] as const;
+
+const healthDimensions: CommunityHealthDimensionKey[] = [
+  "activity",
+  "responsiveness",
+  "contributor_health",
+  "sustainability",
+  "governance",
+  "documentation",
+  "accessibility"
+];
+
+function assessed(project: Project): Project {
+  return assessedProjects.get(project.id) ?? project;
+}
+
+function maturityValue(project: Project, key: (typeof dimensions)[number][0]): string {
+  const prepared = assessed(project);
+  if (key === "accessibility") {
+    const dimension = dimensionOf(prepared.community_health.assessment!, "accessibility");
+    return dimension?.state === "not-assessed"
+      ? "Not assessed"
+      : (dimension?.signals[0]?.display ?? "Not assessed");
+  }
+  const score = prepared.maturity_scores?.[key].score;
+  return score == null ? "Not measured" : String(score);
+}
+
+function healthState(project: Project, key: CommunityHealthDimensionKey) {
+  const dimension = dimensionOf(assessed(project).community_health.assessment!, key);
+  return dimension?.state ?? "not-measured";
+}
 ---
 
 <Base title="Compare" description="Accessible comparison tables for maturity, governance, stewardship, and procurement readiness across Atlas projects." currentPage="/compare/">
@@ -34,22 +78,25 @@ const dimensions = [
     <header style="margin-bottom: var(--space-8); max-width: 72ch;">
       <h1>Compare Projects</h1>
       <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
-        This comparison view is table-first by design. It emphasizes multi-dimensional maturity rather than popularity,
-        and each score dimension includes an explicit rationale on project profile pages.
+        This comparison view is table-first by design. Rows are alphabetical, not a ranking. It
+        emphasizes separate dimensions rather than popularity, and every score dimension has an
+        explicit rationale and evidence state on its project page.
       </p>
     </header>
 
     <section aria-labelledby="comparison-summary" style="margin-bottom: var(--space-10);">
       <h2 id="comparison-summary" style="margin-bottom: var(--space-4);">Maturity Overview</h2>
       <p style="margin-bottom: var(--space-6); color: var(--color-text-muted); max-width: 68ch;">
-        The matrix below supports keyboard and screen-reader exploration, while the adjacent score bars provide a compact
-        visual summary without replacing the underlying table data.
+        The table supports keyboard and screen-reader exploration. “Not measured” and “Not
+        assessed” are not zero and are not failures. Accessibility is never shown as a numeric
+        score unless an assessment exists.
       </p>
 
-      <div style="overflow-x: auto; margin-bottom: var(--space-8);">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Maturity comparison table">
         <table class="data-table" aria-describedby="compare-table-description">
           <caption id="compare-table-description" style="caption-side: bottom; text-align: left; padding-top: var(--space-3); color: var(--color-text-muted);">
             Scores range from 0 to 100 and are derived from separate maturity dimensions instead of a single aggregate ranking.
+            Rows are alphabetical.
           </caption>
           <thead>
             <tr>
@@ -61,35 +108,51 @@ const dimensions = [
             {projects.map((project) => (
               <tr>
                 <th scope="row"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></th>
-                {dimensions.map(([key]) => <td>{project.maturity_scores?.[key].score ?? "Not measured"}</td>)}
+                {dimensions.map(([key]) => <td>{maturityValue(project, key)}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <div class="card-grid" role="list" aria-label="Accessibility and procurement comparison summaries">
-        {projects.map((project) => (
-          <article class="card" role="listitem" style="padding: var(--space-5);">
-            <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4);"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></h3>
-            <div aria-label={`${project.name} comparison bars`} style="display: flex; flex-direction: column; gap: var(--space-3);">
-              {[
-                ["Accessibility", project.maturity_scores?.accessibility.score ?? project.accessibility_score],
-                ["Procurement", project.maturity_scores?.procurement.score ?? 0],
-                ["Governance", project.maturity_scores?.governance.score ?? 0],
-                ["Stewardship", project.maturity_scores?.stewardship.score ?? 0]
-              ].map(([label, value]) => (
-                <div class="score-bar">
-                  <span class="score-bar__label" style="min-width: 12ch;">{label}</span>
-                  <div class="score-bar__track" aria-hidden="true">
-                    <div class="score-bar__fill" style={`width: ${value}%;`}></div>
-                  </div>
-                  <span class="score-bar__value">{value}<span class="sr-only"> out of 100</span></span>
-                </div>
+      <h3 style="font-size: var(--text-lg); margin-block: var(--space-8) var(--space-3);">Community Health evidence by dimension</h3>
+      <p style="margin-bottom: var(--space-4); color: var(--color-text-muted); max-width: 68ch;">
+        These are evidence states, not scores. Open a project page for sources, retrieval dates,
+        methods, sample sizes and limitations.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Community Health evidence states">
+        <table class="data-table">
+          <caption style="text-align: start; font-weight: 600; margin-bottom: var(--space-2);">
+            Community Health evidence states, rows in alphabetical order
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              {healthDimensions.map((key) => (
+                <th scope="col">
+                  {key === "contributor_health" ? "Contributor health" : key.charAt(0).toUpperCase() + key.slice(1)}
+                </th>
               ))}
-            </div>
-          </article>
-        ))}
+            </tr>
+          </thead>
+          <tbody>
+            {projects.map((project) => (
+              <tr>
+                <th scope="row"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></th>
+                {healthDimensions.map((key) => {
+                  const state = healthState(project, key);
+                  return (
+                    <td>
+                      <span class={`state-badge state-badge--${state}`}>
+                        {COMMUNITY_HEALTH_STATE_LABELS[state]}
+                      </span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   </div>

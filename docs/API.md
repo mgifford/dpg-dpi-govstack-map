@@ -59,6 +59,17 @@ Project registry entries including:
   the page shows (`"1,034"`, `"Unknown"`); the raw counts are in the repository records of
   `atlas.json`
 - provenance
+- `community_health.assessment`: the provenance and quality layer (version, snapshot, coverage,
+  dimensions and signals). Each signal has `state`, `source`, `source_url`, `retrieved_at`,
+  `method`, `confidence`, `sample_size`, `sample` (numerator, denominator, period, bot filtering),
+  `limitations`, `conflicts`, `coverage` and, for accessibility, an `AccessibilityAssessment`
+- `community_health_method`: published once at the top of `projects.json`, with state definitions,
+  dimension labels, the stale policy and the rules
+- `accessibility_assessment`: optional curator-supplied assessment on a project
+
+Legacy fields remain for compatibility. `accessibility_score`, `median_issue_response_hours`,
+`contributor_diversity_index`, `maturity_scores` and `ecosystem_score` are documented as legacy or
+context-only. The assessment is authoritative for display and exports.
 
 ### `GET /api/organizations.json`
 
@@ -108,6 +119,21 @@ Graph-friendly node and edge data intended for relationship exploration and down
 Flat project export for spreadsheet and procurement-style review workflows. The `project_types`
 column lists the primary type and flags (`DPG`, `OHS`, `AIC`), separated by `; `.
 
+Community Health columns are generated from the same assessment as the HTML and JSON:
+
+- `community_health_version`, `community_health_coverage`, `community_health_snapshot`
+- `activity_state`, `responsiveness_state`, `contributor_health_state`, `sustainability_state`,
+  `governance_state`, `documentation_state`, `accessibility_state`, `adoption_state`
+- `accessibility_assessment`, `accessibility_evidence_url`, `accessibility_display`
+- `activity_score_state`, `sustainability_score_state`, `sustainability_score_coverage`
+- `issue_closure_rate`, `issue_closure_numerator`, `issue_closure_denominator`,
+  `issue_closure_sample_size`, `issue_closure_period`
+- `median_issue_response_state`, `median_issue_response_display`
+- `last_commit_date`, `measurement_window`
+
+The legacy `accessibility_score` column remains for compatibility. Read `accessibility_state` and
+`accessibility_display` instead: a project with no assessment has `not-assessed`, not a score of 0.
+
 The last Open Health Stack scan, with what it flagged and added, is kept in the repository at
 `data/processed/ohs-scan.json` (see [OHS_INTAKE.md](./OHS_INTAKE.md)).
 
@@ -129,6 +155,8 @@ Important model characteristics:
 
 - multi-dimensional maturity instead of one overall score
 - provenance metadata for important fields
+- a per-signal Community Health assessment (`community_health.assessment`) with state, source,
+  retrieval date, method, confidence, sample information and limitations
 - explicit standards and relationship support
 - phase-one manual curation with room for later enrichment
 
@@ -169,6 +197,29 @@ Compatibility guidance:
 - treat new fields as additive
 - do not assume ordering is stable
 - use entity IDs rather than display names for joins
+- read Community Health from `community_health.assessment` and the `*_state` CSV columns, not from
+  legacy numeric fields
+- do not treat `accessibility_score: 0` or `median_issue_response_hours: 0` as measured values;
+  both are legacy placeholders. Use `state` and `display`.
+
+### Deprecations
+
+These fields are kept but are not authoritative:
+
+| Field                         | Replacement                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| `accessibility_score`         | `community_health.assessment` accessibility signal (`state`, `display`, `accessibility`) |
+| `accessibility_maturity`      | null unless an assessment exists                                                         |
+| `median_issue_response_hours` | responsiveness `median_issue_response_hours` signal (`unavailable` without a sample)     |
+| `contributor_diversity_index` | contributor-health signal (`not-measured` until a real method exists)                    |
+| `ecosystem_score`             | adoption dimension, marked `in_community_health: false`                                  |
+| `maturity_scores`             | refreshed derived scores, or curated scores with `maturity_scores_basis: "curated"`      |
+
+### Community Health states
+
+`measured`, `partial`, `not-measured`, `not-assessed`, `not-applicable`, `stale`, `conflicting`,
+`unavailable`. A missing value is never zero. A stale snapshot shows its actual date. Conflicting
+sources are shown as conflicting and are not averaged.
 
 ---
 
