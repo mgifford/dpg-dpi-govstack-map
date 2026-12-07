@@ -97,6 +97,121 @@ async function main(): Promise<void> {
     }
   }
 
+  // Community Health provenance and quality invariants. These are the rules the page and exports
+  // rely on; a missing assessment is a data error, not a rendering choice.
+  for (const project of dataset.projects) {
+    const assessment = project.community_health.assessment;
+    if (!assessment) {
+      errors.push(`Project "${project.id}" has no Community Health assessment`);
+      continue;
+    }
+
+    const healthDimensions = assessment.dimensions.filter(
+      (dimension) => dimension.in_community_health
+    );
+    const adoption = assessment.dimensions.find((dimension) => dimension.key === "adoption");
+    if (!adoption) {
+      errors.push(`Project "${project.id}" has no adoption context dimension`);
+    } else if (adoption.in_community_health) {
+      errors.push(`Project "${project.id}" counts adoption as a Community Health dimension`);
+    }
+    if (assessment.coverage.dimensions_total !== healthDimensions.length) {
+      errors.push(
+        `Project "${project.id}" coverage counts ${assessment.coverage.dimensions_total} dimensions but has ${healthDimensions.length} health dimensions`
+      );
+    }
+    if (assessment.coverage.dimensions_with_evidence > assessment.coverage.dimensions_total) {
+      errors.push(`Project "${project.id}" has more dimensions with evidence than dimensions`);
+    }
+
+    const allSignals = healthDimensions.flatMap((dimension) => dimension.signals);
+    if (assessment.coverage.total_signals !== allSignals.length) {
+      errors.push(
+        `Project "${project.id}" coverage counts ${assessment.coverage.total_signals} signals but has ${allSignals.length}`
+      );
+    }
+
+    for (const dimension of assessment.dimensions) {
+      for (const signal of dimension.signals) {
+        if (signal.value !== null && signal.value !== "") {
+          if (!signal.source.trim() || !signal.retrieved_at || !signal.method.trim()) {
+            errors.push(
+              `Project "${project.id}" signal "${signal.metric}" has a value without source, retrieval date or method`
+            );
+          }
+        }
+        if (signal.metric === "issue_closure_rate" && signal.value != null) {
+          const sample = signal.sample;
+          if (
+            !sample ||
+            sample.numerator == null ||
+            sample.denominator == null ||
+            sample.size == null ||
+            !sample.period_label.trim()
+          ) {
+            errors.push(
+              `Project "${project.id}" issue closure rate has no numerator, denominator, sample size or period`
+            );
+          }
+        }
+        if (signal.metric === "median_issue_response_hours" && signal.value != null) {
+          if (signal.sample_size == null || !signal.sample?.bot_filtering.trim()) {
+            errors.push(
+              `Project "${project.id}" median response time has no sample size or bot filter`
+            );
+          }
+        }
+        if (signal.state === "conflicting" && signal.conflicts.length === 0) {
+          errors.push(
+            `Project "${project.id}" signal "${signal.metric}" is conflicting with no explanation`
+          );
+        }
+        if (signal.metric === "accessibility") {
+          if (signal.state === "not-assessed" && signal.value != null) {
+            errors.push(
+              `Project "${project.id}" shows an accessibility score without an assessment`
+            );
+          }
+          if (!signal.accessibility) {
+            errors.push(`Project "${project.id}" has no accessibility assessment record`);
+          } else if (
+            signal.accessibility.assessment_status === "not-assessed" &&
+            project.accessibility_maturity != null
+          ) {
+            errors.push(
+              `Project "${project.id}" has an accessibility maturity band but no assessment`
+            );
+          }
+        }
+      }
+    }
+
+    if (project.maturity_scores_basis === "derived") {
+      const sustainabilityMaturity = project.maturity_scores.sustainability.score;
+      if (
+        sustainabilityMaturity != null &&
+        sustainabilityMaturity !== project.sustainability_score
+      ) {
+        const signal = healthDimensions
+          .flatMap((dimension) => dimension.signals)
+          .find((item) => item.metric === "sustainability_score");
+        if (signal?.state !== "conflicting") {
+          errors.push(
+            `Project "${project.id}" sustainability_score ${project.sustainability_score} contradicts derived maturity ${sustainabilityMaturity} without a conflicting label`
+          );
+        }
+      }
+      if (
+        (project.community_health.issue_closure_rate ?? 0) > 0 &&
+        project.maturity_scores.community.score === 0
+      ) {
+        errors.push(
+          `Project "${project.id}" community maturity is 0 even though issue data exists`
+        );
+      }
+    }
+  }
+
   for (const organization of dataset.organizations) {
     for (const associatedProjectId of organization.associated_projects) {
       if (!projectIds.has(associatedProjectId)) {

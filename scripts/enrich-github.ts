@@ -4,6 +4,7 @@
  */
 
 import type { Project, Repository } from "../src/lib/schema.js";
+import { finalizeCommunityHealth } from "../src/lib/community-health.js";
 import { fetchJsonWithCache } from "./lib/fetch.js";
 import {
   calculateActivityScore,
@@ -236,7 +237,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     });
 
     if (!gitlabRepoUrl) {
-      return { project, repository: null };
+      return { project: finalizeCommunityHealth(project, []), repository: null };
     }
 
     return enrichWithGitLab(project, gitlabRepoUrl);
@@ -244,7 +245,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
 
   const pair = ownerRepo(repoUrl);
   if (!pair) {
-    return { project, repository: null };
+    return { project: finalizeCommunityHealth(project, []), repository: null };
   }
 
   const [owner, repo] = pair;
@@ -267,7 +268,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     ]);
 
   if (!ghRepo) {
-    return { project, repository: null };
+    return { project: finalizeCommunityHealth(project, []), repository: null };
   }
 
   // When GitHub has not computed its statistics, keep the ingested figures rather than write 0.
@@ -364,9 +365,12 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     }
   };
 
+  const curated = project.maturity_scores_basis === "curated";
   const refreshedProject: Project = {
     ...project,
-    activity_score: calculateActivityScore(repository),
+    // Curated scores are a human judgement. Refresh the repository facts, but do not silently
+    // replace a curated score with a formula result.
+    activity_score: curated ? project.activity_score : calculateActivityScore(repository),
     community_health: {
       ...project.community_health,
       commits_last_12_months: commitsLast12,
@@ -390,11 +394,13 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
         : {}),
       activity_score: [
         {
-          source: "GitHub API",
+          source: curated ? "Atlas manual seed" : "GitHub API",
           retrieved_at: enrichedAt,
-          confidence: 0.92,
-          kind: "scraped",
-          note: "Derived from repository commit, contributor, and release activity."
+          confidence: curated ? 0.7 : 0.92,
+          kind: curated ? "manual" : "scraped",
+          note: curated
+            ? "Curated score preserved; repository facts were refreshed."
+            : "Derived from repository commit, contributor, and release activity."
         }
       ],
       community_health: [
@@ -419,26 +425,34 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     last_updated: enrichedAt
   };
 
-  const sustainabilityScore = calculateSustainabilityScore(refreshedProject);
-  const maturity = classifyMaturity(refreshedProject.activity_score, sustainabilityScore);
+  const sustainabilityScore = curated
+    ? project.sustainability_score
+    : calculateSustainabilityScore(refreshedProject);
+  const maturity = curated
+    ? project.maturity_level
+    : classifyMaturity(refreshedProject.activity_score, sustainabilityScore);
+
+  const finalized: Project = {
+    ...refreshedProject,
+    sustainability_score: sustainabilityScore,
+    maturity_level: maturity,
+    provenance: mergeProvenance(refreshedProject, {
+      sustainability_score: [
+        {
+          source: curated ? "Atlas manual seed" : "GitHub API",
+          retrieved_at: enrichedAt,
+          confidence: curated ? 0.7 : 0.85,
+          kind: curated ? "manual" : "inferred",
+          note: curated
+            ? "Curated score preserved; repository facts were refreshed."
+            : "Recomputed after GitHub activity enrichment."
+        }
+      ]
+    })
+  };
 
   return {
-    project: {
-      ...refreshedProject,
-      sustainability_score: sustainabilityScore,
-      maturity_level: maturity,
-      provenance: mergeProvenance(refreshedProject, {
-        sustainability_score: [
-          {
-            source: "GitHub API",
-            retrieved_at: enrichedAt,
-            confidence: 0.85,
-            kind: "inferred",
-            note: "Recomputed after GitHub activity enrichment."
-          }
-        ]
-      })
-    },
+    project: finalizeCommunityHealth(finalized, [repository]),
     repository
   };
 }
@@ -469,7 +483,7 @@ async function enrichWithGitLab(
 ): Promise<ProjectEnrichmentResult> {
   const parsed = gitlabProjectPath(repoUrl);
   if (!parsed || !isGitlabHost(parsed.host)) {
-    return { project, repository: null };
+    return { project: finalizeCommunityHealth(project, []), repository: null };
   }
 
   const encodedPath = encodeURIComponent(parsed.path);
@@ -503,7 +517,7 @@ async function enrichWithGitLab(
   ]);
 
   if (!glProject) {
-    return { project, repository: null };
+    return { project: finalizeCommunityHealth(project, []), repository: null };
   }
 
   const commitsLast12 = commits
@@ -616,9 +630,10 @@ async function enrichWithGitLab(
     }
   };
 
+  const curated = project.maturity_scores_basis === "curated";
   const refreshedProject: Project = {
     ...project,
-    activity_score: calculateActivityScore(repository),
+    activity_score: curated ? project.activity_score : calculateActivityScore(repository),
     community_health: {
       ...project.community_health,
       commits_last_12_months: commitsLast12,
@@ -642,11 +657,13 @@ async function enrichWithGitLab(
         : {}),
       activity_score: [
         {
-          source: `GitLab API (${parsed.host})`,
+          source: curated ? "Atlas manual seed" : `GitLab API (${parsed.host})`,
           retrieved_at: enrichedAt,
-          confidence: 0.9,
-          kind: "scraped",
-          note: "Derived from repository commit, contributor, and release activity."
+          confidence: curated ? 0.7 : 0.9,
+          kind: curated ? "manual" : "scraped",
+          note: curated
+            ? "Curated score preserved; repository facts were refreshed."
+            : "Derived from repository commit, contributor, and release activity."
         }
       ],
       community_health: [
@@ -671,26 +688,34 @@ async function enrichWithGitLab(
     last_updated: enrichedAt
   };
 
-  const sustainabilityScore = calculateSustainabilityScore(refreshedProject);
-  const maturity = classifyMaturity(refreshedProject.activity_score, sustainabilityScore);
+  const sustainabilityScore = curated
+    ? project.sustainability_score
+    : calculateSustainabilityScore(refreshedProject);
+  const maturity = curated
+    ? project.maturity_level
+    : classifyMaturity(refreshedProject.activity_score, sustainabilityScore);
+
+  const finalized: Project = {
+    ...refreshedProject,
+    sustainability_score: sustainabilityScore,
+    maturity_level: maturity,
+    provenance: mergeProvenance(refreshedProject, {
+      sustainability_score: [
+        {
+          source: curated ? "Atlas manual seed" : `GitLab API (${parsed.host})`,
+          retrieved_at: enrichedAt,
+          confidence: curated ? 0.7 : 0.84,
+          kind: curated ? "manual" : "inferred",
+          note: curated
+            ? "Curated score preserved; repository facts were refreshed."
+            : "Recomputed after repository activity enrichment."
+        }
+      ]
+    })
+  };
 
   return {
-    project: {
-      ...refreshedProject,
-      sustainability_score: sustainabilityScore,
-      maturity_level: maturity,
-      provenance: mergeProvenance(refreshedProject, {
-        sustainability_score: [
-          {
-            source: `GitLab API (${parsed.host})`,
-            retrieved_at: enrichedAt,
-            confidence: 0.84,
-            kind: "inferred",
-            note: "Recomputed after repository activity enrichment."
-          }
-        ]
-      })
-    },
+    project: finalizeCommunityHealth(finalized, [repository]),
     repository
   };
 }

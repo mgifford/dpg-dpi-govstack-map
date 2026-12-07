@@ -6,6 +6,7 @@
 import type { Project } from "../lib/schema";
 import { withBase } from "../lib/paths";
 import ProjectTypeBadges from "./ProjectTypeBadges.astro";
+import { COMMUNITY_HEALTH_STATE_LABELS, signalOf } from "../lib/community-health";
 
 export interface Props {
   project: Project;
@@ -18,6 +19,21 @@ const footprintCount = project.deployment_countries.length;
 const standardsPreview = project.standards_alignment.slice(0, 2);
 const govstackPreview = project.govstack_building_blocks.slice(0, 2);
 const licenseBadgeClass = `badge badge--license-${project.license_model}`;
+const assessment = project.community_health.assessment;
+const contributorSignal = assessment
+  ? signalOf(assessment, "activity", "contributors_last_12_months")
+  : undefined;
+const releaseSignal = assessment
+  ? signalOf(assessment, "activity", "releases_last_12_months")
+  : undefined;
+const activitySignal = assessment ? signalOf(assessment, "activity", "activity_score") : undefined;
+const sustainabilitySignal = assessment
+  ? signalOf(assessment, "sustainability", "sustainability_score")
+  : undefined;
+const summaryValue = (signal: typeof contributorSignal) =>
+  signal == null || signal.state === "not-measured" ? "Not measured" : signal.display;
+const scoreWidth = (signal: typeof activitySignal) =>
+  typeof signal?.value === "number" ? `${signal.value}%` : "0%";
 ---
 
 <article class="card project-card" aria-labelledby={`project-title-${project.id}`}>
@@ -44,8 +60,8 @@ const licenseBadgeClass = `badge badge--license-${project.license_model}`;
 
   <div class="project-card__stats" aria-label="Project summary">
     <span><strong>{footprintCount}</strong> known countries</span>
-    <span><strong>{project.community_health.contributors_last_12_months}</strong> contributors</span>
-    <span><strong>{project.community_health.releases_last_12_months}</strong> releases</span>
+    <span>{summaryValue(contributorSignal)}</span>
+    <span>{summaryValue(releaseSignal)}</span>
   </div>
 
   <!-- Score bars — accessible with labelled values -->
@@ -53,16 +69,30 @@ const licenseBadgeClass = `badge badge--license-${project.license_model}`;
     <div class="score-bar">
       <span class="score-bar__label" id={`activity-label-${project.id}`}>Activity</span>
       <div class="score-bar__track" aria-hidden="true">
-        <div class="score-bar__fill" style={`width: ${project.activity_score}%`}></div>
+        <div class="score-bar__fill" style={`width: ${scoreWidth(activitySignal)}`}></div>
       </div>
-      <span class="score-bar__value">{project.activity_score}<span class="sr-only"> out of 100</span></span>
+      <span class="score-bar__value">
+        {activitySignal?.value ?? "Not measured"}
+        {activitySignal?.state && (
+          <span class={`state-badge state-badge--${activitySignal.state}`}>
+            {COMMUNITY_HEALTH_STATE_LABELS[activitySignal.state]}
+          </span>
+        )}
+      </span>
     </div>
     <div class="score-bar">
       <span class="score-bar__label" id={`sustain-label-${project.id}`}>Sustain</span>
       <div class="score-bar__track" aria-hidden="true">
-        <div class="score-bar__fill" style={`width: ${project.sustainability_score}%; background: var(--color-success)`}></div>
+        <div class="score-bar__fill" style={`width: ${scoreWidth(sustainabilitySignal)}; background: var(--color-success)`}></div>
       </div>
-      <span class="score-bar__value">{project.sustainability_score}<span class="sr-only"> out of 100</span></span>
+      <span class="score-bar__value">
+        {sustainabilitySignal?.value ?? "Not measured"}
+        {sustainabilitySignal?.state && (
+          <span class={`state-badge state-badge--${sustainabilitySignal.state}`}>
+            {COMMUNITY_HEALTH_STATE_LABELS[sustainabilitySignal.state]}
+          </span>
+        )}
+      </span>
     </div>
   </div>
 

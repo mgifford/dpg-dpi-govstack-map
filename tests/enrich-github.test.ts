@@ -128,6 +128,31 @@ describe("enrichWithGitHub", () => {
     expect(() => projectSchema.parse(enriched)).not.toThrow();
   });
 
+  it("keeps curated scores while refreshing repository facts", async () => {
+    const curated = projectSchema.parse({
+      ...project,
+      maturity_scores_basis: "curated",
+      activity_score: 42,
+      sustainability_score: 43,
+      maturity_level: "growing",
+      maturity_scores: {
+        ...project.maturity_scores,
+        code: { score: 42, rationale: "Curated code score." },
+        sustainability: { score: 43, rationale: "Curated sustainability score." }
+      }
+    });
+
+    const { project: enriched } = await enrichWithGitHub(curated);
+
+    expect(enriched.activity_score).toBe(42);
+    expect(enriched.sustainability_score).toBe(43);
+    expect(enriched.maturity_level).toBe("growing");
+    expect(enriched.maturity_scores.code.rationale).toBe("Curated code score.");
+    // Repository facts still refresh.
+    expect(enriched.community_health.commits_last_12_months).toBe(260);
+    expect(enriched.community_health.issue_closure_rate).toBe(0.9);
+  });
+
   it("keeps the ingested figures when statistics and issue counts are unavailable", async () => {
     vi.stubEnv("GITHUB_TOKEN", "");
     vi.stubGlobal(

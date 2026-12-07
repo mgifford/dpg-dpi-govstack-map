@@ -1,6 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import { COMMUNITY_LABEL_VERSION, COMMUNITY_SIGNALS } from "../lib/community-label";
+import {
+  COMMUNITY_HEALTH_ASSESSMENT_VERSION,
+  COMMUNITY_HEALTH_STATE_DEFINITIONS,
+  STALE_AFTER_DAYS
+} from "../lib/community-health";
 import { withBase } from "../lib/paths";
 ---
 
@@ -80,6 +85,81 @@ import { withBase } from "../lib/paths";
       <p style="margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
         Method version {COMMUNITY_LABEL_VERSION}. The label is also published per project in
         <a href={withBase("/api/projects.json")}>api/projects.json</a> as <code>community_health_label</code>.
+      </p>
+    </section>
+
+    <section aria-labelledby="community-health-evidence" style="margin-bottom: var(--space-10);">
+      <h2 id="community-health-evidence" style="margin-bottom: var(--space-4);">Community Health evidence</h2>
+      <p style="margin-bottom: var(--space-4); max-width: 72ch;">
+        Every Community Health value now carries an evidence state, source, retrieval date, method,
+        confidence, sample information and limitations. The legacy fields remain in the API for
+        compatibility, but the assessment is authoritative for the page, JSON and CSV exports.
+      </p>
+      <p style="margin-bottom: var(--space-4); max-width: 72ch;">
+        The Atlas separates <strong>activity</strong>, <strong>responsiveness</strong>,
+        <strong>contributor health</strong>, <strong>sustainability</strong>,
+        <strong>governance</strong>, <strong>documentation</strong> and
+        <strong>accessibility</strong>. <strong>Ecosystem and adoption</strong> is shown separately as
+        context: deployment breadth, standards alignment and DPG status are not health scores.
+      </p>
+
+      <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">What the states mean</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Community Health evidence states">
+        <table class="data-table">
+          <caption style="text-align: start; font-weight: 600; margin-bottom: var(--space-2);">
+            Evidence states used for every Community Health signal
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">State</th>
+              <th scope="col">Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(COMMUNITY_HEALTH_STATE_DEFINITIONS).map(([state, definition]) => (
+              <tr>
+                <th scope="row"><span class={`state-badge state-badge--${state}`}>{state}</span></th>
+                <td>{definition}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size: var(--text-lg); margin-block: var(--space-6) var(--space-3);">Rules the Atlas follows</h3>
+      <ul style="padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); max-width: 72ch;">
+        <li>A missing value is never displayed as numeric zero. Zero is shown only when a source measured zero, such as an open advisory count of 0.</li>
+        <li>Every non-null value carries a source, retrieval date and method. Every percentage carries a numerator, denominator, sample size and sample period.</li>
+        <li>Every median or average carries a sample size and a bot-filtering note. A zero-hour response time is not reported without those.</li>
+        <li>A snapshot older than {STALE_AFTER_DAYS} days keeps its actual date and is labelled stale.</li>
+        <li>Conflicting values are shown as conflicting. The Atlas does not average them silently.</li>
+        <li>A composite score shows how many inputs have evidence, and a missing dimension is not counted as a failure.</li>
+      </ul>
+
+      <h3 style="font-size: var(--text-lg); margin-block: var(--space-6) var(--space-3);">Accessibility is an assessment</h3>
+      <p style="max-width: 72ch;">
+        Accessibility is not inferred from repository activity or from the presence of an
+        <code>ACCESSIBILITY.md</code> file. A project without an audit, conformance report or public
+        self-declaration is shown as <strong>Not assessed</strong>. That does not establish that the
+        project is inaccessible. A numeric accessibility score is shown only when an assessment
+        records its status, WCAG target and version, scope, assistive technologies, evidence URL,
+        assessment date and known barriers.
+      </p>
+
+      <h3 style="font-size: var(--text-lg); margin-block: var(--space-6) var(--space-3);">What the values do not prove</h3>
+      <ul style="padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); max-width: 72ch;">
+        <li>Repository activity is not a measure of community health, software quality, security or fitness for public-sector use.</li>
+        <li>Deployment breadth is not a health score and does not show clinical suitability, safety or accessibility.</li>
+        <li>A contributor count is not a sustainability signal and does not show who can review, release or handle security reports.</li>
+        <li>A code of conduct or security policy file does not show that either is enforced.</li>
+        <li>A declared licence is not a legal review.</li>
+        <li>The Atlas does not rank projects as clinically suitable, secure or accessible from repository activity alone.</li>
+      </ul>
+      <p style="margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
+        Assessment method version {COMMUNITY_HEALTH_ASSESSMENT_VERSION}. The method is also published
+        once in <a href={withBase("/api/projects.json")}>api/projects.json</a> as
+        <code>community_health_method</code>, and per project as
+        <code>community_health.assessment</code>.
       </p>
     </section>
 

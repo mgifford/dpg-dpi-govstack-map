@@ -1,6 +1,8 @@
 # Community Health label on project pages
 
-Status: implemented on 2026-12-07, in the pull request after #33. The facts the label needs
+Status: implemented on 2026-12-07, in the pull request after #33. Extended on 2026-12-07 by the
+[Community Health provenance layer](COMMUNITY_HEALTH_PROVENANCE_SPEC.md), which adds evidence states,
+coverage and per-signal provenance. The facts the label needs
 (`ACCESSIBILITY.md`, docs folder, archived state, release downloads) are filled in by the next
 monthly data update after it merges; until then those rows read Unknown.
 
@@ -118,9 +120,9 @@ monthly update.
 - Project pages no longer overflow at 320 px, static score bars are no longer marked up as
   `role="progressbar"`, and wide tables scroll in a focusable region.
 
-Not done: a compact label on project cards. The axe audit script still has no dark pass, and it
-resolves routes without the base path, so it checks the 404 page; that fix is a separate change
-because it exposes failures on the map page.
+Not done: a compact label on project cards. The axe audit script now supports base paths, light and
+dark schemes, and 320 px and desktop widths. Map and graph are not yet in its default routes because
+their pre-existing audit failures are a separate change.
 
 ## Non-goals
 

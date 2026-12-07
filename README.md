@@ -40,18 +40,23 @@ The Digital Public Infrastructure Ecosystem Atlas aims to create a single source
 
 ### 📊 Community Health Analytics
 
-Projects are ranked using sophisticated, multidimensional metrics:
+Community Health is presented as separate, evidence-labelled dimensions, not one popularity score:
 
-- **Commits and contributors** in last 12 months
-- **Issue closure rate** and median response time
-- **Release frequency** and stability
-- **Contributor diversity index**
-- **Governance maturity** (presence of CoC, contributing guidelines, RFC process)
-- **Documentation quality** and onboarding experience
-- **Dependency freshness** and security advisories
-- **OpenSSF scorecard** integration where available
+- **Activity** — commits, contributors and releases in the last 12 months, last push date and the measurement window
+- **Responsiveness** — open/closed issues, closure rate with sample size, median first response time, issue age and bot handling
+- **Contributor health** — total and active contributors, concentration, diversity and new/returning contributors
+- **Sustainability** — steward, funding, maintainer capacity, release cadence, advisories, dependency freshness and OpenSSF Scorecard where available
+- **Governance** — licence evidence, code of conduct, security policy, decision process, roadmap and stewardship
+- **Documentation** — user, administrator and API documentation, onboarding and evidence quality
+- **Accessibility** — an assessment state (`not-assessed`, `self-declared`, `third-party-audited`, `tested`), never a repository-file check
 
-This enables distinction between **mature ecosystems**, **emerging projects**, **stagnant code**, and **abandoned repos**.
+Every signal carries a state, source, retrieval date, method, confidence, sample information and
+limitations. Missing values are not zero, stale snapshots show their date, and conflicting values are
+shown as conflicting. Deployment breadth and DPG status are shown as adoption context, not health.
+This is not a ranking of projects and does not claim clinical suitability, security or accessibility
+from repository activity alone.
+
+See [Community Health provenance](docs/COMMUNITY_HEALTH_PROVENANCE_SPEC.md).
 
 ### 📋 Rich Data Model
 
@@ -534,6 +539,7 @@ npm run validate
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) — System design and data flow
+- [Community Health Provenance](docs/COMMUNITY_HEALTH_PROVENANCE_SPEC.md) — States, coverage, sample rules and the Chamilo audit
 - [Maturity Model Alignment](docs/MATURITY_MODEL.md) — How the Atlas builds on Linaker and Muto's OSS enablement maturity framework for digital government
 - [Maturity Models Comparison](docs/maturity-models/README.md) — Survey and comparison of open source maturity schemes (DPGA, CHAOSS, OpenSSF, and more)
 - [Schema](docs/SCHEMA.md) — Complete data model reference

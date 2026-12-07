@@ -734,6 +734,257 @@ a:hover {
   }
 }
 
+/* ── Community Health evidence states ─────────────────────── */
+.state-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.state-badge--measured {
+  color: #14532d;
+  background: #e8f5ec;
+}
+.state-badge--partial {
+  color: #7c2d12;
+  background: #fff4e5;
+}
+.state-badge--not-measured,
+.state-badge--not-assessed,
+.state-badge--not-applicable,
+.state-badge--unavailable {
+  color: #374151;
+  background: #eef2f6;
+}
+.state-badge--stale {
+  color: #713f12;
+  background: #fef3c7;
+}
+.state-badge--conflicting {
+  color: #7f1d1d;
+  background: #fdecec;
+}
+@media (prefers-color-scheme: dark) {
+  .state-badge--measured {
+    color: #86efac;
+    background: #052e16;
+  }
+  .state-badge--partial,
+  .state-badge--stale {
+    color: #fcd34d;
+    background: #3b2503;
+  }
+  .state-badge--not-measured,
+  .state-badge--not-assessed,
+  .state-badge--not-applicable,
+  .state-badge--unavailable {
+    color: #d1d5db;
+    background: #1f2937;
+  }
+  .state-badge--conflicting {
+    color: #fca5a5;
+    background: #450a0a;
+  }
+}
+[data-theme="dark"] .state-badge--measured {
+  color: #86efac;
+  background: #052e16;
+}
+[data-theme="dark"] .state-badge--partial,
+[data-theme="dark"] .state-badge--stale {
+  color: #fcd34d;
+  background: #3b2503;
+}
+[data-theme="dark"] .state-badge--not-measured,
+[data-theme="dark"] .state-badge--not-assessed,
+[data-theme="dark"] .state-badge--not-applicable,
+[data-theme="dark"] .state-badge--unavailable {
+  color: #d1d5db;
+  background: #1f2937;
+}
+[data-theme="dark"] .state-badge--conflicting {
+  color: #fca5a5;
+  background: #450a0a;
+}
+@media (forced-colors: active) {
+  .state-badge {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
+.health-headlines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-3);
+  margin-block: 0 var(--space-4);
+}
+.health-headlines__item {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.health-headlines__item dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-block-end: var(--space-1);
+}
+.health-headlines__item dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.health-evidence {
+  margin-block: var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+.health-evidence__title {
+  font-size: var(--text-xl);
+  margin-block-end: var(--space-3);
+}
+.health-evidence__subtitle {
+  font-size: var(--text-lg);
+  margin-block: var(--space-6) var(--space-2);
+}
+.health-evidence__coverage {
+  max-width: 72ch;
+  margin-block-end: var(--space-2);
+}
+.health-evidence__note {
+  max-width: 72ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.health-evidence__summary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.health-evidence__summary-card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.health-evidence__summary-card h5 {
+  font-size: var(--text-base);
+  margin-block-end: var(--space-2);
+}
+.health-evidence__summary-card dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.health-evidence__summary-card dt {
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+.health-evidence__summary-card dd {
+  margin: 0;
+}
+.health-evidence__summary-card dd p {
+  margin-block-end: var(--space-2);
+}
+.health-evidence__summary-card dd ul {
+  margin-block: 0;
+  padding-inline-start: var(--space-4);
+}
+.health-evidence__summary-table {
+  margin-block: var(--space-4);
+}
+.health-evidence__dimension {
+  margin-block: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+.health-evidence__dimension > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  cursor: pointer;
+  font-weight: 600;
+}
+.health-evidence__dimension > summary:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.health-evidence__summary-label {
+  font-size: var(--text-base);
+}
+.health-evidence__summary-coverage {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+.health-evidence__signal-table p,
+.health-evidence__signal-table ul {
+  max-width: 52ch;
+}
+.health-evidence__signal-table ul {
+  margin-block: var(--space-1) 0;
+  padding-inline-start: var(--space-4);
+}
+.health-evidence__accessibility {
+  display: grid;
+  grid-template-columns: minmax(9rem, auto) 1fr;
+  gap: 0 var(--space-3);
+  margin-block: var(--space-2);
+  font-size: var(--text-sm);
+}
+.health-evidence__accessibility dt {
+  font-weight: 700;
+}
+.health-evidence__accessibility dd {
+  margin: 0;
+}
+.health-evidence__adoption {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 2px solid var(--color-border);
+}
+
+@media (max-width: 30rem) {
+  .state-badge {
+    white-space: normal;
+  }
+  .health-evidence__accessibility {
+    grid-template-columns: 1fr;
+  }
+  .health-evidence__accessibility dd {
+    margin-block-end: var(--space-2);
+  }
+}
+
+@media print {
+  .health-evidence details > *:not(summary) {
+    display: block !important;
+  }
+  .health-evidence details,
+  .health-headlines__item {
+    break-inside: avoid;
+  }
+  .state-badge {
+    border: 1px solid black;
+    color: black;
+    background: white;
+  }
+}
+
 /* ── Filters ───────────────────────────────────────────────── */
 .filter-panel {
   background: var(--color-surface);

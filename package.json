@@ -15,6 +15,8 @@
     "ingest": "tsx scripts/run-monthly-update.ts",
     "ohs:scan": "tsx scripts/run-ohs-scan.ts",
     "validate:data": "tsx scripts/validate-data.ts",
+    "health:backfill": "tsx scripts/backfill-community-health.ts",
+    "audit:health": "tsx scripts/audit/community-health-parity.ts",
     "test": "vitest run",
     "audit:axe": "node scripts/audit/axe.mjs",
     "audit:lighthouse": "CHROME_PATH=$(node -e \"console.log(require('playwright').chromium.executablePath())\") lhci autorun --config .lighthouserc.cjs",
