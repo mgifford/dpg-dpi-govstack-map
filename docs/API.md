@@ -121,7 +121,7 @@ analysis. It remains for compatibility. It is **untyped** and omits standards; u
 ### `GET /api/graph-v2.json`
 
 Versioned typed graph built from the same Atlas snapshot as the HTML. Current `schema_version`:
-`2.0.0`.
+`2.1.0`.
 
 Contains:
 
@@ -135,6 +135,13 @@ Contains:
   direction, `directionReviewed`, `swapped`, evidence, confidence, strength and provenance
 - `isolates`: node keys with no recorded relationship. They are not deleted from `nodes`; the page
   hides them by default and lists them under “Needs research”
+- `metadata_edges`: **derived** links from catalogue fields such as related projects, stewards,
+  associated projects, listed partnerships, standards alignment and frameworks. They are a separate
+  layer and do not prove integration, partnership, governance, conformance or compatibility
+- `metadata_evidence`: deduplicated evidence records with field, raw value, source and retrieval
+  date for every metadata edge
+- `metadata_unresolved`: raw labels that were not mapped to a canonical entity
+- `metadata_stats`: metadata edge, evidence and unresolved counts
 - `issues`: ambiguous, dangling or invalid records that were excluded rather than guessed
 - `stats`: entity, visible-node, edge, isolate, issue and component counts
 

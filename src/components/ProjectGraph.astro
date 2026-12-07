@@ -7,6 +7,7 @@
  */
 import { withBase } from "../lib/paths";
 import type { GraphEdge, GraphIssue, GraphNode, GraphStats } from "../lib/graph/types";
+import type { MetadataEdge, MetadataUnresolved } from "../lib/graph/metadata";
 
 export type { GraphEdge, GraphIssue, GraphNode, GraphStats };
 
@@ -16,11 +17,27 @@ export interface Props {
   isolates: GraphNode[];
   issues: GraphIssue[];
   stats: GraphStats;
+  metadataEdges: MetadataEdge[];
+  metadataStats: { edges: number; byPredicate: { predicate: string; count: number }[]; evidence: number; unresolved: number };
+  metadataUnresolved: MetadataUnresolved[];
   height?: string;
 }
 
-const { nodes, edges, isolates, issues, stats, height = "600px" } = Astro.props;
-const nodeByKey = new Map(nodes.map((node) => [node.key, node]));
+const {
+  nodes,
+  edges,
+  isolates,
+  issues,
+  stats,
+  metadataEdges,
+  metadataStats,
+  metadataUnresolved,
+  height = "600px"
+} = Astro.props;
+const nodeByKey = new Map([...nodes, ...isolates].map((node) => [node.key, node]));
+const metadataExamples = metadataStats.byPredicate.flatMap(({ predicate }) =>
+  metadataEdges.filter((edge) => edge.predicate === predicate).slice(0, 5)
+);
 const kindLabel = (kind: GraphNode["kind"]) =>
   kind === "organization" ? "Organization" : kind === "standard" ? "Standard" : "Project";
 const kindClass = (kind: GraphNode["kind"]) => `kind-badge kind-badge--${kind}`;
@@ -83,7 +100,7 @@ const isolateCounts = {
       conformance claim.
     </p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Recorded relationships">
-      <table class="data-table">
+      <table class="data-table" id="recorded-relationships">
         <caption>Recorded relationships with evidence and direction review status</caption>
         <thead>
           <tr>
@@ -153,6 +170,76 @@ const isolateCounts = {
         </details>
       )
     }
+
+    <details id="metadata-links" style="margin-top: var(--space-6);" data-metadata-edges={metadataStats.edges}>
+      <summary>Metadata links ({metadataStats.edges}) — derived from catalogue fields, not recorded relationships</summary>
+      <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 72ch;">
+        These links come from fields such as related projects, stewards, associated projects,
+        listed partnerships, standards alignment and frameworks. They are kept out of the recorded
+        relationship canvas and are not proof of integration, governance, partnership, conformance or
+        compatibility. Each link preserves the field and raw value it came from.
+      </p>
+      <p style="color: var(--color-text-muted); font-size: var(--text-sm);">
+        {metadataStats.evidence} evidence records · {metadataStats.unresolved} unresolved label
+        occurrences are not mapped. The full set is in
+        <a href={withBase("/api/graph-v2.json")}>graph-v2.json</a>.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Metadata link summary">
+        <table class="data-table">
+          <caption>Metadata-derived links by predicate. These are not recorded relationships.</caption>
+          <thead>
+            <tr><th scope="col">Derived predicate</th><th scope="col">Count</th></tr>
+          </thead>
+          <tbody>
+            {metadataStats.byPredicate.map(({ predicate, count }) => (
+              <tr><td>{metadataEdges.find((edge) => edge.predicate === predicate)?.predicateLabel ?? predicate}</td><td>{count}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h4 style="margin-top: var(--space-4);">Sample metadata links</h4>
+      <p style="font-size: var(--text-sm); color: var(--color-text-muted);">Up to five examples per predicate; the API has the complete set.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Metadata link examples">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Source</th><th scope="col">Field</th><th scope="col">Raw value</th><th scope="col">Target</th><th scope="col">Derived predicate</th></tr>
+          </thead>
+          <tbody>
+            {metadataExamples.map((edge) => {
+              const source = nodeByKey.get(edge.sourceKey);
+              const target = nodeByKey.get(edge.targetKey);
+              return (
+                <tr>
+                  <td>{source?.label ?? edge.sourceKey}</td>
+                  <td><code>{edge.fields.join(", ")}</code></td>
+                  <td>{edge.rawValues.join(", ")}</td>
+                  <td>{target?.label ?? edge.targetKey}</td>
+                  <td>{edge.predicateLabel}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {metadataUnresolved.length > 0 && (
+        <>
+          <h4 style="margin-top: var(--space-4);">Unresolved labels — not mapped to a standard or entity</h4>
+          <p style="font-size: var(--text-sm); color: var(--color-text-muted);">
+            Reported, not guessed. The most frequent are shown; the complete list is in the API.
+          </p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Unresolved metadata labels">
+            <table class="data-table">
+              <thead><tr><th scope="col">Field</th><th scope="col">Raw value</th><th scope="col">Occurrences</th></tr></thead>
+              <tbody>
+                {metadataUnresolved.slice(0, 15).map((item) => (
+                  <tr><td><code>{item.field}</code></td><td>{item.value}</td><td>{item.count}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </details>
 
     <details id="needs-research" style="margin-top: var(--space-6);">
       <summary>Needs research — entities without recorded relationships ({isolates.length})</summary>
