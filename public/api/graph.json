@@ -30,39 +30,39 @@
       "type": "project",
       "category": "Health Information",
       "maturity": "growing",
-      "activity": 55
+      "activity": 80
     },
     {
       "id": "openspp",
       "label": "OpenSPP",
       "type": "project",
       "category": "Social Protection",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 27
     },
     {
       "id": "ckan",
       "label": "CKAN",
       "type": "project",
       "category": "Open Government",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 95
     },
     {
       "id": "dkan",
       "label": "DKAN",
       "type": "project",
       "category": "Open Government",
-      "maturity": "emerging",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 65
     },
     {
       "id": "mojaloop",
       "label": "Mojaloop",
       "type": "project",
       "category": "Financial Inclusion",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 40
     },
     {
       "id": "x-road",
@@ -70,23 +70,23 @@
       "type": "project",
       "category": "Interoperability",
       "maturity": "growing",
-      "activity": 50
+      "activity": 72
     },
     {
       "id": "opencrvs",
       "label": "OpenCRVS",
       "type": "project",
       "category": "Civil Registration",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 96
     },
     {
       "id": "openimis",
       "label": "openIMIS",
       "type": "project",
       "category": "Health Financing",
-      "maturity": "emerging",
-      "activity": 15
+      "maturity": "growing",
+      "activity": 68
     },
     {
       "id": "rapidpro",
@@ -109,8 +109,8 @@
       "label": "DIGIT",
       "type": "project",
       "category": "Government Platforms",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 8
     },
     {
       "id": "sunbird",
@@ -125,8 +125,8 @@
       "label": "OpenG2P",
       "type": "project",
       "category": "Social Protection",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "openemis",
@@ -142,7 +142,7 @@
       "type": "project",
       "category": "Health Information",
       "maturity": "emerging",
-      "activity": 15
+      "activity": 27
     },
     {
       "id": "sovereign-cloud-stack",
@@ -157,8 +157,8 @@
       "label": "Baserow",
       "type": "project",
       "category": "Digital Registries",
-      "maturity": "emerging",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 94
     },
     {
       "id": "mifos-payment-hub-ee",
@@ -173,16 +173,16 @@
       "label": "Camunda Platform",
       "type": "project",
       "category": "Workflow Automation",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "diia-engine",
       "label": "Diia.Engine",
       "type": "project",
       "category": "Government Platforms",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 19
     },
     {
       "id": "prozorro-sale",
@@ -197,16 +197,16 @@
       "label": "ODK",
       "type": "project",
       "category": "Data Collection",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "kobotoolbox",
       "label": "KoboToolbox",
       "type": "project",
       "category": "Data Collection",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 95
     },
     {
       "id": "gnu-health",
@@ -221,16 +221,16 @@
       "label": "OpenSRP",
       "type": "project",
       "category": "Health Information",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 15
     },
     {
       "id": "openfn",
       "label": "OpenFn",
       "type": "project",
       "category": "Interoperability",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 67
     },
     {
       "id": "commcare",
@@ -238,7 +238,7 @@
       "type": "project",
       "category": "Health Information",
       "maturity": "growing",
-      "activity": 50
+      "activity": 70
     },
     {
       "id": "openelis-global",
@@ -246,15 +246,15 @@
       "type": "project",
       "category": "Health Information",
       "maturity": "stagnant",
-      "activity": 0
+      "activity": 2
     },
     {
       "id": "ushahidi",
       "label": "Ushahidi",
       "type": "project",
       "category": "Civic Technology",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 26
     },
     {
       "id": "opentenure",
@@ -277,32 +277,32 @@
       "label": "Aam Digital",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 97
     },
     {
       "id": "accessible-kazakhstan",
       "label": "Accessible Kazakhstan",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "accessible-medical-records-via-integrated-technologies",
       "label": "Accessible Medical Records via Integrated Technologies",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 19
     },
     {
       "id": "accessmod",
       "label": "AccessMod",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 64
     },
     {
       "id": "advocacy-training-for-community-health-workers",
@@ -317,8 +317,8 @@
       "label": "African Storybook",
       "type": "project",
       "category": "Open Content",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "agrios",
@@ -365,24 +365,24 @@
       "label": "Aid Management Platform",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 55
+      "maturity": "growing",
+      "activity": 80
     },
     {
       "id": "altinn",
       "label": "Altinn",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 97
     },
     {
       "id": "android-fhir-sdk",
       "label": "Android FHIR SDK",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 5
+      "maturity": "emerging",
+      "activity": 24
     },
     {
       "id": "avni",
@@ -398,7 +398,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "mature",
-      "activity": 28
+      "activity": 27
     },
     {
       "id": "biomass-prediction-model",
@@ -421,32 +421,32 @@
       "label": "Boxtribute",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 100
     },
     {
       "id": "camicroscope",
       "label": "caMicroscope",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 5
+      "maturity": "emerging",
+      "activity": 32
     },
     {
       "id": "care",
       "label": "Care | Open Healthcare Network",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 74
     },
     {
       "id": "cboard",
       "label": "Cboard",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 93
     },
     {
       "id": "cfr",
@@ -461,16 +461,16 @@
       "label": "Chamilo",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 96
     },
     {
       "id": "cider",
       "label": "Cider",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "ciel-terminology",
@@ -485,32 +485,32 @@
       "label": "CityLearn",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 100
     },
     {
       "id": "climweb",
       "label": "ClimWeb",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 96
     },
     {
       "id": "code-your-future",
       "label": "Code Your Future",
       "type": "project",
       "category": "Open Content",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 70
     },
     {
       "id": "codecarbon",
       "label": "CodeCarbon",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 95
     },
     {
       "id": "coditeach",
@@ -525,16 +525,16 @@
       "label": "Community Health Toolkit",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "comparia",
       "label": "Compar:IA",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 69
     },
     {
       "id": "comparia-datatsets",
@@ -549,16 +549,16 @@
       "label": "Connect For Life",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "consul-democracy",
       "label": "Consul Democracy",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 70
+      "maturity": "mature",
+      "activity": 92
     },
     {
       "id": "convexity-humanitarian-aid-transfer-solution-chats",
@@ -573,15 +573,15 @@
       "label": "Coop",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 90
     },
     {
       "id": "cqube",
       "label": "cQube",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -621,16 +621,16 @@
       "label": "Data Norge",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 39
     },
     {
       "id": "data-observation-toolkit",
       "label": "Data Observation Toolkit",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 11
     },
     {
       "id": "data-to-policy-navigator",
@@ -645,32 +645,32 @@
       "label": "Database of Greek and Latin Conjectural Emendations Attested in MSS",
       "type": "project",
       "category": "Open Data",
-      "maturity": "stagnant",
-      "activity": 5
+      "maturity": "emerging",
+      "activity": 24
     },
     {
       "id": "decidim",
       "label": "Decidim",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "deon",
       "label": "Deon",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 22
     },
     {
       "id": "designsystemet",
       "label": "Designsystemet",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 99
     },
     {
       "id": "provenance-services-with-smart-data-agreements-using-data-exchange-protocols",
@@ -685,8 +685,8 @@
       "label": "DiCRA",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 26
     },
     {
       "id": "digital-impact-exchange",
@@ -701,8 +701,8 @@
       "label": "Docs - Collaborative Text Editing",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 95
     },
     {
       "id": "doptor-open-data",
@@ -717,8 +717,8 @@
       "label": "E-Heza",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 97
     },
     {
       "id": "ekshop-marketplace",
@@ -726,15 +726,15 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 0
+      "activity": 8
     },
     {
       "id": "element",
       "label": "Element",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 97
     },
     {
       "id": "energy-access-explorer",
@@ -749,24 +749,24 @@
       "label": "epiCo",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 22
     },
     {
       "id": "ersilia-model-hub",
       "label": "Ersilia Model Hub",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 93
     },
     {
       "id": "eurosky-identity-platform",
       "label": "Eurosky Identity Platform",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "everwell-hub",
@@ -821,7 +821,7 @@
       "label": "FarmStack",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -837,24 +837,24 @@
       "label": "Feluda",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 24
     },
     {
       "id": "finalsize",
       "label": "finalsize",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 21
     },
     {
       "id": "fireform",
       "label": "FireForm",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 20
+      "maturity": "mature",
+      "activity": 93
     },
     {
       "id": "ffqms-food-fortification-quality-management-system",
@@ -877,8 +877,8 @@
       "label": "FormSG",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 97
     },
     {
       "id": "fuss-free-upgrade-for-a-digitally-sustainable-school",
@@ -893,32 +893,32 @@
       "label": "GDevelop",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 96
     },
     {
       "id": "geoid",
       "label": "GeoID",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 92
     },
     {
       "id": "geoprism-registry",
       "label": "GeoPrism Registry",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 20
+      "maturity": "mature",
+      "activity": 95
     },
     {
       "id": "ghost",
       "label": "Ghost",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 100
     },
     {
       "id": "glific",
@@ -933,8 +933,8 @@
       "label": "Global Healthsites Mapping Project",
       "type": "project",
       "category": "Open Data",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 21
     },
     {
       "id": "global-human-settlement-layer",
@@ -949,40 +949,40 @@
       "label": "Global Open Facility Registry",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 19
     },
     {
       "id": "globaleaks",
       "label": "GLOBALEAKS",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 95
     },
     {
       "id": "godata",
       "label": "Go.Data",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 21
     },
     {
       "id": "gooeyai",
       "label": "Gooey.AI",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 61
     },
     {
       "id": "govdirectory",
       "label": "Govdirectory",
       "type": "project",
       "category": "Open Data",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 33
     },
     {
       "id": "green-roads-toolkit",
@@ -1013,8 +1013,8 @@
       "label": "Harmony",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 21
     },
     {
       "id": "hcw-at-home",
@@ -1029,16 +1029,16 @@
       "label": "Health Claims Data Exchange",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 1
     },
     {
       "id": "hope-humanitarian-cash-operations-and-programme-ecosystem",
       "label": "HOPE",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "hot-tasking-manager",
@@ -1053,8 +1053,8 @@
       "label": "IASO",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 100
     },
     {
       "id": "iati-data",
@@ -1069,24 +1069,24 @@
       "label": "if me",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 63
+      "maturity": "growing",
+      "activity": 89
     },
     {
       "id": "ihris",
       "label": "iHRIS",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 15
     },
     {
       "id": "immunization-calculation-engine",
       "label": "Immunization Calculation Engine",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 55
     },
     {
       "id": "indonesian-phoneme-recognizer",
@@ -1109,15 +1109,15 @@
       "label": "Isomer",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 93
     },
     {
       "id": "iverify",
       "label": "iVerify",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -1133,23 +1133,23 @@
       "label": "Janssen Project",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 99
     },
     {
       "id": "jellow-aac-communicator",
       "label": "Jellow AAC Communicator",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "emerging",
+      "activity": 45
     },
     {
       "id": "jembi-master-patient-index",
       "label": "JemPI",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -1157,24 +1157,24 @@
       "label": "Joomla CMS",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 99
     },
     {
       "id": "kindly",
       "label": "Kindly",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 21
     },
     {
       "id": "kolibri",
       "label": "Kolibri",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 97
     },
     {
       "id": "la-suite-drive-collaborative-file-sharing",
@@ -1189,8 +1189,8 @@
       "label": "LaSuite Meet",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 91
     },
     {
       "id": "lei",
@@ -1229,8 +1229,8 @@
       "label": "linelist",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 23
     },
     {
       "id": "localgov-drupal",
@@ -1245,16 +1245,16 @@
       "label": "magasin",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 16
     },
     {
       "id": "mapbiomas-brazil",
       "label": "MapBiomas Brazil",
       "type": "project",
       "category": "Open Data",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 22
     },
     {
       "id": "marine-spatial-planing-sahav",
@@ -1269,16 +1269,16 @@
       "label": "Mastodon",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 92
     },
     {
       "id": "mautic",
       "label": "Mautic",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 75
+      "maturity": "growing",
+      "activity": 99
     },
     {
       "id": "measuring-real-power-usage-of-software-applications",
@@ -1293,16 +1293,16 @@
       "label": "Media Cloud",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 35
     },
     {
       "id": "medplat",
       "label": "MEDPlat",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 8
     },
     {
       "id": "met-norway-weather-api",
@@ -1325,8 +1325,8 @@
       "label": "Mifos X",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 15
+      "maturity": "growing",
+      "activity": 66
     },
     {
       "id": "modular-open-source-identity-platform",
@@ -1350,15 +1350,15 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 0
+      "activity": 3
     },
     {
       "id": "national-carbon-credit-registry",
       "label": "National Carbon Credit Registry",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 55
+      "maturity": "growing",
+      "activity": 77
     },
     {
       "id": "neotree",
@@ -1366,15 +1366,15 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 0
+      "activity": 2
     },
     {
       "id": "nextcloud",
       "label": "Nextcloud Server",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "nise3-skills-and-certification",
@@ -1397,16 +1397,16 @@
       "label": "Oky",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 15
+      "maturity": "emerging",
+      "activity": 48
     },
     {
       "id": "oobee",
       "label": "Oobee",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 76
     },
     {
       "id": "open-concept-lab",
@@ -1429,8 +1429,8 @@
       "label": "Open Data Editor",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 5
+      "maturity": "emerging",
+      "activity": 29
     },
     {
       "id": "open-food-facts",
@@ -1445,16 +1445,16 @@
       "label": "Open Health Stack",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 5
+      "maturity": "emerging",
+      "activity": 24
     },
     {
       "id": "open-supply-hub",
       "label": "Open Supply Hub",
       "type": "project",
       "category": "Open Data",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "open-sustainable-technology",
@@ -1462,7 +1462,7 @@
       "type": "project",
       "category": "Open Data",
       "maturity": "growing",
-      "activity": 75
+      "activity": 89
     },
     {
       "id": "open-terms-archive",
@@ -1477,16 +1477,16 @@
       "label": "Open-Pryv.io",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 5
+      "maturity": "growing",
+      "activity": 78
     },
     {
       "id": "openchs",
       "label": "OpenCHS",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 50
     },
     {
       "id": "openclinic-ga",
@@ -1501,16 +1501,16 @@
       "label": "OpenEWS",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 75
     },
     {
       "id": "openeyes",
       "label": "OpenEyes",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 6
+      "maturity": "emerging",
+      "activity": 27
     },
     {
       "id": "openfisca",
@@ -1525,8 +1525,8 @@
       "label": "OpenHexa",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 67
     },
     {
       "id": "openmandriva-lx",
@@ -1541,7 +1541,7 @@
       "label": "OpenRIMS",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -1549,8 +1549,8 @@
       "label": "OpenRIMS-PV",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 8
     },
     {
       "id": "openstreetmap",
@@ -1605,16 +1605,16 @@
       "label": "Penpot",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 95
     },
     {
       "id": "pix",
       "label": "Pix",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 99
     },
     {
       "id": "polis",
@@ -1622,7 +1622,7 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "growing",
-      "activity": 75
+      "activity": 87
     },
     {
       "id": "potlock",
@@ -1654,23 +1654,23 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "growing",
-      "activity": 75
+      "activity": 86
     },
     {
       "id": "prism",
       "label": "PRISM",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 69
     },
     {
       "id": "product-catalog-management-tool",
       "label": "Product Catalog Management Tool",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 19
     },
     {
       "id": "productive-forests",
@@ -1693,32 +1693,32 @@
       "label": "Prospect",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 48
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "qfield",
       "label": "QField",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "qgis",
       "label": "QGIS",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 96
     },
     {
       "id": "quantification-analytics-tool",
       "label": "Quantification Analytics Tool",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "growing",
+      "activity": 69
     },
     {
       "id": "quarkid",
@@ -1733,24 +1733,24 @@
       "label": "Querido Diário",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 27
     },
     {
       "id": "rafiki",
       "label": "Rafiki",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 20
+      "maturity": "growing",
+      "activity": 71
     },
     {
       "id": "rahat",
       "label": "Rahat",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 36
     },
     {
       "id": "register-for-organic-agriculture",
@@ -1781,16 +1781,16 @@
       "label": "Rural Environmental Registry Data Sharing Platform",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 24
     },
     {
       "id": "rural-environmental-registry-registration-module",
       "label": "Rural Environmental Registry Registration Module",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 5
+      "maturity": "emerging",
+      "activity": 35
     },
     {
       "id": "safe-you",
@@ -1798,15 +1798,15 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "stagnant",
-      "activity": 0
+      "activity": 1
     },
     {
       "id": "santesuite",
       "label": "SanteSuite",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 52
     },
     {
       "id": "sentinel-2-10m-land-useland-cover-time-series",
@@ -1821,24 +1821,24 @@
       "label": "Simple",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "growing",
+      "activity": 54
     },
     {
       "id": "simpleaudit",
       "label": "SimpleAudit",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 25
+      "maturity": "mature",
+      "activity": 93
     },
     {
       "id": "smile",
       "label": "SMILE",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 15
     },
     {
       "id": "software-heritage",
@@ -1869,8 +1869,8 @@
       "label": "Statbus",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 100
     },
     {
       "id": "storyweaver",
@@ -1893,23 +1893,23 @@
       "label": "Sunbird RC",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 10
+      "maturity": "emerging",
+      "activity": 27
     },
     {
       "id": "sunbird-saral",
       "label": "Sunbird Saral",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 21
     },
     {
       "id": "sunbird-serve",
       "label": "Sunbird SERVE",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
+      "maturity": "stagnant",
       "activity": 0
     },
     {
@@ -1917,8 +1917,8 @@
       "label": "Surveillance Outbreak Response Management and Analysis System",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 60
+      "maturity": "growing",
+      "activity": 89
     },
     {
       "id": "suse-linux-enterprise-server",
@@ -1933,8 +1933,8 @@
       "label": "Syft",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 55
+      "maturity": "growing",
+      "activity": 80
     },
     {
       "id": "synth",
@@ -1949,8 +1949,8 @@
       "label": "Synthea",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 10
+      "maturity": "emerging",
+      "activity": 38
     },
     {
       "id": "syspin",
@@ -1973,32 +1973,32 @@
       "label": "The Climate Action Data Trust",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 100
     },
     {
       "id": "the-land-portal",
       "label": "The Land Portal",
       "type": "project",
       "category": "Open Content",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "the-turing-way",
       "label": "The Turing Way",
       "type": "project",
       "category": "Open Content",
-      "maturity": "emerging",
-      "activity": 50
+      "maturity": "growing",
+      "activity": 67
     },
     {
       "id": "tor-browser",
       "label": "Tor Browser",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 23
+      "maturity": "growing",
+      "activity": 74
     },
     {
       "id": "torkel-opsahl-academic-epublisher",
@@ -2014,15 +2014,15 @@
       "type": "project",
       "category": "Open Software",
       "maturity": "emerging",
-      "activity": 25
+      "activity": 40
     },
     {
       "id": "trubudget",
       "label": "TruBudget",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 24
     },
     {
       "id": "truenas",
@@ -2045,8 +2045,8 @@
       "label": "Uli",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 35
     },
     {
       "id": "unido-industrial-analytics-platform",
@@ -2061,32 +2061,32 @@
       "label": "UPYOG",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 60
+      "maturity": "growing",
+      "activity": 63
     },
     {
       "id": "urbanpy",
       "label": "UrbanPy",
       "type": "project",
       "category": "Open Software",
-      "maturity": "abandoned",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 6
     },
     {
       "id": "uwazi",
       "label": "Uwazi",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "vaccineledger",
       "label": "VaccineLedger",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 23
     },
     {
       "id": "vips",
@@ -2101,8 +2101,8 @@
       "label": "Vxnaid",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 25
     },
     {
       "id": "wapor",
@@ -2141,16 +2141,16 @@
       "label": "WSO2 Identity Server",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 75
+      "maturity": "mature",
+      "activity": 98
     },
     {
       "id": "zamba",
       "label": "Zamba",
       "type": "project",
       "category": "Open Software",
-      "maturity": "stagnant",
-      "activity": 15
+      "maturity": "emerging",
+      "activity": 37
     },
     {
       "id": "gov-scan-jquery",
@@ -2245,64 +2245,64 @@
       "label": "kotlin-fhir",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 62
     },
     {
       "id": "ohs-kotlin-fhirpath",
       "label": "kotlin-fhirpath",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 65
     },
     {
       "id": "ohs-kotlin-multiplatform-fhir-sdk",
       "label": "Kotlin Multiplatform FHIR SDK",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 41
     },
     {
       "id": "ohs-player",
       "label": "OHS Player",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 0
+      "maturity": "abandoned",
+      "activity": 3
     },
     {
       "id": "ohs-reference-client-app",
       "label": "Reference Client App (OHS Player)",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 0
+      "maturity": "emerging",
+      "activity": 46
     },
     {
       "id": "ohs-reference-web-portal",
       "label": "Reference Web Portal (OHS Player)",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 25
     },
     {
       "id": "ohs-reference-backend",
       "label": "Reference Backend (OHS Player)",
       "type": "project",
       "category": "Open Software",
-      "maturity": "growing",
-      "activity": 0
+      "maturity": "stagnant",
+      "activity": 22
     },
     {
       "id": "ohs-labs",
       "label": "ohs-labs",
       "type": "project",
       "category": "Open Software",
-      "maturity": "emerging",
-      "activity": 0
+      "maturity": "abandoned",
+      "activity": 6
     },
     {
       "id": "drupal-association",
@@ -4119,54 +4119,14 @@
     }
   ],
   "edges": [
-    {
-      "source": "drupal",
-      "target": "ckan",
-      "type": "aligned_with",
-      "strength": 0.62
-    },
-    {
-      "source": "dkan",
-      "target": "drupal",
-      "type": "implements",
-      "strength": 0.95
-    },
-    {
-      "source": "ckan",
-      "target": "dkan",
-      "type": "aligned_with",
-      "strength": 0.76
-    },
-    {
-      "source": "mosip",
-      "target": "openspp",
-      "type": "integrates_with",
-      "strength": 0.8
-    },
-    {
-      "source": "mojaloop",
-      "target": "openspp",
-      "type": "integrates_with",
-      "strength": 0.84
-    },
-    {
-      "source": "dhis2",
-      "target": "openmrs",
-      "type": "integrates_with",
-      "strength": 0.88
-    },
-    {
-      "source": "mosip",
-      "target": "w3c-did",
-      "type": "aligned_with",
-      "strength": 0.7
-    },
-    {
-      "source": "drupal-association",
-      "target": "drupal",
-      "type": "governed_by",
-      "strength": 0.9
-    },
+    { "source": "drupal", "target": "ckan", "type": "aligned_with", "strength": 0.62 },
+    { "source": "dkan", "target": "drupal", "type": "implements", "strength": 0.95 },
+    { "source": "ckan", "target": "dkan", "type": "aligned_with", "strength": 0.76 },
+    { "source": "mosip", "target": "openspp", "type": "integrates_with", "strength": 0.8 },
+    { "source": "mojaloop", "target": "openspp", "type": "integrates_with", "strength": 0.84 },
+    { "source": "dhis2", "target": "openmrs", "type": "integrates_with", "strength": 0.88 },
+    { "source": "mosip", "target": "w3c-did", "type": "aligned_with", "strength": 0.7 },
+    { "source": "drupal-association", "target": "drupal", "type": "governed_by", "strength": 0.9 },
     {
       "source": "mojaloop-foundation",
       "target": "mojaloop",
@@ -4179,132 +4139,47 @@
       "type": "maintained_by",
       "strength": 0.92
     },
-    {
-      "source": "niis",
-      "target": "x-road",
-      "type": "governed_by",
-      "strength": 0.95
-    },
-    {
-      "source": "opencrvs",
-      "target": "opencrvs",
-      "type": "governed_by",
-      "strength": 0.88
-    },
+    { "source": "niis", "target": "x-road", "type": "governed_by", "strength": 0.95 },
+    { "source": "opencrvs", "target": "opencrvs", "type": "governed_by", "strength": 0.88 },
     {
       "source": "openimis-initiative",
       "target": "openimis",
       "type": "governed_by",
       "strength": 0.87
     },
-    {
-      "source": "viamo",
-      "target": "rapidpro",
-      "type": "maintained_by",
-      "strength": 0.84
-    },
-    {
-      "source": "bahmni-coalition",
-      "target": "bahmni",
-      "type": "governed_by",
-      "strength": 0.85
-    },
-    {
-      "source": "egov-foundation",
-      "target": "digit",
-      "type": "governed_by",
-      "strength": 0.9
-    },
-    {
-      "source": "ekstep-foundation",
-      "target": "sunbird",
-      "type": "governed_by",
-      "strength": 0.9
-    },
+    { "source": "viamo", "target": "rapidpro", "type": "maintained_by", "strength": 0.84 },
+    { "source": "bahmni-coalition", "target": "bahmni", "type": "governed_by", "strength": 0.85 },
+    { "source": "egov-foundation", "target": "digit", "type": "governed_by", "strength": 0.9 },
+    { "source": "ekstep-foundation", "target": "sunbird", "type": "governed_by", "strength": 0.9 },
     {
       "source": "openg2p-foundation",
       "target": "openg2p",
       "type": "governed_by",
       "strength": 0.89
     },
-    {
-      "source": "unesco",
-      "target": "openemis",
-      "type": "governed_by",
-      "strength": 0.88
-    },
+    { "source": "unesco", "target": "openemis", "type": "governed_by", "strength": 0.88 },
     {
       "source": "openlmis-initiative",
       "target": "openlmis",
       "type": "governed_by",
       "strength": 0.9
     },
-    {
-      "source": "x-road",
-      "target": "mosip",
-      "type": "aligned_with",
-      "strength": 0.73
-    },
-    {
-      "source": "opencrvs",
-      "target": "mosip",
-      "type": "integrates_with",
-      "strength": 0.82
-    },
-    {
-      "source": "openimis",
-      "target": "openmrs",
-      "type": "integrates_with",
-      "strength": 0.84
-    },
-    {
-      "source": "rapidpro",
-      "target": "dhis2",
-      "type": "integrates_with",
-      "strength": 0.78
-    },
-    {
-      "source": "bahmni",
-      "target": "openmrs",
-      "type": "implements",
-      "strength": 0.96
-    },
-    {
-      "source": "digit",
-      "target": "sunbird",
-      "type": "aligned_with",
-      "strength": 0.75
-    },
-    {
-      "source": "openg2p",
-      "target": "openspp",
-      "type": "aligned_with",
-      "strength": 0.85
-    },
-    {
-      "source": "openemis",
-      "target": "sunbird",
-      "type": "aligned_with",
-      "strength": 0.72
-    },
-    {
-      "source": "openlmis",
-      "target": "openmrs",
-      "type": "integrates_with",
-      "strength": 0.81
-    },
+    { "source": "x-road", "target": "mosip", "type": "aligned_with", "strength": 0.73 },
+    { "source": "opencrvs", "target": "mosip", "type": "integrates_with", "strength": 0.82 },
+    { "source": "openimis", "target": "openmrs", "type": "integrates_with", "strength": 0.84 },
+    { "source": "rapidpro", "target": "dhis2", "type": "integrates_with", "strength": 0.78 },
+    { "source": "bahmni", "target": "openmrs", "type": "implements", "strength": 0.96 },
+    { "source": "digit", "target": "sunbird", "type": "aligned_with", "strength": 0.75 },
+    { "source": "openg2p", "target": "openspp", "type": "aligned_with", "strength": 0.85 },
+    { "source": "openemis", "target": "sunbird", "type": "aligned_with", "strength": 0.72 },
+    { "source": "openlmis", "target": "openmrs", "type": "integrates_with", "strength": 0.81 },
     {
       "source": "scs-community",
       "target": "sovereign-cloud-stack",
       "type": "governed_by",
       "strength": 0.91
     },
-    {
-      "source": "baserow-company",
-      "target": "baserow",
-      "type": "maintained_by",
-      "strength": 0.88
-    },
+    { "source": "baserow-company", "target": "baserow", "type": "maintained_by", "strength": 0.88 },
     {
       "source": "mifos-initiative",
       "target": "mifos-payment-hub-ee",
@@ -4317,144 +4192,54 @@
       "type": "aligned_with",
       "strength": 0.71
     },
-    {
-      "source": "baserow",
-      "target": "openimis",
-      "type": "aligned_with",
-      "strength": 0.68
-    },
+    { "source": "baserow", "target": "openimis", "type": "aligned_with", "strength": 0.68 },
     {
       "source": "mifos-payment-hub-ee",
       "target": "mojaloop",
       "type": "aligned_with",
       "strength": 0.77
     },
-    {
-      "source": "odk-community",
-      "target": "odk",
-      "type": "governed_by",
-      "strength": 0.9
-    },
-    {
-      "source": "kobotoolbox",
-      "target": "kobotoolbox",
-      "type": "governed_by",
-      "strength": 0.87
-    },
-    {
-      "source": "gnu-solidario",
-      "target": "gnu-health",
-      "type": "governed_by",
-      "strength": 0.9
-    },
-    {
-      "source": "ona",
-      "target": "opensrp",
-      "type": "maintained_by",
-      "strength": 0.84
-    },
-    {
-      "source": "openfn",
-      "target": "openfn",
-      "type": "governed_by",
-      "strength": 0.86
-    },
-    {
-      "source": "odk",
-      "target": "dhis2",
-      "type": "integrates_with",
-      "strength": 0.76
-    },
-    {
-      "source": "kobotoolbox",
-      "target": "odk",
-      "type": "aligned_with",
-      "strength": 0.73
-    },
-    {
-      "source": "gnu-health",
-      "target": "openmrs",
-      "type": "aligned_with",
-      "strength": 0.71
-    },
-    {
-      "source": "opensrp",
-      "target": "dhis2",
-      "type": "integrates_with",
-      "strength": 0.82
-    },
-    {
-      "source": "openfn",
-      "target": "opensrp",
-      "type": "integrates_with",
-      "strength": 0.84
-    },
-    {
-      "source": "dimagi",
-      "target": "commcare",
-      "type": "maintained_by",
-      "strength": 0.88
-    },
+    { "source": "odk-community", "target": "odk", "type": "governed_by", "strength": 0.9 },
+    { "source": "kobotoolbox", "target": "kobotoolbox", "type": "governed_by", "strength": 0.87 },
+    { "source": "gnu-solidario", "target": "gnu-health", "type": "governed_by", "strength": 0.9 },
+    { "source": "ona", "target": "opensrp", "type": "maintained_by", "strength": 0.84 },
+    { "source": "openfn", "target": "openfn", "type": "governed_by", "strength": 0.86 },
+    { "source": "odk", "target": "dhis2", "type": "integrates_with", "strength": 0.76 },
+    { "source": "kobotoolbox", "target": "odk", "type": "aligned_with", "strength": 0.73 },
+    { "source": "gnu-health", "target": "openmrs", "type": "aligned_with", "strength": 0.71 },
+    { "source": "opensrp", "target": "dhis2", "type": "integrates_with", "strength": 0.82 },
+    { "source": "openfn", "target": "opensrp", "type": "integrates_with", "strength": 0.84 },
+    { "source": "dimagi", "target": "commcare", "type": "maintained_by", "strength": 0.88 },
     {
       "source": "openelis-global-foundation",
       "target": "openelis-global",
       "type": "governed_by",
       "strength": 0.84
     },
-    {
-      "source": "ushahidi-org",
-      "target": "ushahidi",
-      "type": "governed_by",
-      "strength": 0.89
-    },
-    {
-      "source": "fao",
-      "target": "opentenure",
-      "type": "governed_by",
-      "strength": 0.87
-    },
+    { "source": "ushahidi-org", "target": "ushahidi", "type": "governed_by", "strength": 0.89 },
+    { "source": "fao", "target": "opentenure", "type": "governed_by", "strength": 0.87 },
     {
       "source": "apache-software-foundation",
       "target": "apache-fineract",
       "type": "governed_by",
       "strength": 0.93
     },
-    {
-      "source": "commcare",
-      "target": "rapidpro",
-      "type": "aligned_with",
-      "strength": 0.74
-    },
+    { "source": "commcare", "target": "rapidpro", "type": "aligned_with", "strength": 0.74 },
     {
       "source": "openelis-global",
       "target": "openmrs",
       "type": "integrates_with",
       "strength": 0.86
     },
-    {
-      "source": "ushahidi",
-      "target": "odk",
-      "type": "aligned_with",
-      "strength": 0.7
-    },
-    {
-      "source": "opentenure",
-      "target": "digit",
-      "type": "aligned_with",
-      "strength": 0.68
-    },
+    { "source": "ushahidi", "target": "odk", "type": "aligned_with", "strength": 0.7 },
+    { "source": "opentenure", "target": "digit", "type": "aligned_with", "strength": 0.68 },
     {
       "source": "apache-fineract",
       "target": "mifos-payment-hub-ee",
       "type": "aligned_with",
       "strength": 0.79
     },
-    {
-      "source": "camunda",
-      "target": "camunda-platform",
-      "type": "governed_by",
-      "strength": 0.9
-    },
+    { "source": "camunda", "target": "camunda-platform", "type": "governed_by", "strength": 0.9 },
     {
       "source": "diia-engine-programme",
       "target": "diia-engine",
@@ -4467,113 +4252,33 @@
       "type": "governed_by",
       "strength": 0.88
     },
-    {
-      "source": "camunda-platform",
-      "target": "digit",
-      "type": "aligned_with",
-      "strength": 0.77
-    },
+    { "source": "camunda-platform", "target": "digit", "type": "aligned_with", "strength": 0.77 },
     {
       "source": "camunda-platform",
       "target": "rapidpro",
       "type": "aligned_with",
       "strength": 0.71
     },
-    {
-      "source": "diia-engine",
-      "target": "digit",
-      "type": "aligned_with",
-      "strength": 0.8
-    },
-    {
-      "source": "diia-engine",
-      "target": "x-road",
-      "type": "aligned_with",
-      "strength": 0.72
-    },
-    {
-      "source": "prozorro-sale",
-      "target": "x-road",
-      "type": "aligned_with",
-      "strength": 0.68
-    },
-    {
-      "source": "dhis2",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.88
-    },
-    {
-      "source": "openmrs",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.9
-    },
-    {
-      "source": "openimis",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.78
-    },
-    {
-      "source": "rapidpro",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.73
-    },
-    {
-      "source": "bahmni",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.72
-    },
-    {
-      "source": "openlmis",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.8
-    },
-    {
-      "source": "odk",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.67
-    },
-    {
-      "source": "gnu-health",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.68
-    },
-    {
-      "source": "opensrp",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.77
-    },
-    {
-      "source": "openfn",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.81
-    },
-    {
-      "source": "commcare",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.71
-    },
+    { "source": "diia-engine", "target": "digit", "type": "aligned_with", "strength": 0.8 },
+    { "source": "diia-engine", "target": "x-road", "type": "aligned_with", "strength": 0.72 },
+    { "source": "prozorro-sale", "target": "x-road", "type": "aligned_with", "strength": 0.68 },
+    { "source": "dhis2", "target": "openhie", "type": "participates_in", "strength": 0.88 },
+    { "source": "openmrs", "target": "openhie", "type": "participates_in", "strength": 0.9 },
+    { "source": "openimis", "target": "openhie", "type": "participates_in", "strength": 0.78 },
+    { "source": "rapidpro", "target": "openhie", "type": "participates_in", "strength": 0.73 },
+    { "source": "bahmni", "target": "openhie", "type": "participates_in", "strength": 0.72 },
+    { "source": "openlmis", "target": "openhie", "type": "participates_in", "strength": 0.8 },
+    { "source": "odk", "target": "openhie", "type": "participates_in", "strength": 0.67 },
+    { "source": "gnu-health", "target": "openhie", "type": "participates_in", "strength": 0.68 },
+    { "source": "opensrp", "target": "openhie", "type": "participates_in", "strength": 0.77 },
+    { "source": "openfn", "target": "openhie", "type": "participates_in", "strength": 0.81 },
+    { "source": "commcare", "target": "openhie", "type": "participates_in", "strength": 0.71 },
     {
       "source": "openelis-global",
       "target": "openhie",
       "type": "participates_in",
       "strength": 0.82
     },
-    {
-      "source": "openhie",
-      "target": "openehr",
-      "type": "aligned_with",
-      "strength": 0.64
-    }
+    { "source": "openhie", "target": "openehr", "type": "aligned_with", "strength": 0.64 }
   ]
 }

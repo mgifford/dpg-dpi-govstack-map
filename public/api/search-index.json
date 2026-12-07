@@ -8774,9 +8774,7 @@
         {
           "_index": 2163,
           "name": { "sentinel-2-10m-land-useland-cover-time-series": {} },
-          "description": {
-            "sentinel-2-10m-land-useland-cover-time-series": {}
-          },
+          "description": { "sentinel-2-10m-land-useland-cover-time-series": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -9022,9 +9020,7 @@
         {
           "_index": 560,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -9419,9 +9415,7 @@
         {
           "_index": 609,
           "name": { "sentinel-2-10m-land-useland-cover-time-series": {} },
-          "description": {
-            "sentinel-2-10m-land-useland-cover-time-series": {}
-          },
+          "description": { "sentinel-2-10m-land-useland-cover-time-series": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -9457,11 +9451,7 @@
           },
           "governance": {},
           "orgs": {},
-          "licenses": {
-            "cider": {},
-            "hot-tasking-manager": {},
-            "gov-scan-nginx": {}
-          }
+          "licenses": { "cider": {}, "hot-tasking-manager": {}, "gov-scan-nginx": {} }
         }
       ],
       [
@@ -9469,10 +9459,7 @@
         {
           "_index": 41,
           "name": {},
-          "description": {
-            "indonesian-phoneme-recognizer": {},
-            "wso2-identity-server": {}
-          },
+          "description": { "indonesian-phoneme-recognizer": {}, "wso2-identity-server": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -9655,9 +9642,7 @@
         {
           "_index": 1457,
           "name": {},
-          "description": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "description": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -9682,11 +9667,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "mojaloop": {},
-            "mifos-payment-hub-ee": {},
-            "apache-fineract": {}
-          },
+          "standards": { "mojaloop": {}, "mifos-payment-hub-ee": {}, "apache-fineract": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -9697,9 +9678,7 @@
         {
           "_index": 2165,
           "name": {},
-          "description": {
-            "sentinel-2-10m-land-useland-cover-time-series": {}
-          },
+          "description": { "sentinel-2-10m-land-useland-cover-time-series": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -10392,11 +10371,7 @@
           "category": {},
           "project_type": {},
           "countries": {},
-          "sdgs": {
-            "mojaloop": {},
-            "mifos-payment-hub-ee": {},
-            "apache-fineract": {}
-          },
+          "sdgs": { "mojaloop": {}, "mifos-payment-hub-ee": {}, "apache-fineract": {} },
           "dpi_domains": {},
           "standards": {
             "aam-digital": {},
@@ -10689,9 +10664,7 @@
         {
           "_index": 412,
           "name": {},
-          "description": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "description": { "accessible-medical-records-via-integrated-technologies": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -10745,10 +10718,7 @@
         {
           "_index": 90,
           "name": { "torkel-opsahl-academic-epublisher": {} },
-          "description": {
-            "polis": {},
-            "torkel-opsahl-academic-epublisher": {}
-          },
+          "description": { "polis": {}, "torkel-opsahl-academic-epublisher": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -10778,10 +10748,7 @@
         {
           "_index": 1239,
           "name": {},
-          "description": {
-            "ersilia-model-hub": {},
-            "hand-in-hand-geospatial-platform": {}
-          },
+          "description": { "ersilia-model-hub": {}, "hand-in-hand-geospatial-platform": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -10937,10 +10904,7 @@
         {
           "_index": 1277,
           "name": {},
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "hcw-at-home": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "hcw-at-home": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -11253,9 +11217,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "orgs": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "licenses": {}
         }
       ],
@@ -11282,11 +11244,7 @@
         {
           "_index": 1900,
           "name": {},
-          "description": {
-            "open-health-stack": {},
-            "sunbird-lern": {},
-            "vxnaid": {}
-          },
+          "description": { "open-health-stack": {}, "sunbird-lern": {}, "vxnaid": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -11491,10 +11449,7 @@
         {
           "_index": 1242,
           "name": {},
-          "description": {
-            "ersilia-model-hub": {},
-            "avyantra-health-technologies": {}
-          },
+          "description": { "ersilia-model-hub": {}, "avyantra-health-technologies": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -11650,9 +11605,7 @@
         {
           "_index": 984,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -11842,11 +11795,7 @@
         {
           "_index": 493,
           "name": { "agris-open-data-set": {} },
-          "description": {
-            "agrios": {},
-            "agris-open-data-set": {},
-            "agrontology": {}
-          },
+          "description": { "agrios": {}, "agris-open-data-set": {}, "agrontology": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -12010,10 +11959,7 @@
         {
           "_index": 573,
           "name": { "agrovoc-multilingual-thesaurus": {} },
-          "description": {
-            "agrontology": {},
-            "agrovoc-multilingual-thesaurus": {}
-          },
+          "description": { "agrontology": {}, "agrovoc-multilingual-thesaurus": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -12217,10 +12163,7 @@
         {
           "_index": 845,
           "name": {},
-          "description": {
-            "climweb": {},
-            "fao-digital-services-portfolio": {}
-          },
+          "description": { "climweb": {}, "fao-digital-services-portfolio": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -12313,10 +12256,7 @@
         {
           "_index": 1179,
           "name": {},
-          "description": {
-            "health-claims-data-exchange-hcx-platform": {},
-            "synth": {}
-          },
+          "description": { "health-claims-data-exchange-hcx-platform": {}, "synth": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -12388,11 +12328,7 @@
         {
           "_index": 713,
           "name": {},
-          "description": {
-            "cboard": {},
-            "coditeach": {},
-            "jellow-aac-communicator": {}
-          },
+          "description": { "cboard": {}, "coditeach": {}, "jellow-aac-communicator": {} },
           "tags": { "jellow-aac-communicator": {} },
           "category": {},
           "project_type": {},
@@ -12586,9 +12522,7 @@
         {
           "_index": 403,
           "name": {},
-          "description": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "description": { "accessible-medical-records-via-integrated-technologies": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -13397,10 +13331,7 @@
             "uwazi": {},
             "ohs-reference-client-app": {}
           },
-          "tags": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {},
-            "oobee": {}
-          },
+          "tags": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {}, "oobee": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -13558,10 +13489,7 @@
         {
           "_index": 1881,
           "name": { "open-terms-archive": {}, "software-heritage": {} },
-          "description": {
-            "open-contracting-portal-1": {},
-            "open-terms-archive": {}
-          },
+          "description": { "open-contracting-portal-1": {}, "open-terms-archive": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -14080,9 +14008,7 @@
         {
           "_index": 1423,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -14117,9 +14043,7 @@
         "attest",
         {
           "_index": 1112,
-          "name": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "name": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "description": { "sunbird-rc": {} },
           "tags": {},
           "category": {},
@@ -14156,10 +14080,7 @@
         {
           "_index": 1593,
           "name": {},
-          "description": {
-            "hcw-at-home": {},
-            "la-suite-meet-simple-video-conferencing": {}
-          },
+          "description": { "hcw-at-home": {}, "la-suite-meet-simple-video-conferencing": {} },
           "tags": { "syspin": {} },
           "category": {},
           "project_type": {},
@@ -14311,11 +14232,7 @@
         {
           "_index": 1068,
           "name": {},
-          "description": {
-            "doptor-open-data": {},
-            "trade-trust": {},
-            "wso2-identity-server": {}
-          },
+          "description": { "doptor-open-data": {}, "trade-trust": {}, "wso2-identity-server": {} },
           "tags": {
             "credebl": {},
             "eurosky-identity-platform": {},
@@ -14380,13 +14297,7 @@
         {
           "_index": 1401,
           "name": {},
-          "description": {
-            "fireform": {},
-            "magasin": {},
-            "prospect": {},
-            "vips": {},
-            "zamba": {}
-          },
+          "description": { "fireform": {}, "magasin": {}, "prospect": {}, "vips": {}, "zamba": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -14413,9 +14324,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "orgs": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "licenses": {}
         }
       ],
@@ -14785,11 +14694,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "mosip": {},
-            "modular-open-source-identity-platform": {},
-            "syspin": {}
-          },
+          "orgs": { "mosip": {}, "modular-open-source-identity-platform": {}, "syspin": {} },
           "licenses": {}
         }
       ],
@@ -14868,11 +14773,7 @@
         {
           "_index": 351,
           "name": {},
-          "description": {
-            "apache-fineract": {},
-            "mifos-x": {},
-            "urbanpy": {}
-          },
+          "description": { "apache-fineract": {}, "mifos-x": {}, "urbanpy": {} },
           "tags": { "apache-fineract": {}, "mifos-x": {} },
           "category": {},
           "project_type": {},
@@ -15010,11 +14911,7 @@
             "ohs-reference-client-app": {},
             "ohs-reference-web-portal": {}
           },
-          "tags": {
-            "consul-democracy": {},
-            "uli": {},
-            "wso2-identity-server": {}
-          },
+          "tags": { "consul-democracy": {}, "uli": {}, "wso2-identity-server": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -15085,10 +14982,7 @@
         {
           "_index": 1687,
           "name": {},
-          "description": {
-            "jembi-master-patient-index": {},
-            "sunbird-lern": {}
-          },
+          "description": { "jembi-master-patient-index": {}, "sunbird-lern": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -15290,9 +15184,7 @@
         {
           "_index": 1604,
           "name": {},
-          "description": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {}
-          },
+          "description": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -16050,9 +15942,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "orgs": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "licenses": {}
         }
       ],
@@ -16231,10 +16121,7 @@
         {
           "_index": 165,
           "name": {},
-          "description": {
-            "x-road": {},
-            "global-administrative-unit-layers-gaul-2024": {}
-          },
+          "description": { "x-road": {}, "global-administrative-unit-layers-gaul-2024": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -16481,10 +16368,7 @@
         {
           "_index": 1717,
           "name": { "tor-browser": {} },
-          "description": {
-            "la-suite-meet-simple-video-conferencing": {},
-            "uli": {}
-          },
+          "description": { "la-suite-meet-simple-video-conferencing": {}, "uli": {} },
           "tags": { "tor-browser": {} },
           "category": {},
           "project_type": {},
@@ -16630,11 +16514,7 @@
         {
           "_index": 1447,
           "name": {},
-          "description": {
-            "formsg": {},
-            "isomer": {},
-            "preptime-analytics": {}
-          },
+          "description": { "formsg": {}, "isomer": {}, "preptime-analytics": {} },
           "tags": { "isomer": {} },
           "category": {},
           "project_type": {},
@@ -16771,9 +16651,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "orgs": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "licenses": {}
         }
       ],
@@ -17112,10 +16990,7 @@
         {
           "_index": 1298,
           "name": {},
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "nextcloud": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "nextcloud": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -17807,10 +17682,7 @@
         {
           "_index": 1210,
           "name": {},
-          "description": {
-            "ekshop-marketplace": {},
-            "nise3-skills-and-certification": {}
-          },
+          "description": { "ekshop-marketplace": {}, "nise3-skills-and-certification": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -18097,9 +17969,7 @@
         {
           "_index": 987,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -18138,9 +18008,7 @@
         {
           "_index": 1988,
           "name": {},
-          "description": {
-            "oshwa-open-source-hardware-certification-program": {}
-          },
+          "description": { "oshwa-open-source-hardware-certification-program": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -18698,10 +18566,7 @@
         {
           "_index": 454,
           "name": {},
-          "description": {
-            "advocacy-training-for-community-health-workers": {},
-            "e-heza": {}
-          },
+          "description": { "advocacy-training-for-community-health-workers": {}, "e-heza": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -18856,10 +18721,7 @@
           "_index": 1124,
           "name": {},
           "description": {},
-          "tags": {
-            "decidim": {},
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "tags": { "decidim": {}, "urban-platform-for-delivery-of-online-governance": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -18930,10 +18792,7 @@
         {
           "_index": 176,
           "name": {},
-          "description": {
-            "opencrvs": {},
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "opencrvs": {}, "urban-platform-for-delivery-of-online-governance": {} },
           "tags": { "opencrvs": {} },
           "category": { "opencrvs": {} },
           "project_type": {},
@@ -18969,10 +18828,7 @@
         {
           "_index": 189,
           "name": { "health-claims-data-exchange-hcx-platform": {} },
-          "description": {
-            "openimis": {},
-            "health-claims-data-exchange-hcx-platform": {}
-          },
+          "description": { "openimis": {}, "health-claims-data-exchange-hcx-platform": {} },
           "tags": { "openimis": {} },
           "category": {},
           "project_type": {},
@@ -19269,10 +19125,7 @@
         {
           "_index": 16,
           "name": { "joomla-joomla-content-management-system": {} },
-          "description": {
-            "joomla-joomla-content-management-system": {},
-            "typo3": {}
-          },
+          "description": { "joomla-joomla-content-management-system": {}, "typo3": {} },
           "tags": { "drupal": {} },
           "category": {},
           "project_type": {},
@@ -19299,10 +19152,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "bahmni": {},
-            "advocacy-training-for-community-health-workers": {}
-          },
+          "orgs": { "bahmni": {}, "advocacy-training-for-community-health-workers": {} },
           "licenses": {}
         }
       ],
@@ -19703,10 +19553,7 @@
         {
           "_index": 1301,
           "name": {},
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "jembi-master-patient-index": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "jembi-master-patient-index": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -19870,10 +19717,7 @@
         "common",
         {
           "_index": 1017,
-          "name": {
-            "creative-commons-legal-tools": {},
-            "mozilla-common-voice-dataset": {}
-          },
+          "name": { "creative-commons-legal-tools": {}, "mozilla-common-voice-dataset": {} },
           "description": {
             "creative-commons-legal-tools": {},
             "deon": {},
@@ -19988,9 +19832,7 @@
         {
           "_index": 2245,
           "name": {},
-          "description": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "description": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -20067,10 +19909,7 @@
         {
           "_index": 909,
           "name": {},
-          "description": {
-            "comparia": {},
-            "quantification-analytics-tool": {}
-          },
+          "description": { "comparia": {}, "quantification-analytics-tool": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -20220,9 +20059,7 @@
         {
           "_index": 1989,
           "name": {},
-          "description": {
-            "oshwa-open-source-hardware-certification-program": {}
-          },
+          "description": { "oshwa-open-source-hardware-certification-program": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -20240,10 +20077,7 @@
         {
           "_index": 498,
           "name": {},
-          "description": {
-            "agrios": {},
-            "register-for-organic-agriculture": {}
-          },
+          "description": { "agrios": {}, "register-for-organic-agriculture": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -20370,12 +20204,7 @@
         {
           "_index": 747,
           "name": {},
-          "description": {
-            "chamilo": {},
-            "magasin": {},
-            "openfisca": {},
-            "openmandriva-lx": {}
-          },
+          "description": { "chamilo": {}, "magasin": {}, "openfisca": {}, "openmandriva-lx": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -20434,9 +20263,7 @@
         {
           "_index": 976,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -20608,9 +20435,7 @@
         "conjectur",
         {
           "_index": 1110,
-          "name": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "name": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "description": {
             "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
           },
@@ -20679,10 +20504,7 @@
         {
           "_index": 1288,
           "name": {},
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "mapbiomas-brazil": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "mapbiomas-brazil": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -21400,10 +21222,7 @@
         {
           "_index": 1385,
           "name": {},
-          "description": {
-            "finalsize": {},
-            "nise3-skills-and-certification": {}
-          },
+          "description": { "finalsize": {}, "nise3-skills-and-certification": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -21859,11 +21678,7 @@
         {
           "_index": 333,
           "name": {},
-          "description": {
-            "ushahidi": {},
-            "govdirectory": {},
-            "sunbird-serve": {}
-          },
+          "description": { "ushahidi": {}, "govdirectory": {}, "sunbird-serve": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -22431,11 +22246,7 @@
           "tags": {},
           "category": {},
           "project_type": {},
-          "countries": {
-            "openelis-global": {},
-            "community-health-toolkit": {},
-            "pix": {}
-          },
+          "countries": { "openelis-global": {}, "community-health-toolkit": {}, "pix": {} },
           "sdgs": {},
           "dpi_domains": {},
           "standards": {},
@@ -22845,9 +22656,7 @@
         "databas",
         {
           "_index": 501,
-          "name": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "name": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "description": {
             "agris-open-data-set": {},
             "data-observation-toolkit": {},
@@ -23114,9 +22923,7 @@
         {
           "_index": 1456,
           "name": {},
-          "description": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "description": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -23238,9 +23045,7 @@
         {
           "_index": 2140,
           "name": {},
-          "description": {
-            "rural-environmental-registry-registration-module": {}
-          },
+          "description": { "rural-environmental-registry-registration-module": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -23312,9 +23117,7 @@
         {
           "_index": 1990,
           "name": {},
-          "description": {
-            "oshwa-open-source-hardware-certification-program": {}
-          },
+          "description": { "oshwa-open-source-hardware-certification-program": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -23806,9 +23609,7 @@
         {
           "_index": 989,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -23890,10 +23691,7 @@
         {
           "_index": 1769,
           "name": {},
-          "description": {
-            "mapbiomas-brazil": {},
-            "nise3-skills-and-certification": {}
-          },
+          "description": { "mapbiomas-brazil": {}, "nise3-skills-and-certification": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -24115,9 +23913,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "orgs": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "licenses": {}
         }
       ],
@@ -24144,10 +23940,7 @@
         {
           "_index": 1261,
           "name": {},
-          "description": {
-            "everwell-hub": {},
-            "avyantra-health-technologies": {}
-          },
+          "description": { "everwell-hub": {}, "avyantra-health-technologies": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -24183,10 +23976,7 @@
         {
           "_index": 600,
           "name": {},
-          "description": {
-            "altinn": {},
-            "unido-industrial-analytics-platform": {}
-          },
+          "description": { "altinn": {}, "unido-industrial-analytics-platform": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -24708,10 +24498,7 @@
         {
           "_index": 1174,
           "name": {},
-          "description": {
-            "digital-impact-exchange": {},
-            "ersilia-model-hub": {}
-          },
+          "description": { "digital-impact-exchange": {}, "ersilia-model-hub": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -24817,10 +24604,7 @@
         {
           "_index": 1437,
           "name": {},
-          "description": {
-            "food-price-monitoring-and-analysis-fpma-tool": {},
-            "openews": {}
-          },
+          "description": { "food-price-monitoring-and-analysis-fpma-tool": {}, "openews": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -25620,9 +25404,7 @@
         {
           "_index": 1792,
           "name": {},
-          "description": {
-            "measuring-real-power-usage-of-software-applications": {}
-          },
+          "description": { "measuring-real-power-usage-of-software-applications": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -25644,12 +25426,7 @@
           "tags": {},
           "category": {},
           "project_type": {},
-          "countries": {
-            "everwell-hub": {},
-            "ihris": {},
-            "iverify": {},
-            "vxnaid": {}
-          },
+          "countries": { "everwell-hub": {}, "ihris": {}, "iverify": {}, "vxnaid": {} },
           "sdgs": {},
           "dpi_domains": {},
           "standards": {},
@@ -25745,11 +25522,7 @@
         "drupal",
         {
           "_index": 0,
-          "name": {
-            "drupal": {},
-            "localgov-drupal": {},
-            "gov-scan-drupal": {}
-          },
+          "name": { "drupal": {}, "localgov-drupal": {}, "gov-scan-drupal": {} },
           "description": { "dkan": {}, "localgov-drupal": {} },
           "tags": { "dkan": {} },
           "category": {},
@@ -25849,10 +25622,7 @@
         {
           "_index": 902,
           "name": {},
-          "description": {
-            "community-health-toolkit": {},
-            "energy-access-explorer": {}
-          },
+          "description": { "community-health-toolkit": {}, "energy-access-explorer": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -25928,10 +25698,7 @@
         {
           "_index": 1249,
           "name": {},
-          "description": {
-            "eurosky-identity-platform": {},
-            "fao-digital-services-portfolio": {}
-          },
+          "description": { "eurosky-identity-platform": {}, "fao-digital-services-portfolio": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -26015,10 +25782,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "biomass-prediction-model": {},
-            "marine-spatial-planing-sahav": {}
-          },
+          "orgs": { "biomass-prediction-model": {}, "marine-spatial-planing-sahav": {} },
           "licenses": {}
         }
       ],
@@ -26272,13 +26036,7 @@
             "rural-environmental-registry-registration-module": {},
             "statbus-1": {}
           },
-          "tags": {
-            "agrios": {},
-            "mifos-x": {},
-            "rahat": {},
-            "tazama": {},
-            "trade-trust": {}
-          },
+          "tags": { "agrios": {}, "mifos-x": {}, "rahat": {}, "tazama": {}, "trade-trust": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -26406,10 +26164,7 @@
         "edit",
         {
           "_index": 269,
-          "name": {
-            "mifos-payment-hub-ee": {},
-            "docs-collaborative-text-editing": {}
-          },
+          "name": { "mifos-payment-hub-ee": {}, "docs-collaborative-text-editing": {} },
           "description": { "nextcloud": {}, "wikipedia": {} },
           "tags": {},
           "category": {},
@@ -26428,10 +26183,7 @@
         {
           "_index": 1181,
           "name": { "open-data-editor": {} },
-          "description": {
-            "docs-collaborative-text-editing": {},
-            "open-data-editor": {}
-          },
+          "description": { "docs-collaborative-text-editing": {}, "open-data-editor": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -26495,10 +26247,7 @@
           "dpi_domains": { "sunbird": {}, "openemis": {} },
           "standards": {},
           "governance": {},
-          "orgs": {
-            "advocacy-training-for-community-health-workers": {},
-            "african-storybook": {}
-          },
+          "orgs": { "advocacy-training-for-community-health-workers": {}, "african-storybook": {} },
           "licenses": {}
         }
       ],
@@ -26583,11 +26332,7 @@
         {
           "_index": 1168,
           "name": {},
-          "description": {
-            "dicra": {},
-            "hot-tasking-manager": {},
-            "rahat": {}
-          },
+          "description": { "dicra": {}, "hot-tasking-manager": {}, "rahat": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -26667,9 +26412,7 @@
         {
           "_index": 2243,
           "name": {},
-          "description": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "description": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -26687,9 +26430,7 @@
         {
           "_index": 410,
           "name": {},
-          "description": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "description": { "accessible-medical-records-via-integrated-technologies": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -26886,9 +26627,7 @@
             "sunbird-rc": {},
             "trade-trust": {}
           },
-          "tags": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "tags": { "accessible-medical-records-via-integrated-technologies": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -26945,9 +26684,7 @@
         "emend",
         {
           "_index": 1111,
-          "name": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "name": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "description": {
             "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
           },
@@ -26968,11 +26705,7 @@
         {
           "_index": 337,
           "name": {},
-          "description": {
-            "ushahidi": {},
-            "dicra": {},
-            "mychild-helpline": {}
-          },
+          "description": { "ushahidi": {}, "dicra": {}, "mychild-helpline": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -27051,9 +26784,7 @@
         {
           "_index": 1793,
           "name": {},
-          "description": {
-            "measuring-real-power-usage-of-software-applications": {}
-          },
+          "description": { "measuring-real-power-usage-of-software-applications": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -27559,15 +27290,8 @@
         "enterpris",
         {
           "_index": 268,
-          "name": {
-            "mifos-payment-hub-ee": {},
-            "suse-linux-enterprise-server": {}
-          },
-          "description": {
-            "rocky-linux": {},
-            "suse-linux-enterprise-server": {},
-            "typo3": {}
-          },
+          "name": { "mifos-payment-hub-ee": {}, "suse-linux-enterprise-server": {} },
+          "description": { "rocky-linux": {}, "suse-linux-enterprise-server": {}, "typo3": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -27645,10 +27369,7 @@
         {
           "_index": 1212,
           "name": {},
-          "description": {
-            "ekshop-marketplace": {},
-            "energy-access-explorer": {}
-          },
+          "description": { "ekshop-marketplace": {}, "energy-access-explorer": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -27744,11 +27465,7 @@
         {
           "_index": 730,
           "name": {},
-          "description": {
-            "cfr": {},
-            "fao-digital-services-portfolio": {},
-            "finalsize": {}
-          },
+          "description": { "cfr": {}, "fao-digital-services-portfolio": {}, "finalsize": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -28031,12 +27748,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "cqube": {},
-            "openmandriva-lx": {},
-            "sunbird-rc": {},
-            "uwazi": {}
-          },
+          "standards": { "cqube": {}, "openmandriva-lx": {}, "sunbird-rc": {}, "uwazi": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -28519,11 +28231,7 @@
         {
           "_index": 1472,
           "name": {},
-          "description": {
-            "gdevelop": {},
-            "querido-diario": {},
-            "software-heritage": {}
-          },
+          "description": { "gdevelop": {}, "querido-diario": {}, "software-heritage": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -28600,10 +28308,7 @@
         "exchang",
         {
           "_index": 162,
-          "name": {
-            "digital-impact-exchange": {},
-            "health-claims-data-exchange-hcx-platform": {}
-          },
+          "name": { "digital-impact-exchange": {}, "health-claims-data-exchange-hcx-platform": {} },
           "description": {
             "x-road": {},
             "openfn": {},
@@ -28696,11 +28401,7 @@
         {
           "_index": 1626,
           "name": {},
-          "description": {
-            "if-me": {},
-            "nise3-skills-and-certification": {},
-            "ohs-labs": {}
-          },
+          "description": { "if-me": {}, "nise3-skills-and-certification": {}, "ohs-labs": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -28937,11 +28638,7 @@
         {
           "_index": 1377,
           "name": { "open-food-facts": {} },
-          "description": {
-            "feluda": {},
-            "govdirectory": {},
-            "open-food-facts": {}
-          },
+          "description": { "feluda": {}, "govdirectory": {}, "open-food-facts": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -29002,10 +28699,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "grievance-redress-system-grs": {},
-            "nise3-skills-and-certification": {}
-          },
+          "standards": { "grievance-redress-system-grs": {}, "nise3-skills-and-certification": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -29016,9 +28710,7 @@
         {
           "_index": 1463,
           "name": {},
-          "description": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "description": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -29255,11 +28947,7 @@
         {
           "_index": 1939,
           "name": {},
-          "description": {
-            "openeyes": {},
-            "urbanpy": {},
-            "ohs-kotlin-fhir": {}
-          },
+          "description": { "openeyes": {}, "urbanpy": {}, "ohs-kotlin-fhir": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -29423,9 +29111,7 @@
         {
           "_index": 1422,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -29572,11 +29258,7 @@
         {
           "_index": 301,
           "name": {},
-          "description": {
-            "odk": {},
-            "qfield": {},
-            "unido-industrial-analytics-platform": {}
-          },
+          "description": { "odk": {}, "qfield": {}, "unido-industrial-analytics-platform": {} },
           "tags": { "odk": {} },
           "category": {},
           "project_type": {},
@@ -29612,9 +29294,7 @@
         {
           "_index": 983,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -29669,10 +29349,7 @@
         {
           "_index": 1133,
           "name": {},
-          "description": {
-            "deon": {},
-            "la-suite-drive-collaborative-file-sharing": {}
-          },
+          "description": { "deon": {}, "la-suite-drive-collaborative-file-sharing": {} },
           "tags": { "la-suite-drive-collaborative-file-sharing": {} },
           "category": {},
           "project_type": {},
@@ -29690,9 +29367,7 @@
         {
           "_index": 2139,
           "name": {},
-          "description": {
-            "rer-dsp-rural-environmental-registry-data-sharing-platform": {}
-          },
+          "description": { "rer-dsp-rural-environmental-registry-data-sharing-platform": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -29766,11 +29441,7 @@
             "hope-humanitarian-cash-operations-and-programme-ecosystem": {},
             "iati-data": {}
           },
-          "category": {
-            "mojaloop": {},
-            "mifos-payment-hub-ee": {},
-            "apache-fineract": {}
-          },
+          "category": { "mojaloop": {}, "mifos-payment-hub-ee": {}, "apache-fineract": {} },
           "project_type": {},
           "countries": {},
           "sdgs": {},
@@ -29786,12 +29457,7 @@
         {
           "_index": 1374,
           "name": {},
-          "description": {
-            "feluda": {},
-            "interfacer": {},
-            "isomer": {},
-            "oobee": {}
-          },
+          "description": { "feluda": {}, "interfacer": {}, "isomer": {}, "oobee": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -30145,9 +29811,7 @@
         {
           "_index": 2371,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -30165,10 +29829,7 @@
         {
           "_index": 1429,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {},
-            "vxnaid": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {}, "vxnaid": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -30300,10 +29961,7 @@
         {
           "_index": 658,
           "name": { "productive-forests": {} },
-          "description": {
-            "biomass-prediction-model": {},
-            "productive-forests": {}
-          },
+          "description": { "biomass-prediction-model": {}, "productive-forests": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -30321,11 +29979,7 @@
         {
           "_index": 305,
           "name": {},
-          "description": {
-            "formsg": {},
-            "preptime-analytics": {},
-            "sunbird-saral": {}
-          },
+          "description": { "formsg": {}, "preptime-analytics": {}, "sunbird-saral": {} },
           "tags": { "odk": {}, "ohs-kotlin-multiplatform-fhir-sdk": {} },
           "category": {},
           "project_type": {},
@@ -30443,9 +30097,7 @@
         {
           "_index": 1431,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -30808,9 +30460,7 @@
         {
           "_index": 985,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -30827,9 +30477,7 @@
         "free",
         {
           "_index": 424,
-          "name": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "name": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "description": {
             "accessmod": {},
             "advocacy-training-for-community-health-workers": {},
@@ -31125,11 +30773,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "accessible-kazakhstan": {},
-            "magasin": {},
-            "the-turing-way": {}
-          },
+          "orgs": { "accessible-kazakhstan": {}, "magasin": {}, "the-turing-way": {} },
           "licenses": {}
         }
       ],
@@ -31176,12 +30820,8 @@
         "fuss",
         {
           "_index": 1453,
-          "name": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
-          "description": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "name": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
+          "description": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -31217,9 +30857,7 @@
         {
           "_index": 2370,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -31237,9 +30875,7 @@
         {
           "_index": 2369,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -31257,9 +30893,7 @@
         {
           "_index": 2368,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -31446,9 +31080,7 @@
           "_index": 598,
           "name": {},
           "description": {},
-          "tags": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {}
-          },
+          "tags": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -31456,10 +31088,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "aid-management-platform": {},
-            "open-contracting-portal-1": {}
-          },
+          "orgs": { "aid-management-platform": {}, "open-contracting-portal-1": {} },
           "licenses": {}
         }
       ],
@@ -31468,11 +31097,7 @@
         {
           "_index": 311,
           "name": {},
-          "description": {
-            "kobotoolbox": {},
-            "aid-management-platform": {},
-            "polis": {}
-          },
+          "description": { "kobotoolbox": {}, "aid-management-platform": {}, "polis": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -31544,9 +31169,7 @@
         {
           "_index": 975,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -31678,11 +31301,7 @@
         {
           "_index": 440,
           "name": {},
-          "description": {
-            "geoprism-registry": {},
-            "openstreetmap": {},
-            "qgis": {}
-          },
+          "description": { "geoprism-registry": {}, "openstreetmap": {}, "qgis": {} },
           "tags": {
             "accessmod": {},
             "crosscut": {},
@@ -31714,9 +31333,7 @@
         {
           "_index": 1434,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -32397,9 +32014,7 @@
         {
           "_index": 1455,
           "name": {},
-          "description": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "description": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -32880,11 +32495,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "libreoffice": {},
-            "openmandriva-lx": {},
-            "uwazi": {}
-          },
+          "standards": { "libreoffice": {}, "openmandriva-lx": {}, "uwazi": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -32989,9 +32600,7 @@
         {
           "_index": 1795,
           "name": {},
-          "description": {
-            "measuring-real-power-usage-of-software-applications": {}
-          },
+          "description": { "measuring-real-power-usage-of-software-applications": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -33091,9 +32700,7 @@
         {
           "_index": 1794,
           "name": {},
-          "description": {
-            "measuring-real-power-usage-of-software-applications": {}
-          },
+          "description": { "measuring-real-power-usage-of-software-applications": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -33157,9 +32764,7 @@
         "greek",
         {
           "_index": 1108,
-          "name": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "name": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "description": {
             "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
           },
@@ -33845,10 +33450,7 @@
         {
           "_index": 2080,
           "name": {},
-          "description": {
-            "prospect": {},
-            "the-climate-action-data-trust": {}
-          },
+          "description": { "prospect": {}, "the-climate-action-data-trust": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -34437,10 +34039,7 @@
         {
           "_index": 1489,
           "name": {},
-          "description": {
-            "geoprism-registry": {},
-            "ohs-reference-web-portal": {}
-          },
+          "description": { "geoprism-registry": {}, "ohs-reference-web-portal": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -34484,9 +34083,7 @@
         {
           "_index": 2246,
           "name": {},
-          "description": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "description": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -34712,9 +34309,7 @@
         {
           "_index": 1458,
           "name": {},
-          "description": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "description": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -34788,12 +34383,8 @@
         "hope",
         {
           "_index": 1601,
-          "name": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {}
-          },
-          "description": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {}
-          },
+          "name": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {} },
+          "description": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -35608,10 +35199,7 @@
         "ident",
         {
           "_index": 45,
-          "name": {
-            "eurosky-identity-platform": {},
-            "wso2-identity-server": {}
-          },
+          "name": { "eurosky-identity-platform": {}, "wso2-identity-server": {} },
           "description": {
             "mosip": {},
             "credebl": {},
@@ -35652,11 +35240,7 @@
           "_index": 1067,
           "name": {},
           "description": { "lei": {}, "vxnaid": {} },
-          "tags": {
-            "credebl": {},
-            "eurosky-identity-platform": {},
-            "quarkid": {}
-          },
+          "tags": { "credebl": {}, "eurosky-identity-platform": {}, "quarkid": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -35723,10 +35307,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {},
-            "iverify": {}
-          },
+          "standards": { "convexity-humanitarian-aid-transfer-solution-chats": {}, "iverify": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -35836,12 +35417,7 @@
             "ozone-his": {},
             "productive-forests": {}
           },
-          "tags": {
-            "camicroscope": {},
-            "orthanc": {},
-            "productive-forests": {},
-            "urbanpy": {}
-          },
+          "tags": { "camicroscope": {}, "orthanc": {}, "productive-forests": {}, "urbanpy": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -35952,10 +35528,7 @@
         {
           "_index": 1632,
           "name": { "immunization-calculation-engine": {} },
-          "description": {
-            "immunization-calculation-engine": {},
-            "santesuite": {}
-          },
+          "description": { "immunization-calculation-engine": {}, "santesuite": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -36053,10 +35626,7 @@
         {
           "_index": 460,
           "name": {},
-          "description": {
-            "advocacy-training-for-community-health-workers": {},
-            "interfacer": {}
-          },
+          "description": { "advocacy-training-for-community-health-workers": {}, "interfacer": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -36239,11 +35809,7 @@
             "the-land-portal": {}
           },
           "tags": { "apache-fineract": {} },
-          "category": {
-            "mojaloop": {},
-            "mifos-payment-hub-ee": {},
-            "apache-fineract": {}
-          },
+          "category": { "mojaloop": {}, "mifos-payment-hub-ee": {}, "apache-fineract": {} },
           "project_type": {},
           "countries": {},
           "sdgs": {},
@@ -36295,11 +35861,7 @@
         {
           "_index": 434,
           "name": {},
-          "description": {
-            "accessmod": {},
-            "aid-management-platform": {},
-            "chamilo": {}
-          },
+          "description": { "accessmod": {}, "aid-management-platform": {}, "chamilo": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -36490,9 +36052,7 @@
         {
           "_index": 2137,
           "name": {},
-          "description": {
-            "rer-dsp-rural-environmental-registry-data-sharing-platform": {}
-          },
+          "description": { "rer-dsp-rural-environmental-registry-data-sharing-platform": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -37034,11 +36594,7 @@
         {
           "_index": 144,
           "name": {},
-          "description": {
-            "mojaloop": {},
-            "kindly": {},
-            "mifos-payment-hub-ee-ph-ee": {}
-          },
+          "description": { "mojaloop": {}, "kindly": {}, "mifos-payment-hub-ee-ph-ee": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -37167,9 +36723,7 @@
         "integr",
         {
           "_index": 324,
-          "name": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "name": { "accessible-medical-records-via-integrated-technologies": {} },
           "description": {
             "openfn": {},
             "agrios": {},
@@ -37465,12 +37019,7 @@
         {
           "_index": 1665,
           "name": {},
-          "description": {
-            "ivttoken": {},
-            "kolibri": {},
-            "tor-browser": {},
-            "vaccineledger": {}
-          },
+          "description": { "ivttoken": {}, "kolibri": {}, "tor-browser": {}, "vaccineledger": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -37581,10 +37130,7 @@
           "_index": 245,
           "name": {},
           "description": { "openlmis": {}, "productive-forests": {} },
-          "tags": {
-            "product-catalog-management-tool": {},
-            "register-for-organic-agriculture": {}
-          },
+          "tags": { "product-catalog-management-tool": {}, "register-for-organic-agriculture": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -37921,12 +37467,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "mosip": {},
-            "openeyes": {},
-            "software-heritage": {},
-            "spice": {}
-          },
+          "standards": { "mosip": {}, "openeyes": {}, "software-heritage": {}, "spice": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -38632,10 +38173,7 @@
         {
           "_index": 2062,
           "name": {},
-          "description": {
-            "product-catalog-management-tool": {},
-            "sunbird-lern": {}
-          },
+          "description": { "product-catalog-management-tool": {}, "sunbird-lern": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -39051,10 +38589,7 @@
         {
           "_index": 1322,
           "name": {},
-          "description": {
-            "farmos": {},
-            "register-for-organic-agriculture": {}
-          },
+          "description": { "farmos": {}, "register-for-organic-agriculture": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -39390,10 +38925,7 @@
             "ohs-kotlin-fhirpath": {},
             "ohs-reference-client-app": {}
           },
-          "tags": {
-            "ohs-kotlin-fhir": {},
-            "ohs-kotlin-multiplatform-fhir-sdk": {}
-          },
+          "tags": { "ohs-kotlin-fhir": {}, "ohs-kotlin-multiplatform-fhir-sdk": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -39410,10 +38942,7 @@
         {
           "_index": 1281,
           "name": {},
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "open-data-editor": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "open-data-editor": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -39594,10 +39123,7 @@
             "ohs-kotlin-fhirpath": {},
             "ohs-kotlin-multiplatform-fhir-sdk": {}
           },
-          "description": {
-            "android-fhir-sdk": {},
-            "ohs-kotlin-multiplatform-fhir-sdk": {}
-          },
+          "description": { "android-fhir-sdk": {}, "ohs-kotlin-multiplatform-fhir-sdk": {} },
           "tags": {
             "ohs-kotlin-fhir": {},
             "ohs-kotlin-fhirpath": {},
@@ -39747,11 +39273,7 @@
         {
           "_index": 329,
           "name": { "open-concept-lab": {}, "ohs-labs": {} },
-          "description": {
-            "everwell-hub": {},
-            "openclinic-ga": {},
-            "ozone-his": {}
-          },
+          "description": { "everwell-hub": {}, "openclinic-ga": {}, "ozone-his": {} },
           "tags": { "openelis-global": {} },
           "category": {},
           "project_type": {},
@@ -39760,11 +39282,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "open-concept-lab": {},
-            "productive-forests": {},
-            "spice": {}
-          },
+          "orgs": { "open-concept-lab": {}, "productive-forests": {}, "spice": {} },
           "licenses": {}
         }
       ],
@@ -39790,10 +39308,7 @@
         "land",
         {
           "_index": 343,
-          "name": {
-            "sentinel-2-10m-land-useland-cover-time-series": {},
-            "the-land-portal": {}
-          },
+          "name": { "sentinel-2-10m-land-useland-cover-time-series": {}, "the-land-portal": {} },
           "description": {
             "opentenure": {},
             "biomass-prediction-model": {},
@@ -40064,9 +39579,7 @@
         "latin",
         {
           "_index": 1109,
-          "name": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "name": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "description": {
             "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
           },
@@ -40406,10 +39919,7 @@
         {
           "_index": 1855,
           "name": {},
-          "description": {
-            "nise3-skills-and-certification": {},
-            "sunbird-lern": {}
-          },
+          "description": { "nise3-skills-and-certification": {}, "sunbird-lern": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -41062,11 +40572,7 @@
           "standards": {},
           "governance": {},
           "orgs": {},
-          "licenses": {
-            "gov-scan-php": {},
-            "gov-scan-apache": {},
-            "gov-scan-mysql": {}
-          }
+          "licenses": { "gov-scan-php": {}, "gov-scan-apache": {}, "gov-scan-mysql": {} }
         }
       ],
       [
@@ -41277,15 +40783,8 @@
         "linux",
         {
           "_index": 1332,
-          "name": {
-            "fedora-linux": {},
-            "rocky-linux": {},
-            "suse-linux-enterprise-server": {}
-          },
-          "description": {
-            "rocky-linux": {},
-            "suse-linux-enterprise-server": {}
-          },
+          "name": { "fedora-linux": {}, "rocky-linux": {}, "suse-linux-enterprise-server": {} },
+          "description": { "rocky-linux": {}, "suse-linux-enterprise-server": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -42619,10 +42118,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "green-roads-toolkit": {},
-            "grievance-redress-system-grs": {}
-          },
+          "standards": { "green-roads-toolkit": {}, "grievance-redress-system-grs": {} },
           "governance": {},
           "orgs": {
             "accessible-medical-records-via-integrated-technologies": {},
@@ -42888,11 +42384,7 @@
         {
           "_index": 846,
           "name": {},
-          "description": {
-            "climweb": {},
-            "fao-digital-services-portfolio": {},
-            "mautic": {}
-          },
+          "description": { "climweb": {}, "fao-digital-services-portfolio": {}, "mautic": {} },
           "tags": { "mautic": {} },
           "category": {},
           "project_type": {},
@@ -43058,9 +42550,7 @@
         {
           "_index": 1428,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -43332,9 +42822,7 @@
         "medic",
         {
           "_index": 96,
-          "name": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "name": { "accessible-medical-records-via-integrated-technologies": {} },
           "description": {
             "openmrs": {},
             "gnu-health": {},
@@ -43363,12 +42851,7 @@
         {
           "_index": 247,
           "name": {},
-          "description": {
-            "openlmis": {},
-            "gnu-health": {},
-            "openrims": {},
-            "openrims-pv": {}
-          },
+          "description": { "openlmis": {}, "gnu-health": {}, "openrims": {}, "openrims-pv": {} },
           "tags": { "openlmis": {} },
           "category": {},
           "project_type": {},
@@ -43572,9 +43055,7 @@
         {
           "_index": 2166,
           "name": {},
-          "description": {
-            "sentinel-2-10m-land-useland-cover-time-series": {}
-          },
+          "description": { "sentinel-2-10m-land-useland-cover-time-series": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -43592,9 +43073,7 @@
         {
           "_index": 1791,
           "name": {},
-          "description": {
-            "measuring-real-power-usage-of-software-applications": {}
-          },
+          "description": { "measuring-real-power-usage-of-software-applications": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -43788,11 +43267,7 @@
         "mifo",
         {
           "_index": 266,
-          "name": {
-            "mifos-payment-hub-ee": {},
-            "mifos-payment-hub-ee-ph-ee": {},
-            "mifos-x": {}
-          },
+          "name": { "mifos-payment-hub-ee": {}, "mifos-payment-hub-ee-ph-ee": {}, "mifos-x": {} },
           "description": { "mifos-x": {}, "tazama": {} },
           "tags": {},
           "category": {},
@@ -43802,11 +43277,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "mifos-payment-hub-ee": {},
-            "mifos-payment-hub-ee-ph-ee": {},
-            "mifos-x": {}
-          },
+          "orgs": { "mifos-payment-hub-ee": {}, "mifos-payment-hub-ee-ph-ee": {}, "mifos-x": {} },
           "licenses": {}
         }
       ],
@@ -43893,10 +43364,7 @@
         {
           "_index": 912,
           "name": {},
-          "description": {
-            "comparia": {},
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "comparia": {}, "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -44280,9 +43748,7 @@
         {
           "_index": 2367,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -44566,12 +44032,7 @@
         {
           "_index": 517,
           "name": {},
-          "description": {
-            "agris-open-data-set": {},
-            "ihris": {},
-            "medplat": {},
-            "mifos-x": {}
-          },
+          "description": { "agris-open-data-set": {}, "ihris": {}, "medplat": {}, "mifos-x": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -44742,11 +44203,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "chamilo": {},
-            "connect-for-life": {},
-            "libreoffice": {}
-          },
+          "standards": { "chamilo": {}, "connect-for-life": {}, "libreoffice": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -44894,9 +44351,7 @@
         "mss",
         {
           "_index": 1113,
-          "name": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "name": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "description": {},
           "tags": {},
           "category": {},
@@ -46864,9 +46319,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "orgs": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "licenses": {}
         }
       ],
@@ -47377,11 +46830,7 @@
         {
           "_index": 1196,
           "name": {},
-          "description": {
-            "doptor-open-data": {},
-            "govdirectory": {},
-            "querido-diario": {}
-          },
+          "description": { "doptor-open-data": {}, "govdirectory": {}, "querido-diario": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -49133,12 +48582,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "ushahidi": {},
-            "if-me": {},
-            "interfacer": {},
-            "linelist": {}
-          },
+          "orgs": { "ushahidi": {}, "if-me": {}, "interfacer": {}, "linelist": {} },
           "licenses": {}
         }
       ],
@@ -49280,9 +48724,7 @@
         {
           "_index": 1987,
           "name": { "oshwa-open-source-hardware-certification-program": {} },
-          "description": {
-            "oshwa-open-source-hardware-certification-program": {}
-          },
+          "description": { "oshwa-open-source-hardware-certification-program": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -49434,9 +48876,7 @@
         "outbreak",
         {
           "_index": 1532,
-          "name": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "name": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "description": {
             "godata": {},
             "surveillance-outbreak-response-management-and-analysis-system": {}
@@ -49543,10 +48983,7 @@
         {
           "_index": 1854,
           "name": {},
-          "description": {
-            "nise3-skills-and-certification": {},
-            "sunbird-serve": {}
-          },
+          "description": { "nise3-skills-and-certification": {}, "sunbird-serve": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -49643,10 +49080,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "la-suite-meet-simple-video-conferencing": {},
-            "vaccineledger": {}
-          },
+          "standards": { "la-suite-meet-simple-video-conferencing": {}, "vaccineledger": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -50271,10 +49705,7 @@
         "payment",
         {
           "_index": 115,
-          "name": {
-            "mifos-payment-hub-ee": {},
-            "mifos-payment-hub-ee-ph-ee": {}
-          },
+          "name": { "mifos-payment-hub-ee": {}, "mifos-payment-hub-ee-ph-ee": {} },
           "description": {
             "openspp": {},
             "mojaloop": {},
@@ -50873,9 +50304,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "orgs": { "accessible-medical-records-via-integrated-technologies": {} },
           "licenses": {}
         }
       ],
@@ -51431,10 +50860,7 @@
         {
           "_index": 540,
           "name": {},
-          "description": {
-            "agritech-observatory": {},
-            "data-to-policy-navigator": {}
-          },
+          "description": { "agritech-observatory": {}, "data-to-policy-navigator": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -51662,11 +51088,7 @@
         {
           "_index": 1211,
           "name": {},
-          "description": {
-            "ekshop-marketplace": {},
-            "openfisca": {},
-            "project-aedes": {}
-          },
+          "description": { "ekshop-marketplace": {}, "openfisca": {}, "project-aedes": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -51793,10 +51215,7 @@
         {
           "_index": 539,
           "name": {},
-          "description": {
-            "agritech-observatory": {},
-            "green-roads-toolkit": {}
-          },
+          "description": { "agritech-observatory": {}, "green-roads-toolkit": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -51867,10 +51286,7 @@
         "predict",
         {
           "_index": 653,
-          "name": {
-            "biomass-prediction-model": {},
-            "avyantra-health-technologies": {}
-          },
+          "name": { "biomass-prediction-model": {}, "avyantra-health-technologies": {} },
           "description": {
             "biomass-prediction-model": {},
             "project-aedes": {},
@@ -51912,10 +51328,7 @@
         {
           "_index": 1841,
           "name": {},
-          "description": {
-            "nextcloud": {},
-            "suse-linux-enterprise-server": {}
-          },
+          "description": { "nextcloud": {}, "suse-linux-enterprise-server": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -52176,10 +51589,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "grievance-redress-system-grs": {},
-            "nise3-skills-and-certification": {}
-          },
+          "standards": { "grievance-redress-system-grs": {}, "nise3-skills-and-certification": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -52430,9 +51840,7 @@
         {
           "_index": 2244,
           "name": {},
-          "description": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "description": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -52530,10 +51938,7 @@
         "product",
         {
           "_index": 863,
-          "name": {
-            "product-catalog-management-tool": {},
-            "productive-forests": {}
-          },
+          "name": { "product-catalog-management-tool": {}, "productive-forests": {} },
           "description": {
             "code-your-future": {},
             "fao-digital-services-portfolio": {},
@@ -52597,12 +52002,7 @@
         {
           "_index": 707,
           "name": {},
-          "description": {
-            "care": {},
-            "hcw-at-home": {},
-            "penpot": {},
-            "typo3": {}
-          },
+          "description": { "care": {}, "hcw-at-home": {}, "penpot": {}, "typo3": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -52768,12 +52168,7 @@
         {
           "_index": 286,
           "name": {},
-          "description": {
-            "code-your-future": {},
-            "iaso": {},
-            "prism": {},
-            "safe-you": {}
-          },
+          "description": { "code-your-future": {}, "iaso": {}, "prism": {}, "safe-you": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -53004,12 +52399,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "x-road": {},
-            "libresign": {},
-            "the-land-portal": {},
-            "tor-browser": {}
-          },
+          "standards": { "x-road": {}, "libresign": {}, "the-land-portal": {}, "tor-browser": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -53119,9 +52509,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "orgs": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "licenses": {}
         }
       ],
@@ -53508,9 +52896,7 @@
         {
           "_index": 1424,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -53582,9 +52968,7 @@
         {
           "_index": 1425,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -53772,12 +53156,7 @@
         {
           "_index": 724,
           "name": {},
-          "description": {
-            "cfr": {},
-            "epico": {},
-            "finalsize": {},
-            "linelist": {}
-          },
+          "description": { "cfr": {}, "epico": {}, "finalsize": {}, "linelist": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -53849,10 +53228,7 @@
         {
           "_index": 1578,
           "name": {},
-          "description": {
-            "hand-in-hand-geospatial-platform": {},
-            "potlock": {}
-          },
+          "description": { "hand-in-hand-geospatial-platform": {}, "potlock": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -53982,9 +53358,7 @@
         {
           "_index": 1427,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -54237,10 +53611,7 @@
         {
           "_index": 678,
           "name": {},
-          "description": {
-            "bisa-health": {},
-            "grievance-redress-system-grs": {}
-          },
+          "description": { "bisa-health": {}, "grievance-redress-system-grs": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -54333,9 +53704,7 @@
         {
           "_index": 1606,
           "name": {},
-          "description": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {}
-          },
+          "description": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -54370,9 +53739,7 @@
         "record",
         {
           "_index": 97,
-          "name": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "name": { "accessible-medical-records-via-integrated-technologies": {} },
           "description": {
             "openmrs": {},
             "gnu-health": {},
@@ -54665,10 +54032,7 @@
           "_index": 177,
           "name": { "rural-environmental-registry-registration-module": {} },
           "description": { "opencrvs": {}, "openrims": {} },
-          "tags": {
-            "opencrvs": {},
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "tags": { "opencrvs": {}, "urban-platform-for-delivery-of-online-governance": {} },
           "category": { "opencrvs": {} },
           "project_type": {},
           "countries": {},
@@ -54887,10 +54251,7 @@
         {
           "_index": 1299,
           "name": {},
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "met-norway-weather-api": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "met-norway-weather-api": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -54944,12 +54305,7 @@
         {
           "_index": 936,
           "name": {},
-          "description": {
-            "connect-for-life": {},
-            "project-aedes": {},
-            "syft": {},
-            "wapor": {}
-          },
+          "description": { "connect-for-life": {}, "project-aedes": {}, "syft": {}, "wapor": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -55306,10 +54662,7 @@
         {
           "_index": 2167,
           "name": {},
-          "description": {
-            "sentinel-2-10m-land-useland-cover-time-series": {},
-            "urbanpy": {}
-          },
+          "description": { "sentinel-2-10m-land-useland-cover-time-series": {}, "urbanpy": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -55396,9 +54749,7 @@
         "respons",
         {
           "_index": 309,
-          "name": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "name": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "description": {
             "kobotoolbox": {},
             "ushahidi": {},
@@ -56379,12 +55730,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "fireform": {},
-            "globaleaks": {},
-            "magasin": {},
-            "orthanc": {}
-          },
+          "orgs": { "fireform": {}, "globaleaks": {}, "magasin": {}, "orthanc": {} },
           "licenses": {}
         }
       ],
@@ -56428,11 +55774,7 @@
         {
           "_index": 1450,
           "name": { "safe-you": {} },
-          "description": {
-            "formsg": {},
-            "open-supply-hub": {},
-            "safe-you": {}
-          },
+          "description": { "formsg": {}, "open-supply-hub": {}, "safe-you": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -56450,11 +55792,7 @@
         {
           "_index": 1005,
           "name": {},
-          "description": {
-            "openrims-pv": {},
-            "safe-you": {},
-            "simpleaudit": {}
-          },
+          "description": { "openrims-pv": {}, "safe-you": {}, "simpleaudit": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -56620,9 +55958,7 @@
         {
           "_index": 1459,
           "name": {},
-          "description": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "description": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -57008,12 +56344,7 @@
         {
           "_index": 1588,
           "name": {},
-          "description": {
-            "hcw-at-home": {},
-            "ivttoken": {},
-            "medplat": {},
-            "truenas": {}
-          },
+          "description": { "hcw-at-home": {}, "ivttoken": {}, "medplat": {}, "truenas": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -57152,9 +56483,7 @@
         "school",
         {
           "_index": 233,
-          "name": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "name": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "description": {
             "openemis": {},
             "coditeach": {},
@@ -57178,12 +56507,7 @@
         {
           "_index": 933,
           "name": {},
-          "description": {
-            "comparia-datatsets": {},
-            "deon": {},
-            "syft": {},
-            "the-turing-way": {}
-          },
+          "description": { "comparia-datatsets": {}, "deon": {}, "syft": {}, "the-turing-way": {} },
           "tags": { "deon": {}, "syft": {}, "the-turing-way": {} },
           "category": {},
           "project_type": {},
@@ -57348,10 +56672,7 @@
         {
           "_index": 29,
           "name": {},
-          "description": {
-            "climweb": {},
-            "hand-in-hand-geospatial-platform": {}
-          },
+          "description": { "climweb": {}, "hand-in-hand-geospatial-platform": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -57656,19 +56977,13 @@
         "sdk",
         {
           "_index": 614,
-          "name": {
-            "android-fhir-sdk": {},
-            "ohs-kotlin-multiplatform-fhir-sdk": {}
-          },
+          "name": { "android-fhir-sdk": {}, "ohs-kotlin-multiplatform-fhir-sdk": {} },
           "description": {
             "android-fhir-sdk": {},
             "health-claims-data-exchange-hcx-platform": {},
             "ohs-kotlin-multiplatform-fhir-sdk": {}
           },
-          "tags": {
-            "ohs-kotlin-fhir": {},
-            "ohs-kotlin-multiplatform-fhir-sdk": {}
-          },
+          "tags": { "ohs-kotlin-fhir": {}, "ohs-kotlin-multiplatform-fhir-sdk": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -57918,9 +57233,7 @@
         {
           "_index": 1605,
           "name": {},
-          "description": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {}
-          },
+          "description": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -58019,9 +57332,7 @@
         {
           "_index": 2162,
           "name": { "sentinel-2-10m-land-useland-cover-time-series": {} },
-          "description": {
-            "sentinel-2-10m-land-useland-cover-time-series": {}
-          },
+          "description": { "sentinel-2-10m-land-useland-cover-time-series": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -58369,9 +57680,7 @@
         {
           "_index": 2365,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -58389,11 +57698,7 @@
         {
           "_index": 585,
           "name": {},
-          "description": {
-            "agrovoc-multilingual-thesaurus": {},
-            "cfr": {},
-            "citylearn": {}
-          },
+          "description": { "agrovoc-multilingual-thesaurus": {}, "cfr": {}, "citylearn": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -58551,9 +57856,7 @@
         "share",
         {
           "_index": 456,
-          "name": {
-            "rer-dsp-rural-environmental-registry-data-sharing-platform": {}
-          },
+          "name": { "rer-dsp-rural-environmental-registry-data-sharing-platform": {} },
           "description": {
             "advocacy-training-for-community-health-workers": {},
             "creative-commons-legal-tools": {},
@@ -58884,10 +58187,7 @@
         {
           "_index": 1173,
           "name": {},
-          "description": {
-            "digital-impact-exchange": {},
-            "register-for-organic-agriculture": {}
-          },
+          "description": { "digital-impact-exchange": {}, "register-for-organic-agriculture": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -58997,12 +58297,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "formsg": {},
-            "isomer": {},
-            "oobee": {},
-            "trade-trust": {}
-          },
+          "orgs": { "formsg": {}, "isomer": {}, "oobee": {}, "trade-trust": {} },
           "licenses": {}
         }
       ],
@@ -59296,9 +58591,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "standards": { "accessible-medical-records-via-integrated-technologies": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -59845,9 +59138,7 @@
         {
           "_index": 2242,
           "name": {},
-          "description": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "description": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -59856,9 +59147,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "orgs": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "licenses": {}
         }
       ],
@@ -60101,10 +59390,7 @@
         {
           "_index": 396,
           "name": {},
-          "description": {
-            "accessible-kazakhstan": {},
-            "marine-spatial-planing-sahav": {}
-          },
+          "description": { "accessible-kazakhstan": {}, "marine-spatial-planing-sahav": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -60233,10 +59519,7 @@
         {
           "_index": 1680,
           "name": {},
-          "description": {
-            "jellow-aac-communicator": {},
-            "mozilla-common-voice-dataset": {}
-          },
+          "description": { "jellow-aac-communicator": {}, "mozilla-common-voice-dataset": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -60618,11 +59901,7 @@
         {
           "_index": 213,
           "name": { "sovereign-cloud-stack": {}, "open-health-stack": {} },
-          "description": {
-            "digit": {},
-            "sovereign-cloud-stack": {},
-            "open-health-stack": {}
-          },
+          "description": { "digit": {}, "sovereign-cloud-stack": {}, "open-health-stack": {} },
           "tags": {
             "ohs-kotlin-fhirpath": {},
             "ohs-kotlin-multiplatform-fhir-sdk": {},
@@ -60741,9 +60020,7 @@
         {
           "_index": 1426,
           "name": {},
-          "description": {
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -60761,9 +60038,7 @@
         {
           "_index": 2366,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -60968,10 +60243,7 @@
         {
           "_index": 956,
           "name": {},
-          "description": {
-            "consul-democracy": {},
-            "data-to-policy-navigator": {}
-          },
+          "description": { "consul-democracy": {}, "data-to-policy-navigator": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -61061,10 +60333,7 @@
         {
           "_index": 664,
           "name": {},
-          "description": {
-            "biomass-prediction-model": {},
-            "quantification-analytics-tool": {}
-          },
+          "description": { "biomass-prediction-model": {}, "quantification-analytics-tool": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -61154,9 +60423,7 @@
         {
           "_index": 457,
           "name": {},
-          "description": {
-            "advocacy-training-for-community-health-workers": {}
-          },
+          "description": { "advocacy-training-for-community-health-workers": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -61342,12 +60609,7 @@
         {
           "_index": 261,
           "name": {},
-          "description": {
-            "baserow": {},
-            "harmony": {},
-            "sunbird-saral": {},
-            "wikidata": {}
-          },
+          "description": { "baserow": {}, "harmony": {}, "sunbird-saral": {}, "wikidata": {} },
           "tags": { "ohs-kotlin-multiplatform-fhir-sdk": {} },
           "category": {},
           "project_type": {},
@@ -61599,10 +60861,7 @@
             "openrims-pv": {},
             "santesuite": {}
           },
-          "tags": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {},
-            "libreoffice": {}
-          },
+          "tags": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {}, "libreoffice": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -61812,9 +61071,7 @@
         "surveil",
         {
           "_index": 943,
-          "name": {
-            "surveillance-outbreak-response-management-and-analysis-system": {}
-          },
+          "name": { "surveillance-outbreak-response-management-and-analysis-system": {} },
           "description": {
             "connect-for-life": {},
             "surveillance-outbreak-response-management-and-analysis-system": {}
@@ -61846,12 +61103,7 @@
         {
           "_index": 302,
           "name": {},
-          "description": {
-            "odk": {},
-            "kobotoolbox": {},
-            "harmony": {},
-            "qfield": {}
-          },
+          "description": { "odk": {}, "kobotoolbox": {}, "harmony": {}, "qfield": {} },
           "tags": { "odk": {}, "kobotoolbox": {} },
           "category": {},
           "project_type": {},
@@ -62008,9 +61260,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "orgs": { "accessible-medical-records-via-integrated-technologies": {} },
           "licenses": {}
         }
       ],
@@ -62524,9 +61774,7 @@
         {
           "_index": 990,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -62580,11 +61828,7 @@
         {
           "_index": 362,
           "name": {},
-          "description": {
-            "aam-digital": {},
-            "ekshop-marketplace": {},
-            "libresign": {}
-          },
+          "description": { "aam-digital": {}, "ekshop-marketplace": {}, "libresign": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -62905,11 +62149,7 @@
           "countries": {},
           "sdgs": {},
           "dpi_domains": {},
-          "standards": {
-            "data-norge": {},
-            "fedora-linux": {},
-            "sunbird-serve": {}
-          },
+          "standards": { "data-norge": {}, "fedora-linux": {}, "sunbird-serve": {} },
           "governance": {},
           "orgs": {},
           "licenses": {}
@@ -63021,10 +62261,7 @@
         {
           "_index": 1289,
           "name": {},
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "jembi-master-patient-index": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "jembi-master-patient-index": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -63225,10 +62462,7 @@
         {
           "_index": 1906,
           "name": { "open-terms-archive": {} },
-          "description": {
-            "open-terms-archive": {},
-            "suse-linux-enterprise-server": {}
-          },
+          "description": { "open-terms-archive": {}, "suse-linux-enterprise-server": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -63282,9 +62516,7 @@
         {
           "_index": 2138,
           "name": {},
-          "description": {
-            "rer-dsp-rural-environmental-registry-data-sharing-platform": {}
-          },
+          "description": { "rer-dsp-rural-environmental-registry-data-sharing-platform": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -63302,11 +62534,7 @@
         {
           "_index": 1874,
           "name": {},
-          "description": {
-            "oobee": {},
-            "preptime-analytics": {},
-            "simpleaudit": {}
-          },
+          "description": { "oobee": {}, "preptime-analytics": {}, "simpleaudit": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -63437,10 +62665,7 @@
         {
           "_index": 574,
           "name": { "agrovoc-multilingual-thesaurus": {} },
-          "description": {
-            "agrontology": {},
-            "agrovoc-multilingual-thesaurus": {}
-          },
+          "description": { "agrontology": {}, "agrovoc-multilingual-thesaurus": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -63998,9 +63223,7 @@
           "dpi_domains": {},
           "standards": {},
           "governance": {},
-          "orgs": {
-            "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {}
-          },
+          "orgs": { "database-of-greek-and-latin-conjectural-emendations-attested-in-mss": {} },
           "licenses": {}
         }
       ],
@@ -64184,10 +63407,7 @@
         {
           "_index": 495,
           "name": {},
-          "description": {
-            "agrios": {},
-            "ffqms-food-fortification-quality-management-system": {}
-          },
+          "description": { "agrios": {}, "ffqms-food-fortification-quality-management-system": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -64253,10 +63473,7 @@
         {
           "_index": 1836,
           "name": { "trade-trust": {} },
-          "description": {
-            "national-carbon-credit-registry": {},
-            "trade-trust": {}
-          },
+          "description": { "national-carbon-credit-registry": {}, "trade-trust": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -64523,10 +63740,7 @@
         {
           "_index": 1311,
           "name": {},
-          "description": {
-            "global-administrative-unit-layers-gaul-2024": {},
-            "feluda": {}
-          },
+          "description": { "global-administrative-unit-layers-gaul-2024": {}, "feluda": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -65192,9 +64406,7 @@
         {
           "_index": 977,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -65353,9 +64565,7 @@
         {
           "_index": 1602,
           "name": {},
-          "description": {
-            "hope-humanitarian-cash-operations-and-programme-ecosystem": {}
-          },
+          "description": { "hope-humanitarian-cash-operations-and-programme-ecosystem": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -65758,9 +64968,7 @@
         "upgrad",
         {
           "_index": 1454,
-          "name": {
-            "fuss-free-upgrade-for-a-digitally-sustainable-school": {}
-          },
+          "name": { "fuss-free-upgrade-for-a-digitally-sustainable-school": {} },
           "description": {},
           "tags": {},
           "category": {},
@@ -65797,9 +65005,7 @@
         {
           "_index": 2363,
           "name": { "urban-platform-for-delivery-of-online-governance": {} },
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -65817,10 +65023,7 @@
         {
           "_index": 2364,
           "name": {},
-          "description": {
-            "urban-platform-for-delivery-of-online-governance": {},
-            "urbanpy": {}
-          },
+          "description": { "urban-platform-for-delivery-of-online-governance": {}, "urbanpy": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -66094,10 +65297,7 @@
         {
           "_index": 1250,
           "name": {},
-          "description": {
-            "eurosky-identity-platform": {},
-            "sunbird-lern": {}
-          },
+          "description": { "eurosky-identity-platform": {}, "sunbird-lern": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -66809,9 +66009,7 @@
         "via",
         {
           "_index": 402,
-          "name": {
-            "accessible-medical-records-via-integrated-technologies": {}
-          },
+          "name": { "accessible-medical-records-via-integrated-technologies": {} },
           "description": {
             "creative-commons-legal-tools": {},
             "jembi-master-patient-index": {},
@@ -67264,11 +66462,7 @@
         {
           "_index": 1612,
           "name": {},
-          "description": {
-            "hot-tasking-manager": {},
-            "sunbird-serve": {},
-            "wikipedia": {}
-          },
+          "description": { "hot-tasking-manager": {}, "sunbird-serve": {}, "wikipedia": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -67304,10 +66498,7 @@
         {
           "_index": 979,
           "name": {},
-          "description": {
-            "convexity-humanitarian-aid-transfer-solution-chats": {},
-            "rahat": {}
-          },
+          "description": { "convexity-humanitarian-aid-transfer-solution-chats": {}, "rahat": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -67508,11 +66699,7 @@
         {
           "_index": 624,
           "name": {},
-          "description": {
-            "avni": {},
-            "fao-agricultural-stress-index-system": {},
-            "wapor": {}
-          },
+          "description": { "avni": {}, "fao-agricultural-stress-index-system": {}, "wapor": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -67616,10 +66803,7 @@
         {
           "_index": 1296,
           "name": { "met-norway-weather-api": {} },
-          "description": {
-            "fao-digital-services-portfolio": {},
-            "met-norway-weather-api": {}
-          },
+          "description": { "fao-digital-services-portfolio": {}, "met-norway-weather-api": {} },
           "tags": { "met-norway-weather-api": {} },
           "category": {},
           "project_type": {},
@@ -67951,12 +67135,7 @@
           "_index": 691,
           "name": {},
           "description": { "primero": {} },
-          "tags": {
-            "boxtribute": {},
-            "cider": {},
-            "rahat": {},
-            "safe-you": {}
-          },
+          "tags": { "boxtribute": {}, "cider": {}, "rahat": {}, "safe-you": {} },
           "category": {},
           "project_type": {},
           "countries": {},
@@ -68086,11 +67265,7 @@
         {
           "_index": 6,
           "name": {},
-          "description": {
-            "drupal": {},
-            "ckan": {},
-            "nise3-skills-and-certification": {}
-          },
+          "description": { "drupal": {}, "ckan": {}, "nise3-skills-and-certification": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -68619,11 +67794,7 @@
         {
           "_index": 1629,
           "name": {},
-          "description": {
-            "ihris": {},
-            "janssen-project": {},
-            "ohs-reference-web-portal": {}
-          },
+          "description": { "ihris": {}, "janssen-project": {}, "ohs-reference-web-portal": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -68688,12 +67859,7 @@
         {
           "_index": 1784,
           "name": {},
-          "description": {
-            "mautic": {},
-            "oky": {},
-            "openews": {},
-            "truenas": {}
-          },
+          "description": { "mautic": {}, "oky": {}, "openews": {}, "truenas": {} },
           "tags": {},
           "category": {},
           "project_type": {},
@@ -69324,25 +68490,25 @@
       "name": "OpenSPP",
       "category": "Social Protection",
       "project_type": "GovTech",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "ckan": {
       "name": "CKAN",
       "category": "Open Government",
       "project_type": "Government OSS",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "dkan": {
       "name": "DKAN",
       "category": "Open Government",
       "project_type": "Government OSS",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "mojaloop": {
       "name": "Mojaloop",
       "category": "Financial Inclusion",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "x-road": {
       "name": "X-Road",
@@ -69354,13 +68520,13 @@
       "name": "OpenCRVS",
       "category": "Civil Registration",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "openimis": {
       "name": "openIMIS",
       "category": "Health Financing",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "rapidpro": {
       "name": "RapidPro",
@@ -69378,7 +68544,7 @@
       "name": "DIGIT",
       "category": "Government Platforms",
       "project_type": "GovTech",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "sunbird": {
       "name": "Sunbird",
@@ -69390,7 +68556,7 @@
       "name": "OpenG2P",
       "category": "Social Protection",
       "project_type": "GovTech",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "openemis": {
       "name": "OpenEMIS",
@@ -69414,7 +68580,7 @@
       "name": "Baserow",
       "category": "Digital Registries",
       "project_type": "GovTech",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "mifos-payment-hub-ee": {
       "name": "Mifos Payment Hub Enterprise Edition",
@@ -69426,13 +68592,13 @@
       "name": "Camunda Platform",
       "category": "Workflow Automation",
       "project_type": "GovTech",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "diia-engine": {
       "name": "Diia.Engine",
       "category": "Government Platforms",
       "project_type": "GovTech",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "prozorro-sale": {
       "name": "Prozorro.Sale",
@@ -69444,13 +68610,13 @@
       "name": "ODK",
       "category": "Data Collection",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "kobotoolbox": {
       "name": "KoboToolbox",
       "category": "Data Collection",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "gnu-health": {
       "name": "GNU Health",
@@ -69462,13 +68628,13 @@
       "name": "OpenSRP",
       "category": "Health Information",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "openfn": {
       "name": "OpenFn",
       "category": "Interoperability",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "commcare": {
       "name": "CommCare",
@@ -69486,7 +68652,7 @@
       "name": "Ushahidi",
       "category": "Civic Technology",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "opentenure": {
       "name": "OpenTenure",
@@ -69504,25 +68670,25 @@
       "name": "Aam Digital",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "accessible-kazakhstan": {
       "name": "Accessible Kazakhstan",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "accessible-medical-records-via-integrated-technologies": {
       "name": "Accessible Medical Records via Integrated Technologies",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "accessmod": {
       "name": "AccessMod",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "advocacy-training-for-community-health-workers": {
       "name": "Advocacy Training for Community Health Workers",
@@ -69534,7 +68700,7 @@
       "name": "African Storybook",
       "category": "Open Content",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "agrios": {
       "name": "AgriOS",
@@ -69570,19 +68736,19 @@
       "name": "Aid Management Platform",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "altinn": {
       "name": "Altinn",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "android-fhir-sdk": {
       "name": "Android FHIR SDK",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "avni": {
       "name": "Avni",
@@ -69612,25 +68778,25 @@
       "name": "Boxtribute",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "camicroscope": {
       "name": "caMicroscope",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "care": {
       "name": "Care | Open Healthcare Network",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "growing"
     },
     "cboard": {
       "name": "Cboard",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "cfr": {
       "name": "cfr",
@@ -69642,13 +68808,13 @@
       "name": "Chamilo",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "cider": {
       "name": "Cider",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "ciel-terminology": {
       "name": "CIEL terminology",
@@ -69660,25 +68826,25 @@
       "name": "CityLearn",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "climweb": {
       "name": "ClimWeb",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "code-your-future": {
       "name": "Code Your Future",
       "category": "Open Content",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "growing"
     },
     "codecarbon": {
       "name": "CodeCarbon",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "coditeach": {
       "name": "CodiTeach",
@@ -69690,13 +68856,13 @@
       "name": "Community Health Toolkit",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "comparia": {
       "name": "Compar:IA",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "growing"
     },
     "comparia-datatsets": {
       "name": "Compar:IA Datatsets",
@@ -69708,13 +68874,13 @@
       "name": "Connect For Life",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "consul-democracy": {
       "name": "Consul Democracy",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "convexity-humanitarian-aid-transfer-solution-chats": {
       "name": "Convexity Humanitarian Aid Transfer Solution (CHATS)",
@@ -69726,13 +68892,13 @@
       "name": "Coop",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "cqube": {
       "name": "cQube",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "creative-commons-legal-tools": {
       "name": "Creative Commons Legal Tools",
@@ -69762,13 +68928,13 @@
       "name": "Data Norge",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "data-observation-toolkit": {
       "name": "Data Observation Toolkit",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "data-to-policy-navigator": {
       "name": "Data to Policy Navigator",
@@ -69780,25 +68946,25 @@
       "name": "Database of Greek and Latin Conjectural Emendations Attested in MSS",
       "category": "Open Data",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "decidim": {
       "name": "Decidim",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "deon": {
       "name": "Deon",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "designsystemet": {
       "name": "Designsystemet",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "provenance-services-with-smart-data-agreements-using-data-exchange-protocols": {
       "name": "DEXA Protocol",
@@ -69810,7 +68976,7 @@
       "name": "DiCRA",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "digital-impact-exchange": {
       "name": "Digital Impact Exchange",
@@ -69822,7 +68988,7 @@
       "name": "Docs - Collaborative Text Editing",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "doptor-open-data": {
       "name": "Doptor Open Data",
@@ -69834,7 +69000,7 @@
       "name": "E-Heza",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "ekshop-marketplace": {
       "name": "ekShop Marketplace",
@@ -69846,7 +69012,7 @@
       "name": "Element",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "energy-access-explorer": {
       "name": "Energy Access Explorer",
@@ -69858,19 +69024,19 @@
       "name": "epiCo",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "ersilia-model-hub": {
       "name": "Ersilia Model Hub",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "eurosky-identity-platform": {
       "name": "Eurosky Identity Platform",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "everwell-hub": {
       "name": "Everwell Hub",
@@ -69912,7 +69078,7 @@
       "name": "FarmStack",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "fedora-linux": {
       "name": "Fedora Linux",
@@ -69924,19 +69090,19 @@
       "name": "Feluda",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "finalsize": {
       "name": "finalsize",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "fireform": {
       "name": "FireForm",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "ffqms-food-fortification-quality-management-system": {
       "name": "Food Fortification Quality Management System",
@@ -69954,7 +69120,7 @@
       "name": "FormSG",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "fuss-free-upgrade-for-a-digitally-sustainable-school": {
       "name": "FUSS - Free Upgrade for a digitally Sustainable School",
@@ -69966,25 +69132,25 @@
       "name": "GDevelop",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "geoid": {
       "name": "GeoID",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "geoprism-registry": {
       "name": "GeoPrism Registry",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "ghost": {
       "name": "Ghost",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "glific": {
       "name": "Glific",
@@ -69996,7 +69162,7 @@
       "name": "Global Healthsites Mapping Project",
       "category": "Open Data",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "global-human-settlement-layer": {
       "name": "Global Human Settlement Layer",
@@ -70008,31 +69174,31 @@
       "name": "Global Open Facility Registry",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "globaleaks": {
       "name": "GLOBALEAKS",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "godata": {
       "name": "Go.Data",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "gooeyai": {
       "name": "Gooey.AI",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "growing"
     },
     "govdirectory": {
       "name": "Govdirectory",
       "category": "Open Data",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "green-roads-toolkit": {
       "name": "Green Roads Toolkit",
@@ -70056,7 +69222,7 @@
       "name": "Harmony",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "hcw-at-home": {
       "name": "HCW@Home",
@@ -70068,13 +69234,13 @@
       "name": "Health Claims Data Exchange",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "hope-humanitarian-cash-operations-and-programme-ecosystem": {
       "name": "HOPE",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "hot-tasking-manager": {
       "name": "HOT Tasking Manager",
@@ -70086,7 +69252,7 @@
       "name": "IASO",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "iati-data": {
       "name": "IATI Data",
@@ -70098,19 +69264,19 @@
       "name": "if me",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "ihris": {
       "name": "iHRIS",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "immunization-calculation-engine": {
       "name": "Immunization Calculation Engine",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "indonesian-phoneme-recognizer": {
       "name": "Indonesian Phoneme Recognizer",
@@ -70128,13 +69294,13 @@
       "name": "Isomer",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "iverify": {
       "name": "iVerify",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "ivttoken": {
       "name": "IVTToken",
@@ -70146,37 +69312,37 @@
       "name": "Janssen Project",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "jellow-aac-communicator": {
       "name": "Jellow AAC Communicator",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "jembi-master-patient-index": {
       "name": "JemPI",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "joomla-joomla-content-management-system": {
       "name": "Joomla CMS",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "kindly": {
       "name": "Kindly",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "kolibri": {
       "name": "Kolibri",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "la-suite-drive-collaborative-file-sharing": {
       "name": "LaSuite Drive",
@@ -70188,7 +69354,7 @@
       "name": "LaSuite Meet",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "lei": {
       "name": "LEI",
@@ -70218,7 +69384,7 @@
       "name": "linelist",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "localgov-drupal": {
       "name": "LocalGov Drupal",
@@ -70230,13 +69396,13 @@
       "name": "magasin",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "mapbiomas-brazil": {
       "name": "MapBiomas Brazil",
       "category": "Open Data",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "marine-spatial-planing-sahav": {
       "name": "Marine Spatial Planning - SAHAV",
@@ -70248,13 +69414,13 @@
       "name": "Mastodon",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "mautic": {
       "name": "Mautic",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "measuring-real-power-usage-of-software-applications": {
       "name": "Measuring Real Power Usage of Software Applications",
@@ -70266,13 +69432,13 @@
       "name": "Media Cloud",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "medplat": {
       "name": "MEDPlat",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "met-norway-weather-api": {
       "name": "MET Norway Weather API",
@@ -70290,7 +69456,7 @@
       "name": "Mifos X",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "modular-open-source-identity-platform": {
       "name": "MOSIP",
@@ -70314,7 +69480,7 @@
       "name": "National Carbon Credit Registry",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "neotree": {
       "name": "neotree",
@@ -70326,7 +69492,7 @@
       "name": "Nextcloud Server",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "nise3-skills-and-certification": {
       "name": "NiSE3 Skills and Certification",
@@ -70344,13 +69510,13 @@
       "name": "Oky",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "oobee": {
       "name": "Oobee",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "open-concept-lab": {
       "name": "Open Concept Lab",
@@ -70368,7 +69534,7 @@
       "name": "Open Data Editor",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "open-food-facts": {
       "name": "Open Food Facts",
@@ -70380,13 +69546,13 @@
       "name": "Open Health Stack",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "open-supply-hub": {
       "name": "Open Supply Hub",
       "category": "Open Data",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "growing"
     },
     "open-sustainable-technology": {
       "name": "Open Sustainable Technology",
@@ -70404,13 +69570,13 @@
       "name": "Open-Pryv.io",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "openchs": {
       "name": "OpenCHS",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "openclinic-ga": {
       "name": "OpenClinic GA",
@@ -70422,13 +69588,13 @@
       "name": "OpenEWS",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "openeyes": {
       "name": "OpenEyes",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "openfisca": {
       "name": "OpenFisca",
@@ -70440,7 +69606,7 @@
       "name": "OpenHexa",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "openmandriva-lx": {
       "name": "OpenMandriva Lx",
@@ -70452,13 +69618,13 @@
       "name": "OpenRIMS",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "openrims-pv": {
       "name": "OpenRIMS-PV",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "openstreetmap": {
       "name": "OpenStreetMap",
@@ -70500,13 +69666,13 @@
       "name": "Penpot",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "pix": {
       "name": "Pix",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "polis": {
       "name": "Pol.is",
@@ -70542,13 +69708,13 @@
       "name": "PRISM",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "growing"
     },
     "product-catalog-management-tool": {
       "name": "Product Catalog Management Tool",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "productive-forests": {
       "name": "Productive Forests",
@@ -70566,25 +69732,25 @@
       "name": "Prospect",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "mature"
     },
     "qfield": {
       "name": "QField",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "qgis": {
       "name": "QGIS",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "quantification-analytics-tool": {
       "name": "Quantification Analytics Tool",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "quarkid": {
       "name": "QuarkID",
@@ -70596,19 +69762,19 @@
       "name": "Querido Diário",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "rafiki": {
       "name": "Rafiki",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "rahat": {
       "name": "Rahat",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "register-for-organic-agriculture": {
       "name": "Register for Organic Agriculture",
@@ -70632,13 +69798,13 @@
       "name": "Rural Environmental Registry Data Sharing Platform",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "rural-environmental-registry-registration-module": {
       "name": "Rural Environmental Registry Registration Module",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "safe-you": {
       "name": "Safe YOU",
@@ -70650,7 +69816,7 @@
       "name": "SanteSuite",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "sentinel-2-10m-land-useland-cover-time-series": {
       "name": "Sentinel-2 10m Land Use/Land Cover Time Series",
@@ -70662,19 +69828,19 @@
       "name": "Simple",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "growing"
     },
     "simpleaudit": {
       "name": "SimpleAudit",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "mature"
     },
     "smile": {
       "name": "SMILE",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "software-heritage": {
       "name": "Software Heritage Archive",
@@ -70698,7 +69864,7 @@
       "name": "Statbus",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "storyweaver": {
       "name": "StoryWeaver",
@@ -70716,25 +69882,25 @@
       "name": "Sunbird RC",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "sunbird-saral": {
       "name": "Sunbird Saral",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "sunbird-serve": {
       "name": "Sunbird SERVE",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "surveillance-outbreak-response-management-and-analysis-system": {
       "name": "Surveillance Outbreak Response Management and Analysis System",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "suse-linux-enterprise-server": {
       "name": "SUSE Linux Enterprise Server",
@@ -70746,7 +69912,7 @@
       "name": "Syft",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "synth": {
       "name": "SYNTH",
@@ -70758,7 +69924,7 @@
       "name": "Synthea",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "syspin": {
       "name": "SYSPIN",
@@ -70776,25 +69942,25 @@
       "name": "The Climate Action Data Trust",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "the-land-portal": {
       "name": "The Land Portal",
       "category": "Open Content",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "the-turing-way": {
       "name": "The Turing Way",
       "category": "Open Content",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "tor-browser": {
       "name": "Tor Browser",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "torkel-opsahl-academic-epublisher": {
       "name": "Torkel Opsahl Academic EPublisher",
@@ -70812,7 +69978,7 @@
       "name": "TruBudget",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "truenas": {
       "name": "TrueNAS",
@@ -70830,7 +69996,7 @@
       "name": "Uli",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "emerging"
     },
     "unido-industrial-analytics-platform": {
       "name": "UNIDO Industrial Analytics Platform",
@@ -70842,25 +70008,25 @@
       "name": "UPYOG",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "emerging"
+      "maturity_level": "growing"
     },
     "urbanpy": {
       "name": "UrbanPy",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "abandoned"
+      "maturity_level": "stagnant"
     },
     "uwazi": {
       "name": "Uwazi",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "vaccineledger": {
       "name": "VaccineLedger",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "vips": {
       "name": "VIPS",
@@ -70872,7 +70038,7 @@
       "name": "Vxnaid",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "wapor": {
       "name": "WaPOR",
@@ -70902,13 +70068,13 @@
       "name": "WSO2 Identity Server",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "growing"
+      "maturity_level": "mature"
     },
     "zamba": {
       "name": "Zamba",
       "category": "Open Software",
       "project_type": "DPG",
-      "maturity_level": "stagnant"
+      "maturity_level": "emerging"
     },
     "gov-scan-jquery": {
       "name": "jQuery",
@@ -70980,49 +70146,49 @@
       "name": "kotlin-fhir",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "growing"
+      "maturity_level": "emerging"
     },
     "ohs-kotlin-fhirpath": {
       "name": "kotlin-fhirpath",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "growing"
+      "maturity_level": "emerging"
     },
     "ohs-kotlin-multiplatform-fhir-sdk": {
       "name": "Kotlin Multiplatform FHIR SDK",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "growing"
+      "maturity_level": "emerging"
     },
     "ohs-player": {
       "name": "OHS Player",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "growing"
+      "maturity_level": "abandoned"
     },
     "ohs-reference-client-app": {
       "name": "Reference Client App (OHS Player)",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "growing"
+      "maturity_level": "emerging"
     },
     "ohs-reference-web-portal": {
       "name": "Reference Web Portal (OHS Player)",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "growing"
+      "maturity_level": "stagnant"
     },
     "ohs-reference-backend": {
       "name": "Reference Backend (OHS Player)",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "growing"
+      "maturity_level": "stagnant"
     },
     "ohs-labs": {
       "name": "ohs-labs",
       "category": "Open Software",
       "project_type": "OHS",
-      "maturity_level": "emerging"
+      "maturity_level": "abandoned"
     }
   }
 }
