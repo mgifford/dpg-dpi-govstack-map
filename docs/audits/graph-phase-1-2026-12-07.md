@@ -1,7 +1,8 @@
 # Graph Phase 1 — identity, predicates and keyboard repair (2026-12-07)
 
-Status: implemented on a branch. This is the first repair layer from the graph collaboration-discovery
-brief. It does not add similarity, capability matrices or collaboration proposals.
+Status: implemented. This is the first repair layer from the graph collaboration-discovery brief.
+See [Graph Phase 2](graph-phase-2-2026-12-07.md) for the versioned graph API and page parity. It does
+not add similarity, capability matrices or collaboration proposals.
 
 ## Before and after
 
