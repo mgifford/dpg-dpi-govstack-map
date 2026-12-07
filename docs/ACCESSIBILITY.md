@@ -74,6 +74,21 @@ Future hardening work:
 - more robust marker navigation patterns
 - richer accessible summaries for filtered map states
 
+### Map implementation notes (`src/components/AtlasMap.astro`)
+
+- **Marker name:** Leaflet 1.9 gives a keyboard marker `role="button"`, `tabindex="0"` and the `title` option. Its `alt`
+  option applies only to `<img>` icons, so it does nothing on a `divIcon`. The marker's one accessible name is its
+  `title`, and the visible dot is `aria-hidden`. Adding a name inside the marker as well (for example `role="img"` with
+  `aria-label`) makes screen readers hear it twice. Check names in the browser's accessibility tree, not by reading markup.
+- **Target size:** the hit area is 24 × 24 CSS pixels (WCAG 2.2 SC 2.5.8), with a 14px dot centred in it.
+- **Known issue: overlapping markers.** At the default zoom, markers overlap, and several organisations share identical
+  coordinates, so only the top marker in a stack can be reached by pointer, at any zoom. axe reports this as
+  `target-size` on `/map/`. Keyboard users can still reach every marker, and the List view lists them all.
+- **Dark scheme:** Leaflet's attribution and popup colours assume a light background. The overrides in
+  `src/styles/global.css` are scoped to `#atlas-map` because `leaflet.css` loads after `global.css` in the build, so
+  selectors of equal specificity lose to Leaflet's. A popup colour that uses a theme variable is only safe when the
+  popup's background follows the theme too (`#8b949e` on Leaflet's white is about 2.9:1).
+
 ---
 
 ## Testing Strategy
@@ -88,6 +103,18 @@ Planned/required automated coverage:
 - pa11y checks against built pages
 - Lighthouse accessibility audits
 - build-time validation to ensure accessible fallbacks remain published
+
+`npm run audit:axe` (`scripts/audit/axe.mjs`, run by the audits workflow) checks each route in light and dark
+(`prefers-color-scheme`). It fails a page that doesn't answer with a 2xx status, so it can't pass by auditing a 404 page.
+Until December 2026 it did exactly that: routes written as `/projects/` replaced the `/dpg-dpi-govstack-map/` base path.
+When adding a route, keep the leading `/`; the script resolves it under the base path.
+
+What it doesn't see:
+
+- **States behind interaction**, such as an open map popup. In December 2026 the worst dark-mode contrast failure
+  (popup heading, 1.18:1) was only visible with a popup open. Open it with a real click, wait for Leaflet's fade-in to
+  finish (otherwise axe measures half-transparent colours), then run axe on `.leaflet-popup`.
+- **Every node.** The script prints the first 3 nodes of each violation; the real count can be much higher.
 
 ### Manual
 

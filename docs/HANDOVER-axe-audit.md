@@ -2,6 +2,8 @@
 
 Status: **work in progress**. Delete this file before merging.
 
+Lessons that should outlive this file are in `docs/ACCESSIBILITY.md` ("Map implementation notes" and "Automated").
+
 Branch: `claude/practical-cori-ocx2vn` (from `main` at `0554b0c`, after PR #34, the Community Health label).
 
 ## The original problem
