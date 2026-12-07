@@ -37,20 +37,25 @@ Comparison records were chosen for different data conditions:
 | Releases in 12 months     | 18, no provenance shown                       | 18, GitHub releases API, first 50 releases, medium confidence                                          |
 | Last commit date          | not shown                                     | 2026-12-07, labelled as last push to any branch, not necessarily last commit                           |
 | Issue closure             | 85%, no sample                                | 85% (2,322 of 2,730 issues, all time), state `partial`, bot filter not recorded                        |
-| Median issue response     | 0 hours, no sample                            | `unavailable`; the legacy 0-hour value is explicitly a placeholder                                     |
+| Median issue response     | 0 hours, no sample                            | 177.9 hours from 31 of 50 sampled issues; 19 had no response; legacy 0 is ignored                      |
+| Stale open issues         | not shown                                     | 174 of 408 open issues have no update since 2026-06-10                                                 |
+| Issue bot filtering       | not shown                                     | Comment sample excludes `[bot]`; issue counts and stale-issue search are not filtered                  |
+| Vulnerable dependencies   | not measured                                  | 33 of 1,567 SBOM packages have OSV advisories for their exact versions (76 advisories)                 |
 | Activity score            | 96, no provenance                             | 96/100, formula and 3-of-3 input coverage; state `measured`                                            |
 | Sustainability score      | 59, contradicted by maturity 100              | 59/100; maturity refreshed to 59; state `partial`, 0 of 5 inputs measured, 4 heuristic, 1 not measured |
 | Community maturity        | null while issue and contributor data existed | 85, refreshed from the 0.85 closure rate                                                               |
 | Accessibility score       | 0, shown like an assessment                   | `Not assessed`; no numeric score; legacy 0 retained only for API compatibility                         |
 | Accessibility maturity    | nascent                                       | null; no assessment                                                                                    |
 | Ecosystem score           | 100 inside Community Health                   | 100 shown under “Ecosystem and adoption (context, not a health score)”                                 |
-| Coverage                  | none                                          | 6 of 7 Community Health dimensions have evidence; 1 not assessed. 14 measured, 12 partial, 14 missing  |
+| Coverage                  | none                                          | 6 of 7 Community Health dimensions have evidence; 1 not assessed. 15 measured, 15 partial, 11 missing  |
 
 The Chamilo page now says, in text:
 
 - “6 of 7 Community Health dimensions have evidence; 1 not assessed.”
 - “85% (2,322 of 2,730 issues, all time)”
-- “Unavailable — the legacy 0-hour value is a placeholder, not a measurement”
+- “177.9 hours median first response (31 of 50 sampled issues had a response; 19 had none; 0 bot comments excluded)”
+- “174 open issues with no update since 2026-06-10 (out of 408 open)”
+- “33 of 1,567 SBOM packages have known OSV advisories (76 advisories)”
 - “Not assessed”
 - “A missing accessibility statement does not establish inaccessibility.”
 - “Deployment breadth is not a measure of health, safety, security, clinical suitability or accessibility.”
@@ -80,6 +85,15 @@ The 34 curated projects keep their human scores. Their repository facts still re
 - Active contributor counts exclude GitHub logins ending `[bot]`. Chamilo moves from 24 to 23.
 - 50 projects have a measured OpenSSF Scorecard signal from the public API (51 repository results).
   A missing scorecard remains `not-measured`, not 0.
+
+### Dependency corrections
+
+- 147 GitHub repositories have an SBOM + OSV scan; 131 have at least one package with a known
+  advisory for its exact SBOM version.
+- Chamilo: 33 of 1,567 SBOM packages have at least one OSV advisory, 76 advisories in total.
+- This is not a freshness score and not a count of project-specific Dependabot alerts. The SBOM can
+  include development and build dependencies, and a vulnerable dependency is not proof of
+  exploitability.
 
 ## Comparison records
 

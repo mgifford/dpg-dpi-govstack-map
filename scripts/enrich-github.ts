@@ -16,6 +16,7 @@ import {
   commitsInLastYear,
   contributorCommitSummary,
   detectGovernanceFiles,
+  firstResponseSummary,
   GITHUB_COMMUNITY_DIRS,
   GITLAB_COMMUNITY_DIRS,
   hasDocsFolder,
@@ -24,7 +25,8 @@ import {
   recentContributorCount,
   releaseDownloads,
   type ContributorWeeks,
-  type DirectoryListing
+  type DirectoryListing,
+  type IssueNode
 } from "./lib/repo-signals.js";
 
 const GITHUB_API = "https://api.github.com";
@@ -34,6 +36,8 @@ const CONTRIBUTOR_PAGES = 5;
 /** Pages of 100 commits to read from GitLab for the last year. */
 const COMMIT_PAGES = 10;
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+const STALE_ISSUE_DAYS = 180;
+const ISSUE_SAMPLE_SIZE = 50;
 
 const GITLAB_PUBLIC_HOSTS = new Set(["gitlab.com", "framagit.org"]);
 
@@ -119,6 +123,21 @@ interface ScorecardResult {
   scorecard?: { version?: string };
 }
 
+interface GhIssueAuthor {
+  login?: string | null;
+  __typename?: string | null;
+}
+
+interface GhIssueComment {
+  createdAt: string;
+  author?: GhIssueAuthor | null;
+}
+
+interface GhIssueSampleNode extends IssueNode {
+  author?: GhIssueAuthor | null;
+  comments: { nodes: GhIssueComment[] };
+}
+
 function githubHeaders(): Record<string, string> {
   const token = process.env.GITHUB_TOKEN;
   const headers: Record<string, string> = {
@@ -147,6 +166,76 @@ function gitlabHeaders(host: string): HeadersInit {
   }
 
   return headers;
+}
+
+export async function fetchStaleIssueCount(
+  owner: string,
+  repo: string,
+  cutoffDate: string
+): Promise<number | null> {
+  if (!process.env.GITHUB_TOKEN) return null;
+  const query = "query($q:String!){search(query:$q,type:ISSUE){issueCount}}";
+  const data = await fetchJsonWithCache<{
+    data?: { search?: { issueCount?: number } };
+  }>(`${GITHUB_API}/graphql`, {
+    cacheKey: `github/graphql/${owner}-${repo}-stale-issues-${cutoffDate}`.replace(
+      /[^a-zA-Z0-9/_-]+/g,
+      "-"
+    ),
+    headers: { ...githubHeaders(), "Content-Type": "application/json" },
+    method: "POST",
+    body: JSON.stringify({
+      query,
+      variables: { q: `repo:${owner}/${repo} is:issue is:open updated:<${cutoffDate}` }
+    }),
+    timeoutMs: TIMEOUT_MS
+  });
+  return typeof data?.data?.search?.issueCount === "number" ? data.data.search.issueCount : null;
+}
+
+export async function fetchIssueSample(
+  owner: string,
+  repo: string,
+  windowStart: Date,
+  windowEnd: Date
+): Promise<{
+  summary: ReturnType<typeof firstResponseSummary>;
+  windowStart: string;
+  windowEnd: string;
+} | null> {
+  if (!process.env.GITHUB_TOKEN) return null;
+  const query =
+    "query($owner:String!,$name:String!,$since:DateTime!){" +
+    "repository(owner:$owner,name:$name){issues(first:" +
+    ISSUE_SAMPLE_SIZE +
+    ",states:[OPEN,CLOSED],orderBy:{field:CREATED_AT,direction:DESC},filterBy:{since:$since}){" +
+    "nodes{createdAt author{login __typename} comments(first:5){nodes{createdAt author{login __typename}}}}}}}";
+  const data = await fetchJsonWithCache<{
+    data?: { repository?: { issues?: { nodes?: GhIssueSampleNode[] } } | null };
+  }>(`${GITHUB_API}/graphql`, {
+    cacheKey: `github/graphql/${owner}-${repo}-issue-response-sample`.replace(
+      /[^a-zA-Z0-9/_-]+/g,
+      "-"
+    ),
+    headers: { ...githubHeaders(), "Content-Type": "application/json" },
+    method: "POST",
+    body: JSON.stringify({
+      query,
+      variables: {
+        owner,
+        name: repo,
+        since: windowStart.toISOString()
+      }
+    }),
+    timeoutMs: TIMEOUT_MS
+  });
+  const nodes = data?.data?.repository?.issues?.nodes;
+  if (!Array.isArray(nodes)) return null;
+  return {
+    summary: firstResponseSummary(nodes, windowStart, windowEnd),
+    windowStart: windowStart.toISOString(),
+    windowEnd: windowEnd.toISOString()
+  };
 }
 
 async function fetchScorecard(owner: string, repo: string): Promise<ScorecardResult | null> {
@@ -268,6 +357,11 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
 
   const [owner, repo] = pair;
   const base = `${GITHUB_API}/repos/${owner}/${repo}`;
+  const issueWindowEnd = new Date();
+  const issueWindowStart = new Date(Date.now() - ONE_YEAR_MS);
+  const staleCutoff = new Date(Date.now() - STALE_ISSUE_DAYS * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
 
   const [
     ghRepo,
@@ -277,7 +371,9 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     releases,
     contents,
     issueCounts,
-    scorecard
+    scorecard,
+    issueSample,
+    staleIssueCount
   ] = await Promise.all([
     fetchJson<GhRepo>(base),
     fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, { stats: true }),
@@ -291,7 +387,9 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     fetchJson<GhRelease[]>(`${base}/releases?per_page=50`),
     fetchJson<GhContentItem[]>(`${base}/contents`),
     fetchGitHubIssueCounts(owner, repo),
-    fetchScorecard(owner, repo)
+    fetchScorecard(owner, repo),
+    fetchIssueSample(owner, repo, issueWindowStart, issueWindowEnd),
+    fetchStaleIssueCount(owner, repo, staleCutoff)
   ]);
 
   if (!ghRepo) {
@@ -314,6 +412,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
   const scorecardScore =
     typeof scorecard?.score === "number" && scorecard.score >= 0 ? scorecard.score : null;
   const closureRate = issueCounts ? issueClosureRate(issueCounts.open, issueCounts.closed) : null;
+  const firstResponse = issueSample?.summary ?? null;
   const oneYearAgo = Date.now() - ONE_YEAR_MS;
   const recentReleases = Array.isArray(releases)
     ? releases.filter((release) => new Date(release.published_at).getTime() > oneYearAgo).length
@@ -357,6 +456,20 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     contributor_commit_total: contributorSummary?.totalCommits ?? null,
     contributor_sample_size: contributorSummary?.sampleSize ?? null,
     bots_excluded: contributorSummary?.botsExcluded ?? null,
+    stale_open_issue_count: staleIssueCount,
+    stale_issue_cutoff: staleIssueCount != null ? staleCutoff : null,
+    issue_response_sample_size: firstResponse?.responded ?? null,
+    issue_response_median_hours: firstResponse?.medianHours ?? null,
+    issue_response_issues_sampled: firstResponse?.sampled ?? null,
+    issue_response_no_response: firstResponse?.noResponse ?? null,
+    issue_response_bots_excluded: firstResponse?.botsExcluded ?? null,
+    issue_response_period_start: issueSample?.windowStart.slice(0, 10) ?? null,
+    issue_response_period_end: issueSample?.windowEnd.slice(0, 10) ?? null,
+    // SBOM/OSV scanning is a separate enrichment pass; do not overwrite existing values here.
+    sbom_package_count: null,
+    vulnerable_dependency_packages: null,
+    vulnerable_dependency_advisories: null,
+    dependency_scan_checked_at: null,
     open_issues: issueCounts?.open ?? ghRepo.open_issues_count,
     closed_issues: issueCounts?.closed ?? 0,
     releases: recentReleases,
@@ -423,6 +536,32 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
                 confidence: 0.9,
                 kind: "scraped" as const,
                 note: `Scorecard ${scorecard?.scorecard?.version ?? "version unknown"} published ${scorecard?.date ?? "date unknown"}.`
+              }
+            ]
+          }
+        : {}),
+      ...(staleIssueCount != null
+        ? {
+            stale_open_issues: [
+              {
+                source: "GitHub GraphQL search",
+                retrieved_at: enrichedAt,
+                confidence: 0.9,
+                kind: "scraped" as const,
+                note: `Open issues with no update since ${staleCutoff}; pull requests excluded by is:issue; bot-authored issues not filtered.`
+              }
+            ]
+          }
+        : {}),
+      ...(firstResponse
+        ? {
+            issue_response_sample: [
+              {
+                source: "GitHub GraphQL API",
+                retrieved_at: enrichedAt,
+                confidence: 0.85,
+                kind: "scraped" as const,
+                note: `First non-author, non-bot comment for ${firstResponse.sampled} issues created between ${issueSample?.windowStart.slice(0, 10)} and ${issueSample?.windowEnd.slice(0, 10)}; ${firstResponse.noResponse} had no response; ${firstResponse.botsExcluded} bot comments excluded.`
               }
             ]
           }
@@ -664,6 +803,20 @@ async function enrichWithGitLab(
     contributor_commit_total: null,
     contributor_sample_size: null,
     bots_excluded: null,
+    // GitHub-specific issue search and first-response sampling are not implemented for GitLab.
+    stale_open_issue_count: null,
+    stale_issue_cutoff: null,
+    issue_response_sample_size: null,
+    issue_response_median_hours: null,
+    issue_response_issues_sampled: null,
+    issue_response_no_response: null,
+    issue_response_bots_excluded: null,
+    issue_response_period_start: null,
+    issue_response_period_end: null,
+    sbom_package_count: null,
+    vulnerable_dependency_packages: null,
+    vulnerable_dependency_advisories: null,
+    dependency_scan_checked_at: null,
     open_issues: issueCounts?.open ?? glProject.open_issues_count ?? 0,
     closed_issues: issueCounts?.closed ?? 0,
     releases: recentReleases,

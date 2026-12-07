@@ -6,6 +6,7 @@ import {
   commitsInLastYear,
   contributorCommitSummary,
   detectGovernanceFiles,
+  firstResponseSummary,
   hasDocsFolder,
   isBotLogin,
   issueClosureRate,
@@ -100,6 +101,54 @@ describe("contributor and commit statistics", () => {
       topShare: 0.75,
       sampleSize: 2,
       botsExcluded: 1
+    });
+  });
+
+  it("computes first response hours and counts no-response and bot comments", () => {
+    const since = new Date("2026-01-01T00:00:00Z");
+    const until = new Date("2026-12-07T00:00:00Z");
+    const issue = (
+      createdAt: string,
+      author: string,
+      comments: { createdAt: string; author: string; type?: string }[]
+    ) => ({
+      createdAt,
+      author: { login: author, __typename: "User" },
+      comments: {
+        nodes: comments.map((comment) => ({
+          createdAt: comment.createdAt,
+          author: { login: comment.author, __typename: comment.type ?? "User" }
+        }))
+      }
+    });
+
+    const summary = firstResponseSummary(
+      [
+        issue("2026-02-01T00:00:00Z", "alice", [
+          { createdAt: "2026-02-01T01:00:00Z", author: "alice" },
+          { createdAt: "2026-02-01T02:00:00Z", author: "dependabot[bot]", type: "Bot" },
+          { createdAt: "2026-02-01T05:00:00Z", author: "bob" }
+        ]),
+        issue("2026-03-01T00:00:00Z", "bob", [
+          { createdAt: "2026-03-01T02:00:00Z", author: "alice" }
+        ]),
+        issue("2026-04-01T00:00:00Z", "alice", [
+          { createdAt: "2026-04-01T01:00:00Z", author: "dependabot[bot]", type: "Bot" }
+        ]),
+        issue("2025-01-01T00:00:00Z", "alice", [
+          { createdAt: "2025-01-01T01:00:00Z", author: "bob" }
+        ])
+      ],
+      since,
+      until
+    );
+
+    expect(summary).toEqual({
+      medianHours: 3.5,
+      responded: 2,
+      noResponse: 1,
+      botsExcluded: 2,
+      sampled: 3
     });
   });
 

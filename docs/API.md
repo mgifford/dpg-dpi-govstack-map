@@ -130,7 +130,12 @@ Community Health columns are generated from the same assessment as the HTML and 
 - `openssf_scorecard`, `openssf_scorecard_state`
 - `issue_closure_rate`, `issue_closure_numerator`, `issue_closure_denominator`,
   `issue_closure_sample_size`, `issue_closure_period`
-- `median_issue_response_state`, `median_issue_response_display`
+- `median_issue_response_state`, `median_issue_response_display`,
+  `median_issue_response_hours`, `median_issue_response_sample_size`,
+  `median_issue_response_issues_sampled`, `median_issue_response_no_response`
+- `stale_open_issue_count`, `stale_open_issue_state`, `stale_open_issue_display`
+- `vulnerable_dependency_packages`, `vulnerable_dependency_display`,
+  `vulnerable_dependency_state`, `sbom_package_count`
 - `last_commit_date`, `measurement_window`
 
 The legacy `accessibility_score` column remains for compatibility. Read `accessibility_state` and
@@ -159,6 +164,8 @@ Important model characteristics:
 - provenance metadata for important fields
 - a per-signal Community Health assessment (`community_health.assessment`) with state, source,
   retrieval date, method, confidence, sample information and limitations
+- sampled issue response, stale open-issue counts, and SBOM + OSV vulnerable dependency packages,
+  each with its own sample and limitations
 - explicit standards and relationship support
 - phase-one manual curation with room for later enrichment
 

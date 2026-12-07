@@ -43,10 +43,10 @@ breadth is not a health score.
   "coverage": {
     "dimensions_with_evidence": 6,
     "dimensions_total": 7,
-    "measured_signals": 14,
-    "partial_signals": 12,
-    "missing_signals": 14,
-    "total_signals": 40,
+    "measured_signals": 15,
+    "partial_signals": 15,
+    "missing_signals": 11,
+    "total_signals": 41,
     "label": "6 of 7 Community Health dimensions have evidence; 1 not assessed."
   },
   "dimensions": [
@@ -118,8 +118,8 @@ The health dimensions are separate:
 3. **Contributor health** — total contributors, active contributors, top-contributor share,
    contributor diversity index and new/returning contributors.
 4. **Sustainability** — steward organisation, funding model, maintainer capacity, release cadence,
-   open security advisories, dependency freshness, OpenSSF Scorecard and the sustainability
-   composite with coverage.
+   open security advisories, dependency freshness, vulnerable dependency packages (SBOM + OSV),
+   OpenSSF Scorecard and the sustainability composite with coverage.
 5. **Governance** — licence evidence, code of conduct, security policy, public decision process,
    roadmap/release policy, trademark/foundation stewardship and governance maturity with coverage.
 6. **Documentation** — user, administrator and API documentation, onboarding material and the
@@ -147,6 +147,16 @@ suitability or accessibility.
 missing file is not a failed audit. When no assessment exists, the value is null, the state is
 `not-assessed`, and the page does not show a numeric score.
 
+### Responsiveness and dependencies
+
+- **Median first response** is a sample of the 50 most recent issues created in the last 365 days.
+  The first non-author, non-bot comment is used; issues with no response are counted separately.
+- **Stale open issues** are open GitHub issues with no update in 180 days, from a GraphQL search
+  query. The cutoff date is kept with the count.
+- **Vulnerable dependency packages** come from a GitHub dependency-graph SBOM and an OSV query for
+  each package's exact version. This is not a dependency-freshness score and not a count of
+  project-specific Dependabot alerts.
+
 ### Rules
 
 - A missing value never becomes numeric zero.
@@ -163,19 +173,26 @@ missing file is not a failed audit. When no assessment exists, the value is null
 
 ### Chamilo
 
-| Field                            | Before  | After                                                                |
-| -------------------------------- | ------- | -------------------------------------------------------------------- |
-| `accessibility_score`            | 0       | 0 legacy, not displayed; assessment is `not-assessed`                |
-| `accessibility_maturity`         | nascent | null; no assessment                                                  |
-| `median_issue_response_hours`    | 0       | 0 legacy, displayed as `unavailable` (`legacy 0-hour placeholder`)   |
-| `maturity_scores.sustainability` | 100     | 59 (same as `sustainability_score`)                                  |
-| `maturity_scores.community`      | null    | 85 (issue closure 0.85)                                              |
-| `maturity_scores.code`           | 100     | 96 (same as `activity_score`)                                        |
-| `ecosystem_score`                | 100     | unchanged, moved to adoption context and not part of health coverage |
-| `contributor_diversity_index`    | 0.55    | legacy value retained; assessment is `not-measured`                  |
+| Field                            | Before       | After                                                                      |
+| -------------------------------- | ------------ | -------------------------------------------------------------------------- |
+| `accessibility_score`            | 0            | 0 legacy, not displayed; assessment is `not-assessed`                      |
+| `accessibility_maturity`         | nascent      | null; no assessment                                                        |
+| `median_issue_response_hours`    | 0            | 177.9 hours from 31 of 50 sampled issues; 19 no response; legacy 0 ignored |
+| `maturity_scores.sustainability` | 100          | 59 (same as `sustainability_score`)                                        |
+| `maturity_scores.community`      | null         | 85 (issue closure 0.85)                                                    |
+| `maturity_scores.code`           | 100          | 96 (same as `activity_score`)                                              |
+| `ecosystem_score`                | 100          | unchanged, moved to adoption context and not part of health coverage       |
+| `contributor_diversity_index`    | 0.55         | legacy value retained; assessment is `not-measured`                        |
+| Active contributors              | 24           | 23, after excluding one GitHub `[bot]` login                               |
+| Top-contributor share            | not measured | 35% of 7,299 non-bot commits from one author; 23 authors, 1 bot excluded   |
+| OpenSSF Scorecard                | not measured | 3/10 from the public Scorecard API, published 2026-11-30                   |
+| Stale open issues                | not measured | 174 of 408 open issues with no update since 2026-06-10                     |
+| Issue comment bot filtering      | not recorded | Comment sample excludes `[bot]`; issue counts are not filtered             |
+| Vulnerable dependencies          | not measured | 33 of 1,567 SBOM packages have OSV advisories (76 advisories)              |
 
 The page now shows “6 of 7 Community Health dimensions have evidence; 1 not assessed”, issue closure
-as `85% (2,322 of 2,730 issues, all time)`, and median response as unavailable with the reason.
+as `85% (2,322 of 2,730 issues, all time)`, a sampled median first response of 177.9 hours from 31
+of 50 issues, and 174 of 408 open issues with no update since 2026-06-10.
 
 ### Other audited records
 

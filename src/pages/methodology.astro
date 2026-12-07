@@ -134,6 +134,9 @@ import { withBase } from "../lib/paths";
         <li>A snapshot older than {STALE_AFTER_DAYS} days keeps its actual date and is labelled stale.</li>
         <li>Conflicting values are shown as conflicting. The Atlas does not average them silently.</li>
         <li>A composite score shows how many inputs have evidence, and a missing dimension is not counted as a failure.</li>
+        <li><strong>First response</strong> is a sample of up to 50 recent issues created in the last 365 days. The first non-author, non-bot comment is used; issues with no response are counted separately, not as 0-hour responses.</li>
+        <li><strong>Stale open issues</strong> are open GitHub issues with no update in 180 days, from a GitHub search query. Bot-authored issues are not filtered out of this count.</li>
+        <li><strong>Vulnerable dependency packages</strong> come from GitHub's dependency-graph SBOM and an OSV query for the exact version. This is not a dependency-freshness score and not a count of project-specific Dependabot alerts.</li>
       </ul>
 
       <h3 style="font-size: var(--text-lg); margin-block: var(--space-6) var(--space-3);">Accessibility is an assessment</h3>

@@ -694,6 +694,31 @@ export const repositorySchema = z.object({
   contributor_sample_size: z.number().int().min(0).nullable().default(null),
   /** Bot accounts excluded from the contributor sample. */
   bots_excluded: z.number().int().min(0).nullable().default(null),
+  /** Open issues with no update since `stale_issue_cutoff`, from GitHub search. */
+  stale_open_issue_count: z.number().int().min(0).nullable().default(null),
+  /** Cutoff date used for the stale-issue count. */
+  stale_issue_cutoff: z.string().nullable().default(null),
+  /** Issues in the first-response sample that had a first non-author, non-bot comment. */
+  issue_response_sample_size: z.number().int().min(0).nullable().default(null),
+  /** Median hours to first response for the sample; null when no issue had a response. */
+  issue_response_median_hours: z.number().min(0).nullable().default(null),
+  /** How many recent issues were inspected for first response. */
+  issue_response_issues_sampled: z.number().int().min(0).nullable().default(null),
+  /** Sampled issues with no non-author, non-bot response. */
+  issue_response_no_response: z.number().int().min(0).nullable().default(null),
+  /** Bot comments excluded from the first-response sample. */
+  issue_response_bots_excluded: z.number().int().min(0).nullable().default(null),
+  /** Window used for the first-response sample. */
+  issue_response_period_start: z.string().nullable().default(null),
+  issue_response_period_end: z.string().nullable().default(null),
+  /** Packages with a purl in the GitHub dependency-graph SBOM. */
+  sbom_package_count: z.number().int().min(0).nullable().default(null),
+  /** Packages whose exact version has at least one OSV advisory. */
+  vulnerable_dependency_packages: z.number().int().min(0).nullable().default(null),
+  /** Unique OSV advisory ids across the SBOM packages. */
+  vulnerable_dependency_advisories: z.number().int().min(0).nullable().default(null),
+  /** When the SBOM and OSV scan was run. */
+  dependency_scan_checked_at: z.string().nullable().default(null),
   open_issues: z.number().min(0),
   closed_issues: z.number().min(0),
   releases: z.number().min(0),

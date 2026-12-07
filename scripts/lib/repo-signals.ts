@@ -133,6 +133,95 @@ export function contributorCommitSummary(
   };
 }
 
+export interface IssueAuthor {
+  login?: string | null;
+  __typename?: string | null;
+}
+
+export interface IssueComment {
+  createdAt: string;
+  author?: IssueAuthor | null;
+}
+
+export interface IssueNode {
+  createdAt: string;
+  author?: IssueAuthor | null;
+  comments: { nodes: IssueComment[] };
+}
+
+export interface FirstResponseSummary {
+  medianHours: number | null;
+  responded: number;
+  noResponse: number;
+  botsExcluded: number;
+  sampled: number;
+}
+
+function isBotAuthor(author: IssueAuthor | null | undefined): boolean {
+  return author?.__typename === "Bot" || isBotLogin(author?.login);
+}
+
+/**
+ * Median hours to the first non-author, non-bot comment for issues created in a window.
+ * Issues with no such comment are counted separately; they are not given a 0-hour response.
+ */
+export function firstResponseSummary(
+  issues: IssueNode[],
+  since: Date,
+  until: Date
+): FirstResponseSummary | null {
+  const sinceMs = since.getTime();
+  const untilMs = until.getTime();
+  const inWindow = issues.filter((issue) => {
+    const created = Date.parse(issue.createdAt);
+    return !Number.isNaN(created) && created >= sinceMs && created <= untilMs;
+  });
+  if (inWindow.length === 0) return null;
+
+  const hours: number[] = [];
+  let noResponse = 0;
+  let botsExcluded = 0;
+
+  for (const issue of inWindow) {
+    const authorLogin = issue.author?.login ?? null;
+    const first = issue.comments.nodes.find((comment) => {
+      if (isBotAuthor(comment.author)) {
+        botsExcluded += 1;
+        return false;
+      }
+      return (comment.author?.login ?? null) !== authorLogin;
+    });
+    if (!first) {
+      noResponse += 1;
+      continue;
+    }
+    const created = Date.parse(issue.createdAt);
+    const responded = Date.parse(first.createdAt);
+    if (Number.isNaN(created) || Number.isNaN(responded) || responded < created) {
+      noResponse += 1;
+      continue;
+    }
+    hours.push((responded - created) / 3_600_000);
+  }
+
+  hours.sort((left, right) => left - right);
+  const middle = Math.floor(hours.length / 2);
+  const medianHours =
+    hours.length === 0
+      ? null
+      : hours.length % 2 === 1
+        ? hours[middle]
+        : (hours[middle - 1] + hours[middle]) / 2;
+
+  return {
+    medianHours: medianHours == null ? null : Math.round(medianHours * 10) / 10,
+    responded: hours.length,
+    noResponse,
+    botsExcluded,
+    sampled: inWindow.length
+  };
+}
+
 /** Commits in the last 52 weeks from GitHub's weekly commit activity. */
 export function commitsInLastYear(activity: { total: number }[]): number {
   return activity.slice(-52).reduce((sum, week) => sum + week.total, 0);
