@@ -1,0 +1,358 @@
+{
+  "snapshot": {
+    "generated_at": "2026-12-07T09:09:30.752Z",
+    "projects": 288,
+    "organizations": 259,
+    "standards": 10,
+    "relationships": 76
+  },
+  "identity": {
+    "distinct_project_ids": 288,
+    "distinct_organization_ids": 259,
+    "distinct_standard_ids": 10,
+    "duplicate_raw_ids": [
+      "avyantra-health-technologies",
+      "bahmni",
+      "bisa-health",
+      "boxtribute",
+      "code-your-future",
+      "crosscut",
+      "farmos",
+      "govdirectory",
+      "kobotoolbox",
+      "open-food-facts",
+      "opencrvs",
+      "openfn",
+      "openspp",
+      "prozorro-sale"
+    ],
+    "dangling_endpoints": 0,
+    "ambiguous_endpoints": 15,
+    "raw_self_loops": 4,
+    "reversed_directional_candidates": 24,
+    "dangling_examples": [],
+    "ambiguous_examples": [
+      {
+        "source": "mosip",
+        "target": "openspp",
+        "type": "integrates_with",
+        "sourceKinds": ["project"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "mojaloop",
+        "target": "openspp",
+        "type": "integrates_with",
+        "sourceKinds": ["project"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "opencrvs",
+        "target": "opencrvs",
+        "type": "governed_by",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "bahmni-coalition",
+        "target": "bahmni",
+        "type": "governed_by",
+        "sourceKinds": ["organization"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "opencrvs",
+        "target": "mosip",
+        "type": "integrates_with",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project"]
+      },
+      {
+        "source": "bahmni",
+        "target": "openmrs",
+        "type": "implements",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project"]
+      },
+      {
+        "source": "openg2p",
+        "target": "openspp",
+        "type": "aligned_with",
+        "sourceKinds": ["project"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "kobotoolbox",
+        "target": "kobotoolbox",
+        "type": "governed_by",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "openfn",
+        "target": "openfn",
+        "type": "governed_by",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "kobotoolbox",
+        "target": "odk",
+        "type": "aligned_with",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project"]
+      },
+      {
+        "source": "openfn",
+        "target": "opensrp",
+        "type": "integrates_with",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project"]
+      },
+      {
+        "source": "prozorro-sale",
+        "target": "prozorro-sale",
+        "type": "governed_by",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project", "organization"]
+      },
+      {
+        "source": "prozorro-sale",
+        "target": "x-road",
+        "type": "aligned_with",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["project"]
+      },
+      {
+        "source": "bahmni",
+        "target": "openhie",
+        "type": "participates_in",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["standard"]
+      },
+      {
+        "source": "openfn",
+        "target": "openhie",
+        "type": "participates_in",
+        "sourceKinds": ["project", "organization"],
+        "targetKinds": ["standard"]
+      }
+    ],
+    "raw_self_loop_examples": [
+      { "source": "opencrvs", "target": "opencrvs", "type": "governed_by" },
+      { "source": "kobotoolbox", "target": "kobotoolbox", "type": "governed_by" },
+      { "source": "openfn", "target": "openfn", "type": "governed_by" },
+      { "source": "prozorro-sale", "target": "prozorro-sale", "type": "governed_by" }
+    ],
+    "reversed_directional_examples": [
+      { "source": "drupal-association", "target": "drupal", "type": "governed_by" },
+      { "source": "mojaloop-foundation", "target": "mojaloop", "type": "governed_by" },
+      { "source": "university-of-oslo", "target": "dhis2", "type": "maintained_by" },
+      { "source": "niis", "target": "x-road", "type": "governed_by" },
+      { "source": "openimis-initiative", "target": "openimis", "type": "governed_by" },
+      { "source": "viamo", "target": "rapidpro", "type": "maintained_by" },
+      { "source": "egov-foundation", "target": "digit", "type": "governed_by" },
+      { "source": "ekstep-foundation", "target": "sunbird", "type": "governed_by" },
+      { "source": "openg2p-foundation", "target": "openg2p", "type": "governed_by" },
+      { "source": "unesco", "target": "openemis", "type": "governed_by" },
+      { "source": "openlmis-initiative", "target": "openlmis", "type": "governed_by" },
+      { "source": "scs-community", "target": "sovereign-cloud-stack", "type": "governed_by" },
+      { "source": "baserow-company", "target": "baserow", "type": "maintained_by" },
+      { "source": "mifos-initiative", "target": "mifos-payment-hub-ee", "type": "governed_by" },
+      { "source": "odk-community", "target": "odk", "type": "governed_by" },
+      { "source": "gnu-solidario", "target": "gnu-health", "type": "governed_by" },
+      { "source": "ona", "target": "opensrp", "type": "maintained_by" },
+      { "source": "dimagi", "target": "commcare", "type": "maintained_by" },
+      {
+        "source": "openelis-global-foundation",
+        "target": "openelis-global",
+        "type": "governed_by"
+      },
+      { "source": "ushahidi-org", "target": "ushahidi", "type": "governed_by" }
+    ]
+  },
+  "graph": {
+    "valid_edges": 61,
+    "unique_typed_endpoints": 55,
+    "nodes_with_edges": 55,
+    "isolates": 502,
+    "isolates_by_kind": { "project": 260, "organization": 235, "standard": 7 },
+    "components": 506,
+    "largest_component": 43,
+    "component_sizes": [43, 6, 4, 2, 1, 1, 1, 1, 1, 1],
+    "degree_percentiles": { "p50": 2, "p90": 4, "p99": 11, "max": 11 },
+    "duplicate_edges": 0,
+    "duplicate_edge_examples": []
+  },
+  "predicates": {
+    "counts": [
+      { "value": "governed_by", "count": 24 },
+      { "value": "aligned_with", "count": 22 },
+      { "value": "participates_in", "count": 12 },
+      { "value": "integrates_with", "count": 11 },
+      { "value": "maintained_by", "count": 5 },
+      { "value": "implements", "count": 2 }
+    ],
+    "directional_candidates": 42,
+    "symmetric_or_unreviewed": 19
+  },
+  "evidence": {
+    "with_evidence_text": 61,
+    "without_evidence_text": 0,
+    "with_provenance": 0,
+    "confidence_values": [
+      { "value": "0.69", "count": 4 },
+      { "value": "0.80", "count": 4 },
+      { "value": "0.86", "count": 4 },
+      { "value": "0.88", "count": 4 },
+      { "value": "0.65", "count": 3 },
+      { "value": "0.70", "count": 3 },
+      { "value": "0.74", "count": 3 },
+      { "value": "0.75", "count": 3 },
+      { "value": "0.87", "count": 3 },
+      { "value": "0.89", "count": 3 },
+      { "value": "0.71", "count": 2 },
+      { "value": "0.77", "count": 2 },
+      { "value": "0.82", "count": 2 },
+      { "value": "0.84", "count": 2 },
+      { "value": "0.90", "count": 2 },
+      { "value": "0.95", "count": 2 },
+      { "value": "0.61", "count": 1 },
+      { "value": "0.66", "count": 1 },
+      { "value": "0.67", "count": 1 },
+      { "value": "0.73", "count": 1 }
+    ],
+    "strength_values": [
+      { "value": "0.90", "count": 8 },
+      { "value": "0.88", "count": 5 },
+      { "value": "0.71", "count": 4 },
+      { "value": "0.84", "count": 4 },
+      { "value": "0.68", "count": 3 },
+      { "value": "0.77", "count": 3 },
+      { "value": "0.89", "count": 3 },
+      { "value": "0.70", "count": 2 },
+      { "value": "0.72", "count": 2 },
+      { "value": "0.73", "count": 2 },
+      { "value": "0.76", "count": 2 },
+      { "value": "0.78", "count": 2 },
+      { "value": "0.80", "count": 2 },
+      { "value": "0.82", "count": 2 },
+      { "value": "0.86", "count": 2 },
+      { "value": "0.87", "count": 2 },
+      { "value": "0.93", "count": 2 },
+      { "value": "0.95", "count": 2 },
+      { "value": "0.62", "count": 1 },
+      { "value": "0.64", "count": 1 }
+    ]
+  },
+  "metadataCoverage": {
+    "categories": 288,
+    "dpi_domains": 34,
+    "govstack_building_blocks": 17,
+    "standards_alignment": 271,
+    "tags": 286,
+    "deployment_countries": 246,
+    "steward_organizations": 277,
+    "related_projects": 34
+  },
+  "vocabulary": {
+    "categories": [
+      { "value": "Open Software", "count": 192 },
+      { "value": "Open Data", "count": 30 },
+      { "value": "Open Content", "count": 20 },
+      { "value": "Government OSS", "count": 11 },
+      { "value": "Health Information", "count": 8 },
+      { "value": "Financial Inclusion", "count": 3 },
+      { "value": "Government Platforms", "count": 3 },
+      { "value": "Data Collection", "count": 2 },
+      { "value": "Education", "count": 2 },
+      { "value": "Interoperability", "count": 2 },
+      { "value": "Open Government", "count": 2 },
+      { "value": "Social Protection", "count": 2 },
+      { "value": "Citizen Engagement", "count": 1 },
+      { "value": "Civic Technology", "count": 1 },
+      { "value": "Civil Registration", "count": 1 }
+    ],
+    "dpi_domains": [
+      { "value": "health", "count": 12 },
+      { "value": "government-service-delivery", "count": 9 },
+      { "value": "digital-payments", "count": 4 },
+      { "value": "digital-registries", "count": 3 },
+      { "value": "open-government", "count": 3 },
+      { "value": "digital-identity", "count": 2 },
+      { "value": "education", "count": 2 },
+      { "value": "interoperability", "count": 2 },
+      { "value": "social-protection", "count": 2 },
+      { "value": "citizen-communication", "count": 1 },
+      { "value": "civil-registration", "count": 1 },
+      { "value": "cloud-infrastructure", "count": 1 },
+      { "value": "financial-inclusion", "count": 1 },
+      { "value": "public-procurement", "count": 1 },
+      { "value": "workflow", "count": 1 }
+    ],
+    "tags": [
+      { "value": "web", "count": 136 },
+      { "value": "backend", "count": 53 },
+      { "value": "healthcare", "count": 49 },
+      { "value": "mobile", "count": 39 },
+      { "value": "api", "count": 33 },
+      { "value": "government", "count": 32 },
+      { "value": "data-analytics", "count": 29 },
+      { "value": "data-collection", "count": 24 },
+      { "value": "data-visualization", "count": 23 },
+      { "value": "desktop", "count": 22 },
+      { "value": "education", "count": 22 },
+      { "value": "dataset", "count": 19 },
+      { "value": "data-portal", "count": 18 },
+      { "value": "agriculture", "count": 15 },
+      { "value": "interoperability", "count": 15 }
+    ],
+    "standards_alignment": [
+      { "value": "HTTPS", "count": 89 },
+      { "value": "JSON", "count": 89 },
+      { "value": "HTML", "count": 72 },
+      { "value": "CSS", "count": 66 },
+      { "value": "CSV", "count": 66 },
+      { "value": "OpenAPI", "count": 66 },
+      { "value": "REST", "count": 55 },
+      { "value": "UTF-8", "count": 54 },
+      { "value": "SSL", "count": 48 },
+      { "value": "JWT", "count": 46 },
+      { "value": "XML", "count": 36 },
+      { "value": "PNG", "count": 33 },
+      { "value": "FHIR", "count": 32 },
+      { "value": "ECMAScript", "count": 26 },
+      { "value": "OAuth 2", "count": 25 }
+    ],
+    "govstack_building_blocks": [
+      { "value": "Digital Registries", "count": 6 },
+      { "value": "Workflow", "count": 6 },
+      { "value": "Payment", "count": 4 },
+      { "value": "Registration", "count": 2 },
+      { "value": "Cloud Infrastructure", "count": 1 },
+      { "value": "Digital Registries APIs", "count": 1 },
+      { "value": "E-Marketplace", "count": 1 },
+      { "value": "GIS", "count": 1 },
+      { "value": "Identity", "count": 1 },
+      { "value": "Information Mediator", "count": 1 },
+      { "value": "Messaging", "count": 1 }
+    ]
+  },
+  "apiParity": {
+    "graph_api_nodes": 547,
+    "graph_api_edges": 76,
+    "page_nodes": 557,
+    "standards_missing_from_graph_api": 10
+  },
+  "payload": { "atlas_json_bytes": 11668337, "graph_json_bytes": 113227 },
+  "reviewTasks": [
+    "Resolve 14 raw ID collisions across entity kinds: avyantra-health-technologies, bahmni, bisa-health, boxtribute, code-your-future, crosscut, farmos, govdirectory, kobotoolbox, open-food-facts, opencrvs, openfn, openspp, prozorro-sale",
+    "Review 15 relationship endpoint(s) with ambiguous kind.",
+    "No dangling relationship endpoints.",
+    "Review 4 relationship(s) whose source and target use the same raw ID.",
+    "Review 24 directional predicate(s) recorded from organization to project.",
+    "Graph API and page node counts match.",
+    "Add 10 standard records to the graph model or document their absence.",
+    "Hide 502 isolated entities by default and provide a searchable needs-research list."
+  ]
+}
