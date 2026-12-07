@@ -91,7 +91,22 @@ After the monthly commit, read the `atlas` section of `data/processed/ohs-scan.j
 - **Suites and their parts.** The DPG entry "Open Health Stack" lists the Android FHIR SDK, FHIR Info
   Gateway and FHIR Analytics repositories, so those three cards count as covered by it, and no separate
   gateway or analytics project is added.
-- **Adding at all.** Set `add_missing: false` to flag existing projects only.
+- **Adding at all.** Set `add_missing: false` to flag existing projects only. The maintainer decided
+  on 2026-12-07 to keep adding foundation tools as they are found or updated.
+- **Licences.** Projects the scan adds take the licence GitHub detects, and each monthly scan updates
+  it. That is the Atlas default (decided 2026-12-07), even though GitHub's detection can differ from
+  a repository's licence file.
+- **AI work is experimental.** AI Commons and OHS Labs work is early and changes quickly; treat an AIC
+  flag as a pointer to experimental work.
+
+## The same data in Open Care Commons
+
+[Open Care Commons](https://github.com/mgifford/occ) runs its own scan of the same two sources
+(`tools/ohs_snapshot.py`, documented in its `docs/software/ohs-status.md`) and flags its software
+records OHS and AIC. Unlike the Atlas, it never adds records: its records are reviewed, so it lists
+the foundation's uncatalogued repositories instead. The two scans keep separate lists of moved
+repositories: when the foundation renames or moves a repository, update `aliases` in
+`data/manual/ohs-sources.yml` here and `ALIASES` in OCC's `tools/ohs_snapshot.py`.
 
 ## Checked on 2026-12-06
 
