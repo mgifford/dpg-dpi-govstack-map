@@ -46,6 +46,11 @@ The current schema and workflows operationalize maturity through eleven dimensio
 - `community`
 - `documentation`
 
+A dimension's score is `null` when the Atlas holds no evidence for it, and its rationale says
+"Not measured". `security` is null unless a curated record lists open security advisories, since
+no public API lists them. `community` is null when the issue counts could not be read. A missing
+measurement is never scored as zero or as a perfect 100.
+
 These dimensions are stored in `maturity_scores` and then surfaced alongside supporting indicators such as:
 
 - deployment countries

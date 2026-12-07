@@ -51,8 +51,13 @@ Project registry entries including:
 - categories and project types
 - governance and funding metadata
 - deployment countries
-- maturity dimensions
+- maturity dimensions; a dimension's score is null when it was not measured
 - accessibility and sustainability maturity bands
+- the Community Health label per project (`community_health_label`: status, score, band, the
+  repository read and when, and each signal's value and points), with the method once at the top
+  (`community_health_label_method`: version, bands, signals and points). Signal values are the text
+  the page shows (`"1,034"`, `"Unknown"`); the raw counts are in the repository records of
+  `atlas.json`
 - provenance
 
 ### `GET /api/organizations.json`

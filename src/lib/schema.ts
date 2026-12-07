@@ -13,7 +13,8 @@ export const provenanceEntrySchema = z.object({
 export const provenanceMapSchema = z.record(z.string(), z.array(provenanceEntrySchema)).default({});
 
 export const maturityDimensionSchema = z.object({
-  score: z.number().min(0).max(100),
+  /** Null when the inputs were not measured; the rationale says so. */
+  score: z.number().min(0).max(100).nullable(),
   rationale: z.string().default("")
 });
 
@@ -106,7 +107,11 @@ export const projectSchema = z
       documentation_quality: z.number().min(0).max(100),
       onboarding_quality: z.number().min(0).max(100),
       dependency_freshness: z.number().min(0).max(100),
-      security_advisories_open: z.number().min(0),
+      /**
+       * Open security advisories. Null when not measured: no public API lists a project's open
+       * advisories, so only curated seed records carry a number.
+       */
+      security_advisories_open: z.number().min(0).nullable(),
       openssf_scorecard: z.number().min(0).max(10).optional().nullable()
     }),
     maturity_scores: maturityScoresSchema.optional(),
@@ -151,10 +156,17 @@ export const projectSchema = z
         score: project.sustainability_score,
         rationale: "Derived from sustainability score."
       },
-      security: {
-        score: Math.max(0, 100 - project.community_health.security_advisories_open * 15),
-        rationale: "Derived from open security advisories."
-      },
+      security:
+        project.community_health.security_advisories_open == null
+          ? {
+              score: null,
+              rationale:
+                "Not measured: no public source lists this project's open security advisories."
+            }
+          : {
+              score: Math.max(0, 100 - project.community_health.security_advisories_open * 15),
+              rationale: "Derived from open security advisories."
+            },
       interoperability: {
         score: Math.min(
           100,
@@ -169,13 +181,13 @@ export const projectSchema = z
         ),
         rationale: "Estimated from deployments and licensing clarity."
       },
-      community: {
-        score: Math.round((project.community_health.issue_closure_rate ?? 0) * 100),
-        rationale:
-          project.community_health.issue_closure_rate == null
-            ? "Not measured: no issue counts were read."
-            : "Derived from closure rate and contributor health."
-      },
+      community:
+        project.community_health.issue_closure_rate == null
+          ? { score: null, rationale: "Not measured: no issue counts were read." }
+          : {
+              score: Math.round(project.community_health.issue_closure_rate * 100),
+              rationale: "Derived from closure rate and contributor health."
+            },
       documentation: {
         score: project.community_health.documentation_quality,
         rationale: "Derived from documentation quality."
@@ -287,6 +299,16 @@ export const repositorySchema = z.object({
   code_of_conduct: z.boolean(),
   contributing_guidelines: z.boolean(),
   security_policy: z.boolean(),
+  /** ACCESSIBILITY.md at the root, .github/ (.gitlab/) or docs/; null when not read. */
+  accessibility_file: z.boolean().nullable().default(null),
+  /** A docs/, documentation/ or doc/ folder at the root; null when not read. */
+  docs_folder: z.boolean().nullable().default(null),
+  /** Archived (read-only) on the forge; null when not read. */
+  archived: z.boolean().nullable().default(null),
+  /** Downloads of files attached to the 10 latest releases; null when not read (always on GitLab). */
+  release_downloads: z.number().min(0).nullable().default(null),
+  /** How many files are attached to those releases; null when not read. */
+  release_assets: z.number().min(0).nullable().default(null),
   dependency_health: z.number().min(0).max(100).default(0),
   openssf_score: z.number().min(0).max(10).nullable().default(null),
   provenance: provenanceMapSchema

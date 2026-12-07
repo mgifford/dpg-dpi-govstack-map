@@ -1,0 +1,102 @@
+---
+/**
+ * The Community Health label: a score from a few community signals read from the project's first
+ * listed repository, shown like a nutrition label. Static HTML; values are text, not colour or bars.
+ */
+import type { CommunityLabel } from "../lib/community-label";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  label: CommunityLabel;
+}
+
+const { label } = Astro.props;
+const forge = label.platform === "gitlab" ? "GitLab" : "GitHub";
+const scored = label.status === "scored";
+const unscoredText =
+  label.status === "archived"
+    ? `Not scored: archived on ${forge}. The repository is read-only and accepts no changes.`
+    : label.repository_url
+      ? "Not scored: the listed repository could not be read when the data was last refreshed."
+      : "Not scored: no source repository is listed for this project.";
+const repositoryName = label.repository_url?.replace(/^https?:\/\//, "") ?? null;
+---
+
+<div class="health-label">
+  <h3 class="health-label__title">Community Health label</h3>
+  {
+    scored ? (
+      <p class="health-label__score">
+        <span class="health-label__score-label">Score</span>{" "}
+        <strong>
+          {label.score}
+          <span aria-hidden="true">/100</span>
+          <span class="sr-only"> out of 100,</span>
+        </strong>{" "}
+        <span class="health-label__band">{label.band}</span>
+      </p>
+    ) : (
+      <p class="health-label__unscored">{unscoredText}</p>
+    )
+  }
+  {
+    label.signals.length > 0 && (
+      <table class="health-label__table">
+        <caption class="sr-only">Community signals</caption>
+        <thead>
+          <tr>
+            <th scope="col">Signal</th>
+            <th scope="col">Value</th>
+            {scored && (
+              <th scope="col" class="health-label__points">
+                Points
+              </th>
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {label.signals.map((signal) => (
+            <tr>
+              <th scope="row">{signal.label}</th>
+              <td>
+                {signal.key === "recency" && signal.known ? (
+                  <time class="health-label__nowrap" datetime={signal.value}>
+                    {signal.value}
+                  </time>
+                ) : (
+                  signal.value
+                )}
+                {/* On narrow screens the Points column is hidden and the points show here. */}
+                {scored && (
+                  <span class="health-label__inline-points">
+                    {signal.points} of {signal.max} points
+                  </span>
+                )}
+              </td>
+              {scored && (
+                <td class="health-label__points">
+                  {signal.points} of {signal.max}
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+  {
+    repositoryName && label.checked_at && (
+      <p class="health-label__checked">
+        Read from <a href={label.repository_url!}>{repositoryName}</a> on{" "}
+        <time datetime={label.checked_at}>{label.checked_at}</time>.
+      </p>
+    )
+  }
+  <div class="health-label__footer">
+    <p>
+      Built from a few facts that are easy to read on {forge}. It cannot tell you whether a lively
+      community stands behind the project. DPG, OHS and GovStack status are not part of the score.
+    </p>
+    <p><a href={withBase("/methodology/#community-health-label")}>How this is scored</a></p>
+  </div>
+</div>

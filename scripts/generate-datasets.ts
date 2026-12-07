@@ -12,6 +12,11 @@ import path from "node:path";
 import { writeFile, mkdir } from "node:fs/promises";
 import type { AtlasDataset, Project, Organization } from "../src/lib/schema.js";
 import { writeJsonFile } from "./lib/io.js";
+import {
+  COMMUNITY_LABEL_VERSION,
+  COMMUNITY_SIGNALS,
+  communityLabel
+} from "../src/lib/community-label.js";
 
 const OUT_DIR = path.resolve("public/api");
 
@@ -151,10 +156,28 @@ export async function generateDatasets(dataset: AtlasDataset): Promise<void> {
     writeJsonFile(path.join(OUT_DIR, "atlas.json"), dataset),
 
     // Sliced endpoints
+    // Each project carries its Community Health label, computed from its first listed repository.
+    // Signal names, maximum points and rules are given once, in community_health_label_method.
     writeJsonFile(path.join(OUT_DIR, "projects.json"), {
       generated_at: dataset.generated_at,
       count: dataset.projects.length,
-      projects: dataset.projects
+      community_health_label_method: {
+        version: COMMUNITY_LABEL_VERSION,
+        bands: { strong: 75, moderate: 50, limited: 25, weak: 0 },
+        signals: COMMUNITY_SIGNALS
+      },
+      projects: dataset.projects.map((project) => {
+        const { signals, ...label } = communityLabel(project, dataset.repositories);
+        return {
+          ...project,
+          community_health_label: {
+            ...label,
+            signals: Object.fromEntries(
+              signals.map((signal) => [signal.key, { value: signal.value, points: signal.points }])
+            )
+          }
+        };
+      })
     }),
     writeJsonFile(path.join(OUT_DIR, "organizations.json"), {
       generated_at: dataset.generated_at,

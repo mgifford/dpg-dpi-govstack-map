@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import { COMMUNITY_LABEL_VERSION, COMMUNITY_SIGNALS } from "../lib/community-label";
+import { withBase } from "../lib/paths";
 ---
 
 <Base title="Methodology" description="Methodology for provenance, maturity dimensions, and phased growth of the Digital Public Infrastructure Ecosystem Atlas." currentPage="/methodology/">
@@ -29,6 +31,58 @@ import Base from "../layouts/Base.astro";
       </p>
     </section>
 
+    <section aria-labelledby="community-health-label" style="margin-bottom: var(--space-10);">
+      <h2 id="community-health-label" style="margin-bottom: var(--space-4);">Community Health label</h2>
+      <p style="margin-bottom: var(--space-4); max-width: 72ch;">
+        Each project page has a Community Health label: a few community facts that are quick to read from the
+        project's first listed repository, such as how many people contribute, how recently the code changed,
+        and which community files exist. They are clues, not a verdict. Whether a lively community stands behind a
+        project, with people answering questions, reviewing changes and deciding in the open, takes reading its own
+        channels. A low score can mean missing metadata rather than a struggling project.
+      </p>
+      <p style="margin-bottom: var(--space-4); max-width: 72ch;">
+        The score adds up the points below, out of 100. It uses the same signals and points as the
+        <a href="https://mgifford.github.io/occ/software.html#health-method">Open Care Commons</a> label, so a project
+        both list scores alike. Licence and website are part of each project record, not of the label, and are not
+        scored. DPG, OHS, AIC and GovStack status are shown separately and are never part of the score.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Community Health label points">
+        <table class="data-table">
+          <caption style="text-align: start; font-weight: 600; margin-bottom: var(--space-2);">Points per signal</caption>
+          <thead>
+            <tr>
+              <th scope="col">Signal</th>
+              <th scope="col">Points</th>
+              <th scope="col">How the points are given</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COMMUNITY_SIGNALS.map((signal) => (
+              <tr>
+                <th scope="row">{signal.label}</th>
+                <td>{signal.points}</td>
+                <td>{signal.rule}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul style="margin-top: var(--space-4); padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); max-width: 72ch;">
+        <li>Bands: 75 or more strong, 50–74 moderate, 25–49 limited, below 25 weak.</li>
+        <li><strong>Unknown</strong> means the fact could not be read. It scores zero.</li>
+        <li><strong>Last push</strong> is the last push to any branch, which GitHub reports; it is close to, but not always, the last commit.</li>
+        <li>Contributors count accounts with commits, up to 500.</li>
+        <li><strong>No docs folder or link</strong>: no documentation folder at the root and no documentation link in the Atlas record. The project may publish documentation elsewhere.</li>
+        <li><strong>None counted</strong> (GitHub release downloads): no downloads of files attached to the latest GitHub releases. Projects that publish through package registries, app stores, mirrors or their own website show none, so this is not evidence of low use. Downloads are not installs. GitLab gives no download counts, so GitLab projects show Unknown.</li>
+        <li>An archived repository is read-only and is not scored; its label says so.</li>
+        <li>Commit age is counted from the day the repository was read, which the label shows. The data is refreshed monthly.</li>
+      </ul>
+      <p style="margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
+        Method version {COMMUNITY_LABEL_VERSION}. The label is also published per project in
+        <a href={withBase("/api/projects.json")}>api/projects.json</a> as <code>community_health_label</code>.
+      </p>
+    </section>
+
     <section aria-labelledby="maturity-heading" style="margin-bottom: var(--space-10);">
       <h2 id="maturity-heading" style="margin-bottom: var(--space-4);">Maturity Dimensions</h2>
       <p style="margin-bottom: var(--space-4); max-width: 72ch; color: var(--color-text-muted);">
@@ -36,7 +90,7 @@ import Base from "../layouts/Base.astro";
         digital government maturity indexes. We use that framing to guide what evidence we collect, how we structure
         provenance and confidence, and how we phase the product roadmap.
       </p>
-      <div style="overflow-x: auto;">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Maturity dimensions">
         <table class="data-table" aria-label="Maturity dimensions">
           <thead>
             <tr>

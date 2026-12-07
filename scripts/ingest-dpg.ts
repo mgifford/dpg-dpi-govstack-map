@@ -142,7 +142,7 @@ function mapDpgItem(item: DpgApiItem): Project {
       onboarding_quality: documentationUrls.length > 0 ? 68 : 40,
       dependency_freshness: metrics.commitsLast12Months > 0 ? 65 : 35,
       // Not collected. The registry's issue count is not a count of security advisories.
-      security_advisories_open: 0,
+      security_advisories_open: null,
       openssf_scorecard: null
     },
     provenance: {

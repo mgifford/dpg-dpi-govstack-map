@@ -26,6 +26,11 @@ const baseRepo: Repository = {
   code_of_conduct: true,
   contributing_guidelines: true,
   security_policy: false,
+  accessibility_file: null,
+  docs_folder: null,
+  archived: null,
+  release_downloads: null,
+  release_assets: null,
   dependency_health: 80,
   openssf_score: null,
   provenance: {}
