@@ -354,6 +354,28 @@ describe("Community Health provenance", () => {
     expect(communityHealthCsvFields(assessed).top_contributor_share_state).toBe("partial");
   });
 
+  it("reports SBOM packages with OSV advisories without calling it freshness", () => {
+    const assessed = buildCommunityHealthAssessment(
+      project(),
+      repository({
+        sbom_package_count: 1567,
+        vulnerable_dependency_packages: 33,
+        vulnerable_dependency_advisories: 76,
+        dependency_scan_checked_at: "2026-12-07T13:58:16.244Z"
+      }),
+      { referenceDate: new Date("2026-12-07T14:00:00Z") }
+    );
+    const vulnerable = signalOf(assessed, "sustainability", "vulnerable_dependencies")!;
+
+    expect(vulnerable.value).toBe(33);
+    expect(vulnerable.state).toBe("measured");
+    expect(vulnerable.sample?.denominator).toBe(1567);
+    expect(vulnerable.display).toContain("76 advisories");
+    expect(vulnerable.limitations.join(" ")).toContain("not a dependency-freshness score");
+    expect(communityHealthCsvFields(assessed).vulnerable_dependency_packages).toBe(33);
+    expect(communityHealthCsvFields(assessed).sbom_package_count).toBe(1567);
+  });
+
   it("reports a public OpenSSF Scorecard result when one was collected", () => {
     const assessed = buildCommunityHealthAssessment(
       project({
@@ -385,6 +407,42 @@ describe("Community Health provenance", () => {
     expect(scorecard.retrieved_at).toBe("2026-11-30T00:00:00Z");
     expect(communityHealthCsvFields(assessed).openssf_scorecard).toBe(7.5);
     expect(communityHealthCsvFields(assessed).openssf_scorecard_state).toBe("measured");
+  });
+
+  it("reports stale open issues and sampled first response with their windows", () => {
+    const assessed = buildCommunityHealthAssessment(
+      project(),
+      repository({
+        stale_open_issue_count: 174,
+        stale_issue_cutoff: "2026-06-10",
+        issue_response_median_hours: 12.5,
+        issue_response_sample_size: 31,
+        issue_response_issues_sampled: 50,
+        issue_response_no_response: 19,
+        issue_response_bots_excluded: 2,
+        issue_response_period_start: "2025-12-07",
+        issue_response_period_end: "2026-12-07"
+      }),
+      { referenceDate: new Date("2026-12-07T12:00:00Z") }
+    );
+    const median = signalOf(assessed, "responsiveness", "median_issue_response_hours")!;
+    const stale = signalOf(assessed, "responsiveness", "open_issue_age")!;
+    const bots = signalOf(assessed, "responsiveness", "bot_filtering")!;
+
+    expect(median.value).toBe(12.5);
+    expect(median.state).toBe("partial");
+    expect(median.sample?.size).toBe(31);
+    expect(median.sample?.denominator).toBe(50);
+    expect(median.display).toContain("19 had none");
+    expect(median.sample?.bot_filtering).toContain("[bot]");
+
+    expect(stale.value).toBe(174);
+    expect(stale.state).toBe("partial");
+    expect(stale.display).toContain("2026-06-10");
+    expect(stale.sample?.denominator).toBe(408);
+
+    expect(bots.state).toBe("partial");
+    expect(bots.display).toContain("not filtered");
   });
 
   it("keeps CSV and JSON on the same snapshot", () => {

@@ -243,6 +243,79 @@ async function main(): Promise<void> {
     }
   }
 
+  for (const repository of dataset.repositories) {
+    if (repository.stale_open_issue_count != null) {
+      if (
+        !repository.stale_issue_cutoff ||
+        Number.isNaN(Date.parse(repository.stale_issue_cutoff))
+      ) {
+        errors.push(
+          `Repository "${repository.url}" has a stale-issue count without a valid cutoff`
+        );
+      }
+      if (repository.stale_open_issue_count > repository.open_issues) {
+        errors.push(
+          `Repository "${repository.url}" stale-issue count ${repository.stale_open_issue_count} exceeds its open issues ${repository.open_issues}`
+        );
+      }
+    }
+
+    if (repository.issue_response_median_hours != null) {
+      if (
+        repository.issue_response_sample_size == null ||
+        repository.issue_response_sample_size <= 0 ||
+        repository.issue_response_issues_sampled == null ||
+        repository.issue_response_no_response == null ||
+        !repository.issue_response_period_start ||
+        !repository.issue_response_period_end
+      ) {
+        errors.push(
+          `Repository "${repository.url}" has a first-response median without a sample, window or no-response count`
+        );
+      } else if (
+        repository.issue_response_sample_size + repository.issue_response_no_response !==
+        repository.issue_response_issues_sampled
+      ) {
+        errors.push(
+          `Repository "${repository.url}" first-response sample does not add up to the issues sampled`
+        );
+      }
+    }
+
+    if (
+      repository.issue_response_issues_sampled != null &&
+      repository.issue_response_sample_size != null &&
+      repository.issue_response_no_response != null &&
+      repository.issue_response_sample_size + repository.issue_response_no_response !==
+        repository.issue_response_issues_sampled
+    ) {
+      errors.push(
+        `Repository "${repository.url}" first-response sample has inconsistent response and no-response counts`
+      );
+    }
+
+    if (repository.sbom_package_count != null) {
+      if (
+        repository.vulnerable_dependency_packages == null ||
+        repository.vulnerable_dependency_advisories == null ||
+        !repository.dependency_scan_checked_at
+      ) {
+        errors.push(
+          `Repository "${repository.url}" has an SBOM count without a completed OSV scan`
+        );
+      } else if (repository.vulnerable_dependency_packages > repository.sbom_package_count) {
+        errors.push(
+          `Repository "${repository.url}" has more vulnerable packages than SBOM packages`
+        );
+      } else if (
+        repository.vulnerable_dependency_packages > 0 &&
+        repository.vulnerable_dependency_advisories === 0
+      ) {
+        errors.push(`Repository "${repository.url}" has vulnerable packages but no advisory ids`);
+      }
+    }
+  }
+
   for (const organization of dataset.organizations) {
     for (const associatedProjectId of organization.associated_projects) {
       if (!projectIds.has(associatedProjectId)) {

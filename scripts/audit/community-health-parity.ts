@@ -75,6 +75,15 @@ function main(): void {
   const scorecard = storedAssessment.dimensions
     .find((dimension: { key: string }) => dimension.key === "sustainability")
     .signals.find((signal: { metric: string }) => signal.metric === "openssf_scorecard");
+  const median = storedAssessment.dimensions
+    .find((dimension: { key: string }) => dimension.key === "responsiveness")
+    .signals.find((signal: { metric: string }) => signal.metric === "median_issue_response_hours");
+  const stale = storedAssessment.dimensions
+    .find((dimension: { key: string }) => dimension.key === "responsiveness")
+    .signals.find((signal: { metric: string }) => signal.metric === "open_issue_age");
+  const vulnerable = storedAssessment.dimensions
+    .find((dimension: { key: string }) => dimension.key === "sustainability")
+    .signals.find((signal: { metric: string }) => signal.metric === "vulnerable_dependencies");
 
   const checks: { name: string; ok: boolean; detail: string }[] = [
     {
@@ -130,11 +139,38 @@ function main(): void {
       detail: scorecard.display
     },
     {
-      name: "Median response is unavailable, not zero",
+      name: "First-response sample agrees in JSON, CSV and HTML",
       ok:
-        csv.median_issue_response_state === "unavailable" &&
-        csv.median_issue_response_display.includes("placeholder") &&
-        html.includes("legacy 0-hour value is a placeholder"),
+        Number(csv.median_issue_response_hours) === median.value &&
+        Number(csv.median_issue_response_sample_size) === median.sample?.size &&
+        Number(csv.median_issue_response_issues_sampled) === median.sample?.denominator &&
+        html.includes("177.9 hours median first response"),
+      detail: median.display
+    },
+    {
+      name: "Stale issue count agrees in JSON, CSV and HTML",
+      ok:
+        Number(csv.stale_open_issue_count) === stale.value &&
+        csv.stale_open_issue_state === stale.state &&
+        html.includes("174 open issues with no update since 2026-06-10"),
+      detail: stale.display
+    },
+    {
+      name: "Vulnerable dependency count agrees in JSON, CSV and HTML",
+      ok:
+        Number(csv.vulnerable_dependency_packages) === vulnerable.sample?.numerator &&
+        csv.vulnerable_dependency_state === vulnerable.state &&
+        html.includes("33 of 1,567 SBOM packages have known OSV advisories"),
+      detail: vulnerable.display
+    },
+    {
+      name: "Zero-hour response is not reported as a measurement",
+      ok:
+        median.value != null
+          ? Number(csv.median_issue_response_hours) === median.value &&
+            !html.includes("0 hours median first response")
+          : csv.median_issue_response_state === "unavailable" &&
+            csv.median_issue_response_display.includes("placeholder"),
       detail: csv.median_issue_response_display
     },
     {

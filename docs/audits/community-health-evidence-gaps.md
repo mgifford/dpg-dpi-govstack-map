@@ -1,7 +1,7 @@
 # Community Health evidence gaps — 2026-12-07
 
-Status: investigation plus P0 implementation. The P0 signals in this report are implemented in the
-current branch; P1 and P2 remain. This report inventories the signals that are still `not-measured`,
+Status: investigation plus P0 and P1 implementation. The P0 and P1 signals in this report are
+implemented in the current branch; the remaining P2 items are not. This report inventories the signals that are still `not-measured`,
 `unavailable` or heuristic after the provenance layer, what public sources could fill them, and what
 each would cost.
 
@@ -30,9 +30,12 @@ From `data/processed/atlas.json` at 2026-12-07:
 | Open security advisory counts measured            |                          0 |
 | OpenSSF Scorecard assessment signals measured     |                         50 |
 | Top-contributor shares computed                   |                        144 |
-| Open-issue age / stale counts measured            |                          0 |
+| Open-issue age / stale counts measured            |                        179 |
+| First-response medians measured                   |                         92 |
+| Dependency SBOM + OSV scans                       |                        147 |
+| Repositories with a vulnerable dependency package |                        131 |
 | Contributor bot policy recorded                   |                        178 |
-| Issue bot filtering recorded                      |                          0 |
+| Issue comment bot filtering recorded              |                        114 |
 | Dependency freshness values that are heuristic    |                        288 |
 
 Some of these gaps are cheap to close from calls the Atlas already makes. Others need new API
@@ -57,9 +60,11 @@ or advisory data.
 
 ### 1. Median first response time
 
-**Now:** `median_issue_response_hours` is a legacy field. It is 0 for 254 projects where no sample
-was collected, and 34 curated values have no numerator, denominator, sample period or bot filter.
-The assessment shows all of them as `unavailable` or does not use them.
+**Now:** a sampled first-response median is measured for 92 GitHub repositories. Chamilo shows
+**177.9 hours** from 31 of 50 sampled issues; 19 sampled issues had no response and are counted
+separately. The legacy `median_issue_response_hours` field is still ignored: it is 0 for 254
+projects where no sample was collected, and 34 curated values have no numerator, denominator,
+sample period or bot filter.
 
 **What is needed:** for a defined sample of issues, the time from issue creation to the first
 comment by someone other than the issue author, with bots excluded. The result needs a sample size,
@@ -95,7 +100,8 @@ raw responses in `data/raw/` so a run is reproducible.
 ### 2. Bot filtering
 
 **Now:** contributor counts and top-contributor shares exclude GitHub logins ending `[bot]` for 178
-GitHub repositories. Issue counts, closure rates and response times still have no bot filter.
+GitHub repositories. First-response comment samples exclude bot comments for 114 repositories.
+Headline issue counts, closure rates and the stale-issue search still have no bot filter.
 
 **Possible sources:**
 
@@ -151,7 +157,8 @@ value on the first run.
 
 ### 5. Open issue age / stale issue count
 
-**Now:** `open_issue_age` is `not-measured`.
+**Now:** a stale-issue count is measured for 179 GitHub repositories. Chamilo has **174** open
+issues with no update since 2026-06-10, out of 408 open issues.
 
 **Possible sources:**
 
@@ -172,8 +179,9 @@ Respect the separate search rate limit.
 
 ### 6. Dependency freshness
 
-**Now:** all 288 projects show a phase-one heuristic (65, 35, etc.). It is labelled `partial` and
-the method says dependency manifests were not read.
+**Now:** freshness is still a phase-one heuristic for all 288 projects. A separate measured signal
+now reports SBOM packages with known OSV advisories for their exact versions: 147 repositories were
+scanned, and 131 have at least one vulnerable package. That is not a freshness score.
 
 **Possible sources:**
 
@@ -194,9 +202,9 @@ freshness percentage until the method is agreed.
 
 ### 7. Open security advisories
 
-**Now:** 0 measured. The field is null unless a curated record supplies a number; the monthly
-update does not read advisories. The sustainability formula gives no penalty when the count is
-missing, and the signal says so.
+**Now:** 0 project-specific advisory counts. The new SBOM + OSV signal reports known vulnerable
+dependency versions, which is not the same as a project's open Dependabot alerts. The sustainability
+formula still gives no penalty when the project-advisory count is missing, and the signal says so.
 
 **Possible sources:**
 
@@ -279,15 +287,17 @@ remaining fix. This is separate from Community Health.
 3. **OpenSSF Scorecard** from the public API, cached, with “no scorecard published” distinct from 0.
    Done.
 
-### P1 — one query or a small sample per repository
+### P1 — implemented
 
-4. **Stale open-issue count** (no update in 180 days) from GraphQL search.
-5. **Pilot first-response sampling** on 10 repositories. Measure GraphQL points, then decide whether
-   to enable a 20–50 issue sample for the full cohort.
+4. **Stale open-issue count** (no update in 180 days) from GraphQL search. Done for 179 GitHub
+   repositories.
+5. **First-response sampling** on the 50 most recent issues per repository. Done for 92 repositories
+   with a usable sample; issues with no response are counted separately.
 
 ### P2 — larger projects
 
-6. **Dependency manifest presence** and **SBOM + OSV vulnerable versions**, as separate signals.
+6. **SBOM + OSV vulnerable versions** as a separate measured signal. Done for 147 repositories;
+   dependency freshness remains a heuristic, and the two are not combined.
 7. **Open security advisories** via Dependabot alerts with the required token permission.
 8. **Accessibility assessment intake**, curated, never inferred.
 9. **Contributor history snapshots** for new/returning contributors.

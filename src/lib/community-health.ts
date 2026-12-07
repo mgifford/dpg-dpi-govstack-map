@@ -724,6 +724,161 @@ function responsivenessSignals(
   const closed = repository.closed_issues;
   const total = open + closed;
   const rate = countsRead ? project.community_health.issue_closure_rate : null;
+  const responseMedian = repository.issue_response_median_hours;
+  const responseSampled = repository.issue_response_issues_sampled;
+  const responseNo = repository.issue_response_no_response;
+  const responseBots = repository.issue_response_bots_excluded;
+  const responseStart = repository.issue_response_period_start;
+  const responseEnd = repository.issue_response_period_end;
+  const responsePolicy =
+    "GitHub Bot accounts and logins ending [bot] excluded from the comment sample; issue counts are not filtered";
+  const responsePeriodLabel = `Issues created ${responseStart ?? "window start unknown"} to ${responseEnd ?? "snapshot date"}; ${count(responseSampled ?? 0)} sampled; ${count(responseNo ?? 0)} with no response`;
+
+  const medianSignal =
+    responseMedian != null
+      ? signal({
+          metric: "median_issue_response_hours",
+          label: "Median first response time",
+          dimension: "responsiveness",
+          value: responseMedian,
+          display: `${responseMedian} hours median first response (${count(repository.issue_response_sample_size ?? 0)} of ${count(responseSampled ?? 0)} sampled issues had a response; ${count(responseNo ?? 0)} had none; ${count(responseBots ?? 0)} bot comments excluded)`,
+          state: "partial",
+          source: "GitHub GraphQL issue sample",
+          source_url: repository.url,
+          retrieved_at: retrieved,
+          method:
+            "First non-author, non-bot comment for the 50 most recent issues created in the 365 days before the snapshot. The median is over issues that received a response.",
+          confidence: "medium",
+          sample_size: repository.issue_response_sample_size ?? null,
+          sample: {
+            size: repository.issue_response_sample_size ?? null,
+            numerator: repository.issue_response_sample_size ?? null,
+            denominator: responseSampled ?? null,
+            period: { start: responseStart, end: responseEnd },
+            period_label: responsePeriodLabel,
+            bot_filtering: responsePolicy
+          },
+          limitations: [
+            "The sample is the 50 most recent issues, not all issues or a random sample.",
+            "Issues with no response are counted separately, not treated as 0-hour responses.",
+            "Response time is not resolution time and does not measure the quality of a reply.",
+            "Only logins ending [bot] and GitHub's Bot type were excluded from the comment sample."
+          ]
+        })
+      : responseSampled != null
+        ? signal({
+            metric: "median_issue_response_hours",
+            label: "Median first response time",
+            dimension: "responsiveness",
+            value: null,
+            display: `No first response found in ${count(responseSampled)} sampled issues (${count(responseNo ?? 0)} had none)`,
+            state: "unavailable",
+            source: "GitHub GraphQL issue sample",
+            source_url: repository.url,
+            retrieved_at: retrieved,
+            method:
+              "The first-response sample found no non-author, non-bot comment in the sampled issues.",
+            confidence: "unknown",
+            sample_size: 0,
+            sample: {
+              size: 0,
+              numerator: 0,
+              denominator: responseSampled,
+              period: { start: responseStart, end: responseEnd },
+              period_label: responsePeriodLabel,
+              bot_filtering: responsePolicy
+            },
+            limitations: [
+              "No median is reported because no sampled issue had a first response.",
+              "This does not mean the project never responds; the sample is recent issues only."
+            ]
+          })
+        : medianUnavailable;
+  const staleCount = repository.stale_open_issue_count;
+  const staleCutoff = repository.stale_issue_cutoff;
+  const staleSignal =
+    staleCount != null
+      ? signal({
+          metric: "open_issue_age",
+          label: "Open issues with no update in 180 days",
+          dimension: "responsiveness",
+          value: staleCount,
+          display: `${count(staleCount)} open issues with no update since ${staleCutoff} (out of ${count(open)} open)`,
+          state: "partial",
+          source: "GitHub GraphQL search",
+          source_url: repository.url,
+          retrieved_at: retrieved,
+          method:
+            "Open issues returned by GitHub search with updated:<cutoff; pull requests excluded by is:issue. Bot-authored issues are not filtered.",
+          confidence: "high",
+          sample_size: open,
+          sample: {
+            size: open,
+            numerator: staleCount,
+            denominator: open,
+            period: { start: null, end: period.end },
+            period_label: `Open issues on ${period.end ?? "the snapshot date"}`,
+            bot_filtering: "not applied"
+          },
+          limitations: [
+            "The count covers GitHub issues only; GitLab and other issue trackers are not included.",
+            "Bot-authored issues are not filtered.",
+            "An old issue may still be intentionally open; age is not by itself a failure."
+          ]
+        })
+      : signal({
+          metric: "open_issue_age",
+          label: "Open issue age or stale issue count",
+          dimension: "responsiveness",
+          value: null,
+          display: "Not measured",
+          state: "not-measured",
+          source,
+          retrieved_at: retrieved,
+          method: "No issue-age snapshot was collected.",
+          confidence: "unknown",
+          limitations: [
+            "The Atlas cannot say whether old issues are ignored or intentionally kept open."
+          ]
+        });
+  const issueBotSignal =
+    responseSampled != null
+      ? signal({
+          metric: "bot_filtering",
+          label: "Bot filtering",
+          dimension: "responsiveness",
+          value:
+            "Comment sample excludes GitHub Bot accounts and logins ending [bot]; issue counts and stale-issue search are not filtered",
+          display: "Comment sample filtered; issue counts not filtered",
+          state: "partial",
+          source: "GitHub GraphQL API",
+          source_url: repository.url,
+          retrieved_at: retrieved,
+          method:
+            "The first-response sample skips bot comments. Issue counts, closure rate and the stale-issue search do not apply a bot filter.",
+          confidence: "medium",
+          limitations: [
+            "Only logins ending [bot] and GitHub's Bot type were excluded from comments.",
+            "Automated accounts and issues may remain in the all-time issue counts."
+          ]
+        })
+      : signal({
+          metric: "bot_filtering",
+          label: "Bot filtering",
+          dimension: "responsiveness",
+          value: null,
+          display: "Not recorded for issue metrics",
+          state: "not-measured",
+          source,
+          retrieved_at: retrieved,
+          method:
+            "Issue counts, closure rate and response time are not bot-filtered. Contributor counts exclude logins ending [bot]; see Contributor health.",
+          confidence: "unknown",
+          limitations: [
+            "Automated accounts and issues may be included in every issue number above.",
+            "The contributor bot policy does not apply to issue counts."
+          ]
+        });
 
   const openSignal = signal({
     metric: "issues_open",
@@ -861,39 +1016,9 @@ function responsivenessSignals(
     openedPeriodSignal,
     closedPeriodSignal,
     closureSignal,
-    medianUnavailable,
-    signal({
-      metric: "open_issue_age",
-      label: "Open issue age or stale issue count",
-      dimension: "responsiveness",
-      value: null,
-      display: "Not measured",
-      state: "not-measured",
-      source,
-      retrieved_at: retrieved,
-      method: "No issue-age snapshot was collected.",
-      confidence: "unknown",
-      limitations: [
-        "The Atlas cannot say whether old issues are ignored or intentionally kept open."
-      ]
-    }),
-    signal({
-      metric: "bot_filtering",
-      label: "Bot filtering",
-      dimension: "responsiveness",
-      value: null,
-      display: "Not recorded for issue metrics",
-      state: "not-measured",
-      source,
-      retrieved_at: retrieved,
-      method:
-        "Issue counts, closure rate and response time are not bot-filtered. Contributor counts exclude logins ending [bot]; see Contributor health.",
-      confidence: "unknown",
-      limitations: [
-        "Automated accounts and issues may be included in every issue number above.",
-        "The contributor bot policy does not apply to issue counts."
-      ]
-    })
+    medianSignal,
+    staleSignal,
+    issueBotSignal
   ];
 }
 
@@ -1147,6 +1272,10 @@ function sustainabilitySignals(
   const dependencyRetrieved = curated
     ? projectFieldRetrievedAt(project, "activity_score")
     : projectFieldRetrievedAt(project, "community_health");
+  const sbomPackageCount = repository?.sbom_package_count ?? null;
+  const vulnerablePackages = repository?.vulnerable_dependency_packages ?? null;
+  const vulnerableAdvisories = repository?.vulnerable_dependency_advisories ?? null;
+  const dependencyScanChecked = repository?.dependency_scan_checked_at ?? null;
 
   const signals: CommunityHealthSignal[] = [];
 
@@ -1281,8 +1410,9 @@ function sustainabilitySignals(
         "Open security advisories read from a public advisory source. Zero is shown only when a source measured zero.",
       confidence: advisoriesMeasured ? "medium" : "unknown",
       limitations: [
-        "No public API was used in phase one, so most records have no advisory count.",
-        "A missing advisory count is not evidence that there are zero advisories."
+        "No project-specific advisory feed is read, so most records have no advisory count.",
+        "A missing advisory count is not evidence that there are zero advisories.",
+        "SBOM + OSV vulnerable dependency packages are reported separately and are not a substitute for project-specific advisories."
       ]
     }),
     signal({
@@ -1295,10 +1425,53 @@ function sustainabilitySignals(
       source: "Atlas phase-one heuristic",
       retrieved_at: dependencyRetrieved,
       method:
-        "Phase-one heuristic from repository activity and documentation signals. Dependency manifests and advisories were not read.",
+        "Phase-one heuristic from repository activity and documentation signals. A separate signal now reads the SBOM and OSV, but this score itself is not a dependency audit.",
       confidence: "low",
       limitations: [
-        "This is not a dependency audit and does not show whether dependencies are supported or vulnerable."
+        "This is not a dependency audit and does not show whether dependencies are supported or fresh.",
+        "Vulnerable dependency packages are reported separately; do not read this score as a vulnerability count."
+      ]
+    }),
+    signal({
+      metric: "vulnerable_dependencies",
+      label: "Vulnerable dependency packages",
+      dimension: "sustainability",
+      value: sbomPackageCount != null ? vulnerablePackages : null,
+      display:
+        sbomPackageCount == null
+          ? "Not measured — no dependency SBOM was scanned"
+          : vulnerablePackages == null
+            ? "Unavailable — SBOM found but OSV scan did not complete"
+            : `${count(vulnerablePackages)} of ${count(sbomPackageCount)} SBOM packages have known OSV advisories (${count(vulnerableAdvisories ?? 0)} advisories)`,
+      state:
+        sbomPackageCount == null
+          ? "not-measured"
+          : vulnerablePackages == null
+            ? "unavailable"
+            : "measured",
+      source: sbomPackageCount == null ? "Atlas dataset" : "GitHub dependency graph SBOM + OSV API",
+      source_url: repository?.url ?? null,
+      retrieved_at: dependencyScanChecked,
+      method:
+        "Packages with purls from GitHub's dependency-graph SBOM are queried against OSV for the exact version in the SBOM. Counts are packages with at least one advisory and unique advisory ids.",
+      confidence: sbomPackageCount == null ? "unknown" : "medium",
+      sample_size: sbomPackageCount,
+      sample:
+        sbomPackageCount == null
+          ? null
+          : {
+              size: sbomPackageCount,
+              numerator: vulnerablePackages,
+              denominator: sbomPackageCount,
+              period: { start: null, end: dependencyScanChecked },
+              period_label: `SBOM scanned ${dependencyScanChecked ?? "date unknown"}`,
+              bot_filtering: "not applicable"
+            },
+      limitations: [
+        "Only packages with purls are queried; packages without a purl are not covered.",
+        "The SBOM can include development, test and build dependencies that are not deployed.",
+        "OSV matches the exact version in the SBOM; a vulnerable dependency does not by itself mean the project is exploitable.",
+        "This is not a dependency-freshness score and not project-specific Dependabot alerts."
       ]
     }),
     signal({
@@ -2057,6 +2230,7 @@ export function communityHealthCsvFields(
   const activity = signalOf(assessment, "activity", "activity_score");
   const concentration = signalOf(assessment, "contributor_health", "contributor_concentration");
   const scorecard = signalOf(assessment, "sustainability", "openssf_scorecard");
+  const vulnerable = signalOf(assessment, "sustainability", "vulnerable_dependencies");
 
   return {
     community_health_version: assessment.version,
@@ -2083,6 +2257,11 @@ export function communityHealthCsvFields(
     top_contributor_share_state: concentration?.state ?? "not-measured",
     openssf_scorecard: scorecard?.value ?? "",
     openssf_scorecard_state: scorecard?.state ?? "not-measured",
+    vulnerable_dependency_packages: vulnerable?.sample?.numerator ?? "",
+    vulnerable_dependency_advisories:
+      vulnerable?.display.match(/\(([\d,]+) advisories?\)/)?.[1] ?? "",
+    vulnerable_dependency_state: vulnerable?.state ?? "not-measured",
+    sbom_package_count: vulnerable?.sample?.denominator ?? "",
     issue_closure_rate: closure?.value ?? "",
     issue_closure_numerator: closure?.sample?.numerator ?? "",
     issue_closure_denominator: closure?.sample?.denominator ?? "",
@@ -2090,6 +2269,18 @@ export function communityHealthCsvFields(
     issue_closure_period: closure?.sample?.period_label ?? "",
     median_issue_response_state: median?.state ?? "unavailable",
     median_issue_response_display: median?.display ?? "Unavailable",
+    median_issue_response_hours: median?.value ?? "",
+    median_issue_response_sample_size: median?.sample?.size ?? "",
+    median_issue_response_issues_sampled: median?.sample?.denominator ?? "",
+    median_issue_response_no_response:
+      median?.sample?.denominator != null && median.sample.size != null
+        ? median.sample.denominator - median.sample.size
+        : "",
+    stale_open_issue_count: signalOf(assessment, "responsiveness", "open_issue_age")?.value ?? "",
+    stale_open_issue_state:
+      signalOf(assessment, "responsiveness", "open_issue_age")?.state ?? "not-measured",
+    stale_open_issue_display:
+      signalOf(assessment, "responsiveness", "open_issue_age")?.display ?? "Not measured",
     last_commit_date: lastCommit?.display ?? "",
     measurement_window: window?.display ?? ""
   };
@@ -2118,6 +2309,10 @@ export const COMMUNITY_HEALTH_CSV_COLUMNS = [
   "top_contributor_share_state",
   "openssf_scorecard",
   "openssf_scorecard_state",
+  "vulnerable_dependency_packages",
+  "vulnerable_dependency_display",
+  "vulnerable_dependency_state",
+  "sbom_package_count",
   "issue_closure_rate",
   "issue_closure_numerator",
   "issue_closure_denominator",
@@ -2125,6 +2320,13 @@ export const COMMUNITY_HEALTH_CSV_COLUMNS = [
   "issue_closure_period",
   "median_issue_response_state",
   "median_issue_response_display",
+  "median_issue_response_hours",
+  "median_issue_response_sample_size",
+  "median_issue_response_issues_sampled",
+  "median_issue_response_no_response",
+  "stale_open_issue_count",
+  "stale_open_issue_state",
+  "stale_open_issue_display",
   "last_commit_date",
   "measurement_window"
 ] as const;

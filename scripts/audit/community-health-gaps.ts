@@ -50,9 +50,12 @@ function main(): void {
   const securityMeasured: Project[] = [];
   const openssfMeasured: Project[] = [];
   const topShareComputed: Project[] = [];
-  const issueAgeMeasured: Project[] = [];
+  const staleIssuesComputed: Project[] = [];
+  const firstResponseComputed: Project[] = [];
   const botFilteringRecorded: Project[] = [];
   const contributorBotPolicyRecorded: Project[] = [];
+  const dependencyScanned: Repository[] = [];
+  const vulnerableRepositories: Repository[] = [];
 
   for (const project of dataset.projects) {
     const repository = repoFor(project, dataset.repositories);
@@ -78,8 +81,15 @@ function main(): void {
     const concentration = signalValue(project, "contributor_health", "contributor_concentration");
     if (concentration?.value != null) topShareComputed.push(project);
     if (repository?.bots_excluded != null) contributorBotPolicyRecorded.push(project);
-    if (signalValue(project, "responsiveness", "open_issue_age")?.state === "measured") {
-      issueAgeMeasured.push(project);
+    if (signalValue(project, "responsiveness", "open_issue_age")?.value != null) {
+      staleIssuesComputed.push(project);
+    }
+    if (signalValue(project, "responsiveness", "median_issue_response_hours")?.value != null) {
+      firstResponseComputed.push(project);
+    }
+    if (repository?.sbom_package_count != null) dependencyScanned.push(repository);
+    if (repository && (repository.vulnerable_dependency_packages ?? 0) > 0) {
+      vulnerableRepositories.push(repository);
     }
     if (signalValue(project, "responsiveness", "bot_filtering")?.state !== "not-measured") {
       botFilteringRecorded.push(project);
@@ -108,9 +118,12 @@ function main(): void {
       security_advisories_measured: securityMeasured.length,
       openssf_scorecard_measured: openssfMeasured.length,
       top_contributor_share_computed: topShareComputed.length,
-      open_issue_age_measured: issueAgeMeasured.length,
+      stale_open_issue_count_computed: staleIssuesComputed.length,
+      first_response_median_computed: firstResponseComputed.length,
       issue_bot_filtering_recorded: botFilteringRecorded.length,
-      contributor_bot_policy_recorded: contributorBotPolicyRecorded.length
+      contributor_bot_policy_recorded: contributorBotPolicyRecorded.length,
+      dependency_sbom_scans: dependencyScanned.length,
+      repositories_with_vulnerable_packages: vulnerableRepositories.length
     },
     legacyOrHeuristic: {
       legacy_median_response_nonzero_without_sample: legacyMedianNonZero.length,
