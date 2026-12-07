@@ -20,6 +20,7 @@ const routes = (
     // list view is the equivalent route, and the map is checked manually. Run with
     // AUDIT_ROUTES=/map/ to reproduce it.
     "/graph/",
+    "/capabilities/",
     "/deployments/",
     "/standards/",
     "/methodology/",

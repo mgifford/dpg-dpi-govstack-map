@@ -1,8 +1,9 @@
 # Graph Phase 3 — metadata relationships and evidence store (2026-12-07)
 
 Status: implemented. This phase derives a separate metadata layer from existing catalogue fields and
-adds a deduplicated evidence store. It does not add similarity, capability matrices or collaboration
-proposals. Metadata links are not drawn in the recorded-relationship canvas.
+adds a deduplicated evidence store. See [Graph Phase 4](graph-phase-4-2026-12-07.md) for the
+versioned taxonomy and capability matrix. It does not add similarity or collaboration proposals.
+Metadata links are not drawn in the recorded-relationship canvas.
 
 ## What was derived
 

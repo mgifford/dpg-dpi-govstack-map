@@ -149,6 +149,24 @@ The page and this API are checked for edge-id, visible-node and endpoint parity 
 `npm run audit:graph-parity` during `npm run build`. The legacy `graph.json` remains available and
 is not replaced.
 
+### `GET /api/graph-capabilities.json`
+
+Versioned taxonomy and capability mapping built from exact catalogue values.
+
+Contains:
+
+- `schema_version`, `taxonomyVersion`, `generated_at` and `source_snapshot`
+- `themes`: sector themes, cross-cutting practices and GovStack building blocks
+- `memberships`: theme memberships with field, raw value and evidence ids
+- `evidence`: exact catalogue-value evidence records
+- `matrix`: GovStack building-block matrix with `documented` / `not-mapped` states
+- `counts`: unique project and organization counts per theme
+- `unmapped`: projects with no exact taxonomy match
+- `stats`: taxonomy and mapping counts
+
+`GET /api/graph-capabilities.csv` exports the matrix as CSV: one row per matrix project and one
+column per building block.
+
 ### `GET /api/projects.csv`
 
 Flat project export for spreadsheet and procurement-style review workflows. The `project_types`

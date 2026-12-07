@@ -77,6 +77,7 @@ try {
   );
 
   await page.locator("#tab-graph-list").click();
+  await page.waitForTimeout(100);
   const listVisible = await page.locator("#graph-list-panel").isVisible();
   const focused = await page.evaluate(() => document.activeElement?.id);
   check(
@@ -108,6 +109,46 @@ try {
     "Axe has no violations on the graph page",
     axe.violations.length === 0,
     `${axe.violations.length} violations`
+  );
+
+  await page.goto(new URL("capabilities/", baseUrl).toString(), { waitUntil: "networkidle" });
+  const capabilities = await page.evaluate(async (apiUrl) => {
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error(`graph-capabilities HTTP ${response.status}`);
+    return response.json();
+  }, new URL("api/graph-capabilities.json", baseUrl).toString());
+  const matrixRows = await page.locator("#capability-matrix tbody tr").count();
+  const matrixColumns = await page.locator("#capability-matrix thead th").count();
+  const unmappedCount = await page.locator("#unmapped-list li").count();
+  check(
+    "Capability matrix rows match the API",
+    matrixRows === capabilities.matrix.rows.length && matrixRows > 0,
+    `${matrixRows} rows / ${capabilities.matrix.rows.length} API`
+  );
+  check(
+    "Capability matrix columns match the API",
+    matrixColumns === capabilities.matrix.columns.length + 1,
+    `${matrixColumns} columns including project`
+  );
+  check(
+    "Unmapped projects are listed",
+    unmappedCount === capabilities.stats.unmappedProjects,
+    `${unmappedCount} listed / ${capabilities.stats.unmappedProjects} API`
+  );
+  await page.locator("#unmapped-search").fill("digital");
+  const filteredUnmapped = await page.locator("#unmapped-list li:visible").count();
+  check(
+    "Unmapped search filters without deleting records",
+    filteredUnmapped > 0 && filteredUnmapped < unmappedCount,
+    `${filteredUnmapped} of ${unmappedCount} visible`
+  );
+  const capabilitiesAxe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  check(
+    "Axe has no violations on the capabilities page",
+    capabilitiesAxe.violations.length === 0,
+    `${capabilitiesAxe.violations.length} violations`
   );
 } catch (error) {
   failed = true;

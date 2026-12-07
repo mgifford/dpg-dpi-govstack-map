@@ -18,6 +18,7 @@ import {
   communityLabel
 } from "../src/lib/community-label.js";
 import { serializeGraph } from "../src/lib/graph/serialize.js";
+import { capabilitiesCsv, serializeCapabilities } from "../src/lib/graph/capabilities.js";
 import {
   COMMUNITY_HEALTH_ASSESSMENT_VERSION,
   COMMUNITY_HEALTH_CSV_COLUMNS,
@@ -180,6 +181,7 @@ export async function generateDatasets(dataset: AtlasDataset): Promise<void> {
     ? finalizeCommunityHealthDataset(dataset.projects, dataset.repositories)
     : dataset.projects;
   const preparedDataset: AtlasDataset = { ...dataset, projects: preparedProjects };
+  const capabilities = serializeCapabilities(preparedDataset);
 
   const writes: Promise<void>[] = [
     // Full atlas
@@ -246,7 +248,9 @@ export async function generateDatasets(dataset: AtlasDataset): Promise<void> {
     // Graph
     writeJsonFile(path.join(OUT_DIR, "graph.json"), buildGraphData(preparedDataset)),
     // Versioned typed graph; the legacy graph.json stays for compatibility.
-    writeJsonFile(path.join(OUT_DIR, "graph-v2.json"), serializeGraph(preparedDataset))
+    writeJsonFile(path.join(OUT_DIR, "graph-v2.json"), serializeGraph(preparedDataset)),
+    writeJsonFile(path.join(OUT_DIR, "graph-capabilities.json"), capabilities),
+    writeFile(path.join(OUT_DIR, "graph-capabilities.csv"), capabilitiesCsv(capabilities))
   ];
 
   await Promise.all(writes);
