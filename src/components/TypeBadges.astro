@@ -1,0 +1,41 @@
+---
+/**
+ * A list of project type badges, each with an optional count ("DPG 7"). Abbreviations carry their
+ * expansion as a tooltip and as text for screen readers, as in ProjectTypeBadges.
+ */
+import { projectTypeBadgeClass, projectTypeLabel } from "../lib/project-types";
+
+export interface Props {
+  items: { type: string; count?: number }[];
+  /** Accessible name for the list, when the context does not give one. */
+  label?: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<ul role="list" class="type-badge-list" aria-label={label}>
+  {items.map(({ type, count }) => {
+    const expansion = projectTypeLabel(type);
+    return (
+      <li>
+        <span class={projectTypeBadgeClass(type)}>
+          {expansion ? (
+            <>
+              <abbr title={expansion}>{type}</abbr>
+              <span class="sr-only"> ({expansion})</span>
+            </>
+          ) : (
+            type
+          )}
+          {count !== undefined && (
+            <>
+              <span class="badge__count" aria-hidden="true">{count}</span>
+              <span class="sr-only">: {count} {count === 1 ? "project" : "projects"}</span>
+            </>
+          )}
+        </span>
+      </li>
+    );
+  })}
+</ul>

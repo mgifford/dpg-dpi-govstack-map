@@ -1,6 +1,6 @@
 # Digital Public Infrastructure Ecosystem Atlas
 
-A production-quality, continuously updated, globally searchable and mappable registry of Digital Public Infrastructure (DPI), Digital Public Goods (DPG), GovTech projects, and open standards initiatives.
+A production-quality, continuously updated, globally searchable and mappable registry of Digital Public Infrastructure (DPI), Digital Public Goods (DPG), open health software, GovTech projects, and open standards initiatives.
 
 The Atlas is a public-interest research platform designed for **researchers, governments, NGOs, standards bodies, funders, implementers, procurement teams, and ecosystem builders** to discover, map, and understand the global open source digital infrastructure ecosystem.
 
@@ -10,7 +10,7 @@ The Atlas is a public-interest research platform designed for **researchers, gov
 
 The Digital Public Infrastructure Ecosystem Atlas aims to create a single source of truth for the rapidly fragmented landscape of public-interest technology. It:
 
-- **Automatically ingests and continuously updates** project data from DPG Registry, GovStack, MOSIP, Mojaloop, DHIS2, and 30+ other key ecosystems
+- **Automatically ingests and continuously updates** project data from DPG Registry, GovStack, the Open Health Stack Software Foundation, MOSIP, Mojaloop, DHIS2, and 30+ other key ecosystems
 - **Maps geographic deployments, relationships, and dependencies** to understand how public digital infrastructure is interconnected globally
 - **Tracks community health, sustainability, and maturity** using sophisticated metrics (not just GitHub stars)
 - **Enables discovery** through full-text search, faceted filtering, relationship graphs, and accessible interactive maps
@@ -264,6 +264,7 @@ This repository is moving to Spec-Kitty-driven, spec-first development for non-t
 - Install guide: https://docs.spec-kitty.ai/how-to/install-spec-kitty.html
 - Method overview: https://docs.spec-kitty.ai/explanation/spec-driven-development.html
 - Repository workflow: [docs/SPEC_KITTY.md](docs/SPEC_KITTY.md)
+- To-do, scoped but on hold: a Community Health label for project pages, from OCC's nutrition label ([docs/COMMUNITY_HEALTH_LABEL_SPEC.md](docs/COMMUNITY_HEALTH_LABEL_SPEC.md))
 
 Recommended setup:
 

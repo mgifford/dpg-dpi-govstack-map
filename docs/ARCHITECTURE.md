@@ -4,7 +4,7 @@
 
 ### Overview
 
-The Atlas is a statically-generated, open source web platform that ingests, enriches, and presents data about Digital Public Infrastructure (DPI), Digital Public Goods (DPG), GovTech, and civic technology projects globally.
+The Atlas is a statically-generated, open source web platform that ingests, enriches, and presents data about Digital Public Infrastructure (DPI), Digital Public Goods (DPG), open health, GovTech, and civic technology projects globally.
 
 It is designed for long-term stewardship: no databases to operate, no servers to manage. All data is version-controlled structured JSON; the frontend builds to a folder of static HTML/CSS/JS deployable to GitHub Pages or any CDN.
 
