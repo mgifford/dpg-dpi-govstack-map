@@ -13,12 +13,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import {
-  atlasDatasetSchema,
-  type AtlasDataset,
-  type Project,
-  type Repository
-} from "../src/lib/schema.js";
+import { atlasDatasetSchema, type AtlasDataset, type Repository } from "../src/lib/schema.js";
 import { finalizeCommunityHealthDataset } from "../src/lib/community-health.js";
 import { fetchJsonWithCache } from "./lib/fetch.js";
 import { writeJsonFile } from "./lib/io.js";

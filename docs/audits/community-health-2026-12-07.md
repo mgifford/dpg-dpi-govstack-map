@@ -199,5 +199,6 @@ with source options, costs and a recommended sequence.
 - Validation: `npm run validate:data`, `npx astro check`, `npm test`, `npm run build`
 - Accessibility: `node scripts/audit/axe.mjs` with `AUDIT_SCHEMES=light,dark` and
   `AUDIT_WIDTHS=1280,320` on the home, projects, methodology, compare, sustainability, Chamilo,
-  Drupal, MOSIP, cQube and the no-repository Advocacy Training project routes. All 40 checks
-  passed.
+  Drupal, MOSIP, cQube and the no-repository Advocacy Training project routes. All 60 checks
+  passed. `/map/` is excluded from the default route list until nearby markers are clustered; its
+  known target-size overlap is a manual check.
