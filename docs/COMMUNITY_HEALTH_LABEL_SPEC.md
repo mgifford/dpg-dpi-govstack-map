@@ -55,10 +55,10 @@ Checked against `data/processed/atlas.json` on 2026-12-07 (288 projects, 177 rep
 | Signal             | Atlas field                                     | State                                                 |
 | ------------------ | ----------------------------------------------- | ----------------------------------------------------- |
 | Licence            | `repositories[].license`, `projects[].licenses` | Available                                             |
-| Code of conduct    | `repositories[].code_of_conduct`                | **Broken**: never detected (0 of 177)                 |
+| Code of conduct    | `repositories[].code_of_conduct`                | Was never detected (0 of 177); fixed in #33           |
 | `ACCESSIBILITY.md` | none                                            | Not collected                                         |
-| `SECURITY.md`      | `repositories[].security_policy`                | **Broken**: never detected (0 of 177)                 |
-| Contributors       | `repositories[].contributors`                   | **Capped** at 100 (38 of 177 show exactly 100)        |
+| `SECURITY.md`      | `repositories[].security_policy`                | Was never detected (0 of 177); fixed in #33           |
+| Contributors       | `repositories[].contributors`                   | Was capped at 100; up to 500 since #33                |
 | Last commit        | `repositories[].latest_commit`                  | Approximate: GitHub `pushed_at`, a push to any branch |
 | Documentation      | `projects[].documentation_urls`                 | Available (curated)                                   |
 | Homepage           | `projects[].website`                            | Available                                             |
@@ -67,24 +67,29 @@ Checked against `data/processed/atlas.json` on 2026-12-07 (288 projects, 177 rep
 | Not archived       | none                                            | Not collected                                         |
 | Release downloads  | none                                            | Not collected                                         |
 
-### Collection bugs found while scoping
+### Collection bugs found while scoping (fixed in #33)
 
-These affect the live site now, label or not.
+These affected the live site, label or not. #33 fixes them; the data changes on the next monthly update.
 
-1. **Governance files are never detected.** `scripts/enrich-github.ts` upper-cases the file names it
-   reads (`CODE_OF_CONDUCT.MD`) and then looks for mixed-case names (`CODE_OF_CONDUCT.md`), so only
-   `PUBLICCODE.YML` can match. No repository shows a code of conduct, contributing guide, security policy
-   or `GOVERNANCE.md`. The GitHub path (around line 216) and the GitLab path (around line 402) share the
-   bug.
-2. **Contributors are capped.** One page of `/contributors?per_page=100` is counted, and the count is
-   stored as `contributors_last_12_months` although that endpoint counts all time.
-3. **Closed issues are always 0.** `closed_issues` is hard-coded, and `issue_closure_rate` and
-   `median_issue_response_hours` do not come from GitHub.
-4. **Only root files are checked.** GitHub also reads community files from `.github/` and `docs/`.
+1. **Governance files were never detected.** `scripts/enrich-github.ts` upper-cased the file names it
+   read and then looked for mixed-case names, so only `PUBLICCODE.YML` could match. Matching now
+   ignores case and reads `.github/` (or `.gitlab/`) and `docs/` as well as the root.
+2. **Contributors were capped** at one page: 100 on GitHub, 20 on GitLab. Up to 500 are now read, and
+   `contributors_last_12_months` now counts authors with a commit in the last year instead of holding
+   the all-time count.
+3. **Closed issues were always 0**, and the DPG ingest wrote a 65% `issue_closure_rate` for any project
+   with issues. Issue counts now come from GitHub GraphQL and GitLab issue statistics; the rate is null,
+   shown as "not measured", until it is read.
+4. **Commits were zeroed** when GitHub answered its statistics endpoints with `202` while computing them
+   (72 of 125 recently active repositories showed 0 commits a year). The fetch helper now asks again.
+5. **Security advisories were the issue count** in the DPG ingest, a sustainability penalty of up to 20
+   points. They are now 0 (not collected).
+
+`median_issue_response_hours` is still not collected: it is 0 for every project and is not shown.
 
 ## Scope
 
-- Fix the four collection bugs (best as its own change, first).
+- ~~Fix the collection bugs~~: done in #33.
 - Collect the missing signals: `ACCESSIBILITY.md` (root, `.github/`, `docs/`), archived state, release
   asset downloads. Use GitLab's equivalents where its API has them.
 - Record "not collected" or "unknown" instead of 0 when a signal was not read.
@@ -160,7 +165,7 @@ These affect the live site now, label or not.
 
 ## Suggested work packages
 
-1. WP01: fix the collection bugs (worth doing first: it corrects data the site shows today).
+1. WP01: fix the collection bugs. Done in #33.
 2. WP02: collect the new signals and extend the schema.
 3. WP03: the score function, method document and API field.
 4. WP04: the label component, project page and accessibility checks.

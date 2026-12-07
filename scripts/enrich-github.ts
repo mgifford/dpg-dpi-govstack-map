@@ -10,9 +10,25 @@ import {
   calculateSustainabilityScore,
   classifyMaturity
 } from "./lib/score.js";
+import {
+  collectPages,
+  commitsInLastYear,
+  detectGovernanceFiles,
+  GITHUB_COMMUNITY_DIRS,
+  GITLAB_COMMUNITY_DIRS,
+  issueClosureRate,
+  recentContributorCount,
+  type ContributorWeeks,
+  type DirectoryListing
+} from "./lib/repo-signals.js";
 
 const GITHUB_API = "https://api.github.com";
 const TIMEOUT_MS = 15_000;
+/** Pages of 100 contributors to read; more than this and the count is a lower bound. */
+const CONTRIBUTOR_PAGES = 5;
+/** Pages of 100 commits to read from GitLab for the last year. */
+const COMMIT_PAGES = 10;
+const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
 const GITLAB_PUBLIC_HOSTS = new Set(["gitlab.com", "framagit.org"]);
 
@@ -65,6 +81,17 @@ interface GlContributor {
 
 interface GlCommit {
   committed_date?: string;
+  author_email?: string;
+  author_name?: string;
+}
+
+interface GlIssueStatistics {
+  statistics?: { counts?: { opened?: number; closed?: number } };
+}
+
+interface IssueCounts {
+  open: number;
+  closed: number;
 }
 
 interface GlRelease {
@@ -78,7 +105,7 @@ interface GlTreeItem {
   type?: string;
 }
 
-function githubHeaders(): HeadersInit {
+function githubHeaders(): Record<string, string> {
   const token = process.env.GITHUB_TOKEN;
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -108,7 +135,7 @@ function gitlabHeaders(host: string): HeadersInit {
   return headers;
 }
 
-async function fetchJson<T>(url: string): Promise<T | null> {
+async function fetchJson<T>(url: string, { stats = false } = {}): Promise<T | null> {
   const cacheKey = url
     .replace(/^https?:\/\/api\.github\.com\//, "")
     .replace(/[^a-zA-Z0-9/_-]+/g, "-")
@@ -117,7 +144,9 @@ async function fetchJson<T>(url: string): Promise<T | null> {
   const data = await fetchJsonWithCache<T>(url, {
     cacheKey: `github/${cacheKey}`,
     headers: githubHeaders(),
-    timeoutMs: TIMEOUT_MS
+    timeoutMs: TIMEOUT_MS,
+    // Statistics endpoints answer 202 while GitHub computes them; ask again rather than read 0.
+    ...(stats ? { retryOnAccepted: 4, retryDelayMs: 3_000 } : {})
   });
 
   if (!data) {
@@ -125,6 +154,32 @@ async function fetchJson<T>(url: string): Promise<T | null> {
   }
 
   return data;
+}
+
+/**
+ * Open and closed issue counts, without pull requests, from the GraphQL API. The REST
+ * `open_issues_count` includes open pull requests and REST has no closed count. GraphQL needs a
+ * token, so without one this returns null and the closure rate stays unmeasured.
+ */
+async function fetchGitHubIssueCounts(owner: string, name: string): Promise<IssueCounts | null> {
+  if (!process.env.GITHUB_TOKEN) return null;
+  const query =
+    "query($owner:String!,$name:String!){repository(owner:$owner,name:$name){" +
+    "open:issues(states:OPEN){totalCount} closed:issues(states:CLOSED){totalCount}}}";
+  const data = await fetchJsonWithCache<{
+    data?: {
+      repository?: { open?: { totalCount: number }; closed?: { totalCount: number } } | null;
+    };
+  }>(`${GITHUB_API}/graphql`, {
+    cacheKey: `github/graphql/${owner}-${name}-issues`.replace(/[^a-zA-Z0-9/_-]+/g, "-"),
+    headers: { ...githubHeaders(), "Content-Type": "application/json" },
+    method: "POST",
+    body: JSON.stringify({ query, variables: { owner, name } }),
+    timeoutMs: TIMEOUT_MS
+  });
+  const repository = data?.data?.repository;
+  if (!repository?.open || !repository.closed) return null;
+  return { open: repository.open.totalCount, closed: repository.closed.totalCount };
 }
 
 function ownerRepo(url: string): [string, string] | null {
@@ -190,41 +245,61 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
   const [owner, repo] = pair;
   const base = `${GITHUB_API}/repos/${owner}/${repo}`;
 
-  const [ghRepo, commitActivity, contributors, releases, contents] = await Promise.all([
-    fetchJson<GhRepo>(base),
-    fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`),
-    fetchJson<GhContributor[]>(`${base}/contributors?per_page=100&anon=false`),
-    fetchJson<GhRelease[]>(`${base}/releases?per_page=50`),
-    fetchJson<GhContentItem[]>(`${base}/contents`)
-  ]);
+  const [ghRepo, commitActivity, contributorStats, contributors, releases, contents, issueCounts] =
+    await Promise.all([
+      fetchJson<GhRepo>(base),
+      fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, { stats: true }),
+      fetchJson<ContributorWeeks[]>(`${base}/stats/contributors`, { stats: true }),
+      collectPages(
+        (page) =>
+          fetchJson<GhContributor[]>(`${base}/contributors?per_page=100&anon=false&page=${page}`),
+        100,
+        CONTRIBUTOR_PAGES
+      ),
+      fetchJson<GhRelease[]>(`${base}/releases?per_page=50`),
+      fetchJson<GhContentItem[]>(`${base}/contents`),
+      fetchGitHubIssueCounts(owner, repo)
+    ]);
 
   if (!ghRepo) {
     return { project, repository: null };
   }
 
+  // When GitHub has not computed its statistics, keep the ingested figures rather than write 0.
   const commitsLast12 = Array.isArray(commitActivity)
-    ? commitActivity.slice(-52).reduce((sum, week) => sum + week.total, 0)
-    : 0;
-  const uniqueContributors = Array.isArray(contributors) ? contributors.length : 0;
-  const oneYearAgo = Date.now() - 365 * 24 * 60 * 60 * 1000;
+    ? commitsInLastYear(commitActivity)
+    : project.community_health.commits_last_12_months;
+  const recentContributors = Array.isArray(contributorStats)
+    ? recentContributorCount(contributorStats)
+    : project.community_health.contributors_last_12_months;
+  const uniqueContributors = contributors ? contributors.items.length : 0;
+  const closureRate = issueCounts ? issueClosureRate(issueCounts.open, issueCounts.closed) : null;
+  const oneYearAgo = Date.now() - ONE_YEAR_MS;
   const recentReleases = Array.isArray(releases)
     ? releases.filter((release) => new Date(release.published_at).getTime() > oneYearAgo).length
     : 0;
   const latestRelease =
     Array.isArray(releases) && releases.length > 0 ? releases[0].tag_name : null;
   const busFactor = uniqueContributors > 10 ? 3 : uniqueContributors > 3 ? 2 : 1;
-  const contentNames = Array.isArray(contents)
-    ? new Set(
-        contents.filter((item) => item.type === "file").map((item) => item.name.toUpperCase())
-      )
-    : new Set<string>();
-  const governanceFiles = [
-    "CODE_OF_CONDUCT.md",
-    "CONTRIBUTING.md",
-    "SECURITY.md",
-    "GOVERNANCE.md",
-    "PUBLICCODE.YML"
-  ].filter((fileName) => contentNames.has(fileName));
+  const rootItems = Array.isArray(contents) ? contents : [];
+  const communityDirs = rootItems.filter(
+    (item) => item.type === "dir" && GITHUB_COMMUNITY_DIRS.includes(item.name.toLowerCase())
+  );
+  const listings: DirectoryListing[] = [
+    { dir: "", names: rootItems.filter((item) => item.type === "file").map((item) => item.name) },
+    ...(await Promise.all(
+      communityDirs.map(async (dir) => {
+        const items = await fetchJson<GhContentItem[]>(`${base}/contents/${dir.name}`);
+        return {
+          dir: dir.name,
+          names: Array.isArray(items)
+            ? items.filter((item) => item.type === "file").map((item) => item.name)
+            : []
+        };
+      })
+    ))
+  ];
+  const governanceFiles = detectGovernanceFiles(listings);
   const enrichedAt = new Date().toISOString();
 
   const repository: Repository = {
@@ -235,8 +310,8 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     forks: ghRepo.forks_count,
     watchers: ghRepo.watchers_count,
     contributors: uniqueContributors,
-    open_issues: ghRepo.open_issues_count,
-    closed_issues: 0,
+    open_issues: issueCounts?.open ?? ghRepo.open_issues_count,
+    closed_issues: issueCounts?.closed ?? 0,
     releases: recentReleases,
     latest_release: latestRelease,
     latest_commit: ghRepo.pushed_at,
@@ -268,7 +343,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
                 retrieved_at: enrichedAt,
                 confidence: 0.9,
                 kind: "scraped",
-                note: "Detected from files present at repository root."
+                note: "Detected from files at the repository root, .github/ and docs/, in any letter case."
               }
             ]
           : []
@@ -281,10 +356,24 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     community_health: {
       ...project.community_health,
       commits_last_12_months: commitsLast12,
-      contributors_last_12_months: uniqueContributors,
-      releases_last_12_months: recentReleases
+      contributors_last_12_months: recentContributors,
+      releases_last_12_months: recentReleases,
+      ...(closureRate != null ? { issue_closure_rate: closureRate } : {})
     },
     provenance: mergeProvenance(project, {
+      ...(closureRate != null
+        ? {
+            issue_closure_rate: [
+              {
+                source: "GitHub GraphQL API",
+                retrieved_at: enrichedAt,
+                confidence: 0.95,
+                kind: "scraped" as const,
+                note: "Closed issues as a share of all issues; pull requests are not counted."
+              }
+            ]
+          }
+        : {}),
       activity_score: [
         {
           source: "GitHub API",
@@ -372,24 +461,55 @@ async function enrichWithGitLab(
   const encodedPath = encodeURIComponent(parsed.path);
   const base = `/api/v4/projects/${encodedPath}`;
 
-  const [glProject, contributors, releases, tree, commits] = await Promise.all([
+  const since = encodeURIComponent(new Date(Date.now() - ONE_YEAR_MS).toISOString());
+  const [glProject, contributors, releases, tree, commits, issueStatistics] = await Promise.all([
     fetchGitLabJson<GlProject>(parsed.host, base),
-    fetchGitLabJson<GlContributor[]>(parsed.host, `${base}/repository/contributors`),
+    // GitLab pages 20 items by default; read 100 at a time.
+    collectPages(
+      (page) =>
+        fetchGitLabJson<GlContributor[]>(
+          parsed.host,
+          `${base}/repository/contributors?per_page=100&page=${page}`
+        ),
+      100,
+      CONTRIBUTOR_PAGES
+    ),
     fetchGitLabJson<GlRelease[]>(parsed.host, `${base}/releases?per_page=50`),
     fetchGitLabJson<GlTreeItem[]>(parsed.host, `${base}/repository/tree?per_page=100`),
-    fetchGitLabJson<GlCommit[]>(
-      parsed.host,
-      `${base}/repository/commits?per_page=100&since=${encodeURIComponent(new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString())}`
-    )
+    collectPages(
+      (page) =>
+        fetchGitLabJson<GlCommit[]>(
+          parsed.host,
+          `${base}/repository/commits?per_page=100&page=${page}&since=${since}`
+        ),
+      100,
+      COMMIT_PAGES
+    ),
+    fetchGitLabJson<GlIssueStatistics>(parsed.host, `${base}/issues_statistics`)
   ]);
 
   if (!glProject) {
     return { project, repository: null };
   }
 
-  const commitsLast12 = Array.isArray(commits) ? commits.length : 0;
-  const uniqueContributors = Array.isArray(contributors) ? contributors.length : 0;
-  const oneYearAgo = Date.now() - 365 * 24 * 60 * 60 * 1000;
+  const commitsLast12 = commits
+    ? commits.items.length
+    : project.community_health.commits_last_12_months;
+  const recentContributors = commits
+    ? new Set(
+        commits.items
+          .map((commit) => (commit.author_email ?? commit.author_name ?? "").toLowerCase())
+          .filter(Boolean)
+      ).size
+    : project.community_health.contributors_last_12_months;
+  const uniqueContributors = contributors ? contributors.items.length : 0;
+  const counts = issueStatistics?.statistics?.counts;
+  const issueCounts: IssueCounts | null =
+    counts?.opened != null && counts.closed != null
+      ? { open: counts.opened, closed: counts.closed }
+      : null;
+  const closureRate = issueCounts ? issueClosureRate(issueCounts.open, issueCounts.closed) : null;
+  const oneYearAgo = Date.now() - ONE_YEAR_MS;
   const recentReleases = Array.isArray(releases)
     ? releases.filter((release) => {
         const releasedAt = release.released_at ?? release.created_at;
@@ -399,20 +519,26 @@ async function enrichWithGitLab(
   const latestRelease =
     Array.isArray(releases) && releases.length > 0 ? (releases[0].tag_name ?? null) : null;
   const busFactor = uniqueContributors > 10 ? 3 : uniqueContributors > 3 ? 2 : 1;
-  const contentNames = Array.isArray(tree)
-    ? new Set(
-        tree
-          .filter((item) => item.type === "blob" && item.name)
-          .map((item) => String(item.name).toUpperCase())
-      )
-    : new Set<string>();
-  const governanceFiles = [
-    "CODE_OF_CONDUCT.md",
-    "CONTRIBUTING.md",
-    "SECURITY.md",
-    "GOVERNANCE.md",
-    "PUBLICCODE.YML"
-  ].filter((fileName) => contentNames.has(fileName));
+  const rootItems = Array.isArray(tree) ? tree : [];
+  const namesOf = (items: GlTreeItem[]) =>
+    items.filter((item) => item.type === "blob" && item.name).map((item) => String(item.name));
+  const communityDirs = rootItems.filter(
+    (item) =>
+      item.type === "tree" && item.name && GITLAB_COMMUNITY_DIRS.includes(item.name.toLowerCase())
+  );
+  const listings: DirectoryListing[] = [
+    { dir: "", names: namesOf(rootItems) },
+    ...(await Promise.all(
+      communityDirs.map(async (dir) => {
+        const items = await fetchGitLabJson<GlTreeItem[]>(
+          parsed.host,
+          `${base}/repository/tree?path=${encodeURIComponent(String(dir.name))}&per_page=100`
+        );
+        return { dir: String(dir.name), names: Array.isArray(items) ? namesOf(items) : [] };
+      })
+    ))
+  ];
+  const governanceFiles = detectGovernanceFiles(listings);
   const enrichedAt = new Date().toISOString();
 
   const repository: Repository = {
@@ -423,8 +549,8 @@ async function enrichWithGitLab(
     forks: glProject.forks_count ?? 0,
     watchers: glProject.star_count ?? 0,
     contributors: uniqueContributors,
-    open_issues: glProject.open_issues_count ?? 0,
-    closed_issues: 0,
+    open_issues: issueCounts?.open ?? glProject.open_issues_count ?? 0,
+    closed_issues: issueCounts?.closed ?? 0,
     releases: recentReleases,
     latest_release: latestRelease,
     latest_commit: glProject.last_activity_at ?? null,
@@ -456,7 +582,7 @@ async function enrichWithGitLab(
                 retrieved_at: enrichedAt,
                 confidence: 0.88,
                 kind: "scraped",
-                note: "Detected from the repository tree at the default branch root."
+                note: "Detected from the repository tree at the root, .gitlab/ and docs/, in any letter case."
               }
             ]
           : []
@@ -469,10 +595,24 @@ async function enrichWithGitLab(
     community_health: {
       ...project.community_health,
       commits_last_12_months: commitsLast12,
-      contributors_last_12_months: uniqueContributors,
-      releases_last_12_months: recentReleases
+      contributors_last_12_months: recentContributors,
+      releases_last_12_months: recentReleases,
+      ...(closureRate != null ? { issue_closure_rate: closureRate } : {})
     },
     provenance: mergeProvenance(project, {
+      ...(closureRate != null
+        ? {
+            issue_closure_rate: [
+              {
+                source: `GitLab issues statistics API (${parsed.host})`,
+                retrieved_at: enrichedAt,
+                confidence: 0.95,
+                kind: "scraped" as const,
+                note: "Closed issues as a share of all issues."
+              }
+            ]
+          }
+        : {}),
       activity_score: [
         {
           source: `GitLab API (${parsed.host})`,

@@ -131,7 +131,8 @@ function mapDpgItem(item: DpgApiItem): Project {
     community_health: {
       commits_last_12_months: metrics.commitsLast12Months,
       contributors_last_12_months: metrics.contributorCount,
-      issue_closure_rate: metrics.issueCount > 0 ? 0.65 : 0,
+      // Not measured here: the registry gives no closed-issue count. Enrichment measures it.
+      issue_closure_rate: null,
       median_issue_response_hours: 0,
       releases_last_12_months: 0,
       contributor_diversity_index:
@@ -140,7 +141,8 @@ function mapDpgItem(item: DpgApiItem): Project {
       documentation_quality: documentationUrls.length > 0 ? 72 : 45,
       onboarding_quality: documentationUrls.length > 0 ? 68 : 40,
       dependency_freshness: metrics.commitsLast12Months > 0 ? 65 : 35,
-      security_advisories_open: metrics.issueCount,
+      // Not collected. The registry's issue count is not a count of security advisories.
+      security_advisories_open: 0,
       openssf_scorecard: null
     },
     provenance: {

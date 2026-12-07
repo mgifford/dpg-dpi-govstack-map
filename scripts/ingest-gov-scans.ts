@@ -187,7 +187,7 @@ export function mapScanRecord(
     community_health: {
       commits_last_12_months: 0,
       contributors_last_12_months: 0,
-      issue_closure_rate: 0,
+      issue_closure_rate: null,
       median_issue_response_hours: 0,
       releases_last_12_months: 0,
       contributor_diversity_index: 0.2,
