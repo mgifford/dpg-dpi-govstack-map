@@ -162,6 +162,11 @@ captures because the header stays fixed while the panel is taller than the viewp
 - [Chamilo evidence panel, 320 px, light](screenshots/chamilo-evidence-320-2026-12-07.png)
 - [Chamilo evidence panel, desktop, dark](screenshots/chamilo-evidence-dark-2026-12-07.png)
 
+## Follow-up
+
+The remaining signals are investigated in [Community Health evidence gaps](community-health-evidence-gaps.md),
+with source options, costs and a recommended sequence.
+
 ## Evidence
 
 - Data: `data/processed/atlas.json`, `public/api/projects.json`, `public/api/projects.csv`

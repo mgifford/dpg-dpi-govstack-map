@@ -540,6 +540,7 @@ npm run validate
 
 - [Architecture](docs/ARCHITECTURE.md) — System design and data flow
 - [Community Health Provenance](docs/COMMUNITY_HEALTH_PROVENANCE_SPEC.md) — States, coverage, sample rules and the Chamilo audit
+- [Community Health Evidence Gaps](docs/audits/community-health-evidence-gaps.md) — What is still not measured, which public sources could fill it, and what each costs
 - [Maturity Model Alignment](docs/MATURITY_MODEL.md) — How the Atlas builds on Linaker and Muto's OSS enablement maturity framework for digital government
 - [Maturity Models Comparison](docs/maturity-models/README.md) — Survey and comparison of open source maturity schemes (DPGA, CHAOSS, OpenSSF, and more)
 - [Schema](docs/SCHEMA.md) — Complete data model reference

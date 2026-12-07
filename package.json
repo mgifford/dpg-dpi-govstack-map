@@ -17,6 +17,7 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "health:backfill": "tsx scripts/backfill-community-health.ts",
     "audit:health": "tsx scripts/audit/community-health-parity.ts",
+    "audit:health-gaps": "tsx scripts/audit/community-health-gaps.ts",
     "test": "vitest run",
     "audit:axe": "node scripts/audit/axe.mjs",
     "audit:lighthouse": "CHROME_PATH=$(node -e \"console.log(require('playwright').chromium.executablePath())\") lhci autorun --config .lighthouserc.cjs",
