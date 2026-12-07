@@ -110,7 +110,9 @@ Planned/required automated coverage:
 `npm run audit:axe` (`scripts/audit/axe.mjs`, run by the audits workflow) checks each route in light and dark
 (`prefers-color-scheme`). It fails a page that doesn't answer with a 2xx status, so it can't pass by auditing a 404 page.
 Until December 2026 it did exactly that: routes written as `/projects/` replaced the `/dpg-dpi-govstack-map/` base path.
-When adding a route, keep the leading `/`; the script resolves it under the base path.
+When adding a route, keep the leading `/`; the script resolves it under the base path. The default route
+list excludes `/map/` until nearby markers are clustered: its known `target-size` overlap is a manual
+check and can be reproduced with `AUDIT_ROUTES=/map/`.
 
 What it doesn't see:
 
