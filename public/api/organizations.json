@@ -367,13 +367,7 @@
       "country": "India",
       "city": "Bengaluru",
       "coordinates": { "lat": 12.9716, "lon": 77.5946 },
-      "associated_projects": [
-        "sunbird",
-        "cqube",
-        "sunbird-lern",
-        "sunbird-rc",
-        "sunbird-saral"
-      ],
+      "associated_projects": ["sunbird", "cqube", "sunbird-lern", "sunbird-rc", "sunbird-saral"],
       "partnerships": ["egov-foundation"],
       "funders": [],
       "staff": [],
@@ -775,9 +769,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "accessible-medical-records-via-integrated-technologies"
-      ],
+      "associated_projects": ["accessible-medical-records-via-integrated-technologies"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -970,10 +962,7 @@
       "country": "United States of America",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "aid-management-platform",
-        "open-contracting-portal-1"
-      ],
+      "associated_projects": ["aid-management-platform", "open-contracting-portal-1"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -1708,9 +1697,7 @@
       "country": "Nigeria",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "convexity-humanitarian-aid-transfer-solution-chats"
-      ],
+      "associated_projects": ["convexity-humanitarian-aid-transfer-solution-chats"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -2619,9 +2606,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "ffqms-food-fortification-quality-management-system"
-      ],
+      "associated_projects": ["ffqms-food-fortification-quality-management-system"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -2702,9 +2687,7 @@
       "country": "Italy",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "fuss-free-upgrade-for-a-digitally-sustainable-school"
-      ],
+      "associated_projects": ["fuss-free-upgrade-for-a-digitally-sustainable-school"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -3838,9 +3821,7 @@
       "country": "United Kingdom",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "measuring-real-power-usage-of-software-applications"
-      ],
+      "associated_projects": ["measuring-real-power-usage-of-software-applications"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -3975,10 +3956,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "modular-open-source-identity-platform",
-        "openg2p"
-      ],
+      "associated_projects": ["modular-open-source-identity-platform", "openg2p"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -4842,9 +4820,7 @@
       "country": "United States of America",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "oshwa-open-source-hardware-certification-program"
-      ],
+      "associated_projects": ["oshwa-open-source-hardware-certification-program"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -5846,9 +5822,7 @@
       "country": "Germany",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "surveillance-outbreak-response-management-and-analysis-system"
-      ],
+      "associated_projects": ["surveillance-outbreak-response-management-and-analysis-system"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -6334,9 +6308,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "urban-platform-for-delivery-of-online-governance"
-      ],
+      "associated_projects": ["urban-platform-for-delivery-of-online-governance"],
       "partnerships": [],
       "funders": [],
       "staff": [],
