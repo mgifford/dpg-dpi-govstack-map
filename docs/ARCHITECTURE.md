@@ -199,6 +199,15 @@ Derived from community health metadata:
 | Dependency freshness                                      | 20%    |
 | Security advisory penalty (−4 per open advisory, max −20) | –20%   |
 
+#### Community Health provenance
+
+Every displayed Community Health value also has a state (`measured`, `partial`, `not-measured`,
+`not-assessed`, `not-applicable`, `stale`, `conflicting`, `unavailable`), a source, retrieval date,
+method, confidence, sample information and limitations. `src/lib/community-health.ts` builds this
+assessment; `src/components/CommunityHealthAssessment.astro` renders it. Derived maturity scores are
+refreshed from current inputs, while curated scores are preserved. Adoption (deployments, standards,
+DPG status) is a separate context dimension and never counts as health.
+
 #### Maturity Classification
 
 | Composite Score | Classification |

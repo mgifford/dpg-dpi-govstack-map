@@ -1,0 +1,293 @@
+---
+/**
+ * Provenance and quality panel for Community Health.
+ *
+ * Every value is text. A state is never shown by colour alone: the state name is written next to
+ * the value. Adoption is rendered in a separate section because deployment breadth, standards and
+ * DPG status are context, not health.
+ */
+import type {
+  CommunityHealthAssessment,
+  CommunityHealthDimension,
+  CommunityHealthDimensionKey,
+  CommunityHealthSignal
+} from "../lib/schema";
+import { COMMUNITY_HEALTH_STATE_LABELS, dimensionOf } from "../lib/community-health";
+
+interface Props {
+  assessment: CommunityHealthAssessment;
+}
+
+const { assessment } = Astro.props;
+const healthDimensions = assessment.dimensions.filter((item) => item.in_community_health);
+const adoption = dimensionOf(assessment, "adoption");
+const stateLabel = (state: CommunityHealthSignal["state"]) => COMMUNITY_HEALTH_STATE_LABELS[state];
+
+const primaryMetric: Record<CommunityHealthDimensionKey, string> = {
+  activity: "activity_score",
+  responsiveness: "issue_closure_rate",
+  contributor_health: "contributors_total",
+  sustainability: "sustainability_score",
+  governance: "governance_maturity",
+  documentation: "documentation_quality",
+  accessibility: "accessibility",
+  adoption: "ecosystem_score"
+};
+
+function primarySignal(dimension: CommunityHealthDimension): CommunityHealthSignal {
+  return (
+    dimension.signals.find((signal) => signal.metric === primaryMetric[dimension.key]) ??
+    dimension.signals[0]
+  );
+}
+
+function evidenceText(signal: CommunityHealthSignal): string {
+  const source = signal.source || "No source recorded";
+  const date = signal.retrieved_at ? signal.retrieved_at.slice(0, 10) : "no retrieval date";
+  const confidence =
+    signal.confidence === "unknown" ? "confidence unknown" : `${signal.confidence} confidence`;
+  return `${source} · ${date} · ${confidence}`;
+}
+---
+
+<section class="health-evidence" aria-labelledby="health-evidence-heading">
+  <h3 id="health-evidence-heading" class="health-evidence__title">What the evidence covers</h3>
+
+  <p class="health-evidence__coverage">
+    <strong>{assessment.coverage.label}</strong>
+    {
+      assessment.snapshot.state === "stale" && assessment.snapshot.checked_at ? (
+        <>
+          {" "}The snapshot is stale: it was checked on{" "}
+          <time datetime={assessment.snapshot.checked_at}>{assessment.snapshot.checked_at.slice(0, 10)}</time>.
+        </>
+      ) : assessment.snapshot.state === "unavailable" ? (
+        <> No snapshot date is available.</>
+      ) : assessment.snapshot.checked_at ? (
+        <>
+          {" "}Latest repository snapshot:{" "}
+          <time datetime={assessment.snapshot.checked_at}>{assessment.snapshot.checked_at.slice(0, 10)}</time>.
+        </>
+      ) : null
+    }
+  </p>
+
+  <p class="health-evidence__note">
+    Each dimension is separate. A missing or unmeasured value is not zero, and it is not a failure.
+    A composite score shows how many of its inputs have evidence.
+  </p>
+
+  <ul class="health-evidence__summary-list" role="list" aria-label="Community Health dimensions at a glance">
+    {
+      healthDimensions.map((dimension) => {
+        const signal = primarySignal(dimension);
+        return (
+          <li class="health-evidence__summary-card">
+            <h5>{dimension.label}</h5>
+            <dl>
+              <div>
+                <dt>Evidence state</dt>
+                <dd>
+                  <span class={`state-badge state-badge--${dimension.state}`}>
+                    {stateLabel(dimension.state)}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Coverage</dt>
+                <dd>{dimension.coverage.label}</dd>
+              </div>
+              <div>
+                <dt>What is shown</dt>
+                <dd>{signal.display}</dd>
+              </div>
+            </dl>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <h4 class="health-evidence__subtitle">Why these values</h4>
+  <p class="health-evidence__note">
+    Open a dimension for its signals, sources, retrieval dates, methods and limitations.
+  </p>
+
+  {
+    healthDimensions.map((dimension) => (
+      <details class="health-evidence__dimension">
+        <summary>
+          <span class="health-evidence__summary-label">{dimension.label}</span>{" "}
+          <span class={`state-badge state-badge--${dimension.state}`}>{stateLabel(dimension.state)}</span>{" "}
+          <span class="health-evidence__summary-coverage">{dimension.coverage.label}</span>
+        </summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label={`${dimension.label} signals`}>
+          <table class="data-table health-evidence__signal-table">
+            <caption class="sr-only">{dimension.label} signals and provenance</caption>
+            <thead>
+              <tr>
+                <th scope="col">Signal</th>
+                <th scope="col">Value</th>
+                <th scope="col">State</th>
+                <th scope="col">Evidence</th>
+                <th scope="col">Method and limitations</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dimension.signals.map((signal) => (
+                <tr>
+                  <th scope="row">{signal.label}</th>
+                  <td>{signal.display}</td>
+                  <td>
+                    <span class={`state-badge state-badge--${signal.state}`}>
+                      {stateLabel(signal.state)}
+                    </span>
+                  </td>
+                  <td>
+                    <span>{evidenceText(signal)}</span>
+                    {signal.source_url && (
+                      <>
+                        <br />
+                        <a href={signal.source_url}>Evidence source</a>
+                      </>
+                    )}
+                  </td>
+                  <td>
+                    <p>{signal.method}</p>
+                    {signal.notes && <p>{signal.notes}</p>}
+                    {signal.coverage && (
+                      <p>
+                        <strong>Coverage:</strong> {signal.coverage.label}
+                      </p>
+                    )}
+                    {signal.sample && (
+                      <p>
+                        <strong>Sample:</strong>{" "}
+                        {signal.sample.size != null
+                          ? `${signal.sample.size.toLocaleString("en")} observations`
+                          : "size not stated"}
+                        {signal.sample.numerator != null && signal.sample.denominator != null
+                          ? `; ${signal.sample.numerator.toLocaleString("en")} of ${signal.sample.denominator.toLocaleString("en")}`
+                          : ""}
+                        {signal.sample.period_label ? `; ${signal.sample.period_label}` : ""}
+                        {`; bots: ${signal.sample.bot_filtering}`}
+                      </p>
+                    )}
+                    {!signal.sample && signal.sample_size != null && (
+                      <p>
+                        <strong>Sample size:</strong> {signal.sample_size.toLocaleString("en")}
+                      </p>
+                    )}
+                    {signal.conflicts.length > 0 && (
+                      <div>
+                        <strong>Conflicting values:</strong>
+                        <ul>
+                          {signal.conflicts.map((conflict) => (
+                            <li>{conflict}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {signal.metric === "accessibility" && signal.accessibility && (
+                      <dl class="health-evidence__accessibility">
+                        <dt>Assessment status</dt>
+                        <dd>{signal.accessibility.assessment_status}</dd>
+                        <dt>WCAG target and version</dt>
+                        <dd>{signal.accessibility.wcag_target ?? "Not stated"}</dd>
+                        <dt>Scope</dt>
+                        <dd>{signal.accessibility.scope ?? "Not stated"}</dd>
+                        <dt>Assistive technologies</dt>
+                        <dd>
+                          {signal.accessibility.assistive_technologies.length > 0
+                            ? signal.accessibility.assistive_technologies.join(", ")
+                            : "Not stated"}
+                        </dd>
+                        <dt>Evidence URL</dt>
+                        <dd>
+                          {signal.accessibility.evidence_url ? (
+                            <a href={signal.accessibility.evidence_url}>
+                              {signal.accessibility.evidence_url}
+                            </a>
+                          ) : (
+                            "Not stated"
+                          )}
+                        </dd>
+                        <dt>Assessment date</dt>
+                        <dd>{signal.accessibility.assessment_date ?? "Not stated"}</dd>
+                        <dt>Known barriers</dt>
+                        <dd>
+                          {signal.accessibility.known_barriers.length > 0
+                            ? signal.accessibility.known_barriers.join("; ")
+                            : "None recorded; this does not mean there are none"}
+                        </dd>
+                      </dl>
+                    )}
+                    {signal.limitations.length > 0 && (
+                      <div>
+                        <strong>What this does not prove:</strong>
+                        <ul>
+                          {signal.limitations.map((limitation) => (
+                            <li>{limitation}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    ))
+  }
+
+  {
+    adoption && (
+      <section class="health-evidence__adoption" aria-labelledby="adoption-heading">
+        <h4 id="adoption-heading" class="health-evidence__subtitle">
+          Ecosystem and adoption (context, not a health score)
+        </h4>
+        <p class="health-evidence__note">
+          Deployment breadth, standards alignment and DPG status are kept separate from Community
+          Health. A project deployed in many countries is not automatically healthy, secure,
+          clinically suitable or accessible.
+        </p>
+        <ul class="health-evidence__summary-list" role="list" aria-label="Ecosystem and adoption context">
+          {adoption.signals.map((signal) => (
+            <li class="health-evidence__summary-card">
+              <h5>{signal.label}</h5>
+              <dl>
+                <div>
+                  <dt>Value</dt>
+                  <dd>{signal.display}</dd>
+                </div>
+                <div>
+                  <dt>Evidence state</dt>
+                  <dd>
+                    <span class={`state-badge state-badge--${signal.state}`}>
+                      {stateLabel(signal.state)}
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Method and limitations</dt>
+                  <dd>
+                    <p>{signal.method}</p>
+                    {signal.limitations.length > 0 && (
+                      <ul>
+                        {signal.limitations.map((limitation) => (
+                          <li>{limitation}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</section>

@@ -6,7 +6,13 @@ import type { AtlasDataset, Project } from "../../lib/schema";
 import { withBase } from "../../lib/paths";
 import ProjectTypeBadges from "../../components/ProjectTypeBadges.astro";
 import CommunityHealthLabel from "../../components/CommunityHealthLabel.astro";
+import CommunityHealthAssessmentPanel from "../../components/CommunityHealthAssessment.astro";
 import { communityLabel } from "../../lib/community-label";
+import {
+  COMMUNITY_HEALTH_STATE_LABELS,
+  finalizeCommunityHealth,
+  signalOf
+} from "../../lib/community-health";
 
 export async function getStaticPaths() {
   let dataset: AtlasDataset;
@@ -27,50 +33,17 @@ const { project, dataset } = Astro.props;
 const licenseBadgeClass = `badge badge--license-${project.license_model}`;
 const healthLabel = communityLabel(project, dataset.repositories);
 
-const scoreRows = [
-  {
-    label: "Activity Score",
-    value: project.activity_score,
-    rationale: project.maturity_scores?.code.rationale ?? "",
-    provenanceKey: "activity_score"
-  },
-  {
-    label: "Sustainability Score",
-    value: project.sustainability_score,
-    rationale: project.maturity_scores?.sustainability.rationale ?? "",
-    provenanceKey: "sustainability_score"
-  },
-  {
-    label: "Ecosystem Score",
-    value: project.ecosystem_score,
-    rationale: "Phase-one ecosystem score reflecting adoption breadth and ecosystem relevance.",
-    provenanceKey: "ecosystem_score"
-  },
-  {
-    label: "Accessibility Score",
-    value: project.accessibility_score,
-    rationale: project.maturity_scores?.accessibility.rationale ?? "",
-    provenanceKey: "accessibility_score"
-  },
-  {
-    label: "Governance Maturity",
-    value: project.community_health.governance_maturity,
-    rationale: project.maturity_scores?.governance.rationale ?? "",
-    provenanceKey: "community_health.governance_maturity"
-  },
-  {
-    label: "Documentation Quality",
-    value: project.community_health.documentation_quality,
-    rationale: project.maturity_scores?.documentation.rationale ?? "",
-    provenanceKey: "community_health.documentation_quality"
-  },
-  {
-    label: "OpenSSF Scorecard",
-    value: project.community_health.openssf_scorecard,
-    rationale: "Shown as a direct score when present; in phase one some values are still manually seeded rather than automatically refreshed.",
-    provenanceKey: "community_health.openssf_scorecard"
-  }
-].filter((row) => row.value != null);
+// Recompute the assessment at build time from the stored snapshot. This keeps the HTML in step
+// with the JSON/CSV generated from the same project record, and refreshes derived maturity scores
+// that would otherwise be left over from an earlier ingest.
+const assessedProject = finalizeCommunityHealth(project, dataset.repositories);
+const assessment = assessedProject.community_health.assessment!;
+const activitySignal = (metric: string) => signalOf(assessment, "activity", metric);
+const commitsSignal = activitySignal("commits_last_12_months")!;
+const contributorsSignal = activitySignal("contributors_last_12_months")!;
+const releasesSignal = activitySignal("releases_last_12_months")!;
+const closureSignal = signalOf(assessment, "responsiveness", "issue_closure_rate")!;
+const medianSignal = signalOf(assessment, "responsiveness", "median_issue_response_hours")!;
 
 const deploymentNotes = project.provenance.deployments ?? project.provenance.deployment_countries ?? [];
 
@@ -116,6 +89,11 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
           </div>
           <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">{project.name}</h1>
           <p style="font-size: var(--text-lg); color: var(--color-text-muted); line-height: 1.7; max-width: 680px;">{project.description}</p>
+          <p style="font-size: var(--text-sm); color: var(--color-text-muted); max-width: 72ch; margin-top: var(--space-3);">
+            The maturity badge is a phase-one activity and sustainability classification. It is not an
+            assessment of clinical suitability, security or accessibility, and it is not a ranking
+            against other projects.
+          </p>
           <div style="display: flex; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-6);">
             {project.website && (
               <a href={project.website} rel="noopener noreferrer" target="_blank" style="font-weight: 600;">
@@ -139,97 +117,41 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
         <section aria-labelledby="health-heading" style="margin-bottom: var(--space-10);">
           <h2 id="health-heading" style="margin-bottom: var(--space-6);">Community Health</h2>
           <CommunityHealthLabel label={healthLabel} />
-          <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Activity and estimates</h3>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6);">
-            <div class="stat">
-              <span class="stat__value">{project.community_health.commits_last_12_months}</span>
-              <span class="stat__label">Commits (12mo)</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">{project.community_health.contributors_last_12_months}</span>
-              <span class="stat__label">Contributors</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">{project.community_health.releases_last_12_months}</span>
-              <span class="stat__label">Releases (12mo)</span>
-            </div>
-            <div class="stat">
-              {project.community_health.issue_closure_rate == null ? (
-                <>
-                  <span class="stat__value" aria-hidden="true">—</span>
-                  <span class="stat__label">Issue Closure: not measured</span>
-                </>
-              ) : (
-                <>
-                  <span class="stat__value">{Math.round(project.community_health.issue_closure_rate * 100)}%</span>
-                  <span class="stat__label">Issue Closure</span>
-                </>
-              )}
-            </div>
-          </div>
 
-          <!-- Score breakdown -->
-          <div style="display: flex; flex-direction: column; gap: var(--space-3); max-width: 480px;">
+          <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Headline counts at this snapshot</h3>
+          <dl class="health-headlines">
             {[
-              { label: "Activity Score", value: project.activity_score },
-              { label: "Sustainability Score", value: project.sustainability_score },
-              { label: "Ecosystem Score", value: project.ecosystem_score },
-              { label: "Accessibility Score", value: project.accessibility_score },
-              { label: "Governance Maturity", value: project.community_health.governance_maturity },
-              { label: "Documentation Quality", value: project.community_health.documentation_quality },
-            ].map(({ label, value }) => (
-              <div class="score-bar">
-                <span class="score-bar__label" style="min-width: 16ch; font-size: var(--text-xs);">{label}</span>
-                <div class="score-bar__track" aria-hidden="true">
-                  <div class="score-bar__fill" style={`width: ${value}%`}></div>
-                </div>
-                <span class="score-bar__value">{value}<span class="sr-only"> out of 100</span></span>
+              { label: "Commits in the last 12 months", signal: commitsSignal },
+              { label: "Contributors in the last 12 months", signal: contributorsSignal },
+              { label: "Releases in the last 12 months", signal: releasesSignal },
+              { label: "Issue closure rate", signal: closureSignal },
+              { label: "Median first response time", signal: medianSignal }
+            ].map(({ label, signal }) => (
+              <div class="health-headlines__item">
+                <dt>{label}</dt>
+                <dd>
+                  {signal.display}{" "}
+                  <span class={`state-badge state-badge--${signal.state}`}>
+                    {COMMUNITY_HEALTH_STATE_LABELS[signal.state]}
+                  </span>
+                </dd>
               </div>
             ))}
-          </div>
-
-          {project.community_health.openssf_scorecard != null && (
-            <p style="margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
-              OpenSSF Scorecard: <strong>{project.community_health.openssf_scorecard}/10</strong>
-            </p>
-          )}
-        </section>
-
-        <section aria-labelledby="score-method-heading" style="margin-bottom: var(--space-10);">
-          <h2 id="score-method-heading" style="margin-bottom: var(--space-4);">Why These Scores</h2>
-          <p style="margin-bottom: var(--space-4); color: var(--color-text-muted); max-width: 72ch;">
-            These values come from the Atlas dataset record for this project, not from page-local calculations. In phase one,
-            many values are manually curated seed scores with attached rationales and should be treated as explainable estimates
-            rather than final automated rankings.
+          </dl>
+          <p class="health-evidence__note" style="margin-top: var(--space-3);">
+            Measurement window: {activitySignal("measurement_window")?.display ?? "Not measured"}.
+            The last push date is {activitySignal("last_commit_date")?.display ?? "not measured"}.
           </p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Score rationale and provenance">
-            <table class="data-table" aria-label="Score rationale and provenance">
-              <thead>
-                <tr>
-                  <th scope="col">Metric</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Current rationale</th>
-                  <th scope="col">Current source</th>
-                </tr>
-              </thead>
-              <tbody>
-                {scoreRows.map((row) => {
-                  const entries = project.provenance[row.provenanceKey] ?? [];
-                  const sourceSummary = entries.length > 0
-                    ? entries.map((entry) => `${entry.source}${entry.note ? `: ${entry.note}` : ""}`).join(" ")
-                    : "No explicit provenance entry yet; value currently comes from the project dataset record.";
-                  return (
-                    <tr>
-                      <th scope="row">{row.label}</th>
-                      <td>{typeof row.value === "number" ? row.value : `${row.value}`}</td>
-                      <td>{row.rationale || "No rationale recorded yet."}</td>
-                      <td>{sourceSummary}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+
+          <CommunityHealthAssessmentPanel assessment={assessment} />
+
+          <p style="margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
+            Community Health methods and state definitions are explained on the
+            <a href={withBase("/methodology/#community-health-evidence")}>methodology page</a>.
+            This panel separates activity, responsiveness, contributor health, sustainability,
+            governance, documentation and accessibility. It does not rank projects or imply that
+            repository activity proves quality, safety, security, clinical suitability or accessibility.
+          </p>
         </section>
 
         {(project.govstack_building_blocks.length > 0 || project.govstack_listed) && (

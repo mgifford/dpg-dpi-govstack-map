@@ -81,9 +81,12 @@ Future hardening work:
   `title`, and the visible dot is `aria-hidden`. Adding a name inside the marker as well (for example `role="img"` with
   `aria-label`) makes screen readers hear it twice. Check names in the browser's accessibility tree, not by reading markup.
 - **Target size:** the hit area is 24 × 24 CSS pixels (WCAG 2.2 SC 2.5.8), with a 14px dot centred in it.
-- **Known issue: overlapping markers.** At the default zoom, markers overlap, and several organisations share identical
-  coordinates, so only the top marker in a stack can be reached by pointer, at any zoom. axe reports this as
-  `target-size` on `/map/`. Keyboard users can still reach every marker, and the List view lists them all.
+- **Grouping:** organisations that share exact coordinates are one marker, named "N organisations at this location",
+  whose popup lists each of them. Popup text is HTML-escaped.
+- **Known issue: nearby markers still overlap.** Grouping matches exact coordinates only, so markers a few kilometres
+  apart still overlap at the default zoom: axe reports `target-size` on `/map/` for 6 of 25 markers at 1280px and 1
+  at 320px (December 2026). Keyboard users can still reach every marker, and the List view lists them all. Clustering
+  nearby markers is the remaining fix.
 - **Dark scheme:** Leaflet's attribution and popup colours assume a light background. The overrides in
   `src/styles/global.css` are scoped to `#atlas-map` because `leaflet.css` loads after `global.css` in the build, so
   selectors of equal specificity lose to Leaflet's. A popup colour that uses a theme variable is only safe when the

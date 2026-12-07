@@ -4,6 +4,14 @@ Status: **work in progress**. Delete this file before merging.
 
 Lessons that should outlive this file are in `docs/ACCESSIBILITY.md` ("Map implementation notes" and "Automated").
 
+**Update after merging `main` (PR #36, 2026-12-07):** `main` already groups organisations that share exact coordinates,
+HTML-escapes popup text, starts at zoom 3, and audits at 1280px and 320px. So option 1 under "Unresolved" below and the
+escaping item are done. This branch adds back what PR #36 lacked: the 2xx check, the routes it dropped from the audit
+(`/map/`, `/organizations/`, `/graph/`, `/deployments/`, `/standards/`, `/accessibility/`), one accessible name per
+marker, and the dark-scheme popup and attribution styles. After the merge, 60 of 64 audit checks pass. `/map/` still fails
+`target-size` for 6 of 25 markers at 1280px and 1 at 320px, because nearby (not identical) markers overlap. Clustering,
+or the SC 2.5.8 "Equivalent" exception, is what remains.
+
 Branch: `claude/practical-cori-ocx2vn` (from `main` at `0554b0c`, after PR #34, the Community Health label).
 
 ## The original problem

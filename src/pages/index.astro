@@ -106,7 +106,12 @@ const deploymentLeaders = [...dataset.projects]
   <!-- Featured projects -->
   <section class="container" style="padding-top: var(--space-12); padding-bottom: var(--space-12);" aria-labelledby="featured-heading">
     <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-8); flex-wrap: wrap; gap: var(--space-4);">
-      <h2 id="featured-heading">Featured Projects</h2>
+      <div>
+        <h2 id="featured-heading">Featured Projects</h2>
+        <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-1);">
+          Selected by ecosystem reach, not a health, quality, security or accessibility ranking.
+        </p>
+      </div>
       <a href={withBase("/projects/")} style="font-size: var(--text-sm); font-weight: 600;">View all {stats.projects} projects →</a>
     </div>
     <div class="card-grid">

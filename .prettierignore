@@ -1,0 +1,4 @@
+# Large generated datasets: written compactly so git diffs and format checks stay manageable.
+data/processed/atlas.json
+public/api/atlas.json
+public/api/projects.json
