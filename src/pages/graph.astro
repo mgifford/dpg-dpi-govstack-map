@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectGraph from "../components/ProjectGraph.astro";
-import type { GraphNode, GraphEdge } from "../components/ProjectGraph.astro";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { emptyAtlasDataset, type AtlasDataset } from "../lib/schema";
+import { buildGraph } from "../lib/graph/build";
 
 let dataset: AtlasDataset;
 try {
@@ -14,67 +14,72 @@ try {
   dataset = emptyAtlasDataset;
 }
 
-const nodes: GraphNode[] = [
-  ...dataset.projects.map((p): GraphNode => ({
-    id: p.id,
-    label: p.name,
-    type: "project",
-    maturity: p.maturity_level
-  })),
-  ...dataset.organizations.map((o): GraphNode => ({
-    id: o.id,
-    label: o.name,
-    type: "organization"
-  })),
-  ...dataset.standards.map((s): GraphNode => ({
-    id: s.id,
-    label: s.name,
-    type: "standard"
-  }))
-];
-
-const edges: GraphEdge[] = dataset.relationships.map((r): GraphEdge => ({
-  source: r.source,
-  target: r.target,
-  type: r.type,
-  strength: r.strength
-}));
+const graph = buildGraph(dataset);
+const kindCounts = {
+  project: graph.visibleNodes.filter((node) => node.kind === "project").length,
+  organization: graph.visibleNodes.filter((node) => node.kind === "organization").length,
+  standard: graph.visibleNodes.filter((node) => node.kind === "standard").length
+};
 ---
 
-<Base title="Ecosystem Graph" description="Visualize ecosystem relationships between DPI, DPG, and GovTech projects and organizations." currentPage="/graph/">
+<Base title="Ecosystem Graph" description="Explore recorded relationships between DPI, DPG, and GovTech projects, organizations and standards." currentPage="/graph/">
   <div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
-    <header style="margin-bottom: var(--space-8);">
+    <header style="margin-bottom: var(--space-8); max-width: 78ch;">
       <h1>Ecosystem Relationship Graph</h1>
       <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
-        {nodes.length} nodes · {edges.length} relationships.
-        Use Tab/arrow keys to navigate nodes. Select "List view" for a non-visual alternative.
+        This view shows <strong>recorded relationships</strong>, not inferred similarity. It is a
+        starting point for understanding who has documented a connection, not a ranking, partnership
+        map or compatibility assessment.
+      </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
+        {graph.stats.visibleEdges} recorded relationships connect {graph.stats.visibleNodes} entities
+        ({kindCounts.project} projects, {kindCounts.organization} organizations, {kindCounts.standard} standards).
+        {graph.stats.isolates} entities have no recorded relationship and are listed under
+        “Needs research” rather than drawn as isolates.
       </p>
     </header>
 
-    <!-- Legend -->
     <div role="note" aria-label="Graph legend" style="display: flex; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); font-size: var(--text-sm);">
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <span style="width: 14px; height: 14px; background: #166534; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
+        Project
+      </div>
       <div style="display: flex; align-items: center; gap: var(--space-2);">
         <span style="width: 14px; height: 14px; background: #005fcc; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
         Organization
       </div>
       <div style="display: flex; align-items: center; gap: var(--space-2);">
-        <span style="width: 14px; height: 14px; background: #166534; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
-        Mature project
-      </div>
-      <div style="display: flex; align-items: center; gap: var(--space-2);">
-        <span style="width: 14px; height: 14px; background: #1e40af; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
-        Growing project
-      </div>
-      <div style="display: flex; align-items: center; gap: var(--space-2);">
-        <span style="width: 14px; height: 14px; background: #92400e; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
-        Emerging project
-      </div>
-      <div style="display: flex; align-items: center; gap: var(--space-2);">
         <span style="width: 14px; height: 14px; background: #7c3aed; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
         Standard or framework
       </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <span style="width: 22px; border-top: 2px dashed #4a5568; display: inline-block;" aria-hidden="true"></span>
+        Direction not reviewed
+      </div>
     </div>
 
-    <ProjectGraph nodes={nodes} edges={edges} height="600px" />
+    <ProjectGraph
+      nodes={graph.visibleNodes}
+      edges={graph.edges}
+      isolates={graph.isolates}
+      issues={graph.issues}
+      stats={graph.stats}
+      height="600px"
+    />
+
+    <section aria-labelledby="graph-method-heading" style="margin-top: var(--space-10); max-width: 78ch;">
+      <h2 id="graph-method-heading" style="font-size: var(--text-xl); margin-bottom: var(--space-3);">What this graph does and does not mean</h2>
+      <ul style="padding-left: var(--space-6); display:flex; flex-direction:column; gap:var(--space-2);">
+        <li>A recorded relationship is an assertion in the Atlas. Its evidence is a curator note, not an independent audit.</li>
+        <li>“Aligned with” is a broad thematic alignment, not a partnership, integration or compatibility claim.</li>
+        <li>“Integrates with” should name an interface, data flow or deployment; direction is shown as unreviewed when the record has not been checked.</li>
+        <li>Confidence and strength are curator-supplied labels, not probabilities.</li>
+        <li>An entity with no recorded relationship is not inactive or unimportant; the Atlas simply lacks evidence.</li>
+      </ul>
+      <p style="margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted);">
+        The graph uses recorded relationships only. Similarity, complementarity and collaboration
+        proposals are separate later layers and are not shown here.
+      </p>
+    </section>
   </div>
 </Base>

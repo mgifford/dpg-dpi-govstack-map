@@ -757,9 +757,16 @@ export const standardSchema = z.object({
   provenance: provenanceMapSchema
 });
 
+export const entityKindSchema = z.enum(["project", "organization", "standard"]);
+
 export const relationshipSchema = z.object({
   source: z.string(),
   target: z.string(),
+  /** New records should carry both endpoint kinds; legacy rows may omit them. */
+  source_kind: entityKindSchema.optional(),
+  target_kind: entityKindSchema.optional(),
+  /** True only after a reviewer checked that the predicate direction is correct. */
+  direction_reviewed: z.boolean().optional(),
   type: z.enum([
     "funded_by",
     "integrates_with",

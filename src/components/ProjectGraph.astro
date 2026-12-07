@@ -1,96 +1,181 @@
 ---
 /**
- * ProjectGraph — relationship graph using Cytoscape.js.
- * Accessible: keyboard navigable, list-view fallback, ARIA live region,
- * reduced-motion support, no color-only encoding.
+ * ProjectGraph — recorded relationships rendered with Cytoscape.js.
+ *
+ * The visual graph is an enhancement. The relationship list, evidence, issues and needs-research
+ * list are server-rendered HTML. Isolated entities are deliberately absent from the graph.
  */
+import { withBase } from "../lib/paths";
+import type { GraphEdge, GraphIssue, GraphNode, GraphStats } from "../lib/graph/types";
 
-export interface GraphNode {
-  id: string;
-  label: string;
-  type: "project" | "organization" | "standard";
-  maturity?: string;
-}
-
-export interface GraphEdge {
-  source: string;
-  target: string;
-  type: string;
-  strength: number;
-}
+export type { GraphEdge, GraphIssue, GraphNode, GraphStats };
 
 export interface Props {
   nodes: GraphNode[];
   edges: GraphEdge[];
+  isolates: GraphNode[];
+  issues: GraphIssue[];
+  stats: GraphStats;
   height?: string;
 }
 
-const { nodes, edges, height = "560px" } = Astro.props;
+const { nodes, edges, isolates, issues, stats, height = "600px" } = Astro.props;
+const nodeByKey = new Map(nodes.map((node) => [node.key, node]));
+const kindLabel = (kind: GraphNode["kind"]) =>
+  kind === "organization" ? "Organization" : kind === "standard" ? "Standard" : "Project";
+const kindClass = (kind: GraphNode["kind"]) => `kind-badge kind-badge--${kind}`;
+const nodeHref = (node: GraphNode): string | null => {
+  if (node.kind === "project") return withBase(`/projects/${node.id}/`);
+  if (node.kind === "organization") return withBase(`/organizations/${node.id}/`);
+  return null;
+};
+const directionLabel = (edge: GraphEdge) =>
+  edge.direction === "symmetric"
+    ? "Undirected"
+    : edge.directionReviewed
+      ? "Directed"
+      : "Directed · direction not reviewed";
+const isolateCounts = {
+  project: isolates.filter((node) => node.kind === "project").length,
+  organization: isolates.filter((node) => node.kind === "organization").length,
+  standard: isolates.filter((node) => node.kind === "standard").length
+};
 ---
 
-<!-- Skip graph -->
 <p style="margin-bottom: var(--space-2);">
-  <a href="#graph-list-view" style="font-size: var(--text-sm);">
+  <a href="#graph-list-view" class="skip-graph-link" data-show-list>
     Skip graph — go to relationship list
   </a>
 </p>
 
-<!-- View tabs -->
-<div role="tablist" aria-label="Graph or list view" style="display:flex; gap:var(--space-2); margin-bottom:var(--space-4);" id="graph-tabs">
+<div role="tablist" aria-label="Graph or list view" id="graph-tabs" style="display:flex; gap:var(--space-2); margin-bottom:var(--space-4);">
   <button role="tab" id="tab-graph-visual" aria-selected="true" aria-controls="graph-visual-panel" class="tab" type="button">Graph view</button>
   <button role="tab" id="tab-graph-list" aria-selected="false" aria-controls="graph-list-panel" class="tab" type="button">List view</button>
 </div>
 
-<!-- Graph canvas panel -->
 <div id="graph-visual-panel" role="tabpanel" aria-labelledby="tab-graph-visual">
   <p class="sr-only" id="graph-instructions">
-    Interactive relationship graph with {nodes.length} nodes and {edges.length} connections.
-    Use Tab to move between nodes, Enter to select, and arrow keys to navigate.
-    Select "List view" above for a non-visual alternative.
+    Relationship graph with {stats.visibleNodes} connected entities and {stats.visibleEdges} recorded relationships.
+    {stats.isolates} isolated entities are listed under Needs research instead.
+    Use the arrow keys to move between nodes, Enter to select, and Escape to reset. Tab leaves the graph.
   </p>
   <div
     id="atlas-graph"
     style={`height: ${height};`}
     role="region"
-    aria-label={`Relationship graph with ${nodes.length} nodes and ${edges.length} edges`}
+    aria-label={`Relationship graph with ${stats.visibleNodes} connected entities and ${stats.visibleEdges} recorded relationships`}
     aria-describedby="graph-instructions"
     tabindex="0"
   ></div>
+  <p style="margin-top: var(--space-2);">
+    <a href="#graph-list-view" data-show-list>Exit graph — go to the relationship list</a>
+  </p>
   <div id="graph-selected" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 </div>
 
-<!-- List view panel -->
-<div id="graph-list-panel" role="tabpanel" aria-labelledby="tab-graph-list" hidden>
-  <section id="graph-list-view" tabindex="-1">
-    <h3 style="margin-bottom: var(--space-4);">Relationships ({edges.length})</h3>
-    <table class="data-table" aria-label="Project and organization relationships">
-      <thead>
-        <tr>
-          <th scope="col">Source</th>
-          <th scope="col">Relationship</th>
-          <th scope="col">Target</th>
-          <th scope="col">Strength</th>
-        </tr>
-      </thead>
-      <tbody>
-        {edges.map((e) => {
-          const sourceNode = nodes.find((n) => n.id === e.source);
-          const targetNode = nodes.find((n) => n.id === e.target);
-          return (
-            <tr>
-              <td>{sourceNode?.label ?? e.source}</td>
-              <td><code style="font-size:var(--text-xs)">{e.type.replace(/_/g, " ")}</code></td>
-              <td>{targetNode?.label ?? e.target}</td>
-              <td>
-                <span aria-label={`Strength ${Math.round(e.strength * 100)}%`}>
-                  {Math.round(e.strength * 100)}%
-                </span>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+<div id="graph-list-panel" role="tabpanel" aria-labelledby="tab-graph-list">
+  <section id="graph-list-view" aria-labelledby="graph-list-heading">
+    <h3 id="graph-list-heading" tabindex="-1">Recorded relationships ({edges.length})</h3>
+    <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 72ch;">
+      Recorded relationships only. Evidence is the curator's note, not an independent audit.
+      Confidence and strength are curator-supplied labels, not probabilities or likelihoods.
+      An undirected relationship is a broad alignment; it is not a partnership, compatibility or
+      conformance claim.
+    </p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Recorded relationships">
+      <table class="data-table">
+        <caption>Recorded relationships with evidence and direction review status</caption>
+        <thead>
+          <tr>
+            <th scope="col">Source</th>
+            <th scope="col">Relationship</th>
+            <th scope="col">Target</th>
+            <th scope="col">Direction</th>
+            <th scope="col">Evidence</th>
+            <th scope="col">Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {edges.map((edge) => {
+            const source = nodeByKey.get(edge.sourceKey);
+            const target = nodeByKey.get(edge.targetKey);
+            return (
+              <tr>
+                <td>
+                  {source ? (
+                    nodeHref(source) ? <a href={nodeHref(source)!}>{source.label}</a> : source.label
+                  ) : (
+                    edge.sourceId
+                  )}
+                  <br /><span class="graph-kind">{source ? kindLabel(source.kind) : "Unknown"}</span>
+                </td>
+                <td>
+                  <strong>{edge.predicateLabel}</strong>
+                  <br /><span class="graph-description">{edge.predicateDescription}</span>
+                  {edge.swapped && <><br /><span class="graph-note">Direction corrected from the raw record.</span></>}
+                </td>
+                <td>
+                  {target ? (
+                    nodeHref(target) ? <a href={nodeHref(target)!}>{target.label}</a> : target.label
+                  ) : (
+                    edge.targetId
+                  )}
+                  <br /><span class="graph-kind">{target ? kindLabel(target.kind) : "Unknown"}</span>
+                </td>
+                <td>
+                  {directionLabel(edge)}
+                  {!edge.directionReviewed && edge.direction === "directed" && (
+                    <><br /><span class="graph-note">No authoritative arrow is drawn.</span></>
+                  )}
+                </td>
+                <td>{edge.evidence || "No evidence text recorded."}</td>
+                <td>
+                  {Math.round(edge.confidence * 100)}% <span class="graph-note">(curated)</span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    {
+      issues.length > 0 && (
+        <details style="margin-top: var(--space-6);">
+          <summary>Unresolved relationship records ({issues.length})</summary>
+          <ul>
+            {issues.map((issue) => (
+              <li>
+                <code>{issue.source}</code> — {issue.type} → <code>{issue.target}</code>: {issue.detail}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+
+    <details id="needs-research" style="margin-top: var(--space-6);">
+      <summary>Needs research — entities without recorded relationships ({isolates.length})</summary>
+      <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 72ch;">
+        These entities are not in the graph because the Atlas has no recorded relationship for them.
+        That is a gap in the Atlas, not evidence that the project or organization is inactive or
+        unimportant. {isolateCounts.project} projects, {isolateCounts.organization} organizations and
+        {isolateCounts.standard} standards are unmapped.
+      </p>
+      <label for="isolate-search" style="display:block; font-weight:600; margin-bottom:var(--space-2);">Search unmapped entities</label>
+      <input id="isolate-search" type="search" placeholder="Search by name, tag or ID" style="max-width: 32rem; width:100%; padding:var(--space-2); border:1px solid var(--color-border); border-radius:var(--radius-sm);" />
+      <ul role="list" id="isolate-list" style="margin-top:var(--space-3); max-height: 32rem; overflow:auto; padding-left:var(--space-5);">
+        {isolates.map((node) => (
+          <li data-search={node.searchText} style="margin-bottom: var(--space-1);">
+            {nodeHref(node) ? <a href={nodeHref(node)!}>{node.label}</a> : node.label}{" "}
+            <span class={kindClass(node.kind)}>{kindLabel(node.kind)}</span>
+          </li>
+        ))}
+      </ul>
+      <p id="isolate-count" aria-live="polite" style="font-size:var(--text-sm); color:var(--color-text-muted);">
+        Showing {isolates.length} of {isolates.length} unmapped entities.
+      </p>
+    </details>
   </section>
 </div>
 
@@ -105,191 +190,240 @@ const { nodes, edges, height = "560px" } = Astro.props;
   import cytoscape from "cytoscape";
 
   type RuntimeGraphNode = {
+    key: string;
     id: string;
     label: string;
-    type: "project" | "organization" | "standard";
-    maturity?: string;
+    kind: "project" | "organization" | "standard";
   };
 
   type RuntimeGraphEdge = {
-    source: string;
-    target: string;
-    type: string;
+    id: string;
+    sourceKey: string;
+    targetKey: string;
+    predicate: string;
+    predicateLabel: string;
+    direction: "directed" | "symmetric";
+    directionReviewed: boolean;
     strength: number;
   };
 
-(function () {
-  // Tab switching
-  const tabVisual = document.getElementById("tab-graph-visual");
-  const tabListBtn = document.getElementById("tab-graph-list");
-  const visualPanel = document.getElementById("graph-visual-panel");
-  const listPanel = document.getElementById("graph-list-panel");
+  (function () {
+    const tabVisual = document.getElementById("tab-graph-visual");
+    const tabList = document.getElementById("tab-graph-list");
+    const visualPanel = document.getElementById("graph-visual-panel");
+    const listPanel = document.getElementById("graph-list-panel");
+    const listHeading = document.getElementById("graph-list-heading");
 
-  function showTab(active: "visual" | "list") {
-    const isVisual = active === "visual";
-    if (!tabVisual || !tabListBtn || !visualPanel || !listPanel) return;
-    tabVisual.setAttribute("aria-selected", String(isVisual));
-    tabListBtn.setAttribute("aria-selected", String(!isVisual));
-    visualPanel.hidden = !isVisual;
-    listPanel.hidden = isVisual;
-  }
-  tabVisual?.addEventListener("click", () => showTab("visual"));
-  tabListBtn?.addEventListener("click", () => showTab("list"));
-  document.getElementById("graph-tabs")?.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" && tabListBtn) { tabListBtn.focus(); showTab("list"); }
-    if (e.key === "ArrowLeft" && tabVisual)  { tabVisual.focus();  showTab("visual"); }
-  });
+    function showTab(active: "visual" | "list", focus = false) {
+      const isVisual = active === "visual";
+      if (!tabVisual || !tabList || !visualPanel || !listPanel) return;
+      tabVisual.setAttribute("aria-selected", String(isVisual));
+      tabList.setAttribute("aria-selected", String(!isVisual));
+      visualPanel.hidden = !isVisual;
+      listPanel.hidden = isVisual;
+      if (focus) {
+        window.setTimeout(() => {
+          (isVisual ? tabVisual : listHeading)?.focus();
+        }, 0);
+      }
+    }
 
-  // Reduce motion check
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Progressively hide the HTML list; with JavaScript off both views remain readable.
+    if (listPanel) listPanel.hidden = true;
 
-  initGraph();
-
-  function initGraph() {
-    const graphData = document.getElementById("graph-data")?.textContent ?? "{\"nodes\":[],\"edges\":[]}";
-    const { nodes, edges } = JSON.parse(graphData) as { nodes: RuntimeGraphNode[]; edges: RuntimeGraphEdge[] };
-    const container = document.getElementById("atlas-graph");
-    const srSelected = document.getElementById("graph-selected");
-    if (!container) return;
-
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-
-    const maturityColors = {
-      mature: "#166534",
-      growing: "#1e40af",
-      emerging: "#92400e",
-      stagnant: "#4a5568",
-      abandoned: "#991b1b"
-    };
-
-    const cy = cytoscape({
-      container,
-      elements: [
-        ...nodes.map((n: RuntimeGraphNode) => ({
-          data: {
-            id: n.id,
-            label: n.label,
-            type: n.type,
-            maturity: n.maturity ?? ""
-          }
-        })),
-        ...edges.map((e: RuntimeGraphEdge, i: number) => ({
-          data: {
-            id: `e${i}`,
-            source: e.source,
-            target: e.target,
-            type: e.type,
-            strength: e.strength
-          }
-        }))
-      ],
-      style: [
-        {
-          selector: "node",
-          style: {
-            label: "data(label)",
-            "font-size": "11px",
-            "text-valign": "bottom",
-            "text-halign": "center",
-            "text-margin-y": 4,
-            "background-color": (ele: any) => {
-              if (ele.data("type") === "organization") return isDark ? "#58a6ff" : "#005fcc";
-              if (ele.data("type") === "standard") return isDark ? "#a78bfa" : "#7c3aed";
-              const maturity = ele.data("maturity") as keyof typeof maturityColors;
-              const c = maturityColors[maturity] ?? "#666";
-              return c;
-            },
-            "border-width": 2,
-            "border-color": isDark ? "#30363d" : "#fff",
-            width: (ele: any) => ele.data("type") === "organization" ? 30 : ele.data("type") === "standard" ? 26 : 22,
-            height: (ele: any) => ele.data("type") === "organization" ? 30 : ele.data("type") === "standard" ? 26 : 22,
-            color: isDark ? "#e6edf3" : "#1a1a2e"
-          }
-        },
-        {
-          selector: "node:selected",
-          style: {
-            "border-color": "#f59e0b",
-            "border-width": 3
-          }
-        },
-        {
-          selector: "edge",
-          style: {
-            width: (ele: any) => Math.max(1, ele.data("strength") * 4),
-            "line-color": isDark ? "#30363d" : "#d0d7de",
-            "target-arrow-color": isDark ? "#30363d" : "#d0d7de",
-            "target-arrow-shape": "triangle",
-            "curve-style": "bezier",
-            label: "data(type)",
-            "font-size": "9px",
-            "text-rotation": "autorotate",
-            "text-background-opacity": 1,
-            "text-background-color": isDark ? "#161b22" : "#fff",
-            "text-background-padding": "2px",
-            color: isDark ? "#8b949e" : "#4a5568"
-          }
-        },
-        {
-          selector: "edge:selected",
-          style: { "line-color": "#f59e0b", "target-arrow-color": "#f59e0b" }
-        }
-      ],
-      layout: {
-        name: "cose",
-        animate: !prefersReducedMotion,
-        animationDuration: prefersReducedMotion ? 0 : 500,
-        randomize: false,
-        nodeRepulsion: () => 8000,
-        padding: 40
+    tabVisual?.addEventListener("click", () => showTab("visual"));
+    tabList?.addEventListener("click", () => showTab("list", true));
+    document.querySelectorAll<HTMLAnchorElement>("[data-show-list]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showTab("list", true);
+      });
+    });
+    document.getElementById("graph-tabs")?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" && tabList) {
+        tabList.focus();
+        showTab("list");
+      }
+      if (event.key === "ArrowLeft" && tabVisual) {
+        tabVisual.focus();
+        showTab("visual");
       }
     });
 
-    // Announce selected node to screen readers
-    cy.on("select", "node", (evt) => {
-      const node = evt.target;
-      const label = node.data("label");
-      const type = node.data("type");
-      const connectedEdges = node.connectedEdges();
-      const desc = `Selected: ${label} (${type}). ${connectedEdges.length} connections.`;
-      if (srSelected) srSelected.textContent = desc;
+    const search = document.getElementById("isolate-search") as HTMLInputElement | null;
+    const isolateList = document.getElementById("isolate-list");
+    const isolateCount = document.getElementById("isolate-count");
+    search?.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      let shown = 0;
+      isolateList?.querySelectorAll<HTMLLIElement>("li[data-search]").forEach((item) => {
+        const match = query.length === 0 || (item.dataset.search ?? "").includes(query);
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (isolateCount) {
+        isolateCount.textContent = `Showing ${shown} of ${isolateList?.querySelectorAll("li[data-search]").length ?? 0} unmapped entities.`;
+      }
     });
 
-    cy.on("select", "edge", (evt) => {
-      const edge = evt.target;
-      const src = edge.source().data("label");
-      const tgt = edge.target().data("label");
-      const type = edge.data("type").replace(/_/g, " ");
-      if (srSelected) srSelected.textContent = `Selected relationship: ${src} ${type} ${tgt}`;
-    });
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initGraph();
 
-    // Keyboard: Tab to navigate nodes
-    container.addEventListener("keydown", (e) => {
-      const selected = cy.$("node:selected");
-      const allNodes = cy.nodes();
-      const nodeList = allNodes.toArray();
-      if (nodeList.length === 0) return;
-      const idx = selected.length > 0 ? nodeList.findIndex((node) => node.id() === selected[0].id()) : -1;
+    function initGraph() {
+      const graphData = document.getElementById("graph-data")?.textContent ?? '{"nodes":[],"edges":[]}';
+      const { nodes, edges } = JSON.parse(graphData) as {
+        nodes: RuntimeGraphNode[];
+        edges: RuntimeGraphEdge[];
+      };
+      const container = document.getElementById("atlas-graph");
+      const srSelected = document.getElementById("graph-selected");
+      if (!container) return;
 
-      if (e.key === "ArrowRight" || e.key === "Tab") {
-        e.preventDefault();
-        const next = nodeList[(idx + 1) % nodeList.length];
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark" ||
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      const kindColors = {
+        project: isDark ? "#4ade80" : "#166534",
+        organization: isDark ? "#58a6ff" : "#005fcc",
+        standard: isDark ? "#a78bfa" : "#7c3aed"
+      };
+
+      const cy = cytoscape({
+        container,
+        elements: [
+          ...nodes.map((node) => ({
+            data: {
+              id: node.key,
+              label: node.label,
+              kind: node.kind
+            }
+          })),
+          ...edges.map((edge) => ({
+            data: {
+              id: edge.id,
+              source: edge.sourceKey,
+              target: edge.targetKey,
+              label: edge.predicateLabel,
+              direction: edge.direction,
+              directionReviewed: String(edge.directionReviewed)
+            }
+          }))
+        ],
+        style: [
+          {
+            selector: "node",
+            style: {
+              label: "data(label)",
+              "font-size": "11px",
+              "text-valign": "bottom",
+              "text-halign": "center",
+              "text-margin-y": 4,
+              "background-color": (element: any) => kindColors[element.data("kind") as keyof typeof kindColors] ?? "#666",
+              "border-width": 2,
+              "border-color": isDark ? "#30363d" : "#fff",
+              width: (element: any) => (element.data("kind") === "organization" ? 30 : element.data("kind") === "standard" ? 26 : 22),
+              height: (element: any) => (element.data("kind") === "organization" ? 30 : element.data("kind") === "standard" ? 26 : 22),
+              color: isDark ? "#e6edf3" : "#1a1a2e"
+            }
+          },
+          {
+            selector: "node:selected",
+            style: { "border-color": "#f59e0b", "border-width": 3 }
+          },
+          {
+            selector: "edge",
+            style: {
+              width: 1.5,
+              "line-color": isDark ? "#30363d" : "#d0d7de",
+              "target-arrow-color": isDark ? "#30363d" : "#d0d7de",
+              "target-arrow-shape": "triangle",
+              "arrow-scale": 0.8,
+              "curve-style": "bezier",
+              label: "",
+              "text-rotation": "autorotate",
+              "text-background-opacity": 1,
+              "text-background-color": isDark ? "#161b22" : "#fff",
+              "text-background-padding": "2px",
+              color: isDark ? "#8b949e" : "#4a5568"
+            }
+          },
+          {
+            selector: 'edge[direction = "symmetric"]',
+            style: { "target-arrow-shape": "none" }
+          },
+          {
+            selector: 'edge[directionReviewed = "false"]',
+            style: { "line-style": "dashed" }
+          },
+          {
+            selector: "edge:selected",
+            style: {
+              label: "data(label)",
+              "line-color": "#f59e0b",
+              "target-arrow-color": "#f59e0b"
+            }
+          }
+        ],
+        layout: {
+          name: "cose",
+          animate: !prefersReducedMotion,
+          animationDuration: prefersReducedMotion ? 0 : 400,
+          randomize: false,
+          nodeRepulsion: () => 8000,
+          padding: 40
+        }
+      });
+
+      cy.on("select", "node", (event) => {
+        const node = event.target;
+        const connections = node.connectedEdges().length;
+        if (srSelected) {
+          srSelected.textContent = `Selected ${node.data("label")} (${node.data("kind")}). ${connections} recorded relationships.`;
+        }
+      });
+      cy.on("select", "edge", (event) => {
+        const edge = event.target;
+        if (srSelected) {
+          srSelected.textContent = `Selected relationship: ${edge.source().data("label")} ${edge.data("label")} ${edge.target().data("label")}.`;
+        }
+      });
+
+      container.addEventListener("keydown", (event) => {
+        // Tab and Shift+Tab are left alone so keyboard users can leave the canvas.
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Escape") {
+          return;
+        }
+        const selected = cy.$("node:selected");
+        const nodeList = cy.nodes().toArray();
+        if (nodeList.length === 0) return;
+        const index = selected.length > 0 ? nodeList.findIndex((node) => node.id() === selected[0].id()) : -1;
+        if (event.key === "Escape") {
+          cy.elements().unselect();
+          cy.fit(undefined, 40);
+          return;
+        }
+        event.preventDefault();
+        const nextIndex =
+          event.key === "ArrowRight"
+            ? (index + 1 + nodeList.length) % nodeList.length
+            : (index - 1 + nodeList.length) % nodeList.length;
+        const next = nodeList[nextIndex];
         cy.elements().unselect();
         next.select();
-        cy.animate({ center: { eles: next }, zoom: 2 }, { duration: prefersReducedMotion ? 0 : 300 });
-      }
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        const prev = nodeList[(idx - 1 + nodeList.length) % nodeList.length];
-        cy.elements().unselect();
-        prev.select();
-        cy.animate({ center: { eles: prev }, zoom: 2 }, { duration: prefersReducedMotion ? 0 : 300 });
-      }
-      if (e.key === "Escape") {
-        cy.elements().unselect();
-        cy.fit(undefined, 40);
-      }
-    });
-  }
-})();
+        cy.animate(
+          { center: { eles: next }, zoom: 2 },
+          { duration: prefersReducedMotion ? 0 : 250 }
+        );
+      });
+
+      // When the visual tab is restored, the canvas may need a resize.
+      tabVisual?.addEventListener("click", () => {
+        window.setTimeout(() => {
+          cy.resize();
+          cy.fit(undefined, 40);
+        }, 0);
+      });
+    }
+  })();
 </script>
