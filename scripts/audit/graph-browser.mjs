@@ -27,7 +27,7 @@ try {
     return response.json();
   }, new URL("api/graph-v2.json", baseUrl).toString());
   const isolateCount = await page.locator("#isolate-list li").count();
-  const rowCount = await page.locator("#graph-list-panel tbody tr").count();
+  const rowCount = await page.locator("#recorded-relationships tbody tr").count();
 
   check(
     "Graph uses only connected entities",
@@ -47,6 +47,20 @@ try {
     "graph-v2 includes standards",
     api.nodes.some((node) => node.kind === "standard"),
     `${api.nodes.filter((node) => node.kind === "standard").length} standards`
+  );
+  const metadataCount = Number(
+    (await page.locator("#metadata-links").getAttribute("data-metadata-edges")) ?? "0"
+  );
+  check(
+    "Page metadata count matches graph-v2",
+    metadataCount === api.metadata_edges.length,
+    `${metadataCount} page / ${api.metadata_edges.length} API`
+  );
+  check(
+    "Metadata links are a separate layer",
+    api.metadata_edges.every((edge) => edge.layer === "metadata") &&
+      api.edges.every((edge) => !edge.id.startsWith("meta:")),
+    `${api.edges.length} recorded / ${api.metadata_edges.length} metadata`
   );
 
   await page.locator("#atlas-graph").focus();

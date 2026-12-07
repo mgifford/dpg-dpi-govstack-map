@@ -105,6 +105,9 @@ Future hardening work:
   say “direction not reviewed” in the list. Symmetric `aligned_with` edges have no arrow.
 - **Evidence in the list.** The list shows the predicate description, direction status, evidence and
   curator confidence. Confidence and strength are labelled as curator-supplied, not probabilities.
+- **Metadata links are separate.** The page has a collapsed “Metadata links” section for links
+  derived from catalogue fields. They are not drawn in the recorded canvas, and the section explains
+  that they are not integration, partnership or conformance claims.
 - **Axe cannot validate the canvas semantics.** `npm run audit:graph-browser` checks connected-node
   count, edge/list parity, isolate search, Tab exit, list focus, skip link and axe. Manual screen
   reader review is still required.

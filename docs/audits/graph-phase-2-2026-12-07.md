@@ -1,8 +1,8 @@
 # Graph Phase 2 — versioned graph API and page parity (2026-12-07)
 
 Status: implemented. This phase adds a versioned typed graph API and makes the page and API prove
-they use the same snapshot. It does not add similarity, capability matrices or collaboration
-proposals.
+they use the same snapshot. See [Graph Phase 3](graph-phase-3-2026-12-07.md) for the metadata layer
+and evidence store. It does not add similarity, capability matrices or collaboration proposals.
 
 ## Delivered
 

@@ -95,6 +95,35 @@ async function run(): Promise<void> {
       actual.stats.visibleEdges === actual.edges.length,
     JSON.stringify(actual.stats)
   );
+  const metadataEdgeIds = actual.metadata_edges.map((edge: { id: string }) => edge.id);
+  const evidenceIds = new Set(
+    actual.metadata_evidence.map((evidence: { id: string }) => evidence.id)
+  );
+  check(
+    "graph-v2 metadata edges are unique and evidenced",
+    new Set(metadataEdgeIds).size === metadataEdgeIds.length &&
+      actual.metadata_edges.every(
+        (edge: { evidenceIds: string[]; fields: string[] }) =>
+          edge.evidenceIds.length > 0 &&
+          edge.fields.length > 0 &&
+          edge.evidenceIds.every((id) => evidenceIds.has(id))
+      ),
+    `${metadataEdgeIds.length} metadata edges / ${evidenceIds.size} evidence records`
+  );
+  check(
+    "graph-v2 metadata edges reference existing nodes",
+    actual.metadata_edges.every(
+      (edge: { sourceKey: string; targetKey: string }) =>
+        nodeKeys.includes(edge.sourceKey) && nodeKeys.includes(edge.targetKey)
+    ),
+    "all metadata endpoints resolved"
+  );
+  check(
+    "metadata edges stay separate from recorded edges",
+    actual.edges.every((edge: { id: string }) => !edge.id.startsWith("meta:")) &&
+      actual.metadata_edges.every((edge: { layer: string }) => edge.layer === "metadata"),
+    `${actual.edges.length} recorded / ${actual.metadata_edges.length} metadata`
+  );
 
   const scriptMatch = html.match(/<script[^>]*id="graph-data"[^>]*>([\s\S]*?)<\/script>/);
   const pageData = scriptMatch ? (JSON.parse(scriptMatch[1]) as PageGraphData) : null;
@@ -133,6 +162,12 @@ async function run(): Promise<void> {
       "page shows the snapshot date",
       html.includes(dataset.generated_at.slice(0, 10)),
       dataset.generated_at.slice(0, 10)
+    );
+    const metadataMatch = html.match(/data-metadata-edges="(\d+)"/);
+    check(
+      "page metadata count matches the API",
+      metadataMatch != null && Number(metadataMatch[1]) === actual.metadata_edges.length,
+      metadataMatch?.[1] ?? "missing"
     );
   }
 

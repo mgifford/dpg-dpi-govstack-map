@@ -69,5 +69,7 @@ describe("graph-v2 serialization", () => {
     expect(graph.predicates.some((predicate) => predicate.id === "aligned_with")).toBe(true);
     expect(graph.method.relationship_policy).toContain("Recorded relationships only");
     expect(graph.method.evidence_policy).toContain("not probabilities");
+    expect(graph.method.metadata_policy).toContain("catalogue fields");
+    expect(graph.metadata_stats.edges).toBe(0);
   });
 });

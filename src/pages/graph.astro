@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { emptyAtlasDataset, type AtlasDataset } from "../lib/schema";
 import { buildGraph } from "../lib/graph/build";
+import { buildMetadataGraph } from "../lib/graph/metadata";
 import { withBase } from "../lib/paths";
 
 let dataset: AtlasDataset;
@@ -16,6 +17,7 @@ try {
 }
 
 const graph = buildGraph(dataset);
+const metadata = buildMetadataGraph(dataset);
 const snapshotDate = dataset.generated_at.slice(0, 10);
 const kindCounts = {
   project: graph.visibleNodes.filter((node) => node.kind === "project").length,
@@ -37,7 +39,8 @@ const kindCounts = {
         {graph.stats.visibleEdges} recorded relationships connect {graph.stats.visibleNodes} entities
         ({kindCounts.project} projects, {kindCounts.organization} organizations, {kindCounts.standard} standards).
         {graph.stats.isolates} entities have no recorded relationship and are listed under
-        “Needs research” rather than drawn as isolates.
+        “Needs research” rather than drawn as isolates. {metadata.stats.edges} metadata links are
+        derived from catalogue fields and kept out of the recorded-relationship canvas.
       </p>
       <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
         Snapshot {snapshotDate}. Data: <a href={withBase("/api/graph-v2.json")}>graph-v2 JSON</a>
@@ -71,6 +74,9 @@ const kindCounts = {
       isolates={graph.isolates}
       issues={graph.issues}
       stats={graph.stats}
+      metadataEdges={metadata.edges}
+      metadataStats={metadata.stats}
+      metadataUnresolved={metadata.unresolved}
       height="600px"
     />
 
