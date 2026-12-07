@@ -11,6 +11,8 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { atlasDatasetSchema, type AtlasDataset } from "../../src/lib/schema.js";
+import { buildGraph } from "../../src/lib/graph/build.js";
+import { RELATIONSHIP_OVERRIDES } from "../../src/lib/graph/identity.js";
 import { writeJsonFile } from "../lib/io.js";
 
 const ATLAS_PATH = path.resolve("data/processed/atlas.json");
@@ -247,6 +249,7 @@ async function main(
     dataset.projects.flatMap((project) => project.govstack_building_blocks)
   );
 
+  const typed = buildGraph(dataset);
   const report = {
     snapshot: {
       generated_at: dataset.generated_at,
@@ -288,6 +291,19 @@ async function main(
       },
       duplicate_edges: duplicateEdges.length,
       duplicate_edge_examples: duplicateEdges.slice(0, 20)
+    },
+    resolved: {
+      typed_edges: typed.stats.visibleEdges,
+      visible_nodes: typed.stats.visibleNodes,
+      isolates: typed.stats.isolates,
+      issues: typed.stats.issues,
+      direction_reviewed: typed.edges.filter((edge) => edge.directionReviewed).length,
+      direction_unreviewed: typed.edges.filter((edge) => !edge.directionReviewed).length,
+      reviewed_overrides: Object.keys(RELATIONSHIP_OVERRIDES).length,
+      swapped_overrides: Object.values(RELATIONSHIP_OVERRIDES).filter(
+        (override) => override.swapped
+      ).length,
+      note: "Raw-record diagnostics above are not the typed graph. The builder applies reviewed overrides and excludes unresolved records."
     },
     predicates: {
       counts: topValues(
@@ -332,28 +348,28 @@ async function main(
     },
     reviewTasks: [
       duplicateRawIds.length > 0
-        ? `Resolve ${duplicateRawIds.length} raw ID collisions across entity kinds: ${duplicateRawIds.join(", ")}`
+        ? `Raw records: ${duplicateRawIds.length} IDs are shared across entity kinds (${duplicateRawIds.join(", ")}). The typed builder uses record-level overrides; new records must carry source_kind/target_kind.`
         : "No raw ID collisions across entity kinds.",
       ambiguousEdges.length > 0
-        ? `Review ${ambiguousEdges.length} relationship endpoint(s) with ambiguous kind.`
+        ? `Raw records: ${ambiguousEdges.length} relationship endpoint(s) have an ambiguous kind. The typed builder resolves them with ${Object.keys(RELATIONSHIP_OVERRIDES).length} reviewed overrides; migrate new records to explicit source_kind/target_kind.`
         : "No ambiguous relationship endpoints.",
       danglingEdges.length > 0
         ? `Resolve ${danglingEdges.length} relationship endpoint(s) with no entity record.`
         : "No dangling relationship endpoints.",
       rawSelfLoops.length > 0
-        ? `Review ${rawSelfLoops.length} relationship(s) whose source and target use the same raw ID.`
+        ? `Raw records: ${rawSelfLoops.length} relationship(s) reuse the same raw ID. The builder separates the reviewed project/organization kinds; do not add new raw self-loops.`
         : "No raw self-loops.",
       reversedDirectional.length > 0
-        ? `Review ${reversedDirectional.length} directional predicate(s) recorded from organization to project.`
+        ? `Raw records: ${reversedDirectional.length} directional predicate(s) are recorded organization to project. Reviewed stewardship overrides swap the supported cases; ${typed.edges.filter((edge) => !edge.directionReviewed).length} directed edges still need direction review.`
         : "No directional predicates recorded organization to project.",
       graphApiObject.nodes?.length !== dataset.projects.length + dataset.organizations.length
-        ? "Graph API node count differs from the page node model."
-        : "Graph API and page node counts match.",
+        ? "Legacy graph API node count differs from the page node model."
+        : "Legacy graph API project/organization node counts match; graph-v2 adds the standards.",
       dataset.standards.length > 0
-        ? `Add ${dataset.standards.length} standard records to the graph model or document their absence.`
+        ? `Legacy graph.json still omits ${dataset.standards.length} standards; graph-v2 and the page include them.`
         : "No standards to add.",
       isolates.length > 0
-        ? `Hide ${isolates.length} isolated entities by default and provide a searchable needs-research list.`
+        ? `Raw records have ${isolates.length} isolated entities; the typed page hides and lists them under Needs research. Keep that list current.`
         : "No isolated entities."
     ]
   };

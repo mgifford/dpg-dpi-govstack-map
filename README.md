@@ -392,68 +392,61 @@ This runs the complete pipeline: ingest → enrich → generate → validate →
 
 ## API
 
-The Atlas exposes a public API for programmatic access:
+The Atlas exposes static JSON, CSV and GeoJSON files generated at build time under `public/api/`.
+There is no runtime query server: filtering and search happen in the browser or in your own code
+after downloading a file.
 
 ### Endpoints
 
-**Projects**
+**Core records**
 
 ```
-GET /api/projects                    # List all projects
-GET /api/projects?country=KE&type=mobile  # Filter projects
-GET /api/projects/:id               # Get project detail
+GET /api/atlas.json            # Full canonical dataset
+GET /api/projects.json         # Project records and Community Health labels
+GET /api/projects.csv          # Flat project export
+GET /api/organizations.json    # Organization records
+GET /api/relationships.json    # Recorded relationship records
+GET /api/deployments.json      # Deployment records
 ```
 
-**Organizations**
+**Map and search**
 
 ```
-GET /api/organizations
-GET /api/organizations/:id
+GET /api/map.geojson           # Map features
+GET /api/search-index.json     # Prebuilt Lunr search index
 ```
 
-**Search**
+**Graph and capabilities**
 
 ```
-GET /api/search?q=digital%20identity&limit=20
+GET /api/graph.json                  # Legacy untyped graph; no standards
+GET /api/graph-v2.json               # Typed graph with standards, isolates and evidence
+GET /api/graph-capabilities.json     # Taxonomy, memberships and capability matrix
+GET /api/graph-capabilities.csv      # Capability matrix as CSV
 ```
 
-**Map Data**
+`/api/graph.json` remains for compatibility. New work should use `/api/graph-v2.json`; it is built
+from the same snapshot as the HTML and checked by `npm run audit:graph-parity` during the build.
 
-```
-GET /api/map/deployments.geojson   # Deployment locations
-GET /api/map/organizations.geojson # Organization HQs
-GET /api/map/relationships.geojson # Ecosystem relationships
-```
-
-**Graph**
-
-```
-GET /api/graph/projects.json        # Project relationship graph
-GET /api/graph/organizations.json   # Organization network
-```
-
-**Bulk Export**
-
-```
-GET /api/export/projects.csv
-GET /api/export/organizations.json
-GET /api/export/all.tar.gz          # Full dataset snapshot
-```
-
-### Example Usage
+### Example usage
 
 ```javascript
-// Fetch all projects in Kenya
-const res = await fetch('/api/projects?country=KE');
-const projects = await res.json();
+// Download the canonical dataset
+const atlas = await fetch("/api/atlas.json").then((response) => response.json());
 
-// Search for digital identity projects
-const search = await fetch('/api/search?q=digital%20identity&limit=50');
-const results = await search.json();
+// Find projects in Kenya from the static project export
+const projects = await fetch("/api/projects.json").then((response) => response.json());
+const kenyanProjects = projects.projects.filter((project) =>
+  project.deployment_countries?.includes("Kenya")
+);
 
-// Download complete dataset
-const export = await fetch('/api/export/all.tar.gz');
+// Read the typed graph
+const graph = await fetch("/api/graph-v2.json").then((response) => response.json());
+console.log(graph.stats, graph.edges, graph.metadata_edges);
 ```
+
+Browse the generated API index at `/api/` and the full field documentation in
+[docs/API.md](docs/API.md).
 
 ---
 
