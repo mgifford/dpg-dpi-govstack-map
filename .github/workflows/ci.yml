@@ -49,3 +49,6 @@ jobs:
           NODE_ENV: production
           # Skip heavy enrichment in CI; just build from seed
           SKIP_GITHUB_ENRICHMENT: "true"
+
+      - name: Community Health parity
+        run: npm run audit:health

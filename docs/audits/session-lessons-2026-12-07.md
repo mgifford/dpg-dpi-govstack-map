@@ -30,7 +30,8 @@ checks.
    aliases. The 1,359 unmapped label occurrences are reported rather than forced onto standards.
 4. **Record-level overrides, not a global precedence rule.** The 39 reviewed overrides are keyed by
    the raw `source|predicate|target` tuple. New records can carry `source_kind`, `target_kind` and
-   `direction_reviewed` instead.
+   `direction_reviewed` instead; the builder now reads them (it did not when this note was first
+   written; see the review follow-up below).
 5. **Build-time parity gates.** `graph-v2`, the graph page, the capabilities API and CSV are compared
    during `npm run build`. Drift is caught before deploy rather than after a manual spot check.
 6. **Accessibility as evidence, not activity.** The Community Health layer keeps accessibility
@@ -81,8 +82,9 @@ checks.
 ### Graph
 
 - 18 recorded directed edges still need record-level direction review.
-- The curated YAML still uses legacy untyped rows plus overrides. Migrate new records to
-  `source_kind`, `target_kind` and `direction_reviewed`; then retire the overrides gradually.
+- The curated YAML still uses legacy untyped rows plus overrides. The builder now honours
+  `source_kind`, `target_kind` and `direction_reviewed` on new rows; migrate the legacy rows, then
+  retire the overrides gradually.
 - 1,359 metadata label occurrences remain unresolved; 103 projects remain unmapped by the taxonomy.
 - 491 entities are isolates in the current graph and are listed under “Needs research”.
 - Phase 5 (deterministic thematic similarity), Phase 6 (collaboration opportunities), Phase 7
@@ -111,10 +113,50 @@ npm run audit:graph    # raw diagnostics + resolved typed-graph summary
 
 ## First step next session
 
-Start Phase 5 with a reviewed sample, not a full candidate dump:
+Before Phase 5, finish the curation items in the review follow-up above: reclassify or re-evidence
+the 23 `integrates_with` / `participates_in` records, then start Phase 5 with a reviewed sample, not
+a full candidate dump:
 
 1. Recompute term frequency and generic-term exclusions.
 2. Implement Jaccard overlap, coverage and the specific-functional-match rule.
 3. Cap candidates per project and keep the uncapped set for diagnostics.
 4. Review high, medium and low sample pairs before publishing a label.
 5. Do not add embeddings until the structured baseline is demonstrably insufficient.
+
+## Review follow-up (2026-12-07)
+
+A code review of the merged work found several gaps that were fixed in follow-up commits:
+
+- **Typed relationship fields are now authoritative.** `source_kind` / `target_kind` resolve a
+  record without an override, `direction_reviewed` is honoured, and a record with only one kind is
+  rejected. `npm run audit:graph-parity` now fails on an unused override and checks that every
+  recorded relationship is either drawn or reported.
+- **WCAG 2.5.3 Label in Name.** The site logo now uses an accessible name that contains its visible
+  text, and both axe tag sets include `wcag21a`, which had been omitted (the rule is
+  `label-content-name-mismatch`).
+- **Graph accessibility.** The list heading is `h2` (it was `h3`), the metadata subheadings are
+  `h3`, unreviewed directed edges no longer draw an arrow, and the instructions no longer promise
+  an Enter action that did not exist. The graph page prints the relationship list instead of an
+  empty canvas.
+- **Theme control.** A light preference now overrides a dark OS preference. The graph reads its
+  colours from CSS variables and updates when the theme changes; the toggle’s accessible name says
+  what the next action will do.
+- **Accessibility assessment score.** `AccessibilityAssessment` now accepts an optional numeric
+  `score`. Without one the signal is `partial` and says no numeric score was reported; the legacy
+  `accessibility_score` is never promoted to an assessment result.
+- **Parity depth and CI gates.** `audit:graph-parity` compares the complete graph-v2 and
+  capabilities payloads against a fresh build, not just a few aggregate counts. The audits workflow
+  now runs `audit:graph-browser`, and CI runs `audit:health`; the health parity check derives its
+  expected strings from the stored assessment, so a monthly snapshot no longer breaks it.
+
+After the follow-up: **191 tests**, **64 axe checks** (now including `wcag21a`) and **20
+graph/browser checks** pass, and `npm run build` passes the deeper graph/capabilities parity.
+
+Still open after the review:
+
+- 23 `integrates_with` / `participates_in` records describe thematic overlap rather than a specific
+  interface, data flow, deployment, membership or implementation record. Reclassify them to
+  `aligned_with` or collect stronger evidence before Phase 6 proposals.
+- The 18 edges counted as “direction not reviewed” include clearly correct edges that simply had no
+  override. Reviewing a direction is now expressible in the data (`direction_reviewed`); use it
+  instead of adding overrides.

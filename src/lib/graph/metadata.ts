@@ -443,7 +443,9 @@ export function buildMetadataGraph(source: MetadataSource): MetadataBuildResult 
   for (const edge of edgeList)
     byPredicate.set(edge.predicate, (byPredicate.get(edge.predicate) ?? 0) + 1);
   const unresolvedList = Array.from(unresolved, ([key, count]) => {
-    const [field, value] = key.split("|");
+    const separator = key.indexOf("|");
+    const field = separator === -1 ? key : key.slice(0, separator);
+    const value = separator === -1 ? "" : key.slice(separator + 1);
     return { field, value, count };
   }).sort(
     (left, right) =>

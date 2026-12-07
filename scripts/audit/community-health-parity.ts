@@ -119,7 +119,7 @@ function main(): void {
         closure.sample.numerator === Number(csv.issue_closure_numerator) &&
         closure.sample.denominator === Number(csv.issue_closure_denominator) &&
         closure.sample.size === Number(csv.issue_closure_sample_size) &&
-        html.includes("2,322 of 2,730"),
+        html.includes(closure.display),
       detail: closure.display
     },
     {
@@ -127,7 +127,7 @@ function main(): void {
       ok:
         Number(csv.top_contributor_share) === concentration.value &&
         csv.top_contributor_share_state === concentration.state &&
-        html.includes("35% of commits came from the top contributor"),
+        html.includes(concentration.display),
       detail: concentration.display
     },
     {
@@ -135,7 +135,7 @@ function main(): void {
       ok:
         Number(csv.openssf_scorecard) === scorecard.value &&
         csv.openssf_scorecard_state === scorecard.state &&
-        html.includes("3/10"),
+        html.includes(scorecard.display),
       detail: scorecard.display
     },
     {
@@ -144,7 +144,7 @@ function main(): void {
         Number(csv.median_issue_response_hours) === median.value &&
         Number(csv.median_issue_response_sample_size) === median.sample?.size &&
         Number(csv.median_issue_response_issues_sampled) === median.sample?.denominator &&
-        html.includes("177.9 hours median first response"),
+        html.includes(median.display),
       detail: median.display
     },
     {
@@ -152,7 +152,7 @@ function main(): void {
       ok:
         Number(csv.stale_open_issue_count) === stale.value &&
         csv.stale_open_issue_state === stale.state &&
-        html.includes("174 open issues with no update since 2026-06-10"),
+        html.includes(stale.display),
       detail: stale.display
     },
     {
@@ -160,7 +160,7 @@ function main(): void {
       ok:
         Number(csv.vulnerable_dependency_packages) === vulnerable.sample?.numerator &&
         csv.vulnerable_dependency_state === vulnerable.state &&
-        html.includes("33 of 1,567 SBOM packages have known OSV advisories"),
+        html.includes(vulnerable.display),
       detail: vulnerable.display
     },
     {

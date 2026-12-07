@@ -78,7 +78,7 @@ for (const scheme of colorSchemes) {
         }
 
         const results = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
           .analyze();
 
         if (results.violations.length > 0) {

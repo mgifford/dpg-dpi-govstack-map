@@ -13,6 +13,7 @@ import path from "node:path";
 import { atlasDatasetSchema, type AtlasDataset } from "../../src/lib/schema.js";
 import { buildGraph } from "../../src/lib/graph/build.js";
 import { RELATIONSHIP_OVERRIDES } from "../../src/lib/graph/identity.js";
+import { PREDICATES } from "../../src/lib/graph/predicates.js";
 import { writeJsonFile } from "../lib/io.js";
 
 const ATLAS_PATH = path.resolve("data/processed/atlas.json");
@@ -27,7 +28,21 @@ interface EntityIndex {
   standards: Set<string>;
 }
 
-function resolve(rawId: string, index: EntityIndex): { kinds: EntityKind[]; status: string } {
+function resolve(
+  rawId: string,
+  index: EntityIndex,
+  declaredKind?: EntityKind
+): { kinds: EntityKind[]; status: string } {
+  if (declaredKind) {
+    const ids =
+      declaredKind === "project"
+        ? index.projects
+        : declaredKind === "organization"
+          ? index.organizations
+          : index.standards;
+    if (!ids.has(rawId)) return { kinds: [], status: "dangling" };
+    return { kinds: [declaredKind], status: "resolved" };
+  }
   const kinds: EntityKind[] = [];
   if (index.projects.has(rawId)) kinds.push("project");
   if (index.organizations.has(rawId)) kinds.push("organization");
@@ -95,21 +110,15 @@ async function main(
   const rawSelfLoops: { source: string; target: string; type: string }[] = [];
   const reversedDirectional: { source: string; target: string; type: string }[] = [];
 
-  const directional = new Set([
-    "funded_by",
-    "governed_by",
-    "maintained_by",
-    "deployed_in",
-    "sponsored_by",
-    "participates_in",
-    "implements",
-    "integrates_with",
-    "used_by"
-  ]);
+  const directional = new Set(
+    Object.values(PREDICATES)
+      .filter((predicate) => predicate.direction === "directed")
+      .map((predicate) => predicate.id)
+  );
 
   for (const relationship of dataset.relationships) {
-    const source = resolve(relationship.source, index);
-    const target = resolve(relationship.target, index);
+    const source = resolve(relationship.source, index, relationship.source_kind);
+    const target = resolve(relationship.target, index, relationship.target_kind);
 
     if (relationship.source === relationship.target) {
       rawSelfLoops.push({
@@ -263,6 +272,9 @@ async function main(
       distinct_organization_ids: index.organizations.size,
       distinct_standard_ids: index.standards.size,
       duplicate_raw_ids: duplicateRawIds,
+      typed_endpoint_records: dataset.relationships.filter(
+        (relationship) => relationship.source_kind != null && relationship.target_kind != null
+      ).length,
       dangling_endpoints: danglingEdges.length,
       ambiguous_endpoints: ambiguousEdges.length,
       raw_self_loops: rawSelfLoops.length,

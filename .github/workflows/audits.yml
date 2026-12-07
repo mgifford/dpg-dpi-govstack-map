@@ -38,7 +38,7 @@ jobs:
         run: npm run build
 
       - name: Run axe-core accessibility audit
-        run: npx start-server-and-test "npm run preview -- --host 127.0.0.1 --port 4321" http://127.0.0.1:4321/dpg-dpi-govstack-map "npm run audit:axe"
+        run: npx start-server-and-test "npm run preview -- --host 127.0.0.1 --port 4321" http://127.0.0.1:4321/dpg-dpi-govstack-map "npm run audit:axe && npm run audit:graph-browser"
 
   lighthouse:
     name: Lighthouse

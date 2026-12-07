@@ -26,6 +26,7 @@
       "openspp",
       "prozorro-sale"
     ],
+    "typed_endpoint_records": 0,
     "dangling_endpoints": 0,
     "ambiguous_endpoints": 15,
     "raw_self_loops": 4,

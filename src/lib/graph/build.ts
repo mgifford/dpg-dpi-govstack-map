@@ -50,12 +50,15 @@ function resolveKinds(
  * Build the typed graph from the recorded relationships.
  *
  * Rules:
- * - A relationship whose raw endpoint has more than one possible kind must have a reviewed
- *   override. Otherwise it is excluded and reported, never guessed.
+ * - A record that carries both `source_kind` and `target_kind` is authoritative. The kinds are
+ *   validated against the entity sets; the legacy reviewed override is not consulted.
+ * - A legacy record without explicit kinds must have a reviewed override when its raw endpoint
+ *   has more than one possible kind. Otherwise it is excluded and reported, never guessed.
+ * - `direction_reviewed` on the record is authoritative for typed records; legacy records may set it
+ *   directly or inherit it from the reviewed override. Directional edges without either keep
+ *   `directionReviewed: false` so the UI can avoid drawing an authoritative arrow.
  * - Recorded relationships are the only edges. The builder never invents similarity.
  * - Isolates are returned separately; callers hide them by default.
- * - Directional edges without a record-level direction review keep `directionReviewed: false`
- *   so the UI can avoid drawing an authoritative arrow.
  */
 export function buildGraph(source: GraphSource): GraphBuildResult {
   const entityByKey = new Map<string, GraphNode>();
@@ -63,6 +66,11 @@ export function buildGraph(source: GraphSource): GraphBuildResult {
     projects: new Set(source.projects.map((entity) => entity.id)),
     organizations: new Set(source.organizations.map((entity) => entity.id)),
     standards: new Set(source.standards.map((entity) => entity.id))
+  };
+  const setsByKind: Record<EntityKind, Set<string>> = {
+    project: sets.projects,
+    organization: sets.organizations,
+    standard: sets.standards
   };
 
   for (const [kind, entities] of [
@@ -97,15 +105,57 @@ export function buildGraph(source: GraphSource): GraphBuildResult {
       RELATIONSHIP_OVERRIDES[
         relationshipKey(relationship.source, relationship.type, relationship.target)
       ];
+    const hasSourceKind = relationship.source_kind != null;
+    const hasTargetKind = relationship.target_kind != null;
+    const hasTypedEndpoints = hasSourceKind && hasTargetKind;
     let sourceId = relationship.source;
     let targetId = relationship.target;
     let sourceKind: EntityKind | undefined;
     let targetKind: EntityKind | undefined;
+    let swapped = false;
+    let overrideDirectionReviewed: boolean | undefined;
 
-    if (override) {
+    if (hasSourceKind !== hasTargetKind) {
+      issues.push({
+        source: relationship.source,
+        target: relationship.target,
+        type: relationship.type,
+        reason: "ambiguous",
+        detail:
+          "Only one endpoint kind is set. Provide both source_kind and target_kind, or neither."
+      });
+      continue;
+    }
+
+    if (relationship.source_kind != null && relationship.target_kind != null) {
+      sourceKind = relationship.source_kind;
+      targetKind = relationship.target_kind;
+      if (!setsByKind[sourceKind].has(sourceId)) {
+        issues.push({
+          source: relationship.source,
+          target: relationship.target,
+          type: relationship.type,
+          reason: "dangling",
+          detail: `Source "${sourceId}" is not a ${sourceKind} record.`
+        });
+        continue;
+      }
+      if (!setsByKind[targetKind].has(targetId)) {
+        issues.push({
+          source: relationship.source,
+          target: relationship.target,
+          type: relationship.type,
+          reason: "dangling",
+          detail: `Target "${targetId}" is not a ${targetKind} record.`
+        });
+        continue;
+      }
+    } else if (override) {
       sourceKind = override.sourceKind;
       targetKind = override.targetKind;
-      if (override.swapped) {
+      swapped = override.swapped;
+      overrideDirectionReviewed = override.directionReviewed;
+      if (swapped) {
         sourceId = relationship.target;
         targetId = relationship.source;
       }
@@ -138,7 +188,7 @@ export function buildGraph(source: GraphSource): GraphBuildResult {
           target: relationship.target,
           type: relationship.type,
           reason: "ambiguous",
-          detail: `Source kinds: ${sourceKinds.join(", ")}; target kinds: ${targetKinds.join(", ")}. No reviewed override.`
+          detail: `Source kinds: ${sourceKinds.join(", ")}; target kinds: ${targetKinds.join(", ")}. No typed endpoints or reviewed override.`
         });
         continue;
       }
@@ -165,18 +215,19 @@ export function buildGraph(source: GraphSource): GraphBuildResult {
         target: relationship.target,
         type: relationship.type,
         reason: "dangling",
-        detail: `Reviewed endpoint ${sourceKey} or ${targetKey} has no entity record.`
+        detail: `Endpoint ${sourceKey} or ${targetKey} has no entity record.`
       });
       continue;
     }
 
-    if (relationship.source === relationship.target && !override) {
+    if (sourceKey === targetKey) {
       issues.push({
         source: relationship.source,
         target: relationship.target,
         type: relationship.type,
         reason: "self-loop",
-        detail: "Raw source and target are the same and no reviewed override separates their kinds."
+        detail:
+          "The resolved source and target are the same entity. A self-loop needs different typed endpoint kinds."
       });
       continue;
     }
@@ -205,7 +256,10 @@ export function buildGraph(source: GraphSource): GraphBuildResult {
     }
 
     const directionReviewed =
-      predicate.direction === "symmetric" || Boolean(override?.directionReviewed);
+      predicate.direction === "symmetric" ||
+      (hasTypedEndpoints
+        ? Boolean(relationship.direction_reviewed)
+        : Boolean(relationship.direction_reviewed) || Boolean(overrideDirectionReviewed));
 
     edges.push({
       id: `${predicate.id}:${sourceKey}->${targetKey}`,
@@ -224,7 +278,7 @@ export function buildGraph(source: GraphSource): GraphBuildResult {
       strength: relationship.strength,
       provenance: relationship.provenance,
       directionReviewed,
-      swapped: Boolean(override?.swapped),
+      swapped,
       derivation: "recorded"
     });
     predicateUsage.set(predicate.id, (predicateUsage.get(predicate.id) ?? 0) + 1);

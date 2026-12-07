@@ -44,8 +44,8 @@ jobs:
           SKIP_GITHUB_ENRICHMENT: "true"
         run: |
           # Only regenerate static outputs from existing seed; no GitHub API calls during build
-          npx tsx scripts/generate-datasets.ts || true
-          npx tsx scripts/generate-search-index.ts || true
+          npx tsx scripts/generate-datasets.ts
+          npx tsx scripts/generate-search-index.ts
 
       - name: Validate data
         run: npm run validate:data

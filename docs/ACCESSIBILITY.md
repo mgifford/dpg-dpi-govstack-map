@@ -101,10 +101,15 @@ Future hardening work:
 - **Keyboard exit.** The canvas no longer intercepts Tab. ArrowLeft/ArrowRight move between nodes and
   Escape resets the view; Tab and Shift+Tab leave the canvas. The skip link opens the list view and
   moves focus to its heading.
-- **Direction.** Reviewed directional edges use an arrow. Unreviewed directional edges are dashed and
-  say “direction not reviewed” in the list. Symmetric `aligned_with` edges have no arrow.
+- **Direction.** Reviewed directional edges use an arrow. Unreviewed directional edges are dashed,
+  have no arrow, and say “direction not reviewed” in the list. Symmetric `aligned_with` edges have no
+  arrow.
 - **Evidence in the list.** The list shows the predicate description, direction status, evidence and
-  curator confidence. Confidence and strength are labelled as curator-supplied, not probabilities.
+  curator confidence; `strength` remains in the API. Both are curator-supplied labels, not
+  probabilities.
+- **Theme and print.** The graph colours follow the light/dark theme, including an explicit light
+  choice on a dark OS. Printing the graph page prints the server-rendered relationship list instead
+  of the canvas.
 - **Metadata links are separate.** The page has a collapsed “Metadata links” section for links
   derived from catalogue fields. They are not drawn in the recorded canvas, and the section explains
   that they are not integration, partnership or conformance claims.
@@ -112,8 +117,9 @@ Future hardening work:
   “Mapped” / “Not mapped” states. It is horizontally scrollable at narrow widths and does not use
   colour alone. “Mapped” is not a compliance claim; “Not mapped” is not absence of capability.
 - **Axe cannot validate the canvas semantics.** `npm run audit:graph-browser` checks connected-node
-  count, edge/list parity, isolate search, Tab exit, list focus, skip link and axe. Manual screen
-  reader review is still required.
+  count, edge/list parity, isolate search, Tab exit, list focus, skip link, the theme toggle, the
+  printed-list fallback and axe (including `wcag21a` and best-practice rules). Manual screen reader
+  review is still required.
 
 ---
 

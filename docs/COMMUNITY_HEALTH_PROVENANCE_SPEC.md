@@ -142,10 +142,13 @@ suitability or accessibility.
 - evidence URL
 - assessment date
 - known barriers
+- an optional numeric `score` (0–100) when the assessment reports one
 
 `ACCESSIBILITY.md` presence is recorded as repository evidence, but it is not WCAG conformance. A
 missing file is not a failed audit. When no assessment exists, the value is null, the state is
-`not-assessed`, and the page does not show a numeric score.
+`not-assessed`, and the page does not show a numeric score. When an assessment exists but reports no
+numeric score, the signal is `partial` with a null value and the display says no numeric score was
+reported; the legacy `accessibility_score` is never used as the result.
 
 ### Responsiveness and dependencies
 

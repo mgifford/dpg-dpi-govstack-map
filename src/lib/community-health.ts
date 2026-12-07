@@ -171,7 +171,8 @@ function accessibilityAssessmentOf(project: Project): AccessibilityAssessment {
     assistive_technologies: [],
     evidence_url: null,
     assessment_date: null,
-    known_barriers: []
+    known_barriers: [],
+    score: null
   };
 }
 
@@ -1938,15 +1939,25 @@ function accessibilitySignals(
   }
 
   const assessedBy = assessment.assessment_status;
+  const score = assessment.score ?? null;
+  const hasScore = score != null;
   const confidence = assessedBy === "self-declared" ? "medium" : "high";
+  const assessedByLabel =
+    assessedBy === "self-declared"
+      ? "Self-declared"
+      : assessedBy === "third-party-audited"
+        ? "Third-party-audited"
+        : "Tested";
   return [
     signal({
       metric: "accessibility",
       label: "Accessibility assessment",
       dimension: "accessibility",
-      value: legacy,
-      display: `${legacy}/100 from a ${assessedBy} assessment`,
-      state: assessedBy === "self-declared" ? "partial" : "measured",
+      value: score,
+      display: hasScore
+        ? `${score}/100 from a ${assessedBy} assessment`
+        : `${assessedByLabel} assessment recorded; no numeric score reported`,
+      state: assessedBy === "self-declared" || !hasScore ? "partial" : "measured",
       source: "Project accessibility assessment",
       source_url: assessment.evidence_url,
       retrieved_at: assessment.assessment_date,
@@ -1961,6 +1972,11 @@ function accessibilitySignals(
       limitations: [
         "An assessment covers the pages, workflows and assistive technologies in its scope, not the whole product.",
         "A self-declared assessment is not third-party verified.",
+        ...(hasScore
+          ? []
+          : [
+              "No numeric score was reported, so the legacy accessibility_score is not used as the assessment result."
+            ]),
         ...(assessment.known_barriers.length > 0
           ? [`Known barriers: ${assessment.known_barriers.join("; ")}.`]
           : [])
@@ -2177,7 +2193,7 @@ export function finalizeCommunityHealth(
     };
   }
 
-  if (!accessibilityWasAssessed(next)) {
+  if (!accessibilityWasAssessed(next) || next.accessibility_assessment?.score == null) {
     next = { ...next, accessibility_maturity: null };
   }
 

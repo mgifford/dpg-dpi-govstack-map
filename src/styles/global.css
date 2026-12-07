@@ -6,6 +6,8 @@
 
 /* ── Design tokens ─────────────────────────────────────────── */
 :root {
+  color-scheme: light;
+
   /* Primary palette */
   --color-brand: #005fcc;
   /* Text on a --color-brand background */
@@ -81,11 +83,20 @@
   /* Layout */
   --max-content: 1280px;
   --sidebar-width: 280px;
+
+  /* Graph colours, shared by the Cytoscape canvas and the HTML legend */
+  --graph-project: #166534;
+  --graph-organization: #005fcc;
+  --graph-standard: #7c3aed;
+  /* At least 3:1 against the light surface for the edges and selection. */
+  --graph-edge: #6e7781;
+  --graph-edge-selected: #b45309;
 }
 
 /* ── Dark mode ─────────────────────────────────────────────── */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --color-bg: #0d1117;
     --color-surface: #161b22;
     --color-border: #30363d;
@@ -98,11 +109,17 @@
     --color-on-brand: #0d1117;
     --color-warning: #e3b341;
     --focus-ring: 0 0 0 3px rgba(88, 166, 255, 0.5);
+    --graph-project: #4ade80;
+    --graph-organization: #58a6ff;
+    --graph-standard: #a78bfa;
+    --graph-edge: #8b949e;
+    --graph-edge-selected: #f59e0b;
   }
 }
 
 /* Manual dark mode toggle class */
 [data-theme="dark"] {
+  color-scheme: dark;
   --color-bg: #0d1117;
   --color-surface: #161b22;
   --color-border: #30363d;
@@ -114,6 +131,16 @@
   --color-on-brand: #0d1117;
   --color-warning: #e3b341;
   --focus-ring: 0 0 0 3px rgba(88, 166, 255, 0.5);
+  --graph-project: #4ade80;
+  --graph-organization: #58a6ff;
+  --graph-standard: #a78bfa;
+  --graph-edge: #8b949e;
+  --graph-edge-selected: #f59e0b;
+}
+
+/* An explicit light choice must beat the dark OS preference. */
+[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* ── High contrast ─────────────────────────────────────────── */
@@ -769,23 +796,23 @@ a:hover {
   background: #fdecec;
 }
 @media (prefers-color-scheme: dark) {
-  .state-badge--measured {
+  :root:not([data-theme="light"]) .state-badge--measured {
     color: #86efac;
     background: #052e16;
   }
-  .state-badge--partial,
-  .state-badge--stale {
+  :root:not([data-theme="light"]) .state-badge--partial,
+  :root:not([data-theme="light"]) .state-badge--stale {
     color: #fcd34d;
     background: #3b2503;
   }
-  .state-badge--not-measured,
-  .state-badge--not-assessed,
-  .state-badge--not-applicable,
-  .state-badge--unavailable {
+  :root:not([data-theme="light"]) .state-badge--not-measured,
+  :root:not([data-theme="light"]) .state-badge--not-assessed,
+  :root:not([data-theme="light"]) .state-badge--not-applicable,
+  :root:not([data-theme="light"]) .state-badge--unavailable {
     color: #d1d5db;
     background: #1f2937;
   }
-  .state-badge--conflicting {
+  :root:not([data-theme="light"]) .state-badge--conflicting {
     color: #fca5a5;
     background: #450a0a;
   }
@@ -1191,24 +1218,24 @@ a:hover {
 
 /* Leaflet's attribution and popups assume a light background. */
 @media (prefers-color-scheme: dark) {
-  #atlas-map .leaflet-control-attribution {
+  :root:not([data-theme="light"]) #atlas-map .leaflet-control-attribution {
     background: var(--color-bg);
     color: var(--color-text);
   }
-  #atlas-map .leaflet-control-attribution a,
-  #atlas-map .leaflet-popup-content a {
+  :root:not([data-theme="light"]) #atlas-map .leaflet-control-attribution a,
+  :root:not([data-theme="light"]) #atlas-map .leaflet-popup-content a {
     color: var(--color-link);
   }
-  #atlas-map .leaflet-popup-content-wrapper,
-  #atlas-map .leaflet-popup-tip {
+  :root:not([data-theme="light"]) #atlas-map .leaflet-popup-content-wrapper,
+  :root:not([data-theme="light"]) #atlas-map .leaflet-popup-tip {
     background: var(--color-bg);
     color: var(--color-text);
   }
-  #atlas-map a.leaflet-popup-close-button {
+  :root:not([data-theme="light"]) #atlas-map a.leaflet-popup-close-button {
     color: var(--color-text-muted);
   }
-  #atlas-map a.leaflet-popup-close-button:hover,
-  #atlas-map a.leaflet-popup-close-button:focus {
+  :root:not([data-theme="light"]) #atlas-map a.leaflet-popup-close-button:hover,
+  :root:not([data-theme="light"]) #atlas-map a.leaflet-popup-close-button:focus {
     color: var(--color-text);
   }
 }
@@ -1364,6 +1391,22 @@ details[open] > summary {
   #atlas-map,
   #atlas-graph {
     display: none;
+  }
+  /* The canvas is not printable; keep its server-rendered list as the printed alternative. */
+  .skip-graph-link,
+  #graph-tabs {
+    display: none;
+  }
+  #graph-visual-panel {
+    display: none !important;
+  }
+  #graph-list-panel,
+  #graph-list-panel[hidden] {
+    display: block !important;
+  }
+  #metadata-links > *:not(summary),
+  #needs-research > *:not(summary) {
+    display: block !important;
   }
   body {
     font-size: 12pt;

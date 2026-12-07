@@ -57,7 +57,7 @@ export function serializeGraph(dataset: GraphSourceSnapshot): SerializedGraph {
         "Metadata links are derived from catalogue fields and kept separate from recorded edges. They do not prove integration, partnership, governance, conformance or compatibility.",
       predicate_registry_version: GRAPH_PREDICATE_VERSION,
       direction_policy:
-        "Reviewed directional edges carry direction_reviewed=true. Unreviewed directional edges are reported and drawn without an authoritative arrow.",
+        "Reviewed directional edges serialize directionReviewed=true. Unreviewed directional edges are dashed and drawn without an arrow.",
       evidence_policy:
         "Evidence is the curator note on the recorded relationship; it is not an independent audit. Confidence and strength are curator labels, not probabilities."
     },
