@@ -1,0 +1,854 @@
+{
+  "generated_at": "2026-12-06T12:53:36.866Z",
+  "sources": {
+    "projects_page": {
+      "url": "https://ohs.foundation/projects",
+      "retrieved_at": "2026-12-06T12:53:36.866Z",
+      "status": "fetched"
+    },
+    "github": {
+      "url": "https://github.com/ohs-foundation",
+      "retrieved_at": "2026-12-06T12:53:36.866Z",
+      "status": "fetched"
+    }
+  },
+  "pillars": [
+    { "id": "fhir-foundations", "name": "FHIR Foundations", "flags": ["OHS"] },
+    { "id": "ohs-player", "name": "OHS Player", "flags": ["OHS"] },
+    { "id": "ai-commons", "name": "AI Commons", "flags": ["OHS", "AIC"] },
+    { "id": "labs", "name": "OHS Labs", "flags": ["OHS"] }
+  ],
+  "tools": [
+    {
+      "name": "kotlin-fhir",
+      "kind": "Core Library",
+      "description": "A lean, fast KMP implementation of the HL7® FHIR® data model — the foundational library for all OHS components.",
+      "status": "Active",
+      "language": "Kotlin Multiplatform",
+      "pillar": "fhir-foundations",
+      "section": "core",
+      "link": "https://github.com/ohs-foundation/kotlin-fhir",
+      "topic": "",
+      "repos": ["ohs-foundation/kotlin-fhir"]
+    },
+    {
+      "name": "kotlin-fhirpath",
+      "kind": "Core Library",
+      "description": "KMP implementation of FHIRPath for querying and evaluating FHIR resources across platforms.",
+      "status": "Active",
+      "language": "Kotlin Multiplatform",
+      "pillar": "fhir-foundations",
+      "section": "core",
+      "link": "https://github.com/ohs-foundation/kotlin-fhirpath",
+      "topic": "",
+      "repos": ["ohs-foundation/kotlin-fhirpath"]
+    },
+    {
+      "name": "Kotlin Multiplatform FHIR SDK",
+      "kind": "SDK",
+      "description": "The next-generation, multiplatform SDK for building FHIR-native apps across Android, iOS and web from a single Kotlin codebase — the successor to the Android FHIR SDK.",
+      "status": "Active",
+      "language": "Kotlin Multiplatform",
+      "pillar": "fhir-foundations",
+      "section": "core",
+      "link": "https://github.com/orgs/ohs-foundation/repositories?q=topic:kmp-fhir-sdk",
+      "topic": "kmp-fhir-sdk",
+      "repos": [
+        "ohs-foundation/kotlin-fhir-data-capture",
+        "ohs-foundation/kotlin-fhir-engine",
+        "ohs-foundation/kotlin-fhir-workflow"
+      ]
+    },
+    {
+      "name": "Android FHIR SDK",
+      "kind": "SDK",
+      "description": "FHIR-native libraries to build Android apps that are secure, offline-capable, and provide on-device decision support for patient-centered care.",
+      "status": "Maintenance",
+      "language": "Kotlin · Android",
+      "pillar": "fhir-foundations",
+      "section": "core",
+      "link": "https://github.com/ohs-foundation/android-fhir",
+      "topic": "",
+      "repos": ["ohs-foundation/android-fhir"]
+    },
+    {
+      "name": "FHIR Info Gateway",
+      "kind": "Gateway",
+      "description": "A privacy-preserving access layer that ensures only relevant healthcare workers can reach the patient data they need.",
+      "status": "Active",
+      "language": "Java · Proxy",
+      "pillar": "fhir-foundations",
+      "section": "core",
+      "link": "https://github.com/ohs-foundation/fhir-gateway",
+      "topic": "",
+      "repos": ["ohs-foundation/fhir-gateway"]
+    },
+    {
+      "name": "FHIR Analytics",
+      "kind": "Analytics",
+      "description": "Transform FHIR data into analytics-ready formats so programs can generate trusted insights faster and make better decisions.",
+      "status": "Active",
+      "language": "Python · Pipelines",
+      "pillar": "fhir-foundations",
+      "section": "core",
+      "link": "https://github.com/ohs-foundation/fhir-data-pipes",
+      "topic": "",
+      "repos": ["ohs-foundation/fhir-data-pipes"]
+    },
+    {
+      "name": "OHS Player",
+      "kind": "Runtime",
+      "description": "The reference runtime for OHS — orchestrates the building blocks into a deployable, AI-ready digital health solution.",
+      "status": "Active",
+      "language": "Kotlin Multiplatform",
+      "pillar": "ohs-player",
+      "section": "toolkit",
+      "link": "https://github.com/ohs-foundation/ohs-player",
+      "topic": "",
+      "repos": ["ohs-foundation/ohs-player"]
+    },
+    {
+      "name": "Reference Client App",
+      "kind": "Mobile",
+      "description": "A KMP-based configurable reference application built on OHS components for Android and iOS.",
+      "status": "Active",
+      "language": "Kotlin Multiplatform",
+      "pillar": "ohs-player",
+      "section": "toolkit",
+      "link": "https://github.com/ohs-foundation/ohs-player-reference-client-app",
+      "topic": "",
+      "repos": ["ohs-foundation/player-reference"]
+    },
+    {
+      "name": "Reference Web Portal",
+      "kind": "Web",
+      "description": "A web-based management tool for healthcare organisations to manage workforce hierarchies and configuration.",
+      "status": "Active",
+      "language": "TypeScript",
+      "pillar": "ohs-player",
+      "section": "toolkit",
+      "link": "https://github.com/ohs-foundation/ohs-player-reference-web-portal",
+      "topic": "",
+      "repos": ["ohs-foundation/ohs-player-reference-web-portal"]
+    },
+    {
+      "name": "Reference Backend",
+      "kind": "Backend",
+      "description": "Custom endpoints and access checker plugins powering all OHS Player clients.",
+      "status": "Active",
+      "language": "Kotlin",
+      "pillar": "ohs-player",
+      "section": "toolkit",
+      "link": "https://github.com/ohs-foundation/ohs-player-reference-backend",
+      "topic": "",
+      "repos": ["ohs-foundation/ohs-player-reference-backend"]
+    },
+    {
+      "name": "Verifiable AI · WHO",
+      "kind": "WHO",
+      "description": "Supporting \"verifiable AI\" efforts with the WHO and ecosystem partners to ensure safe development and adoption of health AI.",
+      "status": "Active",
+      "language": "Partnership",
+      "pillar": "ai-commons",
+      "section": "ai",
+      "link": "https://ohs.foundation/foundation#mission",
+      "topic": "",
+      "repos": []
+    },
+    {
+      "name": "Evals & Benchmarks",
+      "kind": "Evals",
+      "description": "Open tooling and shared datasets to measure the safety, quality and effectiveness of AI applied to global health workflows.",
+      "status": "Active",
+      "language": "Model-agnostic",
+      "pillar": "ai-commons",
+      "section": "ai",
+      "link": "https://ohs.foundation/community#get-involved",
+      "topic": "",
+      "repos": []
+    },
+    {
+      "name": "Health MCPs",
+      "kind": "MCP",
+      "description": "Model-agnostic context tooling and connectors that let AI systems work safely with standards-based health data and workflows.",
+      "status": "Proposed",
+      "language": "Protocol · Tooling",
+      "pillar": "ai-commons",
+      "section": "ai",
+      "link": "https://ohs.foundation/community#involved",
+      "topic": "",
+      "repos": []
+    }
+  ],
+  "repos": [
+    {
+      "key": "ohs-foundation/android-fhir",
+      "full_name": "ohs-foundation/android-fhir",
+      "url": "https://github.com/ohs-foundation/android-fhir",
+      "description": "The Android FHIR SDK is a set of Kotlin libraries for building offline-capable, mobile-first healthcare applications using the HL7® FHIR® standard on Android.",
+      "license": "Apache-2.0",
+      "topics": [
+        "android",
+        "android-fhir-sdk",
+        "clinical-decision-support",
+        "digital-health",
+        "digital-public-goods",
+        "fhir",
+        "fhir-client",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin",
+        "kotlin-android",
+        "kotlin-library",
+        "offline-first",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "sdk",
+        "structured-data-capture"
+      ],
+      "archived": false,
+      "pushed_at": "2026-03-25T19:37:09Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/fhir-app-examples",
+      "full_name": "ohs-foundation/fhir-app-examples",
+      "url": "https://github.com/ohs-foundation/fhir-app-examples",
+      "description": "Contains examples of how Open Health Stack components can be used together as the foundation for FHIR based digital health solutions",
+      "license": "Apache-2.0",
+      "topics": [
+        "digital-health",
+        "examples",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation",
+        "sample-code"
+      ],
+      "archived": false,
+      "pushed_at": "2024-12-19T22:33:04Z",
+      "pillars": ["ohs-player"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/fhir-data-pipes",
+      "full_name": "ohs-foundation/fhir-data-pipes",
+      "url": "https://github.com/ohs-foundation/fhir-data-pipes",
+      "description": "A collection of tools for extracting FHIR resources and analytics services on top of that data.",
+      "license": "Apache-2.0",
+      "topics": [
+        "analytics",
+        "apache-beam",
+        "data-pipeline",
+        "digital-health",
+        "etl",
+        "fhir-store",
+        "global-health",
+        "hl7-fhir",
+        "interoperability",
+        "java",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "parquet",
+        "sql-on-fhir",
+        "sql-on-fhir-v2"
+      ],
+      "archived": false,
+      "pushed_at": "2026-12-01T15:56:10Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/fhir-gateway",
+      "full_name": "ohs-foundation/fhir-gateway",
+      "url": "https://github.com/ohs-foundation/fhir-gateway",
+      "description": "A generic proxy server for applying access-control policies for a FHIR-store.",
+      "license": null,
+      "topics": [
+        "access-control",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "java",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "privacy",
+        "reverse-proxy",
+        "security"
+      ],
+      "archived": false,
+      "pushed_at": "2026-12-04T22:02:22Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/fhir-pipes-rs",
+      "full_name": "ohs-foundation/fhir-pipes-rs",
+      "url": "https://github.com/ohs-foundation/fhir-pipes-rs",
+      "description": "OHS FHIR Data Pipes Implementation in Rust",
+      "license": "Apache-2.0",
+      "topics": ["analytics", "duckdb", "fhir", "ohs-labs", "rust"],
+      "archived": false,
+      "pushed_at": "2026-11-19T02:45:26Z",
+      "pillars": ["labs"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/kotlin-fhir",
+      "full_name": "ohs-foundation/kotlin-fhir",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir",
+      "description": "Kotlin FHIR is a lean and fast implementation of the HL7® FHIR® data model on Kotlin Multiplatform.",
+      "license": "Apache-2.0",
+      "topics": [
+        "data-model",
+        "digital-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-fhir-foundations"
+      ],
+      "archived": false,
+      "pushed_at": "2026-11-09T23:15:02Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/kotlin-fhir-data-capture",
+      "full_name": "ohs-foundation/kotlin-fhir-data-capture",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-data-capture",
+      "description": "Kotlin Multiplatform standard data capture library based on FHIR Questionnaires",
+      "license": "Apache-2.0",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "forms",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "structured-data-capture"
+      ],
+      "archived": false,
+      "pushed_at": "2026-12-02T22:57:50Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/kotlin-fhir-engine",
+      "full_name": "ohs-foundation/kotlin-fhir-engine",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-engine",
+      "description": "",
+      "license": "Apache-2.0",
+      "topics": [
+        "database",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform",
+        "offline-first",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "sync"
+      ],
+      "archived": false,
+      "pushed_at": "2026-12-01T18:34:39Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/kotlin-fhir-knowledge",
+      "full_name": "ohs-foundation/kotlin-fhir-knowledge",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-knowledge",
+      "description": "",
+      "license": "Apache-2.0",
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-11-02T03:01:23Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/kotlin-fhir-workflow",
+      "full_name": "ohs-foundation/kotlin-fhir-workflow",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-workflow",
+      "description": "Kotlin Multiplatform library for implementing workflow patterns and logic",
+      "license": "Apache-2.0",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "kmp-fhir-sdk",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "workflow"
+      ],
+      "archived": false,
+      "pushed_at": "2026-10-15T09:13:12Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/kotlin-fhirpath",
+      "full_name": "ohs-foundation/kotlin-fhirpath",
+      "url": "https://github.com/ohs-foundation/kotlin-fhirpath",
+      "description": "Kotlin FHIRPath is an implementation of FHIRPath on Kotlin Multiplatform.",
+      "license": "Apache-2.0",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "fhirpath",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack"
+      ],
+      "archived": false,
+      "pushed_at": "2026-12-04T10:56:57Z",
+      "pillars": ["fhir-foundations"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/kotlin-fhirpath-server",
+      "full_name": "ohs-foundation/kotlin-fhirpath-server",
+      "url": "https://github.com/ohs-foundation/kotlin-fhirpath-server",
+      "description": "",
+      "license": "Apache-2.0",
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-08-19T14:55:33Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/labs-ohs-agent",
+      "full_name": "ohs-foundation/labs-ohs-agent",
+      "url": "https://github.com/ohs-foundation/labs-ohs-agent",
+      "description": "Measures what it costs AI coding agents to build an offline-first FHIR app, with and without the Open Health Stack libraries and agent skills. Harness, prompts, skills, run transcripts and scores included.",
+      "license": "Apache-2.0",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "benchmark",
+        "claude-code",
+        "coding-agents",
+        "digital-health",
+        "fhir",
+        "gemini",
+        "hl7",
+        "interoperability",
+        "kotlin",
+        "llm-evaluation",
+        "open-health-stack"
+      ],
+      "archived": false,
+      "pushed_at": "2026-11-05T11:10:26Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/ohs-docs",
+      "full_name": "ohs-foundation/ohs-docs",
+      "url": "https://github.com/ohs-foundation/ohs-docs",
+      "description": "Document repository for the OHS project",
+      "license": "Apache-2.0",
+      "topics": ["docs", "fhir", "labs", "ohs", "ohs-player"],
+      "archived": false,
+      "pushed_at": "2026-11-27T02:39:23Z",
+      "pillars": ["ohs-player"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/ohs-labs",
+      "full_name": "ohs-foundation/ohs-labs",
+      "url": "https://github.com/ohs-foundation/ohs-labs",
+      "description": "Repository for defining quick AI experiments that could be rolled into future OHS features or capabilities",
+      "license": "Apache-2.0",
+      "topics": ["ai-commons"],
+      "archived": false,
+      "pushed_at": "2026-12-02T02:33:54Z",
+      "pillars": ["ai-commons"],
+      "flags": ["OHS", "AIC"]
+    },
+    {
+      "key": "ohs-foundation/ohs-player",
+      "full_name": "ohs-foundation/ohs-player",
+      "url": "https://github.com/ohs-foundation/ohs-player",
+      "description": "The OHS Player is a cross-stack reference toolkit. Its objective is to provide an easy way to plug, play, and deploy the OHS components. It will also serve to showcase the best of the OHS features and as a platform for knowledge sharing of best practice for common use cases.",
+      "license": "Apache-2.0",
+      "topics": [
+        "digital-health",
+        "digital-public-goods",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation"
+      ],
+      "archived": false,
+      "pushed_at": "2026-07-29T11:40:17Z",
+      "pillars": ["ohs-player"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/ohs-player-reference-backend",
+      "full_name": "ohs-foundation/ohs-player-reference-backend",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-backend",
+      "description": "OHS Player Backend for the KMP and Web portal clients. It contains any custom logic required for all OHS Player clients, e.g. custom endpoints, access checker plugins e.t.c",
+      "license": "Apache-2.0",
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-12-04T11:23:16Z",
+      "pillars": ["ohs-player"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/ohs-player-reference-infrastructure",
+      "full_name": "ohs-foundation/ohs-player-reference-infrastructure",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-infrastructure",
+      "description": "Deployment scripts and images for packaging and deployment of an OHS based project.",
+      "license": "Apache-2.0",
+      "topics": [
+        "containers",
+        "deployment",
+        "digital-health",
+        "docker",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "infrastructure",
+        "ohs",
+        "ohs-player",
+        "open-health-stack"
+      ],
+      "archived": false,
+      "pushed_at": "2026-11-16T20:11:49Z",
+      "pillars": ["ohs-player"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/ohs-player-reference-web-portal",
+      "full_name": "ohs-foundation/ohs-player-reference-web-portal",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-web-portal",
+      "description": "A web-based management tool designed for healthcare organizations to manage workforce hierarchies.",
+      "license": "Apache-2.0",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation",
+        "web-portal"
+      ],
+      "archived": false,
+      "pushed_at": "2026-11-12T04:47:26Z",
+      "pillars": ["ohs-player"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/player-client",
+      "full_name": "ohs-foundation/player-client",
+      "url": "https://github.com/ohs-foundation/player-client",
+      "description": "A Kotlin Multiplatform library that renders healthcare UI from configuration instead of hand-written mapping code. FHIR resources are projected into typed view-state by declarative SQL-on-FHIR ViewDefinitions, and that state is rendered by Compose Multiplatform renderers resolved through a registry.",
+      "license": "Apache-2.0",
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-09-22T12:32:54Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/player-reference",
+      "full_name": "ohs-foundation/player-reference",
+      "url": "https://github.com/ohs-foundation/player-reference",
+      "description": "A KMP based configurable reference application built with the OHS components",
+      "license": "Apache-2.0",
+      "topics": [
+        "android",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "ios",
+        "kotlin",
+        "kotlin-multiplatform",
+        "mobile",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation"
+      ],
+      "archived": false,
+      "pushed_at": "2026-11-04T14:14:12Z",
+      "pillars": ["ohs-player"],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/player-reference-examples",
+      "full_name": "ohs-foundation/player-reference-examples",
+      "url": "https://github.com/ohs-foundation/player-reference-examples",
+      "description": "A repository with examples of digital health app variants based off the OHS player-reference app.",
+      "license": "Apache-2.0",
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-10-28T13:27:49Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/player-reference-ig",
+      "full_name": "ohs-foundation/player-reference-ig",
+      "url": "https://github.com/ohs-foundation/player-reference-ig",
+      "description": "",
+      "license": null,
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-06-09T20:00:39Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/smart-trust-demo-impl",
+      "full_name": "ohs-foundation/smart-trust-demo-impl",
+      "url": "https://github.com/ohs-foundation/smart-trust-demo-impl",
+      "description": "",
+      "license": "Apache-2.0",
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-12-01T04:02:36Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    },
+    {
+      "key": "ohs-foundation/technical-docs",
+      "full_name": "ohs-foundation/technical-docs",
+      "url": "https://github.com/ohs-foundation/technical-docs",
+      "description": "Repository for managing community developed proposals for product management and technical documents",
+      "license": "Apache-2.0",
+      "topics": [],
+      "archived": false,
+      "pushed_at": "2026-05-13T07:29:53Z",
+      "pillars": [],
+      "flags": ["OHS"]
+    }
+  ],
+  "aliases": {
+    "google/android-fhir": "ohs-foundation/android-fhir",
+    "google/fhir-data-pipes": "ohs-foundation/fhir-data-pipes",
+    "google/fhir-gateway": "ohs-foundation/fhir-gateway",
+    "ohs-foundation/ohs-player-reference-client-app": "ohs-foundation/player-reference"
+  },
+  "atlas": {
+    "flagged": [
+      {
+        "id": "android-fhir-sdk",
+        "name": "Android FHIR SDK",
+        "flags": ["OHS"],
+        "repos": ["ohs-foundation/android-fhir"]
+      },
+      {
+        "id": "open-health-stack",
+        "name": "Open Health Stack",
+        "flags": ["OHS"],
+        "repos": [
+          "ohs-foundation/android-fhir",
+          "ohs-foundation/fhir-data-pipes",
+          "ohs-foundation/fhir-gateway"
+        ]
+      }
+    ],
+    "added": [
+      {
+        "id": "ohs-kotlin-fhir",
+        "name": "kotlin-fhir",
+        "flags": ["OHS"],
+        "repos": ["ohs-foundation/kotlin-fhir"]
+      },
+      {
+        "id": "ohs-kotlin-fhirpath",
+        "name": "kotlin-fhirpath",
+        "flags": ["OHS"],
+        "repos": ["ohs-foundation/kotlin-fhirpath"]
+      },
+      {
+        "id": "ohs-kotlin-multiplatform-fhir-sdk",
+        "name": "Kotlin Multiplatform FHIR SDK",
+        "flags": ["OHS"],
+        "repos": [
+          "ohs-foundation/kotlin-fhir-data-capture",
+          "ohs-foundation/kotlin-fhir-engine",
+          "ohs-foundation/kotlin-fhir-workflow"
+        ]
+      },
+      {
+        "id": "ohs-player",
+        "name": "OHS Player",
+        "flags": ["OHS"],
+        "repos": ["ohs-foundation/ohs-player"]
+      },
+      {
+        "id": "ohs-reference-client-app",
+        "name": "Reference Client App (OHS Player)",
+        "flags": ["OHS"],
+        "repos": ["ohs-foundation/player-reference"]
+      },
+      {
+        "id": "ohs-reference-web-portal",
+        "name": "Reference Web Portal (OHS Player)",
+        "flags": ["OHS"],
+        "repos": ["ohs-foundation/ohs-player-reference-web-portal"]
+      },
+      {
+        "id": "ohs-reference-backend",
+        "name": "Reference Backend (OHS Player)",
+        "flags": ["OHS"],
+        "repos": ["ohs-foundation/ohs-player-reference-backend"]
+      },
+      {
+        "id": "ohs-labs",
+        "name": "ohs-labs",
+        "flags": ["OHS", "AIC"],
+        "repos": ["ohs-foundation/ohs-labs"]
+      }
+    ],
+    "tools": [
+      {
+        "tool": "kotlin-fhir",
+        "pillar": "fhir-foundations",
+        "covered_by": ["ohs-kotlin-fhir"],
+        "note": "Added from the foundation's projects page."
+      },
+      {
+        "tool": "kotlin-fhirpath",
+        "pillar": "fhir-foundations",
+        "covered_by": ["ohs-kotlin-fhirpath"],
+        "note": "Added from the foundation's projects page."
+      },
+      {
+        "tool": "Kotlin Multiplatform FHIR SDK",
+        "pillar": "fhir-foundations",
+        "covered_by": ["ohs-kotlin-multiplatform-fhir-sdk"],
+        "note": "Added from the foundation's projects page."
+      },
+      {
+        "tool": "Android FHIR SDK",
+        "pillar": "fhir-foundations",
+        "covered_by": ["android-fhir-sdk", "open-health-stack"],
+        "note": "Covered by an existing Atlas project."
+      },
+      {
+        "tool": "FHIR Info Gateway",
+        "pillar": "fhir-foundations",
+        "covered_by": ["open-health-stack"],
+        "note": "Covered by an existing Atlas project."
+      },
+      {
+        "tool": "FHIR Analytics",
+        "pillar": "fhir-foundations",
+        "covered_by": ["open-health-stack"],
+        "note": "Covered by an existing Atlas project."
+      },
+      {
+        "tool": "OHS Player",
+        "pillar": "ohs-player",
+        "covered_by": ["ohs-player"],
+        "note": "Added from the foundation's projects page."
+      },
+      {
+        "tool": "Reference Client App",
+        "pillar": "ohs-player",
+        "covered_by": ["ohs-reference-client-app"],
+        "note": "Added from the foundation's projects page."
+      },
+      {
+        "tool": "Reference Web Portal",
+        "pillar": "ohs-player",
+        "covered_by": ["ohs-reference-web-portal"],
+        "note": "Added from the foundation's projects page."
+      },
+      {
+        "tool": "Reference Backend",
+        "pillar": "ohs-player",
+        "covered_by": ["ohs-reference-backend"],
+        "note": "Added from the foundation's projects page."
+      },
+      {
+        "tool": "Verifiable AI · WHO",
+        "pillar": "ai-commons",
+        "covered_by": [],
+        "note": "No code linked from the card."
+      },
+      {
+        "tool": "Evals & Benchmarks",
+        "pillar": "ai-commons",
+        "covered_by": [],
+        "note": "No code linked from the card."
+      },
+      {
+        "tool": "Health MCPs",
+        "pillar": "ai-commons",
+        "covered_by": [],
+        "note": "No code linked from the card."
+      }
+    ],
+    "repos_not_in_atlas": [
+      "ohs-foundation/fhir-app-examples",
+      "ohs-foundation/fhir-pipes-rs",
+      "ohs-foundation/kotlin-fhir-knowledge",
+      "ohs-foundation/kotlin-fhirpath-server",
+      "ohs-foundation/labs-ohs-agent",
+      "ohs-foundation/ohs-docs",
+      "ohs-foundation/ohs-player-reference-infrastructure",
+      "ohs-foundation/player-client",
+      "ohs-foundation/player-reference-examples",
+      "ohs-foundation/player-reference-ig",
+      "ohs-foundation/smart-trust-demo-impl",
+      "ohs-foundation/technical-docs"
+    ]
+  }
+}

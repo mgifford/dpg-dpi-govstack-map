@@ -100,7 +100,11 @@ Graph-friendly node and edge data intended for relationship exploration and down
 
 ### `GET /api/projects.csv`
 
-Flat project export for spreadsheet and procurement-style review workflows.
+Flat project export for spreadsheet and procurement-style review workflows. The `project_types`
+column lists the primary type and flags (`DPG`, `OHS`, `AIC`), separated by `; `.
+
+The last Open Health Stack scan, with what it flagged and added, is kept in the repository at
+`data/processed/ohs-scan.json` (see [OHS_INTAKE.md](./OHS_INTAKE.md)).
 
 ### `GET /api/search-index.json`
 

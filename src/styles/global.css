@@ -465,6 +465,23 @@ a:hover {
   color: #0c4a6e;
   border-color: #bae6fd;
 }
+/* Open Health Stack Foundation software, and its AI Commons pillar (text contrast 8.4:1, 8.6:1) */
+.badge--ohs {
+  background: #ccfbf1;
+  color: #134e4a;
+  border-color: #5eead4;
+}
+.badge--aic {
+  background: #fae8ff;
+  color: #701a75;
+  border-color: #f0abfc;
+}
+/* Expanded on hover; the expansion is also in the badge as screen-reader text */
+.badge abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: help;
+}
 
 .badge--govstack-listed {
   background: #d1fae5;

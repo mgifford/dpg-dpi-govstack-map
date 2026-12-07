@@ -1,0 +1,28 @@
+---
+/**
+ * One badge per project type: the primary type first, then flags such as OHS and AIC.
+ * Abbreviations carry their expansion as a tooltip and as text for screen readers.
+ */
+import type { Project } from "../lib/schema";
+import { projectTypeBadgeClass, projectTypeLabel, projectTypesOf } from "../lib/project-types";
+
+export interface Props {
+  project: Pick<Project, "project_type" | "project_types">;
+}
+
+const { project } = Astro.props;
+const types = projectTypesOf(project).map((type) => ({ type, label: projectTypeLabel(type) }));
+---
+
+{types.map(({ type, label }) => (
+  <span class={projectTypeBadgeClass(type)}>
+    {label ? (
+      <>
+        <abbr title={label}>{type}</abbr>
+        <span class="sr-only"> ({label})</span>
+      </>
+    ) : (
+      type
+    )}
+  </span>
+))}

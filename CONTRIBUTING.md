@@ -85,7 +85,19 @@ Use [docs/OPENHIE_INTAKE.md](docs/OPENHIE_INTAKE.md) for the full workflow. The 
 - require public repository and license evidence before promoting a project as open-source digital health infrastructure
 - regenerate the dataset after changes
 
-### 7. Fix accessibility issues
+### 7. Review Open Health Stack software
+
+Software from the Open Health Stack Software Foundation is flagged `OHS`, and its AI Commons code
+`AIC`, by a monthly scan of the foundation's list of tools.
+
+Use [docs/OHS_INTAKE.md](docs/OHS_INTAKE.md) for the full workflow. The short version is:
+
+- configure sources, pillars, moved repositories and overrides in `data/manual/ohs-sources.yml`
+- review the `atlas` report in `data/processed/ohs-scan.json` after each monthly update
+- run `npm run ohs:scan -- --dry-run` to see what a scan would change, and `npm run ohs:scan` to apply it
+- curate an added project by moving it into `data/manual/projects.yml`
+
+### 8. Fix accessibility issues
 
 Open an issue tagged `accessibility`. Include:
 
@@ -93,11 +105,11 @@ Open an issue tagged `accessibility`. Include:
 - Browser and assistive technology combination
 - Steps to reproduce
 
-### 8. Improve ingestion scripts
+### 9. Improve ingestion scripts
 
 Scripts live in `scripts/`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for design intent.
 
-### 9. Improve the frontend
+### 10. Improve the frontend
 
 Components are in `src/components/`, pages in `src/pages/`.
 All changes must maintain WCAG 2.2 AA conformance.

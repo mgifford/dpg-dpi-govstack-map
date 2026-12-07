@@ -20,6 +20,7 @@ export interface Props {
 }
 
 import { withBase } from "../lib/paths";
+import { projectTypeOptionLabel } from "../lib/project-types";
 
 const { options, totalCount } = Astro.props;
 ---
@@ -71,7 +72,7 @@ const { options, totalCount } = Astro.props;
       <label for="filter-type">Project Type</label>
       <select id="filter-type" name="type" aria-controls="project-list">
         {options.projectTypes.map((t) => (
-          <option value={t}>{t === "all" ? "All types" : t}</option>
+          <option value={t}>{t === "all" ? "All types" : projectTypeOptionLabel(t)}</option>
         ))}
       </select>
     </div>
@@ -187,7 +188,7 @@ const { options, totalCount } = Astro.props;
         const desc = (card.dataset.desc ?? "").toLowerCase();
         const tags = (card.dataset.tags ?? "").toLowerCase();
         const countries = (card.dataset.countries ?? "").split("|");
-        const cardType = card.dataset.type ?? "";
+        const cardTypes = (card.dataset.types ?? "").split("|");
         const cardMaturity = card.dataset.maturity ?? "";
         const cardGovernance = card.dataset.governance ?? "";
         const cardLicenses = (card.dataset.licenses ?? "").split("|");
@@ -196,7 +197,7 @@ const { options, totalCount } = Astro.props;
 
         const matchesQuery = !q || `${name} ${desc} ${tags}`.includes(q);
         const matchesCountry = country === "all" || countries.includes(country);
-        const matchesType = type === "all" || cardType === type;
+        const matchesType = type === "all" || cardTypes.includes(type);
         const matchesMaturity = maturity === "all" || cardMaturity === maturity;
         const matchesGov = governance === "all" || cardGovernance === governance;
         const matchesLicense = license === "all" || cardLicenses.includes(license);
