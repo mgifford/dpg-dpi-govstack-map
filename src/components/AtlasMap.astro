@@ -178,31 +178,28 @@ type RuntimeMapFeature = {
     features.forEach((f: RuntimeMapFeature) => {
       if (!f.lat || !f.lon) return;
 
+      // The hit area is 24 × 24 CSS pixels (WCAG 2.2 SC 2.5.8 Target Size,
+      // Minimum), with the visible 14px dot centred in it by global.css.
+      // The dot is decoration: Leaflet gives the marker element role="button"
+      // and the title below, which is its one accessible name.
       const icon = L.divIcon({
-        className: "",
-        html: `<div style="
-          width: 14px; height: 14px;
-          background: ${f.entity_type === "organization" ? "#005fcc" : "#166534"};
-          border: 2px solid #fff;
-          border-radius: 50%;
-          box-shadow: 0 1px 3px rgba(0,0,0,.4);
-        " role="img" aria-label="${f.name}"></div>`,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7]
+        className: "atlas-marker",
+        html: `<span class="atlas-marker__dot atlas-marker__dot--${f.entity_type}" aria-hidden="true"></span>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
       });
 
       const marker = L.marker([f.lat, f.lon], {
         icon,
-        title: f.name,  // tooltip on hover
-        alt: f.name,    // accessible name
-        keyboard: true  // keyboard focusable
+        title: f.name,  // accessible name, and tooltip on hover
+        keyboard: true  // focusable, role="button"; Enter opens the popup
       });
 
       // Accessible popup
       const popupContent = `
         <div style="max-width: 220px;">
           <h3 style="margin: 0 0 4px; font-size: 14px;">${f.name}</h3>
-          <p style="margin: 0 0 4px; font-size: 12px; color: #666;">${f.popup_label}</p>
+          <p class="atlas-popup__meta" style="margin: 0 0 4px; font-size: 12px;">${f.popup_label}</p>
           <p style="margin: 0; font-size: 12px;">${f.popup_detail}</p>
           ${f.entity_type === "project" ? `<a href="${baseUrl}projects/${f.id}/" style="font-size:12px;display:block;margin-top:6px;">View project →</a>` : ""}
         </div>
