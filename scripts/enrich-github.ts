@@ -14,10 +14,12 @@ import {
 import {
   collectPages,
   commitsInLastYear,
+  contributorCommitSummary,
   detectGovernanceFiles,
   GITHUB_COMMUNITY_DIRS,
   GITLAB_COMMUNITY_DIRS,
   hasDocsFolder,
+  isBotLogin,
   issueClosureRate,
   recentContributorCount,
   releaseDownloads,
@@ -111,6 +113,12 @@ interface GlTreeItem {
   type?: string;
 }
 
+interface ScorecardResult {
+  date?: string;
+  score?: number;
+  scorecard?: { version?: string };
+}
+
 function githubHeaders(): Record<string, string> {
   const token = process.env.GITHUB_TOKEN;
   const headers: Record<string, string> = {
@@ -139,6 +147,16 @@ function gitlabHeaders(host: string): HeadersInit {
   }
 
   return headers;
+}
+
+async function fetchScorecard(owner: string, repo: string): Promise<ScorecardResult | null> {
+  return fetchJsonWithCache<ScorecardResult>(
+    `https://api.scorecard.dev/projects/github.com/${owner}/${repo}`,
+    {
+      cacheKey: `scorecard/github.com-${owner}-${repo}`,
+      timeoutMs: TIMEOUT_MS
+    }
+  );
 }
 
 async function fetchJson<T>(url: string, { stats = false } = {}): Promise<T | null> {
@@ -251,21 +269,30 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
   const [owner, repo] = pair;
   const base = `${GITHUB_API}/repos/${owner}/${repo}`;
 
-  const [ghRepo, commitActivity, contributorStats, contributors, releases, contents, issueCounts] =
-    await Promise.all([
-      fetchJson<GhRepo>(base),
-      fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, { stats: true }),
-      fetchJson<ContributorWeeks[]>(`${base}/stats/contributors`, { stats: true }),
-      collectPages(
-        (page) =>
-          fetchJson<GhContributor[]>(`${base}/contributors?per_page=100&anon=false&page=${page}`),
-        100,
-        CONTRIBUTOR_PAGES
-      ),
-      fetchJson<GhRelease[]>(`${base}/releases?per_page=50`),
-      fetchJson<GhContentItem[]>(`${base}/contents`),
-      fetchGitHubIssueCounts(owner, repo)
-    ]);
+  const [
+    ghRepo,
+    commitActivity,
+    contributorStats,
+    contributors,
+    releases,
+    contents,
+    issueCounts,
+    scorecard
+  ] = await Promise.all([
+    fetchJson<GhRepo>(base),
+    fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, { stats: true }),
+    fetchJson<ContributorWeeks[]>(`${base}/stats/contributors`, { stats: true }),
+    collectPages(
+      (page) =>
+        fetchJson<GhContributor[]>(`${base}/contributors?per_page=100&anon=false&page=${page}`),
+      100,
+      CONTRIBUTOR_PAGES
+    ),
+    fetchJson<GhRelease[]>(`${base}/releases?per_page=50`),
+    fetchJson<GhContentItem[]>(`${base}/contents`),
+    fetchGitHubIssueCounts(owner, repo),
+    fetchScorecard(owner, repo)
+  ]);
 
   if (!ghRepo) {
     return { project: finalizeCommunityHealth(project, []), repository: null };
@@ -278,7 +305,14 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
   const recentContributors = Array.isArray(contributorStats)
     ? recentContributorCount(contributorStats)
     : project.community_health.contributors_last_12_months;
-  const uniqueContributors = contributors ? contributors.items.length : 0;
+  const contributorSummary = Array.isArray(contributorStats)
+    ? contributorCommitSummary(contributorStats)
+    : null;
+  const uniqueContributors = contributors
+    ? contributors.items.filter((contributor) => !isBotLogin(contributor.login)).length
+    : 0;
+  const scorecardScore =
+    typeof scorecard?.score === "number" && scorecard.score >= 0 ? scorecard.score : null;
   const closureRate = issueCounts ? issueClosureRate(issueCounts.open, issueCounts.closed) : null;
   const oneYearAgo = Date.now() - ONE_YEAR_MS;
   const recentReleases = Array.isArray(releases)
@@ -318,6 +352,11 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     forks: ghRepo.forks_count,
     watchers: ghRepo.watchers_count,
     contributors: uniqueContributors,
+    top_contributor_share: contributorSummary?.topShare ?? null,
+    top_contributor_commits: contributorSummary?.topCommits ?? null,
+    contributor_commit_total: contributorSummary?.totalCommits ?? null,
+    contributor_sample_size: contributorSummary?.sampleSize ?? null,
+    bots_excluded: contributorSummary?.botsExcluded ?? null,
     open_issues: issueCounts?.open ?? ghRepo.open_issues_count,
     closed_issues: issueCounts?.closed ?? 0,
     releases: recentReleases,
@@ -339,7 +378,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     release_downloads: downloads?.downloads ?? null,
     release_assets: downloads?.assets ?? null,
     dependency_health: project.community_health.dependency_freshness,
-    openssf_score: project.community_health.openssf_scorecard ?? null,
+    openssf_score: scorecardScore ?? project.community_health.openssf_scorecard ?? null,
     provenance: {
       url: [
         {
@@ -361,7 +400,33 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
                 note: "Detected from files at the repository root, .github/ and docs/, in any letter case."
               }
             ]
-          : []
+          : [],
+      ...(contributorSummary
+        ? {
+            top_contributor_share: [
+              {
+                source: "GitHub contributor statistics API",
+                retrieved_at: enrichedAt,
+                confidence: 0.8,
+                kind: "scraped" as const,
+                note: `Non-bot authors with commits in the 365 days before the snapshot; ${contributorSummary.botsExcluded} bot account(s) excluded by [bot] login.`
+              }
+            ]
+          }
+        : {}),
+      ...(scorecardScore != null
+        ? {
+            openssf_score: [
+              {
+                source: "OpenSSF Scorecard API",
+                retrieved_at: scorecard?.date ?? enrichedAt,
+                confidence: 0.9,
+                kind: "scraped" as const,
+                note: `Scorecard ${scorecard?.scorecard?.version ?? "version unknown"} published ${scorecard?.date ?? "date unknown"}.`
+              }
+            ]
+          }
+        : {})
     }
   };
 
@@ -376,6 +441,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
       commits_last_12_months: commitsLast12,
       contributors_last_12_months: recentContributors,
       releases_last_12_months: recentReleases,
+      openssf_scorecard: scorecardScore ?? project.community_health.openssf_scorecard ?? null,
       ...(closureRate != null ? { issue_closure_rate: closureRate } : {})
     },
     provenance: mergeProvenance(project, {
@@ -409,9 +475,22 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
           retrieved_at: enrichedAt,
           confidence: 0.92,
           kind: "scraped",
-          note: "Repository health metrics refreshed from GitHub."
+          note: "Repository health metrics refreshed from GitHub; contributor counts exclude logins ending [bot]."
         }
       ],
+      ...(scorecardScore != null
+        ? {
+            openssf_scorecard: [
+              {
+                source: "OpenSSF Scorecard API",
+                retrieved_at: scorecard?.date ?? enrichedAt,
+                confidence: 0.9,
+                kind: "scraped" as const,
+                note: `Scorecard ${scorecard?.scorecard?.version ?? "version unknown"} published ${scorecard?.date ?? "date unknown"}.`
+              }
+            ]
+          }
+        : {}),
       repository_urls: [
         {
           source: "GitHub API",
@@ -578,6 +657,13 @@ async function enrichWithGitLab(
     forks: glProject.forks_count ?? 0,
     watchers: glProject.star_count ?? 0,
     contributors: uniqueContributors,
+    // GitLab's contributor endpoint gives all-time commit counts, not the weekly distribution
+    // needed for a comparable 12-month concentration measure.
+    top_contributor_share: null,
+    top_contributor_commits: null,
+    contributor_commit_total: null,
+    contributor_sample_size: null,
+    bots_excluded: null,
     open_issues: issueCounts?.open ?? glProject.open_issues_count ?? 0,
     closed_issues: issueCounts?.closed ?? 0,
     releases: recentReleases,
@@ -604,6 +690,7 @@ async function enrichWithGitLab(
     release_downloads: null,
     release_assets: null,
     dependency_health: project.community_health.dependency_freshness,
+    // OpenSSF Scorecard covers github.com only.
     openssf_score: project.community_health.openssf_scorecard ?? null,
     provenance: {
       url: [
@@ -639,6 +726,7 @@ async function enrichWithGitLab(
       commits_last_12_months: commitsLast12,
       contributors_last_12_months: recentContributors,
       releases_last_12_months: recentReleases,
+      openssf_scorecard: project.community_health.openssf_scorecard ?? null,
       ...(closureRate != null ? { issue_closure_rate: closureRate } : {})
     },
     provenance: mergeProvenance(project, {

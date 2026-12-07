@@ -328,6 +328,65 @@ describe("Community Health provenance", () => {
     expect(commits.display).toContain("2026-01-01");
   });
 
+  it("reports top-contributor concentration with its sample and bot policy", () => {
+    const assessed = buildCommunityHealthAssessment(
+      project(),
+      repository({
+        top_contributor_share: 0.75,
+        top_contributor_commits: 3,
+        contributor_commit_total: 4,
+        contributor_sample_size: 2,
+        bots_excluded: 1
+      }),
+      { referenceDate: new Date("2026-12-07T12:00:00Z") }
+    );
+    const concentration = signalOf(assessed, "contributor_health", "contributor_concentration")!;
+
+    expect(concentration.value).toBe(0.75);
+    expect(concentration.state).toBe("partial");
+    expect(concentration.display).toContain("75%");
+    expect(concentration.display).toContain("1 bot account");
+    expect(concentration.sample?.numerator).toBe(3);
+    expect(concentration.sample?.denominator).toBe(4);
+    expect(concentration.sample?.size).toBe(2);
+    expect(concentration.sample?.bot_filtering).toContain("[bot]");
+    expect(communityHealthCsvFields(assessed).top_contributor_share).toBe(0.75);
+    expect(communityHealthCsvFields(assessed).top_contributor_share_state).toBe("partial");
+  });
+
+  it("reports a public OpenSSF Scorecard result when one was collected", () => {
+    const assessed = buildCommunityHealthAssessment(
+      project({
+        community_health: {
+          ...projectInput.community_health,
+          openssf_scorecard: 7.5
+        },
+        provenance: {
+          ...projectInput.provenance,
+          openssf_scorecard: [
+            {
+              source: "OpenSSF Scorecard API",
+              retrieved_at: "2026-11-30T00:00:00Z",
+              confidence: 0.9,
+              kind: "scraped" as const,
+              note: "Scorecard v5.7.0 published 2026-11-30."
+            }
+          ]
+        }
+      }),
+      repository(),
+      { referenceDate: new Date("2026-12-07T12:00:00Z") }
+    );
+    const scorecard = signalOf(assessed, "sustainability", "openssf_scorecard")!;
+
+    expect(scorecard.value).toBe(7.5);
+    expect(scorecard.state).toBe("measured");
+    expect(scorecard.source).toBe("OpenSSF Scorecard API");
+    expect(scorecard.retrieved_at).toBe("2026-11-30T00:00:00Z");
+    expect(communityHealthCsvFields(assessed).openssf_scorecard).toBe(7.5);
+    expect(communityHealthCsvFields(assessed).openssf_scorecard_state).toBe("measured");
+  });
+
   it("keeps CSV and JSON on the same snapshot", () => {
     const assessment = buildCommunityHealthAssessment(project(), repository(), {
       referenceDate: new Date("2026-12-07T12:00:00Z")

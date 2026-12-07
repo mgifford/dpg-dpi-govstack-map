@@ -212,6 +212,37 @@ async function main(): Promise<void> {
     }
   }
 
+  for (const repository of dataset.repositories) {
+    if (repository.top_contributor_share == null) continue;
+    if (
+      repository.contributor_commit_total == null ||
+      repository.contributor_sample_size == null ||
+      repository.bots_excluded == null ||
+      repository.top_contributor_commits == null
+    ) {
+      errors.push(
+        `Repository "${repository.url}" has a top-contributor share without its commits, sample size or bot count`
+      );
+      continue;
+    }
+    if (repository.contributor_commit_total <= 0 || repository.contributor_sample_size <= 0) {
+      errors.push(
+        `Repository "${repository.url}" has a top-contributor share with an empty commit or author sample`
+      );
+    }
+    if (repository.top_contributor_commits > repository.contributor_commit_total) {
+      errors.push(
+        `Repository "${repository.url}" top contributor has more commits than the non-bot total`
+      );
+    }
+    const expected = repository.top_contributor_commits / repository.contributor_commit_total;
+    if (Math.abs(expected - repository.top_contributor_share) > 0.001) {
+      errors.push(
+        `Repository "${repository.url}" top-contributor share ${repository.top_contributor_share} does not match ${repository.top_contributor_commits}/${repository.contributor_commit_total}`
+      );
+    }
+  }
+
   for (const organization of dataset.organizations) {
     for (const associatedProjectId of organization.associated_projects) {
       if (!projectIds.has(associatedProjectId)) {

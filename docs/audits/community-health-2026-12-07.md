@@ -31,7 +31,9 @@ Comparison records were chosen for different data conditions:
 | Field                     | Before                                        | After                                                                                                  |
 | ------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Commits in 12 months      | 7,315, no provenance shown                    | 7,315, GitHub API, checked 2026-12-07, 52-week window, medium confidence                               |
-| Contributors in 12 months | 24, no provenance shown                       | 24, GitHub contributor statistics, bot filter not recorded, medium confidence                          |
+| Contributors in 12 months | 24, no provenance shown                       | 23, GitHub contributor statistics; 1 `[bot]` account excluded, medium confidence                       |
+| Top-contributor share     | not shown                                     | 35% of 7,299 non-bot commits from one author; 23 authors, 1 bot excluded, sample `partial`             |
+| OpenSSF Scorecard         | not shown                                     | 3/10 from the public Scorecard API, published 2026-11-30                                               |
 | Releases in 12 months     | 18, no provenance shown                       | 18, GitHub releases API, first 50 releases, medium confidence                                          |
 | Last commit date          | not shown                                     | 2026-12-07, labelled as last push to any branch, not necessarily last commit                           |
 | Issue closure             | 85%, no sample                                | 85% (2,322 of 2,730 issues, all time), state `partial`, bot filter not recorded                        |
@@ -42,7 +44,7 @@ Comparison records were chosen for different data conditions:
 | Accessibility score       | 0, shown like an assessment                   | `Not assessed`; no numeric score; legacy 0 retained only for API compatibility                         |
 | Accessibility maturity    | nascent                                       | null; no assessment                                                                                    |
 | Ecosystem score           | 100 inside Community Health                   | 100 shown under “Ecosystem and adoption (context, not a health score)”                                 |
-| Coverage                  | none                                          | 6 of 7 Community Health dimensions have evidence; 1 not assessed                                       |
+| Coverage                  | none                                          | 6 of 7 Community Health dimensions have evidence; 1 not assessed. 14 measured, 12 partial, 14 missing  |
 
 The Chamilo page now says, in text:
 
@@ -70,6 +72,14 @@ assessment:
 | Curated `sustainability_score` restored                         | 26       |
 
 The 34 curated projects keep their human scores. Their repository facts still refresh.
+
+### Contributor and Scorecard corrections
+
+- Contributor statistics now feed a top-contributor share for 144 GitHub repositories. The share is
+  `partial`, with the author sample, non-bot commit denominator, period and bot policy.
+- Active contributor counts exclude GitHub logins ending `[bot]`. Chamilo moves from 24 to 23.
+- 50 projects have a measured OpenSSF Scorecard signal from the public API (51 repository results).
+  A missing scorecard remains `not-measured`, not 0.
 
 ## Comparison records
 

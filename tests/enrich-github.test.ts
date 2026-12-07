@@ -27,6 +27,13 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 
 function fakeGitHub(url: string, init?: RequestInit): Response {
   const u = new URL(url);
+  if (u.hostname === "api.scorecard.dev") {
+    return json({
+      date: "2026-11-30",
+      score: 7.5,
+      scorecard: { version: "v5.7.0" }
+    });
+  }
   const p = u.pathname.replace("/repos/atlas-test-owner/atlas-test-repo", "");
   if (u.pathname === "/graphql") {
     expect(init?.method).toBe("POST");
@@ -47,8 +54,12 @@ function fakeGitHub(url: string, init?: RequestInit): Response {
   if (p === "/stats/commit_activity") return json(Array.from({ length: 52 }, () => ({ total: 5 })));
   if (p === "/stats/contributors") {
     return json([
-      { weeks: [{ w: (now - 7 * 86_400_000) / 1000, c: 3 }] },
-      { weeks: [{ w: (now - 500 * 86_400_000) / 1000, c: 9 }] }
+      { author: { login: "alice" }, weeks: [{ w: (now - 7 * 86_400_000) / 1000, c: 3 }] },
+      { author: { login: "old-user" }, weeks: [{ w: (now - 500 * 86_400_000) / 1000, c: 9 }] },
+      {
+        author: { login: "dependabot[bot]" },
+        weeks: [{ w: (now - 7 * 86_400_000) / 1000, c: 5 }]
+      }
     ]);
   }
   if (p === "/contributors") {
@@ -118,13 +129,23 @@ describe("enrichWithGitHub", () => {
     expect(repository?.code_of_conduct).toBe(true);
     expect(repository?.security_policy).toBe(true);
     expect(repository?.contributors).toBe(120);
+    expect(repository?.top_contributor_share).toBe(1);
+    expect(repository?.contributor_commit_total).toBe(3);
+    expect(repository?.contributor_sample_size).toBe(1);
+    expect(repository?.bots_excluded).toBe(1);
+    expect(repository?.openssf_score).toBe(7.5);
     expect(repository?.open_issues).toBe(20);
     expect(repository?.closed_issues).toBe(180);
 
     expect(enriched.community_health.commits_last_12_months).toBe(260);
     expect(enriched.community_health.contributors_last_12_months).toBe(1);
     expect(enriched.community_health.issue_closure_rate).toBe(0.9);
+    expect(enriched.community_health.openssf_scorecard).toBe(7.5);
     expect(enriched.provenance.issue_closure_rate?.[0]?.source).toBe("GitHub GraphQL API");
+    expect(repository?.provenance.top_contributor_share?.[0]?.source).toContain(
+      "contributor statistics"
+    );
+    expect(enriched.provenance.openssf_scorecard?.[0]?.source).toBe("OpenSSF Scorecard API");
     expect(() => projectSchema.parse(enriched)).not.toThrow();
   });
 

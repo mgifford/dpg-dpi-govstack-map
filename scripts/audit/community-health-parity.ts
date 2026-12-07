@@ -69,6 +69,12 @@ function main(): void {
   const closure = storedAssessment.dimensions
     .find((dimension: { key: string }) => dimension.key === "responsiveness")
     .signals.find((signal: { metric: string }) => signal.metric === "issue_closure_rate");
+  const concentration = storedAssessment.dimensions
+    .find((dimension: { key: string }) => dimension.key === "contributor_health")
+    .signals.find((signal: { metric: string }) => signal.metric === "contributor_concentration");
+  const scorecard = storedAssessment.dimensions
+    .find((dimension: { key: string }) => dimension.key === "sustainability")
+    .signals.find((signal: { metric: string }) => signal.metric === "openssf_scorecard");
 
   const checks: { name: string; ok: boolean; detail: string }[] = [
     {
@@ -106,6 +112,22 @@ function main(): void {
         closure.sample.size === Number(csv.issue_closure_sample_size) &&
         html.includes("2,322 of 2,730"),
       detail: closure.display
+    },
+    {
+      name: "Top-contributor share agrees in JSON, CSV and HTML",
+      ok:
+        Number(csv.top_contributor_share) === concentration.value &&
+        csv.top_contributor_share_state === concentration.state &&
+        html.includes("35% of commits came from the top contributor"),
+      detail: concentration.display
+    },
+    {
+      name: "OpenSSF Scorecard agrees in JSON, CSV and HTML",
+      ok:
+        Number(csv.openssf_scorecard) === scorecard.value &&
+        csv.openssf_scorecard_state === scorecard.state &&
+        html.includes("3/10"),
+      detail: scorecard.display
     },
     {
       name: "Median response is unavailable, not zero",

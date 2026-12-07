@@ -65,14 +65,72 @@ export function issueClosureRate(open: number | null, closed: number | null): nu
 
 /** One author in GitHub's contributor statistics: weekly commit counts, `w` in Unix seconds. */
 export interface ContributorWeeks {
+  author?: { login?: string | null } | null;
   weeks: { w: number; c: number }[];
 }
 
+/** GitHub App bots and other automated accounts use logins ending in `[bot]`. */
+export function isBotLogin(login: string | null | undefined): boolean {
+  return typeof login === "string" && /\[bot\]$/i.test(login.trim());
+}
+
 /** Authors with at least one commit in the 365 days before `now`. */
-export function recentContributorCount(stats: ContributorWeeks[], now = Date.now()): number {
+export function recentContributorCount(
+  stats: ContributorWeeks[],
+  now = Date.now(),
+  options: { excludeBots?: boolean } = {}
+): number {
   const since = (now - 365 * 24 * 60 * 60 * 1000) / 1000;
-  return stats.filter((author) => author.weeks.some((week) => week.w >= since && week.c > 0))
-    .length;
+  const excludeBots = options.excludeBots ?? true;
+  return stats.filter(
+    (author) =>
+      (!excludeBots || !isBotLogin(author.author?.login)) &&
+      author.weeks.some((week) => week.w >= since && week.c > 0)
+  ).length;
+}
+
+export interface ContributorCommitSummary {
+  /** Commits by non-bot authors in the 365-day window. */
+  totalCommits: number;
+  /** Commits by the most active non-bot author in the same window. */
+  topCommits: number;
+  /** Top author's share of total commits; null when there were no commits. */
+  topShare: number | null;
+  /** Non-bot authors with at least one commit in the window. */
+  sampleSize: number;
+  /** Bot accounts excluded from the sample. */
+  botsExcluded: number;
+}
+
+/**
+ * Commit concentration from GitHub's contributor statistics. Only the 365-day window is used;
+ * the endpoint's all-time `total` is ignored. Bot logins ending `[bot]` are excluded and counted,
+ * because the statistics response does not expose GitHub's GraphQL `Bot` type.
+ */
+export function contributorCommitSummary(
+  stats: ContributorWeeks[],
+  now = Date.now()
+): ContributorCommitSummary {
+  const since = (now - 365 * 24 * 60 * 60 * 1000) / 1000;
+  const rows = stats
+    .map((author) => ({
+      login: author.author?.login ?? null,
+      commits: author.weeks.filter((week) => week.w >= since).reduce((sum, week) => sum + week.c, 0)
+    }))
+    .filter((row) => row.commits > 0);
+
+  const humans = rows.filter((row) => !isBotLogin(row.login));
+  const botsExcluded = rows.length - humans.length;
+  const totalCommits = humans.reduce((sum, row) => sum + row.commits, 0);
+  const topCommits = humans.reduce((max, row) => Math.max(max, row.commits), 0);
+
+  return {
+    totalCommits,
+    topCommits,
+    topShare: totalCommits > 0 ? Math.round((topCommits / totalCommits) * 1000) / 1000 : null,
+    sampleSize: humans.length,
+    botsExcluded
+  };
 }
 
 /** Commits in the last 52 weeks from GitHub's weekly commit activity. */
