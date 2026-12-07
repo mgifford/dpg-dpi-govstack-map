@@ -264,6 +264,7 @@ This repository is moving to Spec-Kitty-driven, spec-first development for non-t
 - Install guide: https://docs.spec-kitty.ai/how-to/install-spec-kitty.html
 - Method overview: https://docs.spec-kitty.ai/explanation/spec-driven-development.html
 - Repository workflow: [docs/SPEC_KITTY.md](docs/SPEC_KITTY.md)
+- To-do, scoped but on hold: a Community Health label for project pages, from OCC's nutrition label ([docs/COMMUNITY_HEALTH_LABEL_SPEC.md](docs/COMMUNITY_HEALTH_LABEL_SPEC.md))
 
 Recommended setup:
 
