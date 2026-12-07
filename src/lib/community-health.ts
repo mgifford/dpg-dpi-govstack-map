@@ -706,10 +706,11 @@ function responsivenessSignals(
         label: "Bot filtering",
         dimension: "responsiveness",
         value: null,
-        display: "Not recorded",
+        display: "Not recorded for issue metrics",
         state: "not-measured",
         source: "Atlas dataset",
-        method: "No bot filter was recorded for any issue metric.",
+        method:
+          "Issue counts, closure rate and response time have no bot filter. Contributor bot filtering, if any, is recorded under Contributor health.",
         confidence: "unknown"
       })
     ];
@@ -881,13 +882,17 @@ function responsivenessSignals(
       label: "Bot filtering",
       dimension: "responsiveness",
       value: null,
-      display: "Not recorded",
+      display: "Not recorded for issue metrics",
       state: "not-measured",
       source,
       retrieved_at: retrieved,
-      method: "No bot filter was recorded for issue counts, closure rate or response time.",
+      method:
+        "Issue counts, closure rate and response time are not bot-filtered. Contributor counts exclude logins ending [bot]; see Contributor health.",
       confidence: "unknown",
-      limitations: ["Automated accounts and issues may be included in every issue number above."]
+      limitations: [
+        "Automated accounts and issues may be included in every issue number above.",
+        "The contributor bot policy does not apply to issue counts."
+      ]
     })
   ];
 }
@@ -965,6 +970,70 @@ function contributorHealthSignals(
   const retrieved = repositoryRetrievedAt(repository);
   const period = periodFor(repository);
   const active = project.community_health.contributors_last_12_months;
+  const botFiltered = repository.bots_excluded != null;
+  const botsExcluded = repository.bots_excluded ?? 0;
+  const botPolicy = botFiltered
+    ? "GitHub logins ending [bot] excluded; GitHub's GraphQL Bot type is not available in the statistics response"
+    : "not recorded";
+  const botNote =
+    botFiltered && botsExcluded > 0
+      ? `; ${count(botsExcluded)} bot account${botsExcluded === 1 ? "" : "s"} excluded`
+      : "";
+
+  const concentration =
+    repository.top_contributor_share == null
+      ? signal({
+          metric: "contributor_concentration",
+          label: "Top-contributor share",
+          dimension: "contributor_health",
+          value: null,
+          display: "Not measured",
+          state: "not-measured",
+          source,
+          retrieved_at: retrieved,
+          method:
+            "Per-contributor commit counts were not available for the 12-month window, so concentration cannot be computed.",
+          confidence: "unknown",
+          limitations: [
+            "The Atlas cannot show whether one person or organisation dominates the project."
+          ]
+        })
+      : signal({
+          metric: "contributor_concentration",
+          label: "Top-contributor share",
+          dimension: "contributor_health",
+          value: repository.top_contributor_share,
+          display: `${Math.round(repository.top_contributor_share * 100)}% of commits came from the top contributor (${count(repository.contributor_sample_size ?? 0)} authors${botNote})`,
+          state: "partial",
+          source,
+          source_url: repository.url,
+          retrieved_at: retrieved,
+          method:
+            "Each author's commits in the 365 days before the snapshot, from GitHub contributor statistics; the largest author's total is divided by all non-bot commits. This is a concentration measure, not a diversity index.",
+          confidence: "medium",
+          sample_size: repository.contributor_sample_size ?? null,
+          sample: {
+            size: repository.contributor_sample_size ?? null,
+            numerator:
+              repository.top_contributor_commits ??
+              (repository.contributor_commit_total != null
+                ? Math.round(repository.contributor_commit_total * repository.top_contributor_share)
+                : null),
+            denominator: repository.contributor_commit_total ?? null,
+            period: { start: period.start, end: period.end },
+            period_label: period.label,
+            bot_filtering: botPolicy
+          },
+          limitations: [
+            "The statistics endpoint may cap the author list, so the share can be a lower bound on concentration.",
+            "Commits are not reviews, issue responses or decision-making influence.",
+            ...(botFiltered
+              ? [
+                  "Only logins ending [bot] were excluded; AI or automation accounts with ordinary logins remain."
+                ]
+              : ["Bots and automated accounts were not filtered."])
+          ]
+        });
 
   return [
     signal({
@@ -987,11 +1056,17 @@ function contributorHealthSignals(
         denominator: null,
         period: { start: null, end: period.end },
         period_label: `All contributors recorded through ${period.end ?? "the snapshot date"}`,
-        bot_filtering: "not recorded"
+        bot_filtering: botFiltered
+          ? "not applied to the all-time count; [bot] logins excluded from the 12-month sample"
+          : "not recorded"
       },
       limitations: [
         "The count is capped at 500 accounts.",
-        "Bots and automated accounts are not filtered.",
+        ...(botFiltered
+          ? [
+              "The all-time count can include bot accounts; only the 12-month active and concentration samples exclude [bot] logins."
+            ]
+          : ["Bots and automated accounts are not filtered."]),
         "A raw contributor count alone is not a sustainability signal."
       ]
     }),
@@ -1000,7 +1075,7 @@ function contributorHealthSignals(
       label: "Active contributors in the period",
       dimension: "contributor_health",
       value: active,
-      display: `${count(active)} contributors in the last 12 months (also shown under Activity)`,
+      display: `${count(active)} contributors in the last 12 months (also shown under Activity)${botNote}`,
       state: "measured",
       source,
       source_url: repository.url,
@@ -1015,26 +1090,16 @@ function contributorHealthSignals(
         denominator: null,
         period: { start: period.start, end: period.end },
         period_label: period.label,
-        bot_filtering: "not recorded"
+        bot_filtering: botPolicy
       },
-      limitations: ["Bots are not filtered.", "Deleted or unlinked accounts are not counted."]
-    }),
-    signal({
-      metric: "contributor_concentration",
-      label: "Top-contributor share",
-      dimension: "contributor_health",
-      value: null,
-      display: "Not measured",
-      state: "not-measured",
-      source,
-      retrieved_at: retrieved,
-      method:
-        "Per-contributor commit counts were not collected, so concentration cannot be computed.",
-      confidence: "unknown",
       limitations: [
-        "The Atlas cannot show whether one person or organisation dominates the project."
+        botFiltered
+          ? "Only logins ending [bot] were excluded; other automation accounts remain."
+          : "Bots are not filtered.",
+        "Deleted or unlinked accounts are not counted."
       ]
     }),
+    concentration,
     signal({
       metric: "contributor_diversity_index",
       label: "Contributor diversity index",
@@ -1048,7 +1113,9 @@ function contributorHealthSignals(
         "The legacy 0–1 value was assigned from contributor-count tiers, not computed from the distribution of commits.",
       confidence: "unknown",
       notes: `Legacy value in the dataset: ${project.community_health.contributor_diversity_index}.`,
-      limitations: ["No method for a real diversity or concentration index has been agreed yet."]
+      limitations: [
+        "Top-contributor share is reported separately; a real diversity index has not been agreed."
+      ]
     }),
     signal({
       metric: "contributors_new_returning",
@@ -1244,15 +1311,19 @@ function sustainabilitySignals(
           ? "Not measured — no scorecard result was read"
           : `${health.openssf_scorecard}/10`,
       state: health.openssf_scorecard == null ? "not-measured" : "measured",
-      source: health.openssf_scorecard == null ? "Atlas dataset" : "OpenSSF Scorecard",
-      retrieved_at: health.openssf_scorecard == null ? null : dependencyRetrieved,
+      source: health.openssf_scorecard == null ? "Atlas dataset" : "OpenSSF Scorecard API",
+      retrieved_at:
+        health.openssf_scorecard == null
+          ? null
+          : projectFieldRetrievedAt(project, "openssf_scorecard"),
       method:
         health.openssf_scorecard == null
           ? "No OpenSSF Scorecard result was collected."
-          : "OpenSSF Scorecard result recorded in the project record.",
+          : "Public OpenSSF Scorecard API result for the repository. The scorecard version and publication date are recorded in the project provenance.",
       confidence: health.openssf_scorecard == null ? "unknown" : "medium",
       limitations: [
-        "A scorecard covers repository security practices, not the whole project or its deployments."
+        "A scorecard covers repository security practices, not the whole project or its deployments.",
+        "The public weekly scan may omit checks such as CI-Tests, Contributors and Dependency-Update-Tool."
       ]
     })
   );
@@ -1984,6 +2055,8 @@ export function communityHealthCsvFields(
   const window = signalOf(assessment, "activity", "measurement_window");
   const sustainability = signalOf(assessment, "sustainability", "sustainability_score");
   const activity = signalOf(assessment, "activity", "activity_score");
+  const concentration = signalOf(assessment, "contributor_health", "contributor_concentration");
+  const scorecard = signalOf(assessment, "sustainability", "openssf_scorecard");
 
   return {
     community_health_version: assessment.version,
@@ -2006,6 +2079,10 @@ export function communityHealthCsvFields(
     activity_score_state: activity?.state ?? "not-measured",
     sustainability_score_state: sustainability?.state ?? "not-measured",
     sustainability_score_coverage: sustainability?.coverage?.label ?? "",
+    top_contributor_share: concentration?.value ?? "",
+    top_contributor_share_state: concentration?.state ?? "not-measured",
+    openssf_scorecard: scorecard?.value ?? "",
+    openssf_scorecard_state: scorecard?.state ?? "not-measured",
     issue_closure_rate: closure?.value ?? "",
     issue_closure_numerator: closure?.sample?.numerator ?? "",
     issue_closure_denominator: closure?.sample?.denominator ?? "",
@@ -2037,6 +2114,10 @@ export const COMMUNITY_HEALTH_CSV_COLUMNS = [
   "activity_score_state",
   "sustainability_score_state",
   "sustainability_score_coverage",
+  "top_contributor_share",
+  "top_contributor_share_state",
+  "openssf_scorecard",
+  "openssf_scorecard_state",
   "issue_closure_rate",
   "issue_closure_numerator",
   "issue_closure_denominator",

@@ -43,9 +43,9 @@ breadth is not a health score.
   "coverage": {
     "dimensions_with_evidence": 6,
     "dimensions_total": 7,
-    "measured_signals": 13,
-    "partial_signals": 11,
-    "missing_signals": 16,
+    "measured_signals": 14,
+    "partial_signals": 12,
+    "missing_signals": 14,
     "total_signals": 40,
     "label": "6 of 7 Community Health dimensions have evidence; 1 not assessed."
   },

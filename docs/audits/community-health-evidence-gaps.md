@@ -1,8 +1,9 @@
 # Community Health evidence gaps — 2026-12-07
 
-Status: investigation, not implementation. This report inventories the signals that are still
-`not-measured`, `unavailable` or heuristic after the provenance layer, what public sources could
-fill them, and what each would cost. It does not add claims or scores.
+Status: investigation plus P0 implementation. The P0 signals in this report are implemented in the
+current branch; P1 and P2 remain. This report inventories the signals that are still `not-measured`,
+`unavailable` or heuristic after the provenance layer, what public sources could fill them, and what
+each would cost.
 
 Reproduce the counts with:
 
@@ -22,19 +23,35 @@ From `data/processed/atlas.json` at 2026-12-07:
 | Projects with issue counts read                   |                        159 |
 | Issue closure measured as zero                    |                          9 |
 | Projects with any contributors                    |                        185 |
-| Projects with active contributors in 12 months    |                        149 |
+| Projects with active contributors in 12 months    |                        170 |
 | Legacy non-zero median response values, no sample |                         34 |
 | Legacy zero median response placeholders          |                        254 |
 | Accessibility assessments                         |                          0 |
 | Open security advisory counts measured            |                          0 |
-| OpenSSF Scorecard results measured                |                          0 |
-| Top-contributor shares measured                   |                          0 |
+| OpenSSF Scorecard assessment signals measured     |                         50 |
+| Top-contributor shares computed                   |                        144 |
 | Open-issue age / stale counts measured            |                          0 |
-| Bot filtering recorded                            |                          0 |
+| Contributor bot policy recorded                   |                        178 |
+| Issue bot filtering recorded                      |                          0 |
 | Dependency freshness values that are heuristic    |                        288 |
 
 Some of these gaps are cheap to close from calls the Atlas already makes. Others need new API
 permissions, sampling, or human curation.
+
+## P0 implemented in this branch
+
+- **Top-contributor share** is computed from GitHub's existing `stats/contributors` response. The
+  repository stores the share, the top author's commit count, the non-bot commit denominator, the
+  author sample size and the number of `[bot]` accounts excluded.
+- **Bot policy** excludes GitHub logins ending `[bot]` from the active-contributor and concentration
+  samples. The all-time contributor count can still include bots; the signal says so.
+- **OpenSSF Scorecard** is read from the public API, with the scorecard version and publication date
+  in provenance. A missing scorecard is `not-measured`, not 0.
+- The signals are in the assessment and CSV exports. `npm run health:enrich` populated the current
+  snapshot for GitHub repositories; the monthly update keeps them current.
+
+These changes do not filter issue counts, do not sample first responses, and do not add dependency
+or advisory data.
 
 ## Gap inventory
 
@@ -77,7 +94,8 @@ raw responses in `data/raw/` so a run is reproducible.
 
 ### 2. Bot filtering
 
-**Now:** every issue and contributor signal says “not recorded”.
+**Now:** contributor counts and top-contributor shares exclude GitHub logins ending `[bot]` for 178
+GitHub repositories. Issue counts, closure rates and response times still have no bot filter.
 
 **Possible sources:**
 
@@ -96,8 +114,9 @@ or top-contributor values are enabled, so the first published samples are filter
 
 ### 3. Top-contributor share
 
-**Now:** `contributor_concentration` and `contributor_diversity_index` are `not-measured`. The
-legacy `contributor_diversity_index` was a tier-based placeholder, not a computed index.
+**Now:** `contributor_concentration` is computed for 144 GitHub repositories as a `partial` signal
+with a sample size, sample period, bot policy and top-author commits. `contributor_diversity_index`
+remains `not-measured`; the legacy value was a tier-based placeholder, not a computed index.
 
 **What is available:** `scripts/enrich-github.ts` already fetches
 `GET /repos/{owner}/{repo}/stats/contributors`, which returns each author's login, total commits and
@@ -198,7 +217,8 @@ covered. Never turn a failed call into zero.
 
 ### 8. OpenSSF Scorecard
 
-**Now:** 0 measured, although the field and assessment signal already exist.
+**Now:** 50 projects have a measured Scorecard signal, from 51 repository results. The rest have no
+published scorecard or no GitHub repository, so they remain `not-measured`.
 
 **Possible source:** the public OpenSSF Scorecard API returns pre-calculated results for GitHub
 repositories. See the [Scorecard REST API](https://github.com/ossf/scorecard#scorecard-rest-api)
@@ -251,11 +271,13 @@ remaining fix. This is separate from Community Health.
 
 ## Recommended sequence
 
-### P0 — cheap, from existing calls
+### P0 — implemented
 
-1. **Top-contributor share** from the existing contributor statistics. No new requests.
-2. **Bot-filter policy** applied to contributor counts and any new comment sample.
+1. **Top-contributor share** from the existing contributor statistics. No new requests. Done.
+2. **Bot-filter policy** applied to contributor counts. Done for contributor signals; issue counts
+   remain unfiltered.
 3. **OpenSSF Scorecard** from the public API, cached, with “no scorecard published” distinct from 0.
+   Done.
 
 ### P1 — one query or a small sample per repository
 

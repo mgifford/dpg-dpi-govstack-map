@@ -684,6 +684,16 @@ export const repositorySchema = z.object({
   forks: z.number().min(0),
   watchers: z.number().min(0),
   contributors: z.number().min(0),
+  /** Share of recent commits made by the most active contributor; null when not computed. */
+  top_contributor_share: z.number().min(0).max(1).nullable().default(null),
+  /** Commits by the most active non-bot author in the window; null when not computed. */
+  top_contributor_commits: z.number().int().min(0).nullable().default(null),
+  /** Commits by all non-bot authors in the 12-month window used for the share. */
+  contributor_commit_total: z.number().int().min(0).nullable().default(null),
+  /** Non-bot authors with at least one commit in that window. */
+  contributor_sample_size: z.number().int().min(0).nullable().default(null),
+  /** Bot accounts excluded from the contributor sample. */
+  bots_excluded: z.number().int().min(0).nullable().default(null),
   open_issues: z.number().min(0),
   closed_issues: z.number().min(0),
   releases: z.number().min(0),

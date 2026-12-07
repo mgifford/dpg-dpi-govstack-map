@@ -49,9 +49,10 @@ function main(): void {
   const accessibilityAssessed: Project[] = [];
   const securityMeasured: Project[] = [];
   const openssfMeasured: Project[] = [];
-  const topShareMeasured: Project[] = [];
+  const topShareComputed: Project[] = [];
   const issueAgeMeasured: Project[] = [];
   const botFilteringRecorded: Project[] = [];
+  const contributorBotPolicyRecorded: Project[] = [];
 
   for (const project of dataset.projects) {
     const repository = repoFor(project, dataset.repositories);
@@ -74,11 +75,9 @@ function main(): void {
     if (signalValue(project, "sustainability", "openssf_scorecard")?.state === "measured") {
       openssfMeasured.push(project);
     }
-    if (
-      signalValue(project, "contributor_health", "contributor_concentration")?.state === "measured"
-    ) {
-      topShareMeasured.push(project);
-    }
+    const concentration = signalValue(project, "contributor_health", "contributor_concentration");
+    if (concentration?.value != null) topShareComputed.push(project);
+    if (repository?.bots_excluded != null) contributorBotPolicyRecorded.push(project);
     if (signalValue(project, "responsiveness", "open_issue_age")?.state === "measured") {
       issueAgeMeasured.push(project);
     }
@@ -108,9 +107,10 @@ function main(): void {
       accessibility_assessed: accessibilityAssessed.length,
       security_advisories_measured: securityMeasured.length,
       openssf_scorecard_measured: openssfMeasured.length,
-      top_contributor_share_measured: topShareMeasured.length,
+      top_contributor_share_computed: topShareComputed.length,
       open_issue_age_measured: issueAgeMeasured.length,
-      bot_filtering_recorded: botFilteringRecorded.length
+      issue_bot_filtering_recorded: botFilteringRecorded.length,
+      contributor_bot_policy_recorded: contributorBotPolicyRecorded.length
     },
     legacyOrHeuristic: {
       legacy_median_response_nonzero_without_sample: legacyMedianNonZero.length,

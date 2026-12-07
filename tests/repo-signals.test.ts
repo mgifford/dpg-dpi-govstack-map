@@ -4,8 +4,10 @@ import path from "node:path";
 import {
   collectPages,
   commitsInLastYear,
+  contributorCommitSummary,
   detectGovernanceFiles,
   hasDocsFolder,
+  isBotLogin,
   issueClosureRate,
   recentContributorCount,
   releaseDownloads
@@ -79,6 +81,26 @@ describe("contributor and commit statistics", () => {
       { weeks: [week(364, 3)] }
     ];
     expect(recentContributorCount(stats, now)).toBe(2);
+  });
+
+  it("excludes bot logins from active contributors and reports the concentration", () => {
+    const stats = [
+      { author: { login: "alice" }, weeks: [week(30, 3)] },
+      { author: { login: "bob" }, weeks: [week(30, 1)] },
+      { author: { login: "dependabot[bot]" }, weeks: [week(30, 5)] },
+      { author: { login: "old-user" }, weeks: [week(400, 9)] }
+    ];
+
+    expect(isBotLogin("dependabot[bot]")).toBe(true);
+    expect(isBotLogin("alice")).toBe(false);
+    expect(recentContributorCount(stats, now)).toBe(2);
+    expect(contributorCommitSummary(stats, now)).toEqual({
+      totalCommits: 4,
+      topCommits: 3,
+      topShare: 0.75,
+      sampleSize: 2,
+      botsExcluded: 1
+    });
   });
 
   it("sums the last 52 weeks of commit activity", () => {

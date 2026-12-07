@@ -126,6 +126,8 @@ Community Health columns are generated from the same assessment as the HTML and 
   `governance_state`, `documentation_state`, `accessibility_state`, `adoption_state`
 - `accessibility_assessment`, `accessibility_evidence_url`, `accessibility_display`
 - `activity_score_state`, `sustainability_score_state`, `sustainability_score_coverage`
+- `top_contributor_share`, `top_contributor_share_state`
+- `openssf_scorecard`, `openssf_scorecard_state`
 - `issue_closure_rate`, `issue_closure_numerator`, `issue_closure_denominator`,
   `issue_closure_sample_size`, `issue_closure_period`
 - `median_issue_response_state`, `median_issue_response_display`
