@@ -27,7 +27,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.1.6",
     "@types/geojson": "^7946.0.16",
-    "astro": "^7.3.3",
+    "astro": "^7.4.7",
     "cookie": "^2.0.2",
     "cytoscape": "^3.29.2",
     "d3-array": "^3.2.4",
