@@ -1,13 +1,7 @@
 {
   "generated_at": "2026-12-06T12:53:37.382Z",
   "version": "0.2.0",
-  "sources": [
-    "manual-seed",
-    "dpg-registry",
-    "gov-scans",
-    "github-api",
-    "ohs-foundation"
-  ],
+  "sources": ["manual-seed", "dpg-registry", "gov-scans", "github-api", "ohs-foundation"],
   "projects": [
     {
       "id": "drupal",
@@ -34,13 +28,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "United Kingdom",
-        "United States",
-        "Australia",
-        "France",
-        "Germany"
-      ],
+      "deployment_countries": ["United Kingdom", "United States", "Australia", "France", "Germany"],
       "steward_organizations": ["drupal-association"],
       "maintainers": ["Drupal core maintainers"],
       "related_projects": ["ckan", "dkan"],
@@ -452,9 +440,7 @@
       "website": "https://openmrs.org",
       "project_page": "https://digitalpublicgoods.net/r/openmrs",
       "repository_urls": ["https://github.com/openmrs/openmrs-core"],
-      "documentation_urls": [
-        "https://openmrs.atlassian.net/wiki/spaces/docs/overview"
-      ],
+      "documentation_urls": ["https://openmrs.atlassian.net/wiki/spaces/docs/overview"],
       "licenses": ["MPL-2.0"],
       "license_model": "open-source",
       "licensing_concerns": "",
@@ -738,13 +724,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "United Kingdom",
-        "Canada",
-        "Germany",
-        "Argentina",
-        "Mexico"
-      ],
+      "deployment_countries": ["United Kingdom", "Canada", "Germany", "Argentina", "Mexico"],
       "steward_organizations": ["ckan-association"],
       "maintainers": ["CKAN core team"],
       "related_projects": ["dkan", "drupal"],
@@ -1016,13 +996,7 @@
       "govstack_building_blocks": ["Payment"],
       "govstack_listed": false,
       "govstack_notes": "Atlas functional mapping to the GovStack Payment building block.",
-      "deployment_countries": [
-        "Tanzania",
-        "Uganda",
-        "Ghana",
-        "Maldives",
-        "Kenya"
-      ],
+      "deployment_countries": ["Tanzania", "Uganda", "Ghana", "Maldives", "Kenya"],
       "steward_organizations": ["mojaloop-foundation"],
       "maintainers": ["Mojaloop technical team"],
       "related_projects": ["openspp", "mosip"],
@@ -1143,12 +1117,7 @@
       "categories": ["Interoperability", "DPI"],
       "subcategories": ["Data Exchange"],
       "project_types": ["DPG"],
-      "tags": [
-        "interoperability",
-        "registries",
-        "government",
-        "secure-data-exchange"
-      ],
+      "tags": ["interoperability", "registries", "government", "secure-data-exchange"],
       "website": "https://x-road.global",
       "project_page": "https://x-road.global",
       "repository_urls": ["https://github.com/nordic-institute/X-Road"],
@@ -1164,12 +1133,7 @@
       "govstack_listed": true,
       "govstack_compliance_level": 2,
       "govstack_notes": "Listed on the GovStack software marketplace as an Information Mediator solution.",
-      "deployment_countries": [
-        "Estonia",
-        "Finland",
-        "Iceland",
-        "Faroe Islands"
-      ],
+      "deployment_countries": ["Estonia", "Finland", "Iceland", "Faroe Islands"],
       "steward_organizations": ["niis"],
       "maintainers": ["NIIS engineering team"],
       "related_projects": ["mosip", "digit"],
@@ -1811,11 +1775,7 @@
       "funding_model": "grant",
       "standards_alignment": ["OpenAPI", "JSON Schema"],
       "interoperability_frameworks": ["GovStack"],
-      "govstack_building_blocks": [
-        "Workflow",
-        "Registration",
-        "Digital Registries APIs"
-      ],
+      "govstack_building_blocks": ["Workflow", "Registration", "Digital Registries APIs"],
       "govstack_listed": false,
       "govstack_notes": "Atlas functional mapping for service workflows, registration flows, and registry-facing APIs.",
       "deployment_countries": ["India"],
@@ -2890,21 +2850,11 @@
       "categories": ["Government Platforms", "DPI"],
       "subcategories": ["Registry and Workflow Platform"],
       "project_types": ["GovTech"],
-      "tags": [
-        "registries",
-        "workflow",
-        "public-services",
-        "government",
-        "ukraine"
-      ],
+      "tags": ["registries", "workflow", "public-services", "government", "ukraine"],
       "website": "https://diia.gov.ua/en/engine",
       "project_page": "https://govstack.global/software/",
-      "repository_urls": [
-        "https://github.com/diia-engine/diia-engine-documentation"
-      ],
-      "documentation_urls": [
-        "https://github.com/diia-engine/diia-engine-documentation"
-      ],
+      "repository_urls": ["https://github.com/diia-engine/diia-engine-documentation"],
+      "documentation_urls": ["https://github.com/diia-engine/diia-engine-documentation"],
       "licenses": ["Apache-2.0"],
       "license_model": "open-source",
       "licensing_concerns": "",
@@ -3044,18 +2994,10 @@
       "categories": ["Public Procurement", "DPI"],
       "subcategories": ["E-Auctions Marketplace"],
       "project_types": ["GovTech"],
-      "tags": [
-        "procurement",
-        "auctions",
-        "marketplace",
-        "transparency",
-        "government"
-      ],
+      "tags": ["procurement", "auctions", "marketplace", "transparency", "government"],
       "website": "https://prozorro.sale/en/",
       "project_page": "https://govstack.global/software/",
-      "repository_urls": [
-        "https://github.com/Prozorro-Sale-UA/openprocurement.api"
-      ],
+      "repository_urls": ["https://github.com/Prozorro-Sale-UA/openprocurement.api"],
       "documentation_urls": ["https://github.com/Prozorro-Sale-UA/standards"],
       "licenses": ["Apache-2.0"],
       "license_model": "open-source",
@@ -3199,10 +3141,7 @@
       "tags": ["forms", "surveys", "health", "field-data"],
       "website": "https://getodk.org",
       "project_page": "https://digitalpublicgoods.net",
-      "repository_urls": [
-        "https://github.com/getodk/collect",
-        "https://github.com/getodk/central"
-      ],
+      "repository_urls": ["https://github.com/getodk/collect", "https://github.com/getodk/central"],
       "documentation_urls": ["https://docs.getodk.org"],
       "licenses": ["Apache-2.0"],
       "license_model": "open-source",
@@ -3214,13 +3153,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "Uganda",
-        "Kenya",
-        "Nepal",
-        "Nigeria",
-        "Sierra Leone"
-      ],
+      "deployment_countries": ["Uganda", "Kenya", "Nepal", "Nigeria", "Sierra Leone"],
       "steward_organizations": ["odk-community"],
       "maintainers": ["ODK core maintainers"],
       "related_projects": ["dhis2", "openfn", "kobotoolbox"],
@@ -3863,13 +3796,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "India",
-        "Zambia",
-        "Tanzania",
-        "Nigeria",
-        "Malawi"
-      ],
+      "deployment_countries": ["India", "Zambia", "Tanzania", "Nigeria", "Malawi"],
       "steward_organizations": ["dimagi"],
       "maintainers": ["Dimagi CommCare team"],
       "related_projects": ["opensrp", "dhis2", "rapidpro"],
@@ -4005,12 +3932,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "Haiti",
-        "Côte d'Ivoire",
-        "Cameroon",
-        "Sierra Leone"
-      ],
+      "deployment_countries": ["Haiti", "Côte d'Ivoire", "Cameroon", "Sierra Leone"],
       "steward_organizations": ["openelis-global-foundation"],
       "maintainers": ["OpenELIS Global maintainers"],
       "related_projects": ["openmrs", "dhis2", "gnu-health"],
@@ -4270,9 +4192,7 @@
       "tags": ["land", "registries", "cadastre", "mapping"],
       "website": "https://www.fao.org/in-action/solutions-for-open-land-administration/en/",
       "project_page": "https://digitalpublicgoods.net",
-      "repository_urls": [
-        "https://github.com/OpenTenure/opentenure-android-client"
-      ],
+      "repository_urls": ["https://github.com/OpenTenure/opentenure-android-client"],
       "documentation_urls": ["https://github.com/OpenTenure"],
       "licenses": ["MPL-2.0"],
       "license_model": "open-source",
@@ -4504,12 +4424,7 @@
       "categories": ["Open Software"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "monitoring-and-evaluation",
-        "case-management",
-        "society"
-      ],
+      "tags": ["web", "monitoring-and-evaluation", "case-management", "society"],
       "website": "https://www.aam-digital.com/",
       "project_page": "https://app.digitalpublicgoods.net/r/aam-digital",
       "repository_urls": ["https://github.com/Aam-Digital/ndb-core"],
@@ -4552,15 +4467,7 @@
       "steward_organizations": ["aam-digital-gmbh"],
       "maintainers": [],
       "related_projects": [],
-      "sdgs": [
-        "SDG-01",
-        "SDG-03",
-        "SDG-04",
-        "SDG-05",
-        "SDG-08",
-        "SDG-10",
-        "SDG-16"
-      ],
+      "sdgs": ["SDG-01", "SDG-03", "SDG-04", "SDG-05", "SDG-08", "SDG-10", "SDG-16"],
       "dpi_domains": [],
       "maturity_level": "stagnant",
       "sustainability_score": 39,
@@ -4907,13 +4814,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "mobile",
-        "web",
-        "information-management",
-        "electronic-health-record"
-      ],
+      "tags": ["backend", "mobile", "web", "information-management", "electronic-health-record"],
       "website": "https://amrit.piramalswasthya.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/accessible-medical-records-via-integrated-technologies",
       "repository_urls": [
@@ -4959,9 +4860,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": [],
-      "steward_organizations": [
-        "piramal-swasthya-management-and-research-institute"
-      ],
+      "steward_organizations": ["piramal-swasthya-management-and-research-institute"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-03", "SDG-10"],
@@ -5136,15 +5035,7 @@
       "licensing_concerns": "",
       "governance_model": "academic",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "PNG",
-        "UTF-8",
-        "HTML",
-        "TIFF",
-        "CSS",
-        "XML",
-        "CSV"
-      ],
+      "standards_alignment": ["PNG", "UTF-8", "HTML", "TIFF", "CSS", "XML", "CSV"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -5512,9 +5403,7 @@
         "Democratic Republic of the Congo",
         "South Sudan"
       ],
-      "steward_organizations": [
-        "south-african-institution-for-distance-education-saide"
-      ],
+      "steward_organizations": ["south-african-institution-for-distance-education-saide"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-04"],
@@ -5894,9 +5783,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Italy"],
-      "steward_organizations": [
-        "food-and-agriculture-organization-of-the-united-nations-fao"
-      ],
+      "steward_organizations": ["food-and-agriculture-organization-of-the-united-nations-fao"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-01", "SDG-02", "SDG-12", "SDG-15"],
@@ -6053,20 +5940,10 @@
         "Kyrgyzstan",
         "Azerbaijan"
       ],
-      "steward_organizations": [
-        "fao-regional-office-for-europe-and-central-asia"
-      ],
+      "steward_organizations": ["fao-regional-office-for-europe-and-central-asia"],
       "maintainers": [],
       "related_projects": [],
-      "sdgs": [
-        "SDG-02",
-        "SDG-09",
-        "SDG-12",
-        "SDG-13",
-        "SDG-14",
-        "SDG-15",
-        "SDG-17"
-      ],
+      "sdgs": ["SDG-02", "SDG-09", "SDG-12", "SDG-13", "SDG-14", "SDG-15", "SDG-17"],
       "dpi_domains": [],
       "maturity_level": "mature",
       "sustainability_score": 82,
@@ -6205,20 +6082,10 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Italy"],
-      "steward_organizations": [
-        "food-and-agriculture-organization-of-the-united-nations-fao"
-      ],
+      "steward_organizations": ["food-and-agriculture-organization-of-the-united-nations-fao"],
       "maintainers": [],
       "related_projects": [],
-      "sdgs": [
-        "SDG-01",
-        "SDG-02",
-        "SDG-05",
-        "SDG-06",
-        "SDG-12",
-        "SDG-14",
-        "SDG-15"
-      ],
+      "sdgs": ["SDG-01", "SDG-02", "SDG-05", "SDG-06", "SDG-12", "SDG-14", "SDG-15"],
       "dpi_domains": [],
       "maturity_level": "mature",
       "sustainability_score": 52,
@@ -6359,21 +6226,10 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Italy"],
-      "steward_organizations": [
-        "food-and-agriculture-organization-of-the-united-nations-fao"
-      ],
+      "steward_organizations": ["food-and-agriculture-organization-of-the-united-nations-fao"],
       "maintainers": [],
       "related_projects": [],
-      "sdgs": [
-        "SDG-01",
-        "SDG-02",
-        "SDG-05",
-        "SDG-06",
-        "SDG-12",
-        "SDG-14",
-        "SDG-15",
-        "SDG-17"
-      ],
+      "sdgs": ["SDG-01", "SDG-02", "SDG-05", "SDG-06", "SDG-12", "SDG-14", "SDG-15", "SDG-17"],
       "dpi_domains": [],
       "maturity_level": "mature",
       "sustainability_score": 52,
@@ -7090,15 +6946,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "ECMAScript (ES 5/6/7)",
-        "JWT",
-        "HTML",
-        "CSS",
-        "JSON",
-        "CSV",
-        "OIDC"
-      ],
+      "standards_alignment": ["ECMAScript (ES 5/6/7)", "JWT", "HTML", "CSS", "JSON", "CSV", "OIDC"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -7413,19 +7261,10 @@
       "categories": ["Open AI System"],
       "subcategories": ["API, dataset, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "api",
-        "dataset",
-        "web",
-        "data-analytics",
-        "machine-learning",
-        "environment"
-      ],
+      "tags": ["api", "dataset", "web", "data-analytics", "machine-learning", "environment"],
       "website": "https://felt.com/embed/map/Goa-Biomass-DL-Estimation-P9AL0V5AwRD9BDpHIijjlO3C?loc=15.3875,74.0447,10.24z",
       "project_page": "https://app.digitalpublicgoods.net/r/biomass-prediction-model",
-      "repository_urls": [
-        "https://github.com/vertify-earth/biomass-prediction-pixelwise"
-      ],
+      "repository_urls": ["https://github.com/vertify-earth/biomass-prediction-pixelwise"],
       "documentation_urls": [
         "https://huggingface.co/vertify/biomass-model",
         "https://huggingface.co/spaces/vertify/biomass-prediction-app",
@@ -7613,9 +7452,7 @@
       "website": "https://bisaapp.com/",
       "project_page": "https://app.digitalpublicgoods.net/r/bisa-health",
       "repository_urls": ["https://github.com/BisaMhealth/BisaApp"],
-      "documentation_urls": [
-        "https://github.com/BisaMhealth/BisaApp/blob/backend/README.md"
-      ],
+      "documentation_urls": ["https://github.com/BisaMhealth/BisaApp/blob/backend/README.md"],
       "licenses": ["MIT"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -8154,14 +7991,7 @@
       "licensing_concerns": "",
       "governance_model": "private",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "JWT",
-        "HTML",
-        "CSS",
-        "ECMAScript",
-        "HTTPS",
-        "PKI"
-      ],
+      "standards_alignment": ["JWT", "HTML", "CSS", "ECMAScript", "HTTPS", "PKI"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -9170,9 +9000,7 @@
         "Nepal",
         "Peru"
       ],
-      "steward_organizations": [
-        "columbia-department-of-biomedical-informatics"
-      ],
+      "steward_organizations": ["columbia-department-of-biomedical-informatics"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-03", "SDG-10"],
@@ -9297,9 +9125,7 @@
       "tags": ["desktop", "energy-management-software", "energy"],
       "website": "",
       "project_page": "https://app.digitalpublicgoods.net/r/citylearn",
-      "repository_urls": [
-        "https://github.com/intelligent-environments-lab/CityLearn"
-      ],
+      "repository_urls": ["https://github.com/intelligent-environments-lab/CityLearn"],
       "documentation_urls": [],
       "licenses": ["MIT"],
       "licensing_concerns": "",
@@ -9311,9 +9137,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["United States of America"],
-      "steward_organizations": [
-        "jose-ramon-vazquez-canteli-kingsley-nweye-zoltan-nagy"
-      ],
+      "steward_organizations": ["jose-ramon-vazquez-canteli-kingsley-nweye-zoltan-nagy"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-07", "SDG-11", "SDG-13"],
@@ -10059,9 +9883,7 @@
       "website": "https://coditeach.kz/",
       "project_page": "https://app.digitalpublicgoods.net/r/coditeach",
       "repository_urls": ["https://github.com/codiplaykz/coditeach"],
-      "documentation_urls": [
-        "https://github.com/codiplaykz/coditeach/blob/main/README.md"
-      ],
+      "documentation_urls": ["https://github.com/codiplaykz/coditeach/blob/main/README.md"],
       "licenses": ["BSD-3-Clause"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -10483,9 +10305,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Sweden", "Denmark", "Lithuania", "France"],
-      "steward_organizations": [
-        "ministry-of-culture-of-the-government-of-france"
-      ],
+      "steward_organizations": ["ministry-of-culture-of-the-government-of-france"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-04", "SDG-09", "SDG-12"],
@@ -10801,9 +10621,7 @@
       "tags": ["web", "communications", "healthcare"],
       "website": "",
       "project_page": "https://app.digitalpublicgoods.net/r/connect-for-life",
-      "repository_urls": [
-        "https://github.com/johnsonandjohnson/openmrs-distro-cfl"
-      ],
+      "repository_urls": ["https://github.com/johnsonandjohnson/openmrs-distro-cfl"],
       "documentation_urls": [
         "https://github.com/johnsonandjohnson/openmrs-distro-cfl/wiki",
         "https://github.com/johnsonandjohnson/openmrs-distro-cfl/wiki/Developer-Installation-Guide",
@@ -10849,9 +10667,7 @@
         "Rwanda",
         "Brazil"
       ],
-      "steward_organizations": [
-        "janssen-pharmaceutica-nv-a-company-of-johnson-johnson"
-      ],
+      "steward_organizations": ["janssen-pharmaceutica-nv-a-company-of-johnson-johnson"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-03"],
@@ -11260,16 +11076,7 @@
       "licensing_concerns": "",
       "governance_model": "private",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SSL",
-        "SSH",
-        "JWT",
-        "HTML",
-        "CSS",
-        "IEEE829",
-        "HTTPS",
-        "PKI"
-      ],
+      "standards_alignment": ["SSL", "SSH", "JWT", "HTML", "CSS", "IEEE829", "HTTPS", "PKI"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -11405,12 +11212,7 @@
       "categories": ["Open Software"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "case-management",
-        "content-management",
-        "workflow-management"
-      ],
+      "tags": ["web", "case-management", "content-management", "workflow-management"],
       "website": "https://github.com/roostorg/coop",
       "project_page": "https://app.digitalpublicgoods.net/r/coop",
       "repository_urls": [
@@ -11807,14 +11609,7 @@
       "categories": ["Open Content"],
       "subcategories": ["text, other, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "text",
-        "other",
-        "web",
-        "content-management",
-        "open-data",
-        "education"
-      ],
+      "tags": ["text", "other", "web", "content-management", "open-data", "education"],
       "website": "https://creativecommons.org/share-your-work/cclicenses/",
       "project_page": "https://app.digitalpublicgoods.net/r/creative-commons-legal-tools",
       "repository_urls": [
@@ -12116,10 +11911,7 @@
       "website": "https://credebl.id/",
       "project_page": "https://app.digitalpublicgoods.net/r/credebl",
       "repository_urls": ["https://github.com/credebl"],
-      "documentation_urls": [
-        "https://docs.credebl.id",
-        "https://github.com/credebl/docs"
-      ],
+      "documentation_urls": ["https://docs.credebl.id", "https://github.com/credebl/docs"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -12417,11 +12209,7 @@
       "categories": ["Open Software"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "data-visualization",
-        "data-collection,-management,-and-analysis"
-      ],
+      "tags": ["web", "data-visualization", "data-collection,-management,-and-analysis"],
       "website": "https://dalgo.in/",
       "project_page": "https://app.digitalpublicgoods.net/r/dalgo",
       "repository_urls": ["https://github.com/DalgoT4D/"],
@@ -12800,12 +12588,8 @@
       "tags": ["web", "data-collection,-management,-and-analysis"],
       "website": "https://www.datakind.org/2022/11/17/building-confidence-in-community-health-systems-datakinds-data-observation-toolkit-dot/",
       "project_page": "https://app.digitalpublicgoods.net/r/data-observation-toolkit",
-      "repository_urls": [
-        "https://github.com/datakind/Data-Observation-Toolkit"
-      ],
-      "documentation_urls": [
-        "https://github.com/datakind/Data-Observation-Toolkit"
-      ],
+      "repository_urls": ["https://github.com/datakind/Data-Observation-Toolkit"],
+      "documentation_urls": ["https://github.com/datakind/Data-Observation-Toolkit"],
       "licenses": ["MIT"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
@@ -13124,9 +12908,7 @@
       "website": "https://t18d.github.io/attested-conjectures/",
       "project_page": "https://app.digitalpublicgoods.net/r/database-of-greek-and-latin-conjectural-emendations-attested-in-mss",
       "repository_urls": ["https://github.com/t18d/attested-conjectures"],
-      "documentation_urls": [
-        "https://github.com/t18d/attested-conjectures/wiki"
-      ],
+      "documentation_urls": ["https://github.com/t18d/attested-conjectures/wiki"],
       "licenses": ["ODbL-1.0"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
@@ -13301,12 +13083,7 @@
       "categories": ["Open Software"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "collaboration",
-        "digital-citizenship",
-        "online-community"
-      ],
+      "tags": ["web", "collaboration", "digital-citizenship", "online-community"],
       "website": "https://decidim.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/decidim",
       "repository_urls": ["https://github.com/decidim/decidim"],
@@ -13898,9 +13675,7 @@
         "https://github.com/decentralised-dataexchange/dexa-sdk",
         "https://github.com/decentralised-dataexchange/dexa-smartcontracts"
       ],
-      "documentation_urls": [
-        "https://github.com/decentralised-dataexchange/dexa-protocol"
-      ],
+      "documentation_urls": ["https://github.com/decentralised-dataexchange/dexa-protocol"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -14434,9 +14209,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Germany", "France"],
-      "steward_organizations": [
-        "direction-interminist-rielle-du-num-rique-dinum"
-      ],
+      "steward_organizations": ["direction-interminist-rielle-du-num-rique-dinum"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-09"],
@@ -14613,11 +14386,7 @@
       "licensing_concerns": "",
       "governance_model": "government",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "OData",
-        "W3C Web Annotation Data Model",
-        "GeoJSON"
-      ],
+      "standards_alignment": ["OData", "W3C Web Annotation Data Model", "GeoJSON"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -14747,12 +14516,7 @@
       "categories": ["Open Software"],
       "subcategories": ["mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "mobile",
-        "web",
-        "public-health-and-disease-surveillance",
-        "healthcare"
-      ],
+      "tags": ["mobile", "web", "public-health-and-disease-surveillance", "healthcare"],
       "website": "https://tip-global-health.github.io/eheza-documentation/",
       "project_page": "https://app.digitalpublicgoods.net/r/e-heza",
       "repository_urls": ["https://github.com/TIP-Global-Health/eheza-app"],
@@ -15393,22 +15157,12 @@
       "website": "https://energyaccessexplorer.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/energy-access-explorer",
       "repository_urls": ["https://github.com/energyaccessexplorer"],
-      "documentation_urls": [
-        "https://github.com/orgs/energyaccessexplorer/repositories"
-      ],
+      "documentation_urls": ["https://github.com/orgs/energyaccessexplorer/repositories"],
       "licenses": ["MIT"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SVG",
-        "PNG",
-        "JPEG",
-        "HTML",
-        "CSS",
-        "JSON",
-        "CSV"
-      ],
+      "standards_alignment": ["SVG", "PNG", "JPEG", "HTML", "CSS", "JSON", "CSV"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -16494,14 +16248,7 @@
       "categories": ["Open Content"],
       "subcategories": ["API, web, data portal"],
       "project_types": ["DPG"],
-      "tags": [
-        "api",
-        "web",
-        "data-portal",
-        "data-analytics",
-        "data-visualization",
-        "agriculture"
-      ],
+      "tags": ["api", "web", "data-portal", "data-analytics", "data-visualization", "agriculture"],
       "website": "https://digital.apps.fao.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/fao-digital-services-portfolio",
       "repository_urls": [],
@@ -17150,12 +16897,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "India",
-        "Kenya",
-        "United States of America",
-        "Ethiopia"
-      ],
+      "deployment_countries": ["India", "Kenya", "United States of America", "Ethiopia"],
       "steward_organizations": ["digital-green"],
       "maintainers": [],
       "related_projects": [],
@@ -17324,20 +17066,12 @@
       "website": "https://fedoraproject.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/fedora-linux",
       "repository_urls": [],
-      "documentation_urls": [
-        "https://docs.fedoraproject.org",
-        "https://src.fedoraproject.org/"
-      ],
+      "documentation_urls": ["https://docs.fedoraproject.org", "https://src.fedoraproject.org/"],
       "licenses": ["0BSD"],
       "licensing_concerns": "",
       "governance_model": "unknown",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "ARM-hfp Architecture",
-        "SSL",
-        "x86-64 Architecture",
-        "TCP/IP"
-      ],
+      "standards_alignment": ["ARM-hfp Architecture", "SSL", "x86-64 Architecture", "TCP/IP"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -18008,12 +17742,7 @@
       "categories": ["Open Software"],
       "subcategories": ["desktop"],
       "project_types": ["DPG"],
-      "tags": [
-        "desktop",
-        "data-collection",
-        "government",
-        "workflow-management"
-      ],
+      "tags": ["desktop", "data-collection", "government", "workflow-management"],
       "website": "https://fireform-core.github.io/FireForm/",
       "project_page": "https://app.digitalpublicgoods.net/r/fireform",
       "repository_urls": ["https://github.com/fireform-core/FireForm"],
@@ -18208,15 +17937,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SSL",
-        "OpenAPI",
-        "JWT",
-        "HTTPS",
-        "OAuth 2",
-        "OIDC",
-        "BPMN 2.0"
-      ],
+      "standards_alignment": ["SSL", "OpenAPI", "JWT", "HTTPS", "OAuth 2", "OIDC", "BPMN 2.0"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -18422,9 +18143,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Italy"],
-      "steward_organizations": [
-        "food-and-agriculture-organization-of-the-united-nations"
-      ],
+      "steward_organizations": ["food-and-agriculture-organization-of-the-united-nations"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-02"],
@@ -18731,12 +18450,7 @@
       "categories": ["Open Software"],
       "subcategories": ["desktop"],
       "project_types": ["DPG"],
-      "tags": [
-        "desktop",
-        "operating-system",
-        "productivity-suite",
-        "education"
-      ],
+      "tags": ["desktop", "operating-system", "productivity-suite", "education"],
       "website": "https://fuss.bz.it/",
       "project_page": "https://app.digitalpublicgoods.net/r/fuss-free-upgrade-for-a-digitally-sustainable-school",
       "repository_urls": ["https://gitlab.fuss.bz.it/fuss"],
@@ -18751,9 +18465,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Italy"],
-      "steward_organizations": [
-        "provincia-autonoma-di-bolzano-public-administration"
-      ],
+      "steward_organizations": ["provincia-autonoma-di-bolzano-public-administration"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-04", "SDG-09"],
@@ -18883,14 +18595,7 @@
       "categories": ["Open Software"],
       "subcategories": ["desktop, mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "desktop",
-        "mobile",
-        "web",
-        "content-management",
-        "education",
-        "collaboration"
-      ],
+      "tags": ["desktop", "mobile", "web", "content-management", "education", "collaboration"],
       "website": "https://gdevelop.io/",
       "project_page": "https://app.digitalpublicgoods.net/r/gdevelop",
       "repository_urls": ["https://github.com/4ian/GDevelop"],
@@ -18908,14 +18613,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "Paraguay",
-        "Colombia",
-        "Australia",
-        "Brazil",
-        "France",
-        "Canada"
-      ],
+      "deployment_countries": ["Paraguay", "Colombia", "Australia", "Brazil", "France", "Canada"],
       "steward_organizations": ["gdevelop-ltd"],
       "maintainers": [],
       "related_projects": [],
@@ -19304,11 +19002,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "United States of America",
-        "Laos",
-        "Mozambique"
-      ],
+      "deployment_countries": ["United States of America", "Laos", "Mozambique"],
       "steward_organizations": ["terraframe-inc"],
       "maintainers": [],
       "related_projects": [],
@@ -19473,13 +19167,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "web",
-        "payments",
-        "content-management",
-        "data-collection"
-      ],
+      "tags": ["backend", "web", "payments", "content-management", "data-collection"],
       "website": "https://ghost.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/ghost",
       "repository_urls": ["https://github.com/tryghost/ghost"],
@@ -20677,9 +20365,7 @@
       "tags": ["web", "case-management", "data-collection", "government"],
       "website": "https://www.globaleaks.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/globaleaks",
-      "repository_urls": [
-        "https://github.com/globaleaks/globaleaks-whistleblowing-software"
-      ],
+      "repository_urls": ["https://github.com/globaleaks/globaleaks-whistleblowing-software"],
       "documentation_urls": ["https://docs.globaleaks.org/"],
       "licenses": ["AGPL-3.0"],
       "licensing_concerns": "",
@@ -20713,9 +20399,7 @@
         "Thailand",
         "Czechia (Czech Republic)"
       ],
-      "steward_organizations": [
-        "whistleblowing-solutions-impresa-sociale-s-r-l"
-      ],
+      "steward_organizations": ["whistleblowing-solutions-impresa-sociale-s-r-l"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-16"],
@@ -21106,15 +20790,7 @@
       "categories": ["Open Software"],
       "subcategories": ["API, cloud service, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "api",
-        "cloud-service",
-        "web",
-        "culture",
-        "healthcare",
-        "education",
-        "agriculture"
-      ],
+      "tags": ["api", "cloud-service", "web", "culture", "healthcare", "education", "agriculture"],
       "website": "https://gooey.ai/",
       "project_page": "https://app.digitalpublicgoods.net/r/gooeyai",
       "repository_urls": ["https://github.com/GooeyAI/GooeyAI"],
@@ -21296,14 +20972,7 @@
       "categories": ["Open Data"],
       "subcategories": ["dataset, web, data portal"],
       "project_types": ["DPG"],
-      "tags": [
-        "dataset",
-        "web",
-        "data-portal",
-        "open-data",
-        "data-collection",
-        "government"
-      ],
+      "tags": ["dataset", "web", "data-portal", "open-data", "data-collection", "government"],
       "website": "https://govdirectory.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/govdirectory",
       "repository_urls": ["https://github.com/govdirectory/website"],
@@ -21663,9 +21332,7 @@
       "website": "https://dpg.grs.gov.bd/",
       "project_page": "https://app.digitalpublicgoods.net/r/grievance-redress-system-grs",
       "repository_urls": ["https://github.com/GRS-DPG"],
-      "documentation_urls": [
-        "https://github.com/GRS-DPG/GRS-Documentations/tree/master/PDF"
-      ],
+      "documentation_urls": ["https://github.com/GRS-DPG/GRS-Documentations/tree/master/PDF"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "government",
@@ -23089,10 +22756,7 @@
       "website": "https://www.openiaso.com/",
       "project_page": "https://app.digitalpublicgoods.net/r/iaso",
       "repository_urls": ["https://github.com/BLSQ/iaso"],
-      "documentation_urls": [
-        "https://docs.openiaso.com",
-        "https://github.com/BLSQ/iaso/wiki"
-      ],
+      "documentation_urls": ["https://docs.openiaso.com", "https://github.com/BLSQ/iaso/wiki"],
       "licenses": ["MIT"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -24189,12 +23853,8 @@
       "tags": ["web", "collaboration"],
       "website": "https://interfacer.dyne.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/interfacer",
-      "repository_urls": [
-        "https://github.com/interfacerproject/interfacer-gui/tree/main"
-      ],
-      "documentation_urls": [
-        "https://interfacerproject.github.io/interfacer-docs/#/"
-      ],
+      "repository_urls": ["https://github.com/interfacerproject/interfacer-gui/tree/main"],
+      "documentation_urls": ["https://interfacerproject.github.io/interfacer-docs/#/"],
       "licenses": ["AGPL-3.0"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
@@ -24896,10 +24556,7 @@
       "website": "https://docs.jans.io/",
       "project_page": "https://app.digitalpublicgoods.net/r/janssen-project",
       "repository_urls": ["https://github.com/JanssenProject/jans"],
-      "documentation_urls": [
-        "https://docs.jans.io",
-        "https://github.com/JanssenProject/jans"
-      ],
+      "documentation_urls": ["https://docs.jans.io", "https://github.com/JanssenProject/jans"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
@@ -25122,9 +24779,7 @@
       ],
       "website": "https://jellow.org/jellow-basic.php",
       "project_page": "https://app.digitalpublicgoods.net/r/jellow-aac-communicator",
-      "repository_urls": [
-        "https://github.com/jellow-aac/jellow-communicator-android"
-      ],
+      "repository_urls": ["https://github.com/jellow-aac/jellow-communicator-android"],
       "documentation_urls": [
         "https://github.com/jellow-aac/jellow-communicator-android/blob/master/SETTINGUPANDROIDDEVELOPMENTENVIRONMENT.md"
       ],
@@ -25512,15 +25167,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "PSR-12",
-        "OpenAPI",
-        "UTF-8",
-        "WCAG 2.0/2.1",
-        "JSON",
-        "XML",
-        "REST"
-      ],
+      "standards_alignment": ["PSR-12", "OpenAPI", "UTF-8", "WCAG 2.0/2.1", "JSON", "XML", "REST"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -25861,14 +25508,7 @@
       "categories": ["Open Software"],
       "subcategories": ["desktop, mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "desktop",
-        "mobile",
-        "web",
-        "data-analytics",
-        "content-management",
-        "education"
-      ],
+      "tags": ["desktop", "mobile", "web", "data-analytics", "content-management", "education"],
       "website": "https://learningequality.org/kolibri/",
       "project_page": "https://app.digitalpublicgoods.net/r/kolibri",
       "repository_urls": [
@@ -26246,9 +25886,7 @@
       "website": "https://fichiers.numerique.gouv.fr/",
       "project_page": "https://app.digitalpublicgoods.net/r/la-suite-drive-collaborative-file-sharing",
       "repository_urls": ["https://github.com/suitenumerique/drive/"],
-      "documentation_urls": [
-        "https://github.com/suitenumerique/drive/blob/main/LICENSE"
-      ],
+      "documentation_urls": ["https://github.com/suitenumerique/drive/blob/main/LICENSE"],
       "licenses": ["MIT"],
       "licensing_concerns": "",
       "governance_model": "government",
@@ -26259,9 +25897,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": [],
-      "steward_organizations": [
-        "direction-interminist-rielle-du-num-rique-dinum"
-      ],
+      "steward_organizations": ["direction-interminist-rielle-du-num-rique-dinum"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-09"],
@@ -26387,29 +26023,18 @@
       "website": "https://visio.numerique.gouv.fr/",
       "project_page": "https://app.digitalpublicgoods.net/r/la-suite-meet-simple-video-conferencing",
       "repository_urls": ["https://github.com/suitenumerique/meet"],
-      "documentation_urls": [
-        "https://github.com/suitenumerique/meet/tree/main/docs"
-      ],
+      "documentation_urls": ["https://github.com/suitenumerique/meet/tree/main/docs"],
       "licenses": ["MIT"],
       "licensing_concerns": "",
       "governance_model": "government",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "JWT",
-        "WebRTC",
-        "OWASP",
-        "OIDC",
-        "REST",
-        "WAI-ARIA"
-      ],
+      "standards_alignment": ["JWT", "WebRTC", "OWASP", "OIDC", "REST", "WAI-ARIA"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["France"],
-      "steward_organizations": [
-        "direction-interminist-rielle-du-num-rique-dinum"
-      ],
+      "steward_organizations": ["direction-interminist-rielle-du-num-rique-dinum"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-09"],
@@ -26586,14 +26211,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "BODS",
-        "JSON",
-        "XML",
-        "Common Data File",
-        "LEI-CDF",
-        "ISO 17442"
-      ],
+      "standards_alignment": ["BODS", "JSON", "XML", "Common Data File", "LEI-CDF", "ISO 17442"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -26754,9 +26372,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["India", "United States of America", "Italy"],
-      "steward_organizations": [
-        "centre-for-international-law-research-and-policy-cilrap"
-      ],
+      "steward_organizations": ["centre-for-international-law-research-and-policy-cilrap"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-16"],
@@ -27334,12 +26950,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "Gambia",
-        "Colombia",
-        "United Kingdom",
-        "France"
-      ],
+      "deployment_countries": ["Gambia", "Colombia", "United Kingdom", "France"],
       "steward_organizations": ["data-org"],
       "maintainers": [],
       "related_projects": [],
@@ -27854,13 +27465,7 @@
       "categories": ["Open Data"],
       "subcategories": ["dataset, data portal"],
       "project_types": ["DPG"],
-      "tags": [
-        "dataset",
-        "data-portal",
-        "agriculture",
-        "data-analysis",
-        "statistics"
-      ],
+      "tags": ["dataset", "data-portal", "agriculture", "data-analysis", "statistics"],
       "website": "https://brasil.mapbiomas.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/mapbiomas-brazil",
       "repository_urls": ["https://github.com/mapbiomas/user-toolkit"],
@@ -27875,16 +27480,7 @@
       "licensing_concerns": "",
       "governance_model": "other",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "HDF5",
-        "PDF",
-        "PNG",
-        "GeoTIFF",
-        "XML",
-        "CSV",
-        "GeoJSON",
-        "TXT"
-      ],
+      "standards_alignment": ["HDF5", "PDF", "PNG", "GeoTIFF", "XML", "CSV", "GeoJSON", "TXT"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -28071,9 +27667,7 @@
       "website": "https://marinespatialplanning.in/puducherrygeo",
       "project_page": "https://app.digitalpublicgoods.net/r/marine-spatial-planing-sahav",
       "repository_urls": ["https://github.com/nccrmoes/MSP-SAHAV"],
-      "documentation_urls": [
-        "https://github.com/nccrmoes/MSP-SAHAV/tree/main/docs"
-      ],
+      "documentation_urls": ["https://github.com/nccrmoes/MSP-SAHAV/tree/main/docs"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "government",
@@ -28431,12 +28025,7 @@
       "categories": ["Open Software"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "social-media-management",
-        "email-marketing",
-        "sales-management"
-      ],
+      "tags": ["web", "social-media-management", "email-marketing", "sales-management"],
       "website": "https://www.mautic.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/mautic",
       "repository_urls": ["https://github.com/mautic/mautic"],
@@ -28717,9 +28306,7 @@
       "website": "https://github.com/hsbc/mrpusa",
       "project_page": "https://app.digitalpublicgoods.net/r/measuring-real-power-usage-of-software-applications",
       "repository_urls": ["https://github.com/hsbc/mrpusa"],
-      "documentation_urls": [
-        "https://github.com/hsbc/mrpusa/blob/main/README.md"
-      ],
+      "documentation_urls": ["https://github.com/hsbc/mrpusa/blob/main/README.md"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -28910,17 +28497,7 @@
       "licensing_concerns": "",
       "governance_model": "academic",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SSL",
-        "SVG",
-        "JWT",
-        "UTF-8",
-        "HTML",
-        "CSS",
-        "JSON",
-        "HTTPS",
-        "CSV"
-      ],
+      "standards_alignment": ["SSL", "SVG", "JWT", "UTF-8", "HTML", "CSS", "JSON", "HTTPS", "CSV"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -29096,9 +28673,7 @@
       "website": "https://www.medplat.co.in/",
       "project_page": "https://app.digitalpublicgoods.net/r/medplat",
       "repository_urls": ["https://github.com/ArgusoftOpen/medplat"],
-      "documentation_urls": [
-        "https://github.com/ArgusoftOpen/medplat/tree/main/Documents"
-      ],
+      "documentation_urls": ["https://github.com/ArgusoftOpen/medplat/tree/main/Documents"],
       "licenses": ["ECL-2.0"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -29281,12 +28856,7 @@
       "categories": ["Open Data"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "data-visualization",
-        "weather-forecasting",
-        "data-collection"
-      ],
+      "tags": ["web", "data-visualization", "weather-forecasting", "data-collection"],
       "website": "https://developer.yr.no/",
       "project_page": "https://app.digitalpublicgoods.net/r/met-norway-weather-api",
       "repository_urls": [],
@@ -29754,12 +29324,7 @@
       "categories": ["Open Software"],
       "subcategories": ["mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "mobile",
-        "web",
-        "core-banking",
-        "finance-and-economic-development"
-      ],
+      "tags": ["mobile", "web", "core-banking", "finance-and-economic-development"],
       "website": "https://mifos.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/mifos-x",
       "repository_urls": [
@@ -30030,9 +29595,7 @@
         "Burkina Faso",
         "Togo"
       ],
-      "steward_organizations": [
-        "international-institute-of-information-technology-bangalore"
-      ],
+      "steward_organizations": ["international-institute-of-information-technology-bangalore"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": [
@@ -30310,13 +29873,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "mobile",
-        "web",
-        "online-child-protection",
-        "mental-health"
-      ],
+      "tags": ["backend", "mobile", "web", "online-child-protection", "mental-health"],
       "website": "https://www.mychildhelpline.org/mychild_helpline.html",
       "project_page": "https://app.digitalpublicgoods.net/r/mychild-helpline",
       "repository_urls": ["https://github.com/ecaunicef/mychildhelpline-app"],
@@ -30504,14 +30061,7 @@
       "categories": ["Open Software"],
       "subcategories": ["API, web, data portal"],
       "project_types": ["DPG"],
-      "tags": [
-        "api",
-        "web",
-        "data-portal",
-        "data-analytics",
-        "environment",
-        "government"
-      ],
+      "tags": ["api", "web", "data-portal", "data-analytics", "environment", "government"],
       "website": "https://www.demo.carbreg.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/national-carbon-credit-registry",
       "repository_urls": ["https://github.com/undp/carbon-registry"],
@@ -30531,12 +30081,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "Sudan",
-        "Gambia",
-        "Kenya",
-        "United States of America"
-      ],
+      "deployment_countries": ["Sudan", "Gambia", "Kenya", "United States of America"],
       "steward_organizations": ["united-nations-development-programme"],
       "maintainers": [],
       "related_projects": [],
@@ -30701,14 +30246,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, API, mobile"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "api",
-        "mobile",
-        "data-analytics",
-        "data-collection",
-        "healthcare"
-      ],
+      "tags": ["backend", "api", "mobile", "data-analytics", "data-collection", "healthcare"],
       "website": "https://neotree.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/neotree",
       "repository_urls": [
@@ -30730,15 +30268,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "UTF-8",
-        "FHIR",
-        "JSON",
-        "HTTPS",
-        "TLS",
-        "CSV",
-        "REST"
-      ],
+      "standards_alignment": ["UTF-8", "FHIR", "JSON", "HTTPS", "TLS", "CSV", "REST"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -31294,12 +30824,8 @@
       "tags": ["web", "educational-content", "education"],
       "website": "https://dpg.nise.gov.bd/",
       "project_page": "https://app.digitalpublicgoods.net/r/nise3-skills-and-certification",
-      "repository_urls": [
-        "https://github.com/a2i-dpg/skills-and-certification"
-      ],
-      "documentation_urls": [
-        "https://github.com/a2i-dpg/skills-and-certification#readme"
-      ],
+      "repository_urls": ["https://github.com/a2i-dpg/skills-and-certification"],
+      "documentation_urls": ["https://github.com/a2i-dpg/skills-and-certification#readme"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "government",
@@ -31648,9 +31174,7 @@
       "tags": ["mobile", "healthcare"],
       "website": "https://okyapp.info/",
       "project_page": "https://app.digitalpublicgoods.net/r/oky",
-      "repository_urls": [
-        "https://github.com/Oky-period-tracker/periodtracker"
-      ],
+      "repository_urls": ["https://github.com/Oky-period-tracker/periodtracker"],
       "documentation_urls": [
         "https://okyperiodtracker.atlassian.net/wiki/spaces/OPS/pages/38011093/Oky+content"
       ],
@@ -31658,15 +31182,7 @@
       "licensing_concerns": "",
       "governance_model": "multilateral",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SVG",
-        "PNG",
-        "JPEG",
-        "HTML",
-        "CSS",
-        "HTTPS",
-        "CSV"
-      ],
+      "standards_alignment": ["SVG", "PNG", "JPEG", "HTML", "CSS", "HTTPS", "CSV"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -32380,11 +31896,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "Frictionless Standards",
-        "JSON",
-        "Tabular Data Package"
-      ],
+      "standards_alignment": ["Frictionless Standards", "JSON", "Tabular Data Package"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -32586,16 +32098,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SSL",
-        "PNG",
-        "UTF-8",
-        "RDF",
-        "JPEG",
-        "HTTPS",
-        "CSV",
-        "TSV"
-      ],
+      "standards_alignment": ["SSL", "PNG", "UTF-8", "RDF", "JPEG", "HTTPS", "CSV", "TSV"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -32930,9 +32433,7 @@
         "https://github.com/google/fhir-data-pipes",
         "https://github.com/google/fhir-gateway"
       ],
-      "documentation_urls": [
-        "https://developers.google.com/open-health-stack/overview"
-      ],
+      "documentation_urls": ["https://developers.google.com/open-health-stack/overview"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -33337,9 +32838,7 @@
       "tags": ["api", "dataset", "data-analytics", "open-data", "environment"],
       "website": "https://opensustain.tech/",
       "project_page": "https://app.digitalpublicgoods.net/r/open-sustainable-technology",
-      "repository_urls": [
-        "https://github.com/protontypes/open-sustainable-technology"
-      ],
+      "repository_urls": ["https://github.com/protontypes/open-sustainable-technology"],
       "documentation_urls": [
         "https://opensustain.tech/contributing/",
         "https://raw.githubusercontent.com/protontypes/open-source-in-environmental-sustainability/main/OpenSourceSustainabilityEcosystem_080423.pdf",
@@ -33534,15 +33033,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SSL",
-        "OpenAPI",
-        "SSH",
-        "HTML",
-        "CSS",
-        "ECMAScript",
-        "JSON"
-      ],
+      "standards_alignment": ["SSL", "OpenAPI", "SSH", "HTML", "CSS", "ECMAScript", "JSON"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -33682,10 +33173,7 @@
       "website": "https://www.pryv.com/open-pryv/",
       "project_page": "https://app.digitalpublicgoods.net/r/open-pryvio",
       "repository_urls": ["https://github.com/pryv/open-pryv.io"],
-      "documentation_urls": [
-        "https://pryv.github.io",
-        "https://github.com/pryv/open-pryv.io"
-      ],
+      "documentation_urls": ["https://pryv.github.io", "https://github.com/pryv/open-pryv.io"],
       "licenses": ["BSD-3-Clause"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -33867,14 +33355,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, API, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "api",
-        "web",
-        "data-analytics",
-        "case-management",
-        "healthcare"
-      ],
+      "tags": ["backend", "api", "web", "data-analytics", "case-management", "healthcare"],
       "website": "https://openchs.com/",
       "project_page": "https://app.digitalpublicgoods.net/r/openchs",
       "repository_urls": [
@@ -33889,16 +33370,7 @@
       "licensing_concerns": "",
       "governance_model": "private",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "OpenAPI",
-        "JWT",
-        "UTF-8",
-        "JSON",
-        "XML",
-        "CSV",
-        "REST",
-        "OAuth2"
-      ],
+      "standards_alignment": ["OpenAPI", "JWT", "UTF-8", "JSON", "XML", "CSV", "REST", "OAuth2"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -34107,9 +33579,7 @@
         "Brazil",
         "Peru"
       ],
-      "steward_organizations": [
-        "frank-verbeke-and-commercial-edition-by-post-factum-bv"
-      ],
+      "steward_organizations": ["frank-verbeke-and-commercial-edition-by-post-factum-bv"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-03"],
@@ -34235,9 +33705,7 @@
       "website": "https://open-ews.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/openews",
       "repository_urls": ["https://github.com/somleng/open-ews"],
-      "documentation_urls": [
-        "https://github.com/open-ews/open-ews/blob/develop/README.md"
-      ],
+      "documentation_urls": ["https://github.com/open-ews/open-ews/blob/develop/README.md"],
       "licenses": ["MIT"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -34426,12 +33894,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "DICOM",
-        "OpenChain ISO/IEC 5230",
-        "DCB0129",
-        "FHIR"
-      ],
+      "standards_alignment": ["DICOM", "OpenChain ISO/IEC 5230", "DCB0129", "FHIR"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -34608,12 +34071,7 @@
       "categories": ["Open Software"],
       "subcategories": ["desktop"],
       "project_types": ["DPG"],
-      "tags": [
-        "desktop",
-        "regulations-and-directives",
-        "justice",
-        "simulation-engines"
-      ],
+      "tags": ["desktop", "regulations-and-directives", "justice", "simulation-engines"],
       "website": "https://openfisca.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/openfisca",
       "repository_urls": ["https://github.com/openfisca"],
@@ -34631,16 +34089,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "PEP 8",
-        "SSL",
-        "OpenAPI",
-        "SSH",
-        "UTF-8",
-        "HTML",
-        "CSS",
-        "HTTPS"
-      ],
+      "standards_alignment": ["PEP 8", "SSL", "OpenAPI", "SSH", "UTF-8", "HTML", "CSS", "HTTPS"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -34658,16 +34107,7 @@
       "steward_organizations": ["openfisca-foundation"],
       "maintainers": [],
       "related_projects": [],
-      "sdgs": [
-        "SDG-01",
-        "SDG-08",
-        "SDG-09",
-        "SDG-10",
-        "SDG-11",
-        "SDG-13",
-        "SDG-16",
-        "SDG-17"
-      ],
+      "sdgs": ["SDG-01", "SDG-08", "SDG-09", "SDG-10", "SDG-11", "SDG-13", "SDG-16", "SDG-17"],
       "dpi_domains": [],
       "maturity_level": "mature",
       "sustainability_score": 66,
@@ -34794,12 +34234,7 @@
       "categories": ["Open Software"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "data-analytics",
-        "public-health-and-disease-surveillance",
-        "healthcare"
-      ],
+      "tags": ["web", "data-analytics", "public-health-and-disease-surveillance", "healthcare"],
       "website": "https://www.bluesquarehub.com/openhexa/",
       "project_page": "https://app.digitalpublicgoods.net/r/openhexa",
       "repository_urls": [
@@ -35195,10 +34630,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "Therapeutic index",
-        "International Non-proprietary Name"
-      ],
+      "standards_alignment": ["Therapeutic index", "International Non-proprietary Name"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -35780,15 +35212,7 @@
       "steward_organizations": ["openstreetmap-foundation-llc"],
       "maintainers": [],
       "related_projects": [],
-      "sdgs": [
-        "SDG-03",
-        "SDG-06",
-        "SDG-09",
-        "SDG-10",
-        "SDG-11",
-        "SDG-13",
-        "SDG-15"
-      ],
+      "sdgs": ["SDG-03", "SDG-06", "SDG-09", "SDG-10", "SDG-11", "SDG-13", "SDG-15"],
       "dpi_domains": [],
       "maturity_level": "mature",
       "sustainability_score": 100,
@@ -36091,9 +35515,7 @@
         "France",
         "Thailand"
       ],
-      "steward_organizations": [
-        "university-hospital-of-li-ge-osimis-s-a-and-uclouvain-university"
-      ],
+      "steward_organizations": ["university-hospital-of-li-ge-osimis-s-a-and-uclouvain-university"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-03", "SDG-09"],
@@ -36215,14 +35637,7 @@
       "categories": ["Open Data"],
       "subcategories": ["API, dataset, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "api",
-        "dataset",
-        "web",
-        "catalog",
-        "data-publishing",
-        "open-data"
-      ],
+      "tags": ["api", "dataset", "web", "catalog", "data-publishing", "open-data"],
       "website": "https://certification.oshwa.org/list.html",
       "project_page": "https://app.digitalpublicgoods.net/r/oshwa-open-source-hardware-certification-program",
       "repository_urls": [],
@@ -36366,10 +35781,7 @@
       ],
       "website": "https://www.ozone-his.com/",
       "project_page": "https://app.digitalpublicgoods.net/r/ozone-his",
-      "repository_urls": [
-        "https://github.com/ozone-his",
-        "https://github.com/ozone-his/ozone"
-      ],
+      "repository_urls": ["https://github.com/ozone-his", "https://github.com/ozone-his/ozone"],
       "documentation_urls": ["https://docs.ozone-his.com"],
       "licenses": ["MPL-2.0"],
       "licensing_concerns": "",
@@ -36869,14 +36281,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, API, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "api",
-        "web",
-        "data-analytics",
-        "education",
-        "identity-management"
-      ],
+      "tags": ["backend", "api", "web", "data-analytics", "education", "identity-management"],
       "website": "https://pix.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/pix",
       "repository_urls": ["https://github.com/1024pix/pix"],
@@ -36890,16 +36295,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "OpenAPI",
-        "JWT",
-        "UTF-8",
-        "OIDC",
-        "JSON",
-        "HTTPS",
-        "CSV",
-        "OAuth2"
-      ],
+      "standards_alignment": ["OpenAPI", "JWT", "UTF-8", "OIDC", "JSON", "HTTPS", "CSV", "OAuth2"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -37309,9 +36705,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["United States of America"],
-      "steward_organizations": [
-        "potluck-foundation-panama-nonprofit-foundation"
-      ],
+      "steward_organizations": ["potluck-foundation-panama-nonprofit-foundation"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-01", "SDG-08"],
@@ -38042,12 +37436,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "Indonesia",
-        "Cambodia",
-        "Sri Lanka",
-        "Mongolia"
-      ],
+      "deployment_countries": ["Indonesia", "Cambodia", "Sri Lanka", "Mongolia"],
       "steward_organizations": ["united-nations-world-food-programme"],
       "maintainers": [],
       "related_projects": [],
@@ -38751,16 +38140,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "OpenAPI",
-        "HTML",
-        "CSS",
-        "JSON",
-        "CSV",
-        "REST",
-        "GeoJSON",
-        "WGS84"
-      ],
+      "standards_alignment": ["OpenAPI", "HTML", "CSS", "JSON", "CSV", "REST", "GeoJSON", "WGS84"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -38775,9 +38155,7 @@
         "Nigeria",
         "Togo"
       ],
-      "steward_organizations": [
-        "access-to-energy-institute-a2ei-and-get-invest"
-      ],
+      "steward_organizations": ["access-to-energy-institute-a2ei-and-get-invest"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-07", "SDG-13"],
@@ -39489,13 +38867,7 @@
       "categories": ["Open Software"],
       "subcategories": ["API, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "api",
-        "web",
-        "data-analytics",
-        "healthcare",
-        "data-visualization"
-      ],
+      "tags": ["api", "web", "data-analytics", "healthcare", "data-visualization"],
       "website": "https://www.ghsupplychain.org/quantificationanalyticstool",
       "project_page": "https://app.digitalpublicgoods.net/r/quantification-analytics-tool",
       "repository_urls": [
@@ -39514,15 +38886,7 @@
       "licensing_concerns": "",
       "governance_model": "private",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "OpenAPI",
-        "JWT",
-        "JSON",
-        "XML",
-        "HTTPS",
-        "CSV",
-        "REST"
-      ],
+      "standards_alignment": ["OpenAPI", "JWT", "JSON", "XML", "HTTPS", "CSV", "REST"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -39692,19 +39056,11 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, mobile"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "mobile",
-        "identity-management",
-        "identification-and-authentication"
-      ],
+      "tags": ["backend", "mobile", "identity-management", "identification-and-authentication"],
       "website": "https://www.quarkid.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/quarkid",
       "repository_urls": ["https://github.com/ssi-quarkid"],
-      "documentation_urls": [
-        "https://docs.quarkid.org/en/",
-        "https://github.com/ssi-quarkid"
-      ],
+      "documentation_urls": ["https://docs.quarkid.org/en/", "https://github.com/ssi-quarkid"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "government",
@@ -39714,13 +39070,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "Colombia",
-        "Uruguay",
-        "Mexico",
-        "Argentina",
-        "Peru"
-      ],
+      "deployment_countries": ["Colombia", "Uruguay", "Mexico", "Argentina", "Peru"],
       "steward_organizations": ["buenos-aires-city-government"],
       "maintainers": [],
       "related_projects": [],
@@ -40243,10 +39593,7 @@
         "https://github.com/rahataid/rahat-platform",
         "https://github.com/rahataid/rahat-ui"
       ],
-      "documentation_urls": [
-        "https://docs.rahat.io/docs/intro",
-        "https://docs.rahat.io/"
-      ],
+      "documentation_urls": ["https://docs.rahat.io/docs/intro", "https://docs.rahat.io/"],
       "licenses": ["MPL-2.0"],
       "licensing_concerns": "",
       "governance_model": "private",
@@ -40429,17 +39776,10 @@
       "categories": ["Open Software"],
       "subcategories": ["web"],
       "project_types": ["DPG"],
-      "tags": [
-        "web",
-        "inventory-management",
-        "monitoring-and-evaluation",
-        "record-management"
-      ],
+      "tags": ["web", "inventory-management", "monitoring-and-evaluation", "record-management"],
       "website": "https://organika-ks.org/regjistri/",
       "project_page": "https://app.digitalpublicgoods.net/r/register-for-organic-agriculture",
-      "repository_urls": [
-        "https://github.com/shoqata-organika/register-for-organic-agriculture"
-      ],
+      "repository_urls": ["https://github.com/shoqata-organika/register-for-organic-agriculture"],
       "documentation_urls": [
         "https://orms.organika-ks.org/",
         "https://github.com/shoqata-organika/register-for-organic-agriculture/blob/main/README.md"
@@ -40448,14 +39788,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "JWT",
-        "HTML",
-        "ISO-8859-1",
-        "CSS",
-        "JSON",
-        "REST"
-      ],
+      "standards_alignment": ["JWT", "HTML", "ISO-8859-1", "CSS", "JSON", "REST"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -40699,9 +40032,7 @@
         "Democratic Republic of the Congo",
         "Eswatini (fmr. \"Swaziland\")"
       ],
-      "steward_organizations": [
-        "human-rights-measurement-initiative-charitable-trust"
-      ],
+      "steward_organizations": ["human-rights-measurement-initiative-charitable-trust"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": [
@@ -41397,15 +40728,7 @@
       ],
       "maintainers": [],
       "related_projects": [],
-      "sdgs": [
-        "SDG-02",
-        "SDG-06",
-        "SDG-08",
-        "SDG-12",
-        "SDG-13",
-        "SDG-14",
-        "SDG-15"
-      ],
+      "sdgs": ["SDG-02", "SDG-06", "SDG-08", "SDG-12", "SDG-13", "SDG-14", "SDG-15"],
       "dpi_domains": [],
       "maturity_level": "stagnant",
       "sustainability_score": 47,
@@ -42086,12 +41409,7 @@
       "categories": ["Open Software"],
       "subcategories": ["mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "mobile",
-        "web",
-        "public-health-and-disease-surveillance",
-        "healthcare"
-      ],
+      "tags": ["mobile", "web", "public-health-and-disease-surveillance", "healthcare"],
       "website": "https://simple.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/simple",
       "repository_urls": ["https://github.com/simpledotorg/simple-server"],
@@ -42449,14 +41767,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "mobile",
-        "web",
-        "data-analytics",
-        "data-collection",
-        "healthcare"
-      ],
+      "tags": ["backend", "mobile", "web", "data-analytics", "data-collection", "healthcare"],
       "website": "https://elearning.smile-indonesia.id/en/home/",
       "project_page": "https://app.digitalpublicgoods.net/r/smile",
       "repository_urls": [
@@ -42661,12 +41972,7 @@
       "licensing_concerns": "",
       "governance_model": "academic",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "GraphQL",
-        "REST",
-        "SWHID (ISO/IEC 18670)",
-        "CodeMeta"
-      ],
+      "standards_alignment": ["GraphQL", "REST", "SWHID (ISO/IEC 18670)", "CodeMeta"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -43118,14 +42424,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, API, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "api",
-        "web",
-        "data-analytics",
-        "statistics",
-        "business-register"
-      ],
+      "tags": ["backend", "api", "web", "data-analytics", "statistics", "business-register"],
       "website": "https://statbus.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/statbus-1",
       "repository_urls": ["https://github.com/statisticsnorway/statbus"],
@@ -43449,14 +42748,7 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, API, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "api",
-        "web",
-        "user-management",
-        "education",
-        "collaboration"
-      ],
+      "tags": ["backend", "api", "web", "user-management", "education", "collaboration"],
       "website": "https://lern.sunbird.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/sunbird-lern",
       "repository_urls": [
@@ -44186,17 +43478,10 @@
       "categories": ["Open Software"],
       "subcategories": ["mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "mobile",
-        "web",
-        "public-health-and-disease-surveillance",
-        "healthcare"
-      ],
+      "tags": ["mobile", "web", "public-health-and-disease-surveillance", "healthcare"],
       "website": "https://www.sormas.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/surveillance-outbreak-response-management-and-analysis-system",
-      "repository_urls": [
-        "https://github.com/SORMAS-Foundation/SORMAS-Project"
-      ],
+      "repository_urls": ["https://github.com/SORMAS-Foundation/SORMAS-Project"],
       "documentation_urls": [
         "https://sormas.org/how-it-works/",
         "https://github.com/SORMAS-Foundation/SORMAS-Project/tree/development/docs"
@@ -44205,14 +43490,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "UTF-8",
-        "HTML",
-        "CSS",
-        "HTTPS",
-        "OAuth 2",
-        "CSV"
-      ],
+      "standards_alignment": ["UTF-8", "HTML", "CSS", "HTTPS", "OAuth 2", "CSV"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -44954,13 +44232,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "HL7 C-CDA",
-        "RxNorm",
-        "FHIR",
-        "LOINC",
-        "SNOMED CT/ GPS"
-      ],
+      "standards_alignment": ["HL7 C-CDA", "RxNorm", "FHIR", "LOINC", "SNOMED CT/ GPS"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -45130,14 +44402,7 @@
       "categories": ["Open Data"],
       "subcategories": ["API, dataset, audio"],
       "project_types": ["DPG"],
-      "tags": [
-        "api",
-        "dataset",
-        "audio",
-        "open-data",
-        "data-collection",
-        "education"
-      ],
+      "tags": ["api", "dataset", "audio", "open-data", "data-collection", "education"],
       "website": "https://syspin.iisc.ac.in/",
       "project_page": "https://app.digitalpublicgoods.net/r/syspin",
       "repository_urls": [],
@@ -45269,18 +44534,11 @@
       "categories": ["Open Software"],
       "subcategories": ["backend, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "backend",
-        "web",
-        "finance-and-economic-development",
-        "payments"
-      ],
+      "tags": ["backend", "web", "finance-and-economic-development", "payments"],
       "website": "https://tazama.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/tazama",
       "repository_urls": ["https://github.com/tazama-lf"],
-      "documentation_urls": [
-        "https://github.com/tazama-lf/docs/blob/dev/README.md"
-      ],
+      "documentation_urls": ["https://github.com/tazama-lf/docs/blob/dev/README.md"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
@@ -45664,9 +44922,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": [],
-      "steward_organizations": [
-        "stiching-the-land-portal-land-portal-foundation"
-      ],
+      "steward_organizations": ["stiching-the-land-portal-land-portal-foundation"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-01", "SDG-02", "SDG-05", "SDG-11", "SDG-15", "SDG-16"],
@@ -46034,13 +45290,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SSL",
-        "HTTP",
-        "HTTPS",
-        "C99",
-        "Onion Routing Protocol"
-      ],
+      "standards_alignment": ["SSL", "HTTP", "HTTPS", "C99", "Onion Routing Protocol"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -46405,10 +45655,7 @@
       "website": "https://toaep.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/torkel-opsahl-academic-epublisher",
       "repository_urls": [],
-      "documentation_urls": [
-        "https://toaep.org/about/",
-        "https://toaep.org/about/"
-      ],
+      "documentation_urls": ["https://toaep.org/about/", "https://toaep.org/about/"],
       "licenses": ["CC-BY-NC-SA-4.0"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
@@ -46419,9 +45666,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["India", "Germany", "Norway"],
-      "steward_organizations": [
-        "centre-for-international-law-research-and-policy-cilrap"
-      ],
+      "steward_organizations": ["centre-for-international-law-research-and-policy-cilrap"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-04", "SDG-16"],
@@ -46568,9 +45813,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Singapore"],
-      "steward_organizations": [
-        "singapore-infocomm-media-development-authority-imda"
-      ],
+      "steward_organizations": ["singapore-infocomm-media-development-authority-imda"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-08", "SDG-09", "SDG-12", "SDG-17"],
@@ -47678,13 +46921,7 @@
       "categories": ["Open Content"],
       "subcategories": ["content aggregator, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "content-aggregator",
-        "web",
-        "data-analytics",
-        "government",
-        "data-visualization"
-      ],
+      "tags": ["content-aggregator", "web", "data-analytics", "government", "data-visualization"],
       "website": "https://iap.unido.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/unido-industrial-analytics-platform",
       "repository_urls": [],
@@ -47704,9 +46941,7 @@
       "govstack_listed": false,
       "govstack_notes": "",
       "deployment_countries": ["Austria"],
-      "steward_organizations": [
-        "united-nations-industrial-development-organization-unido"
-      ],
+      "steward_organizations": ["united-nations-industrial-development-organization-unido"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-04", "SDG-09", "SDG-17"],
@@ -48034,12 +47269,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "United States of America",
-        "Argentina",
-        "France",
-        "Peru"
-      ],
+      "deployment_countries": ["United States of America", "Argentina", "France", "Peru"],
       "steward_organizations": ["inter-american-development-bank"],
       "maintainers": [],
       "related_projects": [],
@@ -48275,9 +47505,7 @@
         "Thailand",
         "Syria"
       ],
-      "steward_organizations": [
-        "huridocs-human-rights-information-and-documentation-systems"
-      ],
+      "steward_organizations": ["huridocs-human-rights-information-and-documentation-systems"],
       "maintainers": [],
       "related_projects": [],
       "sdgs": ["SDG-16"],
@@ -48461,14 +47689,7 @@
       "licensing_concerns": "",
       "governance_model": "private",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "HTML",
-        "CSS",
-        "ECMAScript",
-        "OWASP",
-        "JSON",
-        "REST"
-      ],
+      "standards_alignment": ["HTML", "CSS", "ECMAScript", "OWASP", "JSON", "REST"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -48786,30 +48007,16 @@
       "categories": ["Open Software"],
       "subcategories": ["mobile, web"],
       "project_types": ["DPG"],
-      "tags": [
-        "mobile",
-        "web",
-        "public-health-and-disease-surveillance",
-        "healthcare"
-      ],
+      "tags": ["mobile", "web", "public-health-and-disease-surveillance", "healthcare"],
       "website": "https://github.com/johnsonandjohnson/vxnaid/wiki",
       "project_page": "https://app.digitalpublicgoods.net/r/vxnaid",
       "repository_urls": ["https://github.com/johnsonandjohnson/vxnaid"],
-      "documentation_urls": [
-        "https://github.com/johnsonandjohnson/vxnaid/wiki"
-      ],
+      "documentation_urls": ["https://github.com/johnsonandjohnson/vxnaid/wiki"],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "SSL",
-        "CIEL",
-        "ICD-10",
-        "LOINC",
-        "SNOMED CT/ GPS",
-        "TLS"
-      ],
+      "standards_alignment": ["SSL", "CIEL", "ICD-10", "LOINC", "SNOMED CT/ GPS", "TLS"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -49177,14 +48384,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "RDF",
-        "HTML",
-        "JSON",
-        "XML",
-        "UNICODE",
-        "SPARQL"
-      ],
+      "standards_alignment": ["RDF", "HTML", "JSON", "XML", "UNICODE", "SPARQL"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -49518,14 +48718,7 @@
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "RDF",
-        "URIs",
-        "HTML",
-        "WCAG 2.0/2.1",
-        "XML",
-        "UNICODE"
-      ],
+      "standards_alignment": ["RDF", "URIs", "HTML", "WCAG 2.0/2.1", "XML", "UNICODE"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -49848,9 +49041,7 @@
       "website": "https://wikirate.org/",
       "project_page": "https://app.digitalpublicgoods.net/r/wikirateorg",
       "repository_urls": ["https://github.com/wikirate/wikirate/"],
-      "documentation_urls": [
-        "https://app.swaggerhub.com/apis-docs/Decko/Wikirate/1.0.0"
-      ],
+      "documentation_urls": ["https://app.swaggerhub.com/apis-docs/Decko/Wikirate/1.0.0"],
       "licenses": ["CC-BY-4.0", "CC-BY-SA-4.0"],
       "licensing_concerns": "",
       "governance_model": "ngo non profit",
@@ -49860,11 +49051,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "United Kingdom",
-        "Germany",
-        "United States of America"
-      ],
+      "deployment_countries": ["United Kingdom", "Germany", "United States of America"],
       "steward_organizations": ["wikirate-international-e-v"],
       "maintainers": [],
       "related_projects": [],
@@ -50014,14 +49201,7 @@
       "licensing_concerns": "",
       "governance_model": "private",
       "funding_model": "unknown",
-      "standards_alignment": [
-        "JWT",
-        "SAML",
-        "XACML 3.0",
-        "OAuth 2",
-        "OIDC",
-        "FIDO2 SCIM 2.0"
-      ],
+      "standards_alignment": ["JWT", "SAML", "XACML 3.0", "OAuth 2", "OIDC", "FIDO2 SCIM 2.0"],
       "interoperability_frameworks": [],
       "govstack_building_blocks": [],
       "govstack_listed": false,
@@ -50197,12 +49377,7 @@
       "govstack_building_blocks": [],
       "govstack_listed": false,
       "govstack_notes": "",
-      "deployment_countries": [
-        "United Kingdom",
-        "Germany",
-        "United States of America",
-        "Gabon"
-      ],
+      "deployment_countries": ["United Kingdom", "Germany", "United States of America", "Gabon"],
       "steward_organizations": ["drivendata"],
       "maintainers": [],
       "related_projects": [],
@@ -52391,9 +51566,7 @@
       ],
       "website": "",
       "project_page": "https://ohs.foundation/projects#toolkit",
-      "repository_urls": [
-        "https://github.com/ohs-foundation/ohs-player-reference-web-portal"
-      ],
+      "repository_urls": ["https://github.com/ohs-foundation/ohs-player-reference-web-portal"],
       "documentation_urls": [],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
@@ -52520,9 +51693,7 @@
       "tags": ["ohs", "ohs-player"],
       "website": "",
       "project_page": "https://ohs.foundation/projects#toolkit",
-      "repository_urls": [
-        "https://github.com/ohs-foundation/ohs-player-reference-backend"
-      ],
+      "repository_urls": ["https://github.com/ohs-foundation/ohs-player-reference-backend"],
       "documentation_urls": [],
       "licenses": ["Apache-2.0"],
       "licensing_concerns": "",
@@ -53130,13 +52301,7 @@
       "country": "India",
       "city": "Bengaluru",
       "coordinates": { "lat": 12.9716, "lon": 77.5946 },
-      "associated_projects": [
-        "sunbird",
-        "cqube",
-        "sunbird-lern",
-        "sunbird-rc",
-        "sunbird-saral"
-      ],
+      "associated_projects": ["sunbird", "cqube", "sunbird-lern", "sunbird-rc", "sunbird-saral"],
       "partnerships": ["egov-foundation"],
       "funders": [],
       "staff": [],
@@ -53538,9 +52703,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "accessible-medical-records-via-integrated-technologies"
-      ],
+      "associated_projects": ["accessible-medical-records-via-integrated-technologies"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -53733,10 +52896,7 @@
       "country": "United States of America",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "aid-management-platform",
-        "open-contracting-portal-1"
-      ],
+      "associated_projects": ["aid-management-platform", "open-contracting-portal-1"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -54471,9 +53631,7 @@
       "country": "Nigeria",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "convexity-humanitarian-aid-transfer-solution-chats"
-      ],
+      "associated_projects": ["convexity-humanitarian-aid-transfer-solution-chats"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -55382,9 +54540,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "ffqms-food-fortification-quality-management-system"
-      ],
+      "associated_projects": ["ffqms-food-fortification-quality-management-system"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -55465,9 +54621,7 @@
       "country": "Italy",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "fuss-free-upgrade-for-a-digitally-sustainable-school"
-      ],
+      "associated_projects": ["fuss-free-upgrade-for-a-digitally-sustainable-school"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -56601,9 +55755,7 @@
       "country": "United Kingdom",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "measuring-real-power-usage-of-software-applications"
-      ],
+      "associated_projects": ["measuring-real-power-usage-of-software-applications"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -56738,10 +55890,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "modular-open-source-identity-platform",
-        "openg2p"
-      ],
+      "associated_projects": ["modular-open-source-identity-platform", "openg2p"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -57605,9 +56754,7 @@
       "country": "United States of America",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "oshwa-open-source-hardware-certification-program"
-      ],
+      "associated_projects": ["oshwa-open-source-hardware-certification-program"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -58609,9 +57756,7 @@
       "country": "Germany",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "surveillance-outbreak-response-management-and-analysis-system"
-      ],
+      "associated_projects": ["surveillance-outbreak-response-management-and-analysis-system"],
       "partnerships": [],
       "funders": [],
       "staff": [],
@@ -59097,9 +58242,7 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": [
-        "urban-platform-for-delivery-of-online-governance"
-      ],
+      "associated_projects": ["urban-platform-for-delivery-of-online-governance"],
       "partnerships": [],
       "funders": [],
       "staff": [],

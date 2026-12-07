@@ -10,7 +10,7 @@ export const provenanceEntrySchema = z.object({
   note: z.string().default("")
 });
 
-export const provenanceMapSchema = z.record(z.array(provenanceEntrySchema)).default({});
+export const provenanceMapSchema = z.record(z.string(), z.array(provenanceEntrySchema)).default({});
 
 export const maturityDimensionSchema = z.object({
   score: z.number().min(0).max(100),
