@@ -476,6 +476,25 @@ a:hover {
   color: #701a75;
   border-color: #f0abfc;
 }
+/* Projects the Atlas places in a DPI domain; shown on organizations (text contrast 8.2:1) */
+.badge--dpi {
+  background: #ffedd5;
+  color: #7c2d12;
+  border-color: #fdba74;
+}
+/* Badges listed together, such as an organization's project types with counts */
+.type-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.badge__count {
+  margin-left: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
 /* Expanded on hover; the expansion is also in the badge as screen-reader text */
 .badge abbr[title] {
   text-decoration: underline dotted;
