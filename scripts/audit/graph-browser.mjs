@@ -21,6 +21,11 @@ try {
   const data = await page.evaluate(() =>
     JSON.parse(document.getElementById("graph-data")?.textContent ?? '{"nodes":[],"edges":[]}')
   );
+  const api = await page.evaluate(async (apiUrl) => {
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error(`graph-v2 HTTP ${response.status}`);
+    return response.json();
+  }, new URL("api/graph-v2.json", baseUrl).toString());
   const isolateCount = await page.locator("#isolate-list li").count();
   const rowCount = await page.locator("#graph-list-panel tbody tr").count();
 
@@ -32,6 +37,17 @@ try {
   check("Recorded edges are exposed", data.edges.length > 0, `${data.edges.length} edges`);
   check("List view renders every edge", rowCount === data.edges.length, `${rowCount} rows`);
   check("Unmapped entities are listed separately", isolateCount > 0, `${isolateCount} isolates`);
+  check(
+    "Page and graph-v2 use the same edges",
+    api.edges.length === data.edges.length &&
+      api.edges.every((edge) => data.edges.some((pageEdge) => pageEdge.id === edge.id)),
+    `${data.edges.length} page / ${api.edges.length} API`
+  );
+  check(
+    "graph-v2 includes standards",
+    api.nodes.some((node) => node.kind === "standard"),
+    `${api.nodes.filter((node) => node.kind === "standard").length} standards`
+  );
 
   await page.locator("#atlas-graph").focus();
   await page.keyboard.press("Tab");

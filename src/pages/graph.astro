@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { emptyAtlasDataset, type AtlasDataset } from "../lib/schema";
 import { buildGraph } from "../lib/graph/build";
+import { withBase } from "../lib/paths";
 
 let dataset: AtlasDataset;
 try {
@@ -15,6 +16,7 @@ try {
 }
 
 const graph = buildGraph(dataset);
+const snapshotDate = dataset.generated_at.slice(0, 10);
 const kindCounts = {
   project: graph.visibleNodes.filter((node) => node.kind === "project").length,
   organization: graph.visibleNodes.filter((node) => node.kind === "organization").length,
@@ -36,6 +38,11 @@ const kindCounts = {
         ({kindCounts.project} projects, {kindCounts.organization} organizations, {kindCounts.standard} standards).
         {graph.stats.isolates} entities have no recorded relationship and are listed under
         “Needs research” rather than drawn as isolates.
+      </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
+        Snapshot {snapshotDate}. Data: <a href={withBase("/api/graph-v2.json")}>graph-v2 JSON</a>
+        (typed endpoints and evidence). The legacy <a href={withBase("/api/graph.json")}>graph.json</a>
+        remains available for existing consumers.
       </p>
     </header>
 

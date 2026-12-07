@@ -17,6 +17,7 @@ import {
   COMMUNITY_SIGNALS,
   communityLabel
 } from "../src/lib/community-label.js";
+import { serializeGraph } from "../src/lib/graph/serialize.js";
 import {
   COMMUNITY_HEALTH_ASSESSMENT_VERSION,
   COMMUNITY_HEALTH_CSV_COLUMNS,
@@ -243,7 +244,9 @@ export async function generateDatasets(dataset: AtlasDataset): Promise<void> {
     writeFile(path.join(OUT_DIR, "projects.csv"), buildCsv(preparedProjects)),
 
     // Graph
-    writeJsonFile(path.join(OUT_DIR, "graph.json"), buildGraphData(preparedDataset))
+    writeJsonFile(path.join(OUT_DIR, "graph.json"), buildGraphData(preparedDataset)),
+    // Versioned typed graph; the legacy graph.json stays for compatibility.
+    writeJsonFile(path.join(OUT_DIR, "graph-v2.json"), serializeGraph(preparedDataset))
   ];
 
   await Promise.all(writes);

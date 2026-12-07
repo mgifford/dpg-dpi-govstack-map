@@ -22,8 +22,10 @@ Static API artifacts are generated from the processed Atlas dataset:
 
 1. `data/manual/*.yml` and external sources are merged into `data/processed/atlas.json`
 2. `scripts/generate-datasets.ts` emits API-ready files into `public/api/`
-3. `scripts/generate-search-index.ts` emits `public/api/search-index.json`
-4. Astro builds pages that consume the same processed dataset at build time
+3. `scripts/generate-graph.ts` emits the typed `public/api/graph-v2.json` from the same snapshot
+4. `scripts/generate-search-index.ts` emits `public/api/search-index.json`
+5. Astro builds pages that consume the same processed dataset at build time, then
+   `npm run audit:graph-parity` checks page/API parity
 
 ---
 
@@ -112,7 +114,33 @@ GeoJSON FeatureCollection for map rendering. Current output emphasizes organizat
 
 ### `GET /api/graph.json`
 
-Graph-friendly node and edge data intended for relationship exploration and downstream analysis.
+Legacy graph-friendly node and edge data intended for relationship exploration and downstream
+analysis. It remains for compatibility. It is **untyped** and omits standards; use
+`/api/graph-v2.json` for new work.
+
+### `GET /api/graph-v2.json`
+
+Versioned typed graph built from the same Atlas snapshot as the HTML. Current `schema_version`:
+`2.0.0`.
+
+Contains:
+
+- `graph_id`, `generated_at` and `source_snapshot` counts for the exact Atlas snapshot
+- `method`: recorded-only relationship policy, predicate registry version, direction policy and
+  evidence policy
+- `predicates`: the controlled predicate registry (direction, expected endpoint kinds and evidence
+  guidance)
+- `nodes`: every project, organization and standard, with a stable `kind:id` key
+- `edges`: recorded relationships only. Each edge has typed `sourceKey` / `targetKey`, predicate,
+  direction, `directionReviewed`, `swapped`, evidence, confidence, strength and provenance
+- `isolates`: node keys with no recorded relationship. They are not deleted from `nodes`; the page
+  hides them by default and lists them under “Needs research”
+- `issues`: ambiguous, dangling or invalid records that were excluded rather than guessed
+- `stats`: entity, visible-node, edge, isolate, issue and component counts
+
+The page and this API are checked for edge-id, visible-node and endpoint parity by
+`npm run audit:graph-parity` during `npm run build`. The legacy `graph.json` remains available and
+is not replaced.
 
 ### `GET /api/projects.csv`
 

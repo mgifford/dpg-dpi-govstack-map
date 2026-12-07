@@ -79,6 +79,7 @@ It is designed for long-term stewardship: no databases to operate, no servers to
 │       ├── map.geojson
 │       ├── projects.csv
 │       ├── graph.json
+│       ├── graph-v2.json
 │       └── search-index.json
 │
 ├── scripts/
@@ -153,7 +154,8 @@ It is designed for long-term stewardship: no databases to operate, no servers to
    e. Persist updated atlas.json
    f. Generate static API outputs → scripts/generate-datasets.ts
       - public/api/projects.json, atlas.json, organizations.json,
-        relationships.json, deployments.json, map.geojson, projects.csv, graph.json
+        relationships.json, deployments.json, map.geojson, projects.csv, graph.json,
+        graph-v2.json
    g. Build Lunr search index → scripts/generate-search-index.ts
 3. Commit changed data files to main branch
 4. Commit triggers deploy.yml → Astro build → GitHub Pages
