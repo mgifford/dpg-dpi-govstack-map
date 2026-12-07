@@ -611,7 +611,7 @@ function newProject(input: {
       documentation_quality: 30,
       onboarding_quality: 30,
       dependency_freshness: 30,
-      security_advisories_open: 0,
+      security_advisories_open: null,
       openssf_scorecard: null
     },
     provenance: {

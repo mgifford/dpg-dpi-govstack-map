@@ -5,16 +5,21 @@ import path from "node:path";
 import { enrichWithGitHub } from "../scripts/enrich-github";
 import { projectSchema, type Project } from "../src/lib/schema";
 
-// A real record, pointed at a repository that only this test's fake GitHub knows.
+// A real record, pointed at a repository that only this test's fake GitHub knows. Values the
+// monthly update refreshes are reset, so the test does not depend on the latest data.
 const atlas = JSON.parse(readFileSync(path.resolve("data/processed/atlas.json"), "utf8"));
+const consul = atlas.projects.find((p: { id: string }) => p.id === "consul-democracy");
+const provenance = { ...consul.provenance };
+delete provenance.issue_closure_rate;
 const project: Project = projectSchema.parse({
-  ...atlas.projects.find((p: { id: string }) => p.id === "consul-democracy"),
+  ...consul,
   repository_urls: ["https://github.com/atlas-test-owner/atlas-test-repo"],
   community_health: {
-    ...atlas.projects.find((p: { id: string }) => p.id === "consul-democracy").community_health,
+    ...consul.community_health,
     commits_last_12_months: 77,
     issue_closure_rate: null
-  }
+  },
+  provenance
 });
 
 const now = Date.now();
@@ -35,7 +40,8 @@ function fakeGitHub(url: string, init?: RequestInit): Response {
       forks_count: 2,
       watchers_count: 10,
       open_issues_count: 31, // REST: includes open pull requests
-      pushed_at: "2026-12-01T00:00:00Z"
+      pushed_at: "2026-12-01T00:00:00Z",
+      archived: false
     });
   }
   if (p === "/stats/commit_activity") return json(Array.from({ length: 52 }, () => ({ total: 5 })));
@@ -51,16 +57,27 @@ function fakeGitHub(url: string, init?: RequestInit): Response {
       Array.from({ length: page === 1 ? 100 : 20 }, (_, i) => ({ login: `u${page}-${i}` }))
     );
   }
-  if (p === "/releases") return json([]);
+  if (p === "/releases") {
+    return json([
+      {
+        tag_name: "v2",
+        published_at: "2026-11-01T00:00:00Z",
+        assets: [{ download_count: 7 }, { download_count: 5 }]
+      },
+      { tag_name: "v1", published_at: "2026-05-01T00:00:00Z", assets: [] }
+    ]);
+  }
   if (p === "/contents") {
     return json([
       { name: "code_of_conduct.md", type: "file" },
       { name: "README.md", type: "file" },
       { name: ".github", type: "dir" },
+      { name: "Docs", type: "dir" },
       { name: "src", type: "dir" }
     ]);
   }
   if (p === "/contents/.github") return json([{ name: "SECURITY.md", type: "file" }]);
+  if (p === "/contents/Docs") return json([{ name: "Accessibility.md", type: "file" }]);
   return json({ message: "Not Found" }, 404);
 }
 
@@ -88,7 +105,16 @@ describe("enrichWithGitHub", () => {
   it("reads governance files, all contributors, issue counts and recent activity", async () => {
     const { project: enriched, repository } = await enrichWithGitHub(project);
 
-    expect(repository?.governance_files).toEqual(["CODE_OF_CONDUCT.md", "SECURITY.md"]);
+    expect(repository?.governance_files).toEqual([
+      "CODE_OF_CONDUCT.md",
+      "SECURITY.md",
+      "ACCESSIBILITY.md"
+    ]);
+    expect(repository?.accessibility_file).toBe(true);
+    expect(repository?.docs_folder).toBe(true);
+    expect(repository?.archived).toBe(false);
+    expect(repository?.release_downloads).toBe(12);
+    expect(repository?.release_assets).toBe(2);
     expect(repository?.code_of_conduct).toBe(true);
     expect(repository?.security_policy).toBe(true);
     expect(repository?.contributors).toBe(120);

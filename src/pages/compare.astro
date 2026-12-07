@@ -61,7 +61,7 @@ const dimensions = [
             {projects.map((project) => (
               <tr>
                 <th scope="row"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></th>
-                {dimensions.map(([key]) => <td>{project.maturity_scores?.[key].score ?? "n/a"}</td>)}
+                {dimensions.map(([key]) => <td>{project.maturity_scores?.[key].score ?? "Not measured"}</td>)}
               </tr>
             ))}
           </tbody>
@@ -81,10 +81,10 @@ const dimensions = [
               ].map(([label, value]) => (
                 <div class="score-bar">
                   <span class="score-bar__label" style="min-width: 12ch;">{label}</span>
-                  <div class="score-bar__track" role="progressbar" aria-label={`${project.name} ${label}: ${value} out of 100`} aria-valuenow={value as number} aria-valuemin={0} aria-valuemax={100}>
+                  <div class="score-bar__track" aria-hidden="true">
                     <div class="score-bar__fill" style={`width: ${value}%;`}></div>
                   </div>
-                  <span class="score-bar__value">{value}</span>
+                  <span class="score-bar__value">{value}<span class="sr-only"> out of 100</span></span>
                 </div>
               ))}
             </div>

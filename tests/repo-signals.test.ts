@@ -5,8 +5,10 @@ import {
   collectPages,
   commitsInLastYear,
   detectGovernanceFiles,
+  hasDocsFolder,
   issueClosureRate,
-  recentContributorCount
+  recentContributorCount,
+  releaseDownloads
 } from "../scripts/lib/repo-signals";
 import { fetchJsonWithCache } from "../scripts/lib/fetch";
 
@@ -31,6 +33,12 @@ describe("detectGovernanceFiles", () => {
         { dir: "docs", names: ["governance.rst", "CONTRIBUTING.txt"] }
       ])
     ).toEqual(["CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "GOVERNANCE.md"]);
+  });
+
+  it("finds ACCESSIBILITY.md, as OCC's label scores it", () => {
+    expect(
+      detectGovernanceFiles([{ dir: "docs", names: ["accessibility.md", "ACCESSIBILITY-PLAN.md"] }])
+    ).toEqual(["ACCESSIBILITY.md"]);
   });
 
   it("counts publiccode.yml only at the root, and ignores look-alikes", () => {
@@ -135,5 +143,21 @@ describe("fetchJsonWithCache and 202 Accepted", () => {
       allowStale: false
     });
     expect(data).toBeNull();
+  });
+});
+
+describe("documentation folder and release downloads", () => {
+  it("finds a docs folder at the root, whatever its case", () => {
+    expect(hasDocsFolder(["src", "Docs"])).toBe(true);
+    expect(hasDocsFolder(["documentation"])).toBe(true);
+    expect(hasDocsFolder(["src", "website"])).toBe(false);
+    expect(hasDocsFolder(null)).toBeNull();
+  });
+
+  it("adds up downloads of files attached to the 10 latest releases", () => {
+    const releases = Array.from({ length: 12 }, () => ({ assets: [{ download_count: 100 }] }));
+    expect(releaseDownloads(releases)).toEqual({ downloads: 1000, assets: 10 });
+    expect(releaseDownloads([{ assets: [] }, {}])).toEqual({ downloads: 0, assets: 0 });
+    expect(releaseDownloads(null)).toBeNull();
   });
 });

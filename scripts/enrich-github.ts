@@ -16,8 +16,10 @@ import {
   detectGovernanceFiles,
   GITHUB_COMMUNITY_DIRS,
   GITLAB_COMMUNITY_DIRS,
+  hasDocsFolder,
   issueClosureRate,
   recentContributorCount,
+  releaseDownloads,
   type ContributorWeeks,
   type DirectoryListing
 } from "./lib/repo-signals.js";
@@ -43,6 +45,7 @@ interface GhRepo {
   watchers_count: number;
   open_issues_count: number;
   pushed_at: string | null;
+  archived?: boolean;
 }
 
 interface GhCommitActivity {
@@ -56,6 +59,7 @@ interface GhContributor {
 interface GhRelease {
   tag_name: string;
   published_at: string;
+  assets?: { download_count?: number }[];
 }
 
 interface GhContentItem {
@@ -64,6 +68,7 @@ interface GhContentItem {
 }
 
 interface GlProject {
+  archived?: boolean;
   star_count?: number;
   forks_count?: number;
   open_issues_count?: number;
@@ -300,6 +305,8 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     ))
   ];
   const governanceFiles = detectGovernanceFiles(listings);
+  const rootRead = Array.isArray(contents);
+  const downloads = releaseDownloads(Array.isArray(releases) ? releases : null);
   const enrichedAt = new Date().toISOString();
 
   const repository: Repository = {
@@ -323,6 +330,13 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     contributing_guidelines:
       governanceFiles.includes("CONTRIBUTING.md") || governanceFiles.includes("PUBLICCODE.YML"),
     security_policy: governanceFiles.includes("SECURITY.md"),
+    accessibility_file: rootRead ? governanceFiles.includes("ACCESSIBILITY.md") : null,
+    docs_folder: hasDocsFolder(
+      rootRead ? rootItems.filter((item) => item.type === "dir").map((item) => item.name) : null
+    ),
+    archived: typeof ghRepo.archived === "boolean" ? ghRepo.archived : null,
+    release_downloads: downloads?.downloads ?? null,
+    release_assets: downloads?.assets ?? null,
     dependency_health: project.community_health.dependency_freshness,
     openssf_score: project.community_health.openssf_scorecard ?? null,
     provenance: {
@@ -539,6 +553,7 @@ async function enrichWithGitLab(
     ))
   ];
   const governanceFiles = detectGovernanceFiles(listings);
+  const treeRead = Array.isArray(tree);
   const enrichedAt = new Date().toISOString();
 
   const repository: Repository = {
@@ -562,6 +577,18 @@ async function enrichWithGitLab(
     contributing_guidelines:
       governanceFiles.includes("CONTRIBUTING.md") || governanceFiles.includes("PUBLICCODE.YML"),
     security_policy: governanceFiles.includes("SECURITY.md"),
+    accessibility_file: treeRead ? governanceFiles.includes("ACCESSIBILITY.md") : null,
+    docs_folder: hasDocsFolder(
+      treeRead
+        ? rootItems
+            .filter((item) => item.type === "tree" && item.name)
+            .map((item) => String(item.name))
+        : null
+    ),
+    archived: typeof glProject.archived === "boolean" ? glProject.archived : null,
+    // GitLab's API gives no download counts for release files.
+    release_downloads: null,
+    release_assets: null,
     dependency_health: project.community_health.dependency_freshness,
     openssf_score: project.community_health.openssf_scorecard ?? null,
     provenance: {

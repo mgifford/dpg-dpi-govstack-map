@@ -5,6 +5,8 @@ import path from "node:path";
 import type { AtlasDataset, Project } from "../../lib/schema";
 import { withBase } from "../../lib/paths";
 import ProjectTypeBadges from "../../components/ProjectTypeBadges.astro";
+import CommunityHealthLabel from "../../components/CommunityHealthLabel.astro";
+import { communityLabel } from "../../lib/community-label";
 
 export async function getStaticPaths() {
   let dataset: AtlasDataset;
@@ -23,6 +25,7 @@ export async function getStaticPaths() {
 interface Props { project: Project; dataset: AtlasDataset; }
 const { project, dataset } = Astro.props;
 const licenseBadgeClass = `badge badge--license-${project.license_model}`;
+const healthLabel = communityLabel(project, dataset.repositories);
 
 const scoreRows = [
   {
@@ -102,9 +105,9 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
       </ol>
     </nav>
 
-    <div style="display: grid; grid-template-columns: 1fr 300px; gap: var(--space-10); align-items: start;">
-      <!-- Main content -->
-      <main>
+    <div class="project-layout">
+      <!-- Main content: a div, as the layout already provides the page's one main landmark -->
+      <div class="project-layout__main">
         <header style="margin-bottom: var(--space-8);">
           <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4);">
             <span class={`badge badge--${project.maturity_level}`}>{project.maturity_level}</span>
@@ -135,6 +138,8 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
         <!-- Community health -->
         <section aria-labelledby="health-heading" style="margin-bottom: var(--space-10);">
           <h2 id="health-heading" style="margin-bottom: var(--space-6);">Community Health</h2>
+          <CommunityHealthLabel label={healthLabel} />
+          <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Activity and estimates</h3>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6);">
             <div class="stat">
               <span class="stat__value">{project.community_health.commits_last_12_months}</span>
@@ -175,10 +180,10 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
             ].map(({ label, value }) => (
               <div class="score-bar">
                 <span class="score-bar__label" style="min-width: 16ch; font-size: var(--text-xs);">{label}</span>
-                <div class="score-bar__track" role="progressbar" aria-label={`${label}: ${value} out of 100`} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
+                <div class="score-bar__track" aria-hidden="true">
                   <div class="score-bar__fill" style={`width: ${value}%`}></div>
                 </div>
-                <span class="score-bar__value">{value}</span>
+                <span class="score-bar__value">{value}<span class="sr-only"> out of 100</span></span>
               </div>
             ))}
           </div>
@@ -197,7 +202,7 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
             many values are manually curated seed scores with attached rationales and should be treated as explainable estimates
             rather than final automated rankings.
           </p>
-          <div style="overflow-x: auto;">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Score rationale and provenance">
             <table class="data-table" aria-label="Score rationale and provenance">
               <thead>
                 <tr>
@@ -294,35 +299,37 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
                 {deploymentNotes.map((entry) => entry.note || entry.source).join(" ")}
               </p>
             )}
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Country</th>
-                  <th scope="col">Government / Ministry</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Partner</th>
-                  <th scope="col">Evidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {deployments.map((d) => (
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Deployments">
+              <table class="data-table">
+                <thead>
                   <tr>
-                    <td>{d.country}</td>
-                    <td>{d.government} — {d.ministry}</td>
-                    <td>{d.deployment_type}</td>
-                    <td><span class={`badge badge--${d.deployment_status === "active" ? "mature" : d.deployment_status === "pilot" ? "growing" : "emerging"}`}>{d.deployment_status}</span></td>
-                    <td>{d.implementation_partner}</td>
-                    <td>
-                      <div style="display: flex; flex-direction: column; gap: 2px; font-size: var(--text-xs);">
-                        <span>{d.source || "Unspecified source"}</span>
-                        <span style="color: var(--color-text-muted);">Confidence: {Math.round(d.confidence * 100)}%</span>
-                      </div>
-                    </td>
+                    <th scope="col">Country</th>
+                    <th scope="col">Government / Ministry</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Partner</th>
+                    <th scope="col">Evidence</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {deployments.map((d) => (
+                    <tr>
+                      <td>{d.country}</td>
+                      <td>{d.government} — {d.ministry}</td>
+                      <td>{d.deployment_type}</td>
+                      <td><span class={`badge badge--${d.deployment_status === "active" ? "mature" : d.deployment_status === "pilot" ? "growing" : "emerging"}`}>{d.deployment_status}</span></td>
+                      <td>{d.implementation_partner}</td>
+                      <td>
+                        <div style="display: flex; flex-direction: column; gap: 2px; font-size: var(--text-xs);">
+                          <span>{d.source || "Unspecified source"}</span>
+                          <span style="color: var(--color-text-muted);">Confidence: {Math.round(d.confidence * 100)}%</span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         )}
 
@@ -370,7 +377,7 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
             </div>
           </section>
         )}
-      </main>
+      </div>
 
       <!-- Sidebar metadata -->
       <aside aria-label="Project metadata" style="position: sticky; top: calc(64px + var(--space-4));">

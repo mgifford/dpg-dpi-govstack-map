@@ -9,6 +9,7 @@ export const GOVERNANCE_FILES = [
   "CONTRIBUTING.md",
   "SECURITY.md",
   "GOVERNANCE.md",
+  "ACCESSIBILITY.md",
   "PUBLICCODE.YML"
 ] as const;
 
@@ -21,7 +22,8 @@ const STEMS: Readonly<Record<string, (typeof GOVERNANCE_FILES)[number]>> = {
   CODE_OF_CONDUCT: "CODE_OF_CONDUCT.md",
   CONTRIBUTING: "CONTRIBUTING.md",
   SECURITY: "SECURITY.md",
-  GOVERNANCE: "GOVERNANCE.md"
+  GOVERNANCE: "GOVERNANCE.md",
+  ACCESSIBILITY: "ACCESSIBILITY.md"
 };
 const TEXT_EXTENSIONS = new Set(["", "MD", "MARKDOWN", "RST", "TXT", "ADOC"]);
 
@@ -99,4 +101,31 @@ export async function collectPages<T>(
     if (batch.length < perPage) return { items, complete: true };
   }
   return { items, complete: false };
+}
+
+/** Folder names, at the repository root, that hold a project's documentation. */
+export const DOCS_FOLDERS = ["docs", "documentation", "doc"];
+
+/** Whether the root has a documentation folder; null when the root listing was not read. */
+export function hasDocsFolder(rootDirectoryNames: string[] | null): boolean | null {
+  if (rootDirectoryNames == null) return null;
+  return rootDirectoryNames.some((name) => DOCS_FOLDERS.includes(name.toLowerCase()));
+}
+
+/** How many of the latest releases are read for download counts, as OCC does. */
+export const RELEASES_COUNTED = 10;
+
+/**
+ * Downloads of, and number of, files attached to the latest releases. Null when the releases were
+ * not read. Source archives that GitHub generates are not attached files and have no count.
+ */
+export function releaseDownloads(
+  releases: { assets?: { download_count?: number }[] }[] | null
+): { downloads: number; assets: number } | null {
+  if (!Array.isArray(releases)) return null;
+  const assets = releases.slice(0, RELEASES_COUNTED).flatMap((release) => release.assets ?? []);
+  return {
+    downloads: assets.reduce((sum, asset) => sum + (asset.download_count ?? 0), 0),
+    assets: assets.length
+  };
 }

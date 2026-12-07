@@ -596,6 +596,144 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+/* ── Project page layout: two columns, one below 900px ─────── */
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--space-10);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .project-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ── Community Health label ────────────────────────────────── */
+.health-label {
+  max-inline-size: 30rem;
+  margin-block-end: var(--space-8);
+  padding: var(--space-4);
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.health-label__title {
+  margin: 0;
+  padding-block-end: var(--space-2);
+  border-block-end: 0.4rem solid currentColor;
+  font-size: var(--text-xl);
+}
+.health-label__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  padding-block: var(--space-3);
+  border-block-end: 0.25rem solid currentColor;
+}
+.health-label__score-label {
+  font-weight: 700;
+}
+.health-label__score strong {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.health-label__score strong span[aria-hidden] {
+  font-size: 0.75em;
+}
+.health-label__band {
+  margin-inline-start: auto;
+  font-weight: 700;
+}
+.health-label__unscored {
+  margin: var(--space-3) 0;
+}
+.health-label__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.health-label__table th,
+.health-label__table td {
+  padding: var(--space-1) 0;
+  border-block-end: 1px solid currentColor;
+  text-align: start;
+  vertical-align: baseline;
+}
+.health-label__table thead th {
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.health-label__table tbody th {
+  font-weight: 600;
+}
+.health-label__table td,
+.health-label__table thead th:not(:first-child) {
+  padding-inline-start: var(--space-3);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.health-label__points,
+.health-label__nowrap {
+  white-space: nowrap;
+}
+.health-label__inline-points {
+  display: none;
+}
+/* Narrow screens: two columns, with each signal's points under its value. */
+@media (max-width: 30rem) {
+  .health-label {
+    padding: var(--space-3);
+  }
+  .health-label__points {
+    display: none;
+  }
+  .health-label__inline-points {
+    display: block;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+}
+.health-label__checked {
+  margin: var(--space-2) 0 0;
+}
+.health-label__footer {
+  margin-block-start: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: 0.25rem solid currentColor;
+  font-size: var(--text-xs);
+}
+.health-label__footer p {
+  margin: 0 0 var(--space-1);
+}
+@media (forced-colors: active) {
+  .health-label {
+    border-color: CanvasText;
+  }
+}
+@media print {
+  .health-label {
+    break-inside: avoid;
+    color: black;
+    background: white;
+  }
+}
+
 /* ── Filters ───────────────────────────────────────────────── */
 .filter-panel {
   background: var(--color-surface);

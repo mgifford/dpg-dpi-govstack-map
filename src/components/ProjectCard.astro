@@ -49,20 +49,20 @@ const licenseBadgeClass = `badge badge--license-${project.license_model}`;
   </div>
 
   <!-- Score bars — accessible with labelled values -->
-  <div aria-label="Project scores" style="display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4);">
+  <div role="group" aria-label="Project scores" style="display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4);">
     <div class="score-bar">
       <span class="score-bar__label" id={`activity-label-${project.id}`}>Activity</span>
-      <div class="score-bar__track" role="progressbar" aria-labelledby={`activity-label-${project.id}`} aria-valuenow={project.activity_score} aria-valuemin={0} aria-valuemax={100}>
+      <div class="score-bar__track" aria-hidden="true">
         <div class="score-bar__fill" style={`width: ${project.activity_score}%`}></div>
       </div>
-      <span class="score-bar__value" aria-hidden="true">{project.activity_score}</span>
+      <span class="score-bar__value">{project.activity_score}<span class="sr-only"> out of 100</span></span>
     </div>
     <div class="score-bar">
       <span class="score-bar__label" id={`sustain-label-${project.id}`}>Sustain</span>
-      <div class="score-bar__track" role="progressbar" aria-labelledby={`sustain-label-${project.id}`} aria-valuenow={project.sustainability_score} aria-valuemin={0} aria-valuemax={100}>
+      <div class="score-bar__track" aria-hidden="true">
         <div class="score-bar__fill" style={`width: ${project.sustainability_score}%; background: var(--color-success)`}></div>
       </div>
-      <span class="score-bar__value" aria-hidden="true">{project.sustainability_score}</span>
+      <span class="score-bar__value">{project.sustainability_score}<span class="sr-only"> out of 100</span></span>
     </div>
   </div>
 

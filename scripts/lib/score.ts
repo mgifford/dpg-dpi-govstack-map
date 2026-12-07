@@ -20,7 +20,7 @@ export function calculateSustainabilityScore(project: Project): number {
   const docs = health.documentation_quality * 0.2;
   const onboarding = health.onboarding_quality * 0.2;
   const dependency = health.dependency_freshness * 0.2;
-  const securityPenalty = Math.min(health.security_advisories_open * 4, 20);
+  const securityPenalty = Math.min((health.security_advisories_open ?? 0) * 4, 20);
   return clamp(Math.round(governance + docs + onboarding + dependency - securityPenalty));
 }
 
