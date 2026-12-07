@@ -184,6 +184,17 @@
     "duplicate_edges": 0,
     "duplicate_edge_examples": []
   },
+  "resolved": {
+    "typed_edges": 76,
+    "visible_nodes": 66,
+    "isolates": 491,
+    "issues": 0,
+    "direction_reviewed": 58,
+    "direction_unreviewed": 18,
+    "reviewed_overrides": 39,
+    "swapped_overrides": 25,
+    "note": "Raw-record diagnostics above are not the typed graph. The builder applies reviewed overrides and excludes unresolved records."
+  },
   "predicates": {
     "counts": [
       { "value": "governed_by", "count": 24 },
@@ -346,13 +357,13 @@
   },
   "payload": { "atlas_json_bytes": 11668337, "graph_json_bytes": 113227 },
   "reviewTasks": [
-    "Resolve 14 raw ID collisions across entity kinds: avyantra-health-technologies, bahmni, bisa-health, boxtribute, code-your-future, crosscut, farmos, govdirectory, kobotoolbox, open-food-facts, opencrvs, openfn, openspp, prozorro-sale",
-    "Review 15 relationship endpoint(s) with ambiguous kind.",
+    "Raw records: 14 IDs are shared across entity kinds (avyantra-health-technologies, bahmni, bisa-health, boxtribute, code-your-future, crosscut, farmos, govdirectory, kobotoolbox, open-food-facts, opencrvs, openfn, openspp, prozorro-sale). The typed builder uses record-level overrides; new records must carry source_kind/target_kind.",
+    "Raw records: 15 relationship endpoint(s) have an ambiguous kind. The typed builder resolves them with 39 reviewed overrides; migrate new records to explicit source_kind/target_kind.",
     "No dangling relationship endpoints.",
-    "Review 4 relationship(s) whose source and target use the same raw ID.",
-    "Review 24 directional predicate(s) recorded from organization to project.",
-    "Graph API and page node counts match.",
-    "Add 10 standard records to the graph model or document their absence.",
-    "Hide 502 isolated entities by default and provide a searchable needs-research list."
+    "Raw records: 4 relationship(s) reuse the same raw ID. The builder separates the reviewed project/organization kinds; do not add new raw self-loops.",
+    "Raw records: 24 directional predicate(s) are recorded organization to project. Reviewed stewardship overrides swap the supported cases; 18 directed edges still need direction review.",
+    "Legacy graph API project/organization node counts match; graph-v2 adds the standards.",
+    "Legacy graph.json still omits 10 standards; graph-v2 and the page include them.",
+    "Raw records have 502 isolated entities; the typed page hides and lists them under Needs research. Keep that list current."
   ]
 }

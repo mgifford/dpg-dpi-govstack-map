@@ -12,6 +12,10 @@ npm run audit:graph
 
 Machine-readable output: `data/processed/graph-diagnostics.json`.
 
+`npm run audit:graph` reports the **raw** records. The typed graph builder resolves many of these
+through reviewed overrides (Phase 1). The report now includes a `resolved` section so the raw counts
+are not mistaken for what the page or `graph-v2.json` actually draws.
+
 ## Snapshot
 
 | Item                                              |   Count |
