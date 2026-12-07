@@ -1,19 +1,31 @@
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 
-const baseUrl = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4321/dpg-dpi-govstack-map/";
+// The site is served under a base path, so the base URL must end in "/" for
+// routes to resolve beneath it.
+const rawBaseUrl = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4321/dpg-dpi-govstack-map/";
+const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl : `${rawBaseUrl}/`;
 
-// Routes are relative to the Atlas base path, so `new URL("projects/", base)` keeps the base.
+// Routes are written from the site root. The leading "/" is dropped below, so
+// `new URL("projects/", base)` keeps the base path.
 const routes = (
   process.env.AUDIT_ROUTES ??
   [
     "/",
     "/projects/",
-    "/methodology/",
+    "/organizations/",
     "/compare/",
+    "/map/",
+    "/graph/",
+    "/deployments/",
+    "/standards/",
+    "/methodology/",
     "/sustainability/",
+    "/accessibility/",
+    // A project with a scored Community Health label.
     "/projects/chamilo/",
     "/projects/drupal/",
+    // A project whose repository could not be read, so its label is unscored.
     "/projects/mosip/",
     "/projects/cqube/",
     "/projects/advocacy-training-for-community-health-workers/"
@@ -23,6 +35,7 @@ const routes = (
   .map((route) => route.trim())
   .filter(Boolean);
 
+// The site follows prefers-color-scheme, so check every page in both.
 const colorSchemes = (process.env.AUDIT_SCHEMES ?? "light,dark")
   .split(",")
   .map((scheme) => scheme.trim())
@@ -51,7 +64,15 @@ for (const scheme of colorSchemes) {
       const label = `${route} [${scheme}, ${width}px]`;
       checks += 1;
       try {
-        await page.goto(url, { waitUntil: "networkidle", timeout: 30_000 });
+        const response = await page.goto(url, { waitUntil: "networkidle", timeout: 30_000 });
+        // Fail rather than audit an error page: a 404 page can pass axe.
+        if (!response || !response.ok()) {
+          failed = true;
+          const status = response ? `HTTP ${response.status()}` : "no response";
+          console.error(`\n[axe] ${label} — ${status} for ${url}; page not audited`);
+          continue;
+        }
+
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
           .analyze();

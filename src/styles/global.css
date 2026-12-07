@@ -1160,6 +1160,79 @@ a:hover {
   background: var(--color-surface);
 }
 
+/*
+ * Map rules are scoped to #atlas-map because leaflet.css loads after this
+ * file, and its selectors would otherwise win ties.
+ */
+
+/* Markers: a 24 × 24 hit area (WCAG 2.2 SC 2.5.8) set by iconSize in
+   AtlasMap.astro, with the visible 14px dot centred in it. */
+#atlas-map .atlas-marker {
+  display: grid;
+  place-items: center;
+}
+.atlas-marker__dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.atlas-marker__dot--organization {
+  background: #005fcc;
+}
+.atlas-marker__dot--project {
+  background: #166534;
+}
+
+.atlas-popup__meta {
+  color: var(--color-text-muted);
+}
+
+/* Leaflet's attribution and popups assume a light background. */
+@media (prefers-color-scheme: dark) {
+  #atlas-map .leaflet-control-attribution {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  #atlas-map .leaflet-control-attribution a,
+  #atlas-map .leaflet-popup-content a {
+    color: var(--color-link);
+  }
+  #atlas-map .leaflet-popup-content-wrapper,
+  #atlas-map .leaflet-popup-tip {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  #atlas-map a.leaflet-popup-close-button {
+    color: var(--color-text-muted);
+  }
+  #atlas-map a.leaflet-popup-close-button:hover,
+  #atlas-map a.leaflet-popup-close-button:focus {
+    color: var(--color-text);
+  }
+}
+[data-theme="dark"] #atlas-map .leaflet-control-attribution {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+[data-theme="dark"] #atlas-map .leaflet-control-attribution a,
+[data-theme="dark"] #atlas-map .leaflet-popup-content a {
+  color: var(--color-link);
+}
+[data-theme="dark"] #atlas-map .leaflet-popup-content-wrapper,
+[data-theme="dark"] #atlas-map .leaflet-popup-tip {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+[data-theme="dark"] #atlas-map a.leaflet-popup-close-button {
+  color: var(--color-text-muted);
+}
+[data-theme="dark"] #atlas-map a.leaflet-popup-close-button:hover,
+[data-theme="dark"] #atlas-map a.leaflet-popup-close-button:focus {
+  color: var(--color-text);
+}
+
 /* ── Graph container ────────────────────────────────────────── */
 #atlas-graph {
   width: 100%;
