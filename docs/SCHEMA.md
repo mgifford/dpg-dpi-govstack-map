@@ -176,22 +176,24 @@ conformance and a missing file is not a failed audit.
 
 ## Organization
 
-| Field                 | Type                                   | Description                                         |
-| --------------------- | -------------------------------------- | --------------------------------------------------- |
-| `id`                  | `string`                               | Unique slug                                         |
-| `name`                | `string`                               | Display name                                        |
-| `type`                | `string`                               | e.g., "academic", "ngo", "foundation", "government" |
-| `website`             | `string`                               | Website URL                                         |
-| `country`             | `string`                               | HQ country                                          |
-| `city`                | `string`                               | HQ city                                             |
-| `coordinates`         | `{ lat: number, lon: number } \| null` | Geographic coordinates                              |
-| `associated_projects` | `string[]`                             | Project IDs                                         |
-| `partnerships`        | `string[]`                             | Partner org IDs                                     |
-| `funders`             | `string[]`                             | Funder org IDs                                      |
-| `staff`               | `string[]`                             | Person IDs                                          |
-| `github_org`          | `string`                               | GitHub organization slug                            |
-| `linkedin`            | `string`                               | LinkedIn URL                                        |
-| `governance_role`     | `string`                               | e.g., "steward", "funder", "implementer"            |
+| Field                 | Type                                           | Description                                                                            |
+| --------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `id`                  | `string`                                       | Unique slug                                                                            |
+| `name`                | `string`                                       | Display name                                                                           |
+| `type`                | `string`                                       | e.g., "academic", "ngo", "foundation", "government"                                    |
+| `website`             | `string`                                       | Website URL                                                                            |
+| `country`             | `string`                                       | HQ country                                                                             |
+| `city`                | `string`                                       | HQ city                                                                                |
+| `coordinates`         | `{ lat: number, lon: number } \| null`         | Geographic coordinates                                                                 |
+| `associated_projects` | `string[]`                                     | Project IDs                                                                            |
+| `partnerships`        | `string[]`                                     | Partner org IDs                                                                        |
+| `funders`             | `string[]`                                     | Funder org IDs                                                                         |
+| `staff`               | `string[]`                                     | Person IDs                                                                             |
+| `github_org`          | `string`                                       | GitHub organization slug                                                               |
+| `linkedin`            | `string`                                       | LinkedIn URL                                                                           |
+| `governance_role`     | `string`                                       | e.g., "steward", "funder", "implementer"                                               |
+| `aliases`             | `string[]`                                     | Alternate names, including raw registry owner strings, for duplicate review and search |
+| `external_ids`        | `{ wikidata, ror, lei, isni, opencorporates }` | Verified external identifiers; empty string means not recorded                         |
 
 ---
 
@@ -243,6 +245,11 @@ label shows them as Unknown and gives them no points.
 | `issue_response_bots_excluded`     | `number \| null`                   | Bot comments excluded from the first-response sample                                                                                                                                                   |
 | `issue_response_period_start`      | `string \| null`                   | Start of the issue-creation window                                                                                                                                                                     |
 | `issue_response_period_end`        | `string \| null`                   | End of the issue-creation window                                                                                                                                                                       |
+| `issue_closure_period_rate`        | `number \| null` (0–1)             | Closed share among the sampled issues created in the window; not the all-time closure proportion                                                                                                       |
+| `issue_closure_period_closed`      | `number \| null`                   | Sampled issues in the window that were closed at the snapshot                                                                                                                                          |
+| `issue_closure_period_sampled`     | `number \| null`                   | Issues created in the window included in the closure sample                                                                                                                                            |
+| `issue_closure_period_start`       | `string \| null`                   | Start of the period-closure sample window                                                                                                                                                              |
+| `issue_closure_period_end`         | `string \| null`                   | End of the period-closure sample window                                                                                                                                                                |
 | `sbom_package_count`               | `number \| null`                   | Packages with a purl in the GitHub dependency-graph SBOM                                                                                                                                               |
 | `vulnerable_dependency_packages`   | `number \| null`                   | SBOM packages whose exact version has at least one OSV advisory                                                                                                                                        |
 | `vulnerable_dependency_advisories` | `number \| null`                   | Unique OSV advisory ids across the SBOM packages                                                                                                                                                       |
@@ -306,6 +313,27 @@ part of the public API and does not change the repository records.
 Only controlled `technologyRules` produce package evidence. A development dependency is never
 reported as runtime. A declaration on the default branch is not a deployed version, SDK availability
 is not service use, and the profile is not a security or health assessment.
+
+---
+
+## Project technical profile (derived view)
+
+A project technical profile aggregates the technical evidence of its profiled repositories.
+
+| Field                     | Type                  | Description                                                     |
+| ------------------------- | --------------------- | --------------------------------------------------------------- |
+| `projectId`               | `string`              | Atlas project id                                                |
+| `repositoryCount`         | `number`              | GitHub repositories listed by the project                       |
+| `profiledRepositoryCount` | `number`              | Repositories with a technical profile                           |
+| `languages`               | `ProjectLanguage[]`   | Raw bytes summed across profiled repositories, with share       |
+| `technologies`            | `ProjectTechnology[]` | Deduplicated evidence with roles, repository count and versions |
+| `observedAt`              | `string \| null`      | Latest observation date among the profiles                      |
+| `complete`                | `boolean`             | True only when every listed GitHub repository has a profile     |
+
+`ProjectTechnology.roles` preserves runtime, development, testing, deployment, external-service and
+unknown roles separately. A technology seen as both runtime and development appears once with both
+roles; it is not silently promoted or demoted. Language shares are weighted by repository byte
+counts, so repository size affects the project share.
 
 ---
 

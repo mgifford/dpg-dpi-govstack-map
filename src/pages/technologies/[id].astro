@@ -1,0 +1,126 @@
+---
+import Base from "../../layouts/Base.astro";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import type { AtlasDataset } from "../../lib/schema";
+import type { RepositoryTechnicalProfile } from "../../lib/technology";
+import type { TechnologyIndexEntry } from "../../lib/technology-index";
+import { buildTechnologyIndex } from "../../lib/technology-index";
+import { technologyRoleLabel } from "../../lib/technology";
+import { withBase } from "../../lib/paths";
+
+export async function getStaticPaths() {
+  try {
+    const dataset = JSON.parse(
+      await readFile(path.resolve("data/processed/atlas.json"), "utf8")
+    ) as AtlasDataset;
+    let profiles: RepositoryTechnicalProfile[] = [];
+    try {
+      const raw = await readFile(path.resolve("data/processed/technical-profiles.json"), "utf8");
+      profiles = (JSON.parse(raw) as { repositories?: RepositoryTechnicalProfile[] }).repositories ?? [];
+    } catch {
+      profiles = [];
+    }
+    const index = buildTechnologyIndex(dataset, profiles);
+    return index.technologies.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  } catch {
+    return [];
+  }
+}
+
+interface Props { entry: TechnologyIndexEntry; }
+const { entry } = Astro.props;
+---
+
+<Base
+  title={entry.name}
+  description={`Technical evidence for ${entry.name} across DPI Ecosystem Atlas projects.`}
+  currentPage="/technologies/"
+>
+  <div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+    <nav aria-label="Breadcrumb" style="margin-bottom: var(--space-6); font-size: var(--text-sm);">
+      <ol role="list" style="list-style: none; display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap;">
+        <li><a href={withBase("/")}>Home</a></li>
+        <li aria-hidden="true" style="color: var(--color-text-muted);">/</li>
+        <li><a href={withBase("/technologies/")}>Technologies</a></li>
+        <li aria-hidden="true" style="color: var(--color-text-muted);">/</li>
+        <li aria-current="page" style="color: var(--color-text-muted);">{entry.name}</li>
+      </ol>
+    </nav>
+
+    <header style="margin-bottom: var(--space-8); max-width: 78ch;">
+      <h1>{entry.name}</h1>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
+        {entry.category} · {entry.roles.map((role) => technologyRoleLabel(role)).join(", ")} ·{" "}
+        {entry.projects.length} {entry.projects.length === 1 ? "project" : "projects"} ·{" "}
+        {entry.repositories.length} {entry.repositories.length === 1 ? "repository" : "repositories"} ·{" "}
+        {entry.evidenceCount} evidence {entry.evidenceCount === 1 ? "item" : "items"}
+      </p>
+      <p style="margin-top: var(--space-3);">
+        <a href={withBase("/api/technologies.json")}>JSON</a> ·
+        <a href={withBase("/api/technologies.csv")}>CSV</a> ·
+        <a href={withBase("/methodology/#technical-profile")}>Methodology</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="uses-heading" style="margin-bottom: var(--space-10);">
+      <h2 id="uses-heading" style="margin-bottom: var(--space-3);">Where it appears</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Projects and repositories with this technology">
+        <table class="data-table">
+          <caption>Project and repository evidence for {entry.name}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Repository</th>
+              <th scope="col">Repository role</th>
+              <th scope="col">Technology role</th>
+              <th scope="col">Declared version</th>
+              <th scope="col">Evidence</th>
+              <th scope="col">Source files</th>
+              <th scope="col">Last observed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entry.uses.map((use) => (
+              <tr>
+                <th scope="row"><a href={withBase(`/projects/${use.projectId}/`)}>{use.projectName}</a></th>
+                <td><a href={use.repositoryUrl}>{use.repositoryUrl.replace(/^https?:\/\//, "")}</a></td>
+                <td>{use.repositoryRole}</td>
+                <td>{technologyRoleLabel(use.technologyRole)}</td>
+                <td>{use.declaredVersion ?? "Not declared"}</td>
+                <td>{use.evidenceCount} ({use.confidence})</td>
+                <td>{use.sourcePaths.filter(Boolean).join(", ") || "Not recorded"}</td>
+                <td>{use.lastObserved?.slice(0, 10) ?? "Not recorded"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="versions-heading" style="margin-bottom: var(--space-10);">
+      <h2 id="versions-heading" style="margin-bottom: var(--space-3);">Declared versions</h2>
+      {entry.declaredVersions.length > 0 ? (
+        <p>{entry.declaredVersions.join(", ")}</p>
+      ) : (
+        <p style="color: var(--color-text-muted);">No version was declared in the collected files.</p>
+      )}
+      <p style="color: var(--color-text-muted); max-width: 78ch; margin-top: var(--space-2);">
+        A declared version is the range or value written in a repository file. It is not proof of the
+        version deployed by any government or organisation.
+      </p>
+    </section>
+
+    <section aria-labelledby="method-heading">
+      <h2 id="method-heading" style="margin-bottom: var(--space-3);">Evidence and limitations</h2>
+      <p style="max-width: 78ch; color: var(--color-text-muted);">
+        This entry aggregates repository technical profiles. Only controlled package and file rules
+        produce evidence; development and testing dependencies are kept separate from runtime.
+        The collector reads the default branch, does not install or execute code, and does not
+        resolve transitive dependencies. A technology's presence does not show that it is deployed,
+        supported, secure or accessible.
+      </p>
+      <p><a href={withBase("/data-health/")}>Data collection health</a></p>
+    </section>
+  </div>
+</Base>

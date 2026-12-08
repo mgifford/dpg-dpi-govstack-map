@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07T09:09:30.752Z",
+  "technologies": [
+    {
+      "id": "doctrine",
+      "name": "Doctrine",
+      "category": "orm",
+      "roles": ["runtime"],
+      "projects": [{ "id": "chamilo", "name": "Chamilo" }],
+      "repositories": [
+        {
+          "url": "https://github.com/chamilo/chamilo-lms",
+          "role": "unknown",
+          "project_id": "chamilo"
+        }
+      ],
+      "declared_versions": ["^3.3"],
+      "evidence_count": 1,
+      "last_observed": "2026-12-08T16:00:15.582Z",
+      "uses": [
+        {
+          "project_id": "chamilo",
+          "project_name": "Chamilo",
+          "repository_url": "https://github.com/chamilo/chamilo-lms",
+          "repository_role": "unknown",
+          "technology_role": "runtime",
+          "declared_version": "^3.3",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["composer.json"],
+          "last_observed": "2026-12-08T16:00:15.582Z"
+        }
+      ]
+    },
+    {
+      "id": "drupal",
+      "name": "Drupal",
+      "category": "cms",
+      "roles": ["runtime"],
+      "projects": [{ "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" }],
+      "repositories": [
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "role": "backend",
+          "project_id": "bebbo-parenting-app"
+        }
+      ],
+      "declared_versions": ["^11.2"],
+      "evidence_count": 1,
+      "last_observed": "2026-12-08T16:00:19.659Z",
+      "uses": [
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "repository_role": "backend",
+          "technology_role": "runtime",
+          "declared_version": "^11.2",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["composer.json"],
+          "last_observed": "2026-12-08T16:00:19.659Z"
+        }
+      ]
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "category": "ci",
+      "roles": ["deployment"],
+      "projects": [
+        { "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" },
+        { "id": "chamilo", "name": "Chamilo" }
+      ],
+      "repositories": [
+        {
+          "url": "https://github.com/chamilo/chamilo-lms",
+          "role": "unknown",
+          "project_id": "chamilo"
+        },
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "role": "backend",
+          "project_id": "bebbo-parenting-app"
+        },
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "role": "mobile application",
+          "project_id": "bebbo-parenting-app"
+        }
+      ],
+      "declared_versions": [],
+      "evidence_count": 9,
+      "last_observed": "2026-12-08T16:00:19.659Z",
+      "uses": [
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "repository_role": "backend",
+          "technology_role": "deployment",
+          "declared_version": null,
+          "confidence": "declared",
+          "evidence_count": 1,
+          "source_paths": [".github/workflows/pipelines.yml"],
+          "last_observed": "2026-12-08T16:00:19.659Z"
+        },
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "repository_role": "mobile application",
+          "technology_role": "deployment",
+          "declared_version": null,
+          "confidence": "declared",
+          "evidence_count": 4,
+          "source_paths": [
+            ".github/workflows/Android_Prod.yml",
+            ".github/workflows/android.yml",
+            ".github/workflows/ios_Prod.yml",
+            ".github/workflows/ios.yml"
+          ],
+          "last_observed": "2026-12-08T16:00:16.955Z"
+        },
+        {
+          "project_id": "chamilo",
+          "project_name": "Chamilo",
+          "repository_url": "https://github.com/chamilo/chamilo-lms",
+          "repository_role": "unknown",
+          "technology_role": "deployment",
+          "declared_version": null,
+          "confidence": "declared",
+          "evidence_count": 4,
+          "source_paths": [
+            ".github/workflows/format_code.yml",
+            ".github/workflows/php_analysis.yml",
+            ".github/workflows/phpunit.yml",
+            ".github/workflows/playwright.yml"
+          ],
+          "last_observed": "2026-12-08T16:00:15.582Z"
+        }
+      ]
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "category": "testing",
+      "roles": ["testing"],
+      "projects": [{ "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" }],
+      "repositories": [
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "role": "mobile application",
+          "project_id": "bebbo-parenting-app"
+        }
+      ],
+      "declared_versions": ["^29.6.3"],
+      "evidence_count": 2,
+      "last_observed": "2026-12-08T16:00:16.955Z",
+      "uses": [
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "repository_role": "mobile application",
+          "technology_role": "testing",
+          "declared_version": null,
+          "confidence": "declared",
+          "evidence_count": 1,
+          "source_paths": ["jest.config.js"],
+          "last_observed": "2026-12-08T16:00:16.955Z"
+        },
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "repository_role": "mobile application",
+          "technology_role": "testing",
+          "declared_version": "^29.6.3",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["package.json"],
+          "last_observed": "2026-12-08T16:00:16.955Z"
+        }
+      ]
+    },
+    {
+      "id": "phpunit",
+      "name": "PHPUnit",
+      "category": "testing",
+      "roles": ["testing"],
+      "projects": [
+        { "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" },
+        { "id": "chamilo", "name": "Chamilo" }
+      ],
+      "repositories": [
+        {
+          "url": "https://github.com/chamilo/chamilo-lms",
+          "role": "unknown",
+          "project_id": "chamilo"
+        },
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "role": "backend",
+          "project_id": "bebbo-parenting-app"
+        }
+      ],
+      "declared_versions": ["^11.5", "^12.5"],
+      "evidence_count": 2,
+      "last_observed": "2026-12-08T16:00:19.659Z",
+      "uses": [
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "repository_role": "backend",
+          "technology_role": "testing",
+          "declared_version": "^11.5",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["composer.json"],
+          "last_observed": "2026-12-08T16:00:19.659Z"
+        },
+        {
+          "project_id": "chamilo",
+          "project_name": "Chamilo",
+          "repository_url": "https://github.com/chamilo/chamilo-lms",
+          "repository_role": "unknown",
+          "technology_role": "testing",
+          "declared_version": "^12.5",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["composer.json"],
+          "last_observed": "2026-12-08T16:00:15.582Z"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "frontend-framework",
+      "roles": ["runtime"],
+      "projects": [{ "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" }],
+      "repositories": [
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "role": "mobile application",
+          "project_id": "bebbo-parenting-app"
+        }
+      ],
+      "declared_versions": ["19.0.0"],
+      "evidence_count": 1,
+      "last_observed": "2026-12-08T16:00:16.955Z",
+      "uses": [
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "repository_role": "mobile application",
+          "technology_role": "runtime",
+          "declared_version": "19.0.0",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["package.json"],
+          "last_observed": "2026-12-08T16:00:16.955Z"
+        }
+      ]
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "category": "mobile-framework",
+      "roles": ["runtime"],
+      "projects": [{ "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" }],
+      "repositories": [
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "role": "mobile application",
+          "project_id": "bebbo-parenting-app"
+        }
+      ],
+      "declared_versions": ["0.78.2"],
+      "evidence_count": 1,
+      "last_observed": "2026-12-08T16:00:16.955Z",
+      "uses": [
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "repository_role": "mobile application",
+          "technology_role": "runtime",
+          "declared_version": "0.78.2",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["package.json"],
+          "last_observed": "2026-12-08T16:00:16.955Z"
+        }
+      ]
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "category": "framework",
+      "roles": ["runtime"],
+      "projects": [{ "id": "chamilo", "name": "Chamilo" }],
+      "repositories": [
+        {
+          "url": "https://github.com/chamilo/chamilo-lms",
+          "role": "unknown",
+          "project_id": "chamilo"
+        }
+      ],
+      "declared_versions": ["7.4.*"],
+      "evidence_count": 1,
+      "last_observed": "2026-12-08T16:00:15.582Z",
+      "uses": [
+        {
+          "project_id": "chamilo",
+          "project_name": "Chamilo",
+          "repository_url": "https://github.com/chamilo/chamilo-lms",
+          "repository_role": "unknown",
+          "technology_role": "runtime",
+          "declared_version": "7.4.*",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["composer.json"],
+          "last_observed": "2026-12-08T16:00:15.582Z"
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "language",
+      "roles": ["development"],
+      "projects": [
+        { "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" },
+        { "id": "chamilo", "name": "Chamilo" }
+      ],
+      "repositories": [
+        {
+          "url": "https://github.com/chamilo/chamilo-lms",
+          "role": "unknown",
+          "project_id": "chamilo"
+        },
+        {
+          "url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "role": "mobile application",
+          "project_id": "bebbo-parenting-app"
+        }
+      ],
+      "declared_versions": ["5.0.4", "^5.9.3"],
+      "evidence_count": 2,
+      "last_observed": "2026-12-08T16:00:16.955Z",
+      "uses": [
+        {
+          "project_id": "bebbo-parenting-app",
+          "project_name": "Bebbo Parenting App",
+          "repository_url": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "repository_role": "mobile application",
+          "technology_role": "development",
+          "declared_version": "5.0.4",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["package.json"],
+          "last_observed": "2026-12-08T16:00:16.955Z"
+        },
+        {
+          "project_id": "chamilo",
+          "project_name": "Chamilo",
+          "repository_url": "https://github.com/chamilo/chamilo-lms",
+          "repository_role": "unknown",
+          "technology_role": "development",
+          "declared_version": "^5.9.3",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["package.json"],
+          "last_observed": "2026-12-08T16:00:15.582Z"
+        }
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "category": "frontend-framework",
+      "roles": ["development"],
+      "projects": [{ "id": "chamilo", "name": "Chamilo" }],
+      "repositories": [
+        {
+          "url": "https://github.com/chamilo/chamilo-lms",
+          "role": "unknown",
+          "project_id": "chamilo"
+        }
+      ],
+      "declared_versions": ["^3.5.44"],
+      "evidence_count": 1,
+      "last_observed": "2026-12-08T16:00:15.582Z",
+      "uses": [
+        {
+          "project_id": "chamilo",
+          "project_name": "Chamilo",
+          "repository_url": "https://github.com/chamilo/chamilo-lms",
+          "repository_role": "unknown",
+          "technology_role": "development",
+          "declared_version": "^3.5.44",
+          "confidence": "confirmed",
+          "evidence_count": 1,
+          "source_paths": ["package.json"],
+          "last_observed": "2026-12-08T16:00:15.582Z"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "technologies": 10,
+    "projects_with_profiles": 2,
+    "repositories_with_profiles": 3,
+    "evidence_items": 21,
+    "categories": 8
+  }
+}

@@ -1,7 +1,7 @@
 # Repository technical profiles — Phase 3a (2026-12-08)
 
-Status: **detection core and collector implemented**. No live profiles are committed yet because
-outbound GitHub collection was unavailable in this environment.
+Status: **detection core and collector implemented; live profiles collected**. Three repositories
+(Bebbo mobile, Bebbo CMS and Chamilo LMS) have committed profiles.
 
 ## Data model
 
@@ -66,7 +66,7 @@ can be re-used.
 - SDK availability is not proof of service use.
 - The profile is not a health, security or accessibility assessment.
 - GitLab repositories are unsupported in this increment.
-- No live profiles are committed; the next networked run should start with Bebbo and Chamilo.
+- Profiles exist for 3 of 186 repositories; the rest of the Atlas is still unprofiled.
 
 ## Verification
 
@@ -77,9 +77,18 @@ can be re-used.
 - The collector does not modify the Atlas dataset or public API; its output is a separate processed
   artefact.
 
+## Live profiles
+
+| Repository   | Languages                                                                                  | Controlled technologies                                     |
+| ------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| Bebbo mobile | TypeScript, JavaScript, Kotlin, Swift, Ruby, Java, Objective-C, Shell                      | React Native, React, Jest, TypeScript, GitHub Actions       |
+| Bebbo CMS    | PHP, CSS, JavaScript, HTML, Twig, Perl, Dockerfile, Shell                                  | Drupal, PHPUnit, GitHub Actions                             |
+| Chamilo LMS  | PHP, JavaScript, Vue, HTML, Twig, Gherkin, Go Template, TypeScript, CSS, SCSS, Java, Shell | Symfony, Doctrine, Vue, TypeScript, PHPUnit, GitHub Actions |
+
+The Bebbo CMS statistics endpoints were unavailable during the run; the profile still records its
+manifests and languages, and the missing metric states remain visible.
+
 ## Next
 
-- Run `npm run technical:collect -- --project bebbo-parenting-app` and
-  `--project chamilo` in a networked environment, inspect both profiles, then commit the evidence.
-- Phase 4 will aggregate repository profiles into project-level language/framework/runtime views.
-- Phase 5 will publish the technology index and detail pages from the same profiles.
+- Extend profiles to the rest of the Atlas with a bounded token-backed run.
+- Phase 4 aggregates these profiles into project-level views.

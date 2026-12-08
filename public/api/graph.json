@@ -397,8 +397,8 @@
       "label": "Bebbo Parenting App",
       "type": "project",
       "category": "Open Software",
-      "maturity": "mature",
-      "activity": 27
+      "maturity": "growing",
+      "activity": 54
     },
     {
       "id": "biomass-prediction-model",
@@ -2975,13 +2975,6 @@
       "type": "organization",
       "org_type": "government",
       "country": "Bangladesh"
-    },
-    {
-      "id": "drupal-association-501c3-and-dries-buytaert-drupal-founder",
-      "label": "Drupal Association, 501c3 and Dries Buytaert, Drupal Founder.",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "Belgium"
     },
     {
       "id": "tip-global-health",

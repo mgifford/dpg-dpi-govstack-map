@@ -1,0 +1,181 @@
+---
+import Base from "../../layouts/Base.astro";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import type { AtlasDataset } from "../../lib/schema";
+import type { RepositoryTechnicalProfile } from "../../lib/technology";
+import type { TechnologyIndex } from "../../lib/technology-index";
+import { buildTechnologyIndex } from "../../lib/technology-index";
+import { technologyRoleLabel } from "../../lib/technology";
+import { withBase } from "../../lib/paths";
+
+let index: TechnologyIndex = {
+  schemaVersion: "1.0.0",
+  generatedAt: "",
+  technologies: [],
+  stats: { technologies: 0, projectsWithProfiles: 0, repositoriesWithProfiles: 0, evidenceItems: 0, categories: 0 }
+};
+try {
+  const dataset = JSON.parse(await readFile(path.resolve("data/processed/atlas.json"), "utf8")) as AtlasDataset;
+  let profiles: RepositoryTechnicalProfile[] = [];
+  try {
+    const raw = await readFile(path.resolve("data/processed/technical-profiles.json"), "utf8");
+    profiles = (JSON.parse(raw) as { repositories?: RepositoryTechnicalProfile[] }).repositories ?? [];
+  } catch {
+    profiles = [];
+  }
+  index = buildTechnologyIndex(dataset, profiles);
+} catch {
+  index = index;
+}
+
+const categories = [...new Set(index.technologies.map((entry) => entry.category))].sort();
+const roles = [...new Set(index.technologies.flatMap((entry) => entry.roles))].sort();
+const number = (value: number) => value.toLocaleString("en");
+---
+
+<Base
+  title="Technologies"
+  description="Repository technical evidence across DPI Ecosystem Atlas projects: languages, frameworks, runtimes, testing and deployment technologies."
+  currentPage="/technologies/"
+>
+  <div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+    <header style="margin-bottom: var(--space-8); max-width: 78ch;">
+      <h1>Technologies</h1>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
+        Technologies are detected from a bounded set of repository manifests and configuration files.
+        A declaration is not a deployed version, and a technology is not a quality, security or
+        accessibility judgement.
+      </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
+        {number(index.stats.technologies)} technologies from {number(index.stats.repositoriesWithProfiles)}
+        repositories across {number(index.stats.projectsWithProfiles)} projects.
+        {number(index.stats.evidenceItems)} evidence items.
+      </p>
+      <p style="margin-top: var(--space-3);">
+        <a href={withBase("/api/technologies.json")}>JSON</a> ·
+        <a href={withBase("/api/technologies.csv")}>CSV</a> ·
+        <a href={withBase("/methodology/#technical-profile")}>Methodology</a> ·
+        <a href={withBase("/technologies/similarity/")}>Project similarity</a>
+      </p>
+    </header>
+
+    {
+      index.technologies.length === 0 ? (
+        <section aria-labelledby="empty-heading" class="card" style="padding: var(--space-6);">
+          <h2 id="empty-heading" style="font-size: var(--text-xl); margin-bottom: var(--space-2);">
+            No technical profiles collected yet
+          </h2>
+          <p style="color: var(--color-text-muted); max-width: 78ch;">
+            The explorer is ready, but the current snapshot has no repository technical profiles.
+            This is a collection gap, not evidence that the projects use no technology. See
+            <a href={withBase("/data-health/")}>data collection health</a> for coverage, and the
+            <a href={withBase("/methodology/#technical-profile")}>methodology</a> for what a profile
+            records.
+          </p>
+        </section>
+      ) : (
+        <>
+          <section aria-labelledby="filters-heading" style="margin-bottom: var(--space-5);">
+            <h2 id="filters-heading" style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Filter technologies</h2>
+            <div style="display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 60rem;">
+              <div>
+                <label for="technology-search" style="display:block; font-weight:600; margin-bottom:var(--space-1);">Search</label>
+                <input id="technology-search" type="search" placeholder="Technology, project or category" style="width:100%; padding:var(--space-2); border:1px solid var(--color-border); border-radius:var(--radius-sm);" />
+              </div>
+              <div>
+                <label for="technology-category" style="display:block; font-weight:600; margin-bottom:var(--space-1);">Category</label>
+                <select id="technology-category" style="width:100%; padding:var(--space-2); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+                  <option value="">All categories</option>
+                  {categories.map((category) => <option value={category}>{category}</option>)}
+                </select>
+              </div>
+              <div>
+                <label for="technology-role" style="display:block; font-weight:600; margin-bottom:var(--space-1);">Role</label>
+                <select id="technology-role" style="width:100%; padding:var(--space-2); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+                  <option value="">All roles</option>
+                  {roles.map((role) => <option value={role}>{technologyRoleLabel(role)}</option>)}
+                </select>
+              </div>
+            </div>
+            <p id="technology-count" role="status" aria-live="polite" style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-2);">
+              Showing {index.technologies.length} of {index.technologies.length} technologies.
+            </p>
+          </section>
+
+          <h2 id="index-heading" style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Technology index</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Technology index">
+            <table class="data-table" id="technology-table">
+              <caption>Technologies detected in repository technical profiles</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Technology</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Roles</th>
+                  <th scope="col">Projects</th>
+                  <th scope="col">Repositories</th>
+                  <th scope="col">Declared versions</th>
+                  <th scope="col">Evidence</th>
+                  <th scope="col">Last observed</th>
+                </tr>
+              </thead>
+              <tbody>
+                {index.technologies.map((entry) => (
+                  <tr
+                    data-search={`${entry.name} ${entry.id} ${entry.category} ${entry.projects.map((project) => project.name).join(" ")} ${entry.declaredVersions.join(" ")}`.toLowerCase()}
+                    data-category={entry.category}
+                    data-role={entry.roles.join(" ")}
+                  >
+                    <th scope="row"><a href={withBase(`/technologies/${entry.id}/`)}>{entry.name}</a></th>
+                    <td>{entry.category}</td>
+                    <td>{entry.roles.map((role) => technologyRoleLabel(role)).join(", ")}</td>
+                    <td>{entry.projects.length}</td>
+                    <td>{entry.repositories.length}</td>
+                    <td>{entry.declaredVersions.length > 0 ? entry.declaredVersions.join(", ") : "Not declared"}</td>
+                    <td>{entry.evidenceCount}</td>
+                    <td>{entry.lastObserved?.slice(0, 10) ?? "Not recorded"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p id="technology-empty" hidden style="margin-top:var(--space-4); color:var(--color-text-muted);">
+            No technologies match these filters. Clear the search and filters to see the full list.
+          </p>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  const search = document.getElementById("technology-search") as HTMLInputElement | null;
+  const category = document.getElementById("technology-category") as HTMLSelectElement | null;
+  const role = document.getElementById("technology-role") as HTMLSelectElement | null;
+  const table = document.getElementById("technology-table");
+  const count = document.getElementById("technology-count");
+  const empty = document.getElementById("technology-empty");
+
+  function applyFilters() {
+    if (!table) return;
+    const query = (search?.value ?? "").trim().toLowerCase();
+    const selectedCategory = category?.value ?? "";
+    const selectedRole = role?.value ?? "";
+    const rows = table.querySelectorAll<HTMLTableRowElement>("tbody tr");
+    let shown = 0;
+    rows.forEach((row) => {
+      const matchesSearch = query.length === 0 || (row.dataset.search ?? "").includes(query);
+      const matchesCategory = !selectedCategory || row.dataset.category === selectedCategory;
+      const matchesRole = !selectedRole || (row.dataset.role ?? "").split(" ").includes(selectedRole);
+      const match = matchesSearch && matchesCategory && matchesRole;
+      row.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (count) count.textContent = `Showing ${shown} of ${rows.length} technologies.`;
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  search?.addEventListener("input", applyFilters);
+  category?.addEventListener("change", applyFilters);
+  role?.addEventListener("change", applyFilters);
+</script>

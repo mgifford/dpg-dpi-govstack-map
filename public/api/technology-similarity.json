@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07T09:09:30.752Z",
+  "method": {
+    "description": "Cosine similarity over technologies and languages in the profiled repositories of each project.",
+    "weighting": "Technologies are weighted by role (runtime 1.0, deployment 0.7, external 0.6, testing 0.5, development 0.35, unknown 0.2); languages use 0.4. Feature weights are multiplied by inverse document frequency, so rare shared technologies count more.",
+    "threshold": 0.15,
+    "limitations": "A high score is not a recommendation, interoperability claim or quality judgement. Missing repositories and unprofiled projects are not evidence of absence; partial coverage lowers confidence. Projects with no shared controlled technology or language are omitted."
+  },
+  "pairs": [
+    {
+      "a": { "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" },
+      "b": { "id": "chamilo", "name": "Chamilo" },
+      "score": 0.231,
+      "confidence": "high",
+      "shared_technologies": [
+        {
+          "id": "github-actions",
+          "name": "GitHub Actions",
+          "roles": ["deployment"],
+          "weight": 0.7
+        },
+        { "id": "phpunit", "name": "PHPUnit", "roles": ["testing"], "weight": 0.5 },
+        { "id": "typescript", "name": "TypeScript", "roles": ["development"], "weight": 0.35 }
+      ],
+      "shared_languages": [
+        "CSS",
+        "HTML",
+        "Java",
+        "JavaScript",
+        "PHP",
+        "Shell",
+        "Twig",
+        "TypeScript"
+      ],
+      "coverage": {
+        "a": { "profiled": 2, "total": 2, "complete": true },
+        "b": { "profiled": 1, "total": 1, "complete": true }
+      }
+    }
+  ],
+  "stats": {
+    "projects_compared": 2,
+    "pairs": 1,
+    "high_confidence_pairs": 1,
+    "projects_with_partial_coverage": 0
+  }
+}

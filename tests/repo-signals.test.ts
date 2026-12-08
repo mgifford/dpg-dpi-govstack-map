@@ -8,6 +8,7 @@ import {
   detectGovernanceFiles,
   firstResponseSummary,
   hasDocsFolder,
+  issueClosureSummary,
   isBotLogin,
   issueClosureRate,
   recentContributorCount,
@@ -231,5 +232,44 @@ describe("documentation folder and release downloads", () => {
     expect(releaseDownloads(releases)).toEqual({ downloads: 1000, assets: 10 });
     expect(releaseDownloads([{ assets: [] }, {}])).toEqual({ downloads: 0, assets: 0 });
     expect(releaseDownloads(null)).toBeNull();
+  });
+});
+
+describe("issueClosureSummary", () => {
+  it("computes closure in the sampled window, not the all-time total", () => {
+    const since = new Date("2026-01-01T00:00:00Z");
+    const until = new Date("2026-12-07T00:00:00Z");
+    const issue = (createdAt: string, state: "OPEN" | "CLOSED") => ({
+      createdAt,
+      state,
+      comments: { nodes: [] }
+    });
+    expect(
+      issueClosureSummary(
+        [
+          issue("2026-02-01T00:00:00Z", "CLOSED"),
+          issue("2026-03-01T00:00:00Z", "CLOSED"),
+          issue("2026-04-01T00:00:00Z", "OPEN"),
+          issue("2025-12-01T00:00:00Z", "CLOSED")
+        ],
+        since,
+        until
+      )
+    ).toEqual({ sampled: 3, closed: 2, rate: 0.667 });
+  });
+
+  it("returns null instead of treating missing state as open", () => {
+    expect(
+      issueClosureSummary(
+        [
+          {
+            createdAt: "2026-02-01T00:00:00Z",
+            comments: { nodes: [] }
+          }
+        ],
+        new Date("2026-01-01T00:00:00Z"),
+        new Date("2026-12-07T00:00:00Z")
+      )
+    ).toBeNull();
   });
 });

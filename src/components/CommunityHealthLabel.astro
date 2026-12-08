@@ -83,8 +83,9 @@ const headlineCounts = [
     probability and it does not rank projects. The assessment below is the current evidence layer.
   </p>
 
-  <table class="health-label__table">
-    <caption>Headline measurements at this snapshot</caption>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Headline Community Health measurements">
+    <table class="health-label__table">
+      <caption>Headline measurements at this snapshot</caption>
     <thead>
       <tr>
         <th scope="col">Measurement</th>
@@ -104,8 +105,9 @@ const headlineCounts = [
           </td>
         </tr>
       ))}
-    </tbody>
-  </table>
+      </tbody>
+    </table>
+  </div>
   <p class="health-evidence__note" style="margin-top: var(--space-3);">
     Measurement window: {window?.display ?? "Not measured"}. The last push date is
     {lastPush?.display ?? "not measured"}.
@@ -119,8 +121,9 @@ const headlineCounts = [
           These are the historical score inputs. The assessment below is authoritative for
           measurement state and provenance; the two layers are versioned separately.
         </p>
-        <table class="health-label__table">
-          <caption>Historical Open Care Commons label inputs</caption>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Historical Open Care Commons label inputs">
+          <table class="health-label__table">
+            <caption>Historical Open Care Commons label inputs</caption>
           <thead>
             <tr>
               <th scope="col">Signal</th>
@@ -157,8 +160,9 @@ const headlineCounts = [
                 )}
               </tr>
             ))}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       </details>
     )
   }

@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07T09:09:30.752Z",
+  "source_snapshot": { "projects": 288, "repositories": 186 },
+  "method": {
+    "languages": "GitHub /languages raw byte counts; percentages are calculated from those bytes.",
+    "manifests": "A bounded set of root manifests, CI workflows, deployment descriptors and API/testing/localization configuration files. Text is parsed; nothing is executed.",
+    "rules": "Controlled package and file rules only. Development dependencies are never runtime dependencies.",
+    "limitations": "The default branch is read. A dependency declaration is not a deployed version, SDK availability is not service use, and the profile is not a security or health assessment."
+  },
+  "repositories": [
+    {
+      "repositoryId": "https://github.com/chamilo/chamilo-lms",
+      "revision": "2026-12-07T08:09:09Z",
+      "languages": {
+        "CSS": 783764,
+        "Gherkin": 1109216,
+        "Go Template": 767263,
+        "Hack": 484,
+        "HTML": 3530916,
+        "Java": 354427,
+        "JavaScript": 10248502,
+        "PHP": 62280752,
+        "SCSS": 325365,
+        "Shell": 4440,
+        "Smarty": 226,
+        "Twig": 1480586,
+        "TypeScript": 427054,
+        "Vue": 6422161
+      },
+      "technologies": [
+        {
+          "technologyId": "doctrine",
+          "category": "orm",
+          "role": "runtime",
+          "declaredVersion": "^3.3",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "composer:require:doctrine/orm"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/format_code.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/format_code.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/php_analysis.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/php_analysis.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/phpunit.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/phpunit.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/playwright.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/playwright.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "phpunit",
+          "category": "testing",
+          "role": "testing",
+          "declaredVersion": "^12.5",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "composer:require-dev:phpunit/phpunit"
+        },
+        {
+          "technologyId": "symfony",
+          "category": "framework",
+          "role": "runtime",
+          "declaredVersion": "7.4.*",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "composer:require:symfony/framework-bundle"
+        },
+        {
+          "technologyId": "typescript",
+          "category": "language",
+          "role": "development",
+          "declaredVersion": "^5.9.3",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "npm:devDependencies:typescript"
+        },
+        {
+          "technologyId": "vue",
+          "category": "frontend-framework",
+          "role": "development",
+          "declaredVersion": "^3.5.44",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "detectionRule": "npm:devDependencies:vue"
+        }
+      ],
+      "observedAt": "2026-12-08T16:00:15.582Z"
+    },
+    {
+      "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+      "revision": "2026-12-08T13:23:01Z",
+      "languages": {
+        "CSS": 42273,
+        "Dockerfile": 181,
+        "HTML": 1089,
+        "JavaScript": 33721,
+        "Perl": 8194,
+        "PHP": 1215109,
+        "Shell": 791,
+        "Twig": 835
+      },
+      "technologies": [
+        {
+          "technologyId": "drupal",
+          "category": "cms",
+          "role": "runtime",
+          "declaredVersion": "^11.2",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "detectionRule": "composer:require:drupal/core-recommended"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": ".github/workflows/pipelines.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/blob/HEAD/.github/workflows/pipelines.yml",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "phpunit",
+          "category": "testing",
+          "role": "testing",
+          "declaredVersion": "^11.5",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "detectionRule": "composer:require-dev:phpunit/phpunit"
+        }
+      ],
+      "observedAt": "2026-12-08T16:00:19.659Z"
+    },
+    {
+      "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+      "revision": "2026-12-07T12:20:56Z",
+      "languages": {
+        "Java": 687,
+        "JavaScript": 35961,
+        "Kotlin": 6698,
+        "Objective-C": 330,
+        "Ruby": 3459,
+        "Shell": 267,
+        "Swift": 6118,
+        "TypeScript": 80900482
+      },
+      "technologies": [
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/Android_Prod.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/Android_Prod.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/android.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/android.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/ios_Prod.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/ios_Prod.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "github-actions",
+          "category": "ci",
+          "role": "deployment",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/ios.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/ios.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "file:github-actions"
+        },
+        {
+          "technologyId": "jest",
+          "category": "testing",
+          "role": "testing",
+          "declaredVersion": null,
+          "confidence": "declared",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "jest.config.js",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/jest.config.js",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "file:jest"
+        },
+        {
+          "technologyId": "jest",
+          "category": "testing",
+          "role": "testing",
+          "declaredVersion": "^29.6.3",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "npm:devDependencies:jest"
+        },
+        {
+          "technologyId": "react",
+          "category": "frontend-framework",
+          "role": "runtime",
+          "declaredVersion": "19.0.0",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "npm:dependencies:react"
+        },
+        {
+          "technologyId": "react-native",
+          "category": "mobile-framework",
+          "role": "runtime",
+          "declaredVersion": "0.78.2",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "npm:dependencies:react-native"
+        },
+        {
+          "technologyId": "typescript",
+          "category": "language",
+          "role": "development",
+          "declaredVersion": "5.0.4",
+          "confidence": "confirmed",
+          "repositoryId": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "detectionRule": "npm:devDependencies:typescript"
+        }
+      ],
+      "observedAt": "2026-12-08T16:00:16.955Z"
+    }
+  ],
+  "coverage": {
+    "repositories_with_profiles": 3,
+    "repositories_in_atlas": 186,
+    "selected": 3,
+    "collected": 3,
+    "failures": []
+  }
+}

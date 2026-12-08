@@ -110,6 +110,9 @@ Future hardening work:
 - **Theme and print.** The graph colours follow the light/dark theme, including an explicit light
   choice on a dark OS. Printing the graph page prints the server-rendered relationship list instead
   of the canvas.
+- **Tables and reflow.** Community Health and technical tables are wrapped in labelled, focusable
+  scroll regions so the page reflows at 320px without two-dimensional page scrolling. The axe audit
+  checks this at 320px.
 - **Metadata links are separate.** The page has a collapsed “Metadata links” section for links
   derived from catalogue fields. They are not drawn in the recorded canvas, and the section explains
   that they are not integration, partnership or conformance claims.
@@ -120,6 +123,18 @@ Future hardening work:
   count, edge/list parity, isolate search, Tab exit, list focus, skip link, the theme toggle, the
   printed-list fallback and axe (including `wcag21a` and best-practice rules). Manual screen reader
   review is still required.
+
+---
+
+## Technical views (`/technologies/`, `/technologies/{id}/`, `/technologies/similarity/`)
+
+- **Tables are the primary interface.** Technology lists, project uses, roles, versions, evidence and similarity pairs are server-rendered HTML tables with captions, column headers and row headers. There is no chart-only view.
+- **Filters are keyboard-operable.** Search, category and role controls use native inputs/selects with visible labels. Filtering hides rows without deleting them; clearing restores the full list. The result count is a polite status message.
+- **Empty states are explicit.** When no profile exists, or no similarity pair clears the threshold, the page states that this is a collection gap and links to data collection health and methodology. It does not imply that projects use no technology or are unrelated.
+- **No colour-only meaning.** Roles, scores, confidence and coverage are text. Score decimals are not encoded by a bar or colour.
+- **Method and limitations are available.** The explorer, detail pages and similarity page link to the technical-profile methodology; method/limitations are also in the page content or a disclosure.
+- **Heading structure.** The index has _Filter technologies_ and _Technology index_ sections; detail pages separate _Where it appears_, _Declared versions_ and _Evidence and limitations_; the similarity page has a _Project pairs_ section.
+- **Automated coverage.** `/technologies/` and `/technologies/similarity/` are in the default axe route list (light/dark, 1280/320 px). Browser checks cover the empty state and, when data exists, filtering. The axe audit now also checks WCAG 1.4.10 reflow at 320px: the page must not require horizontal page scrolling, though tables may scroll inside a labelled region. Axe cannot validate the meaning of a technology declaration or the quality of a similarity score; manual review is still required.
 
 ---
 
@@ -175,6 +190,9 @@ Run manual checks on at least:
 - `/map/`
 - `/graph/`
 - `/deployments/`
+- `/technologies/`
+- `/technologies/similarity/`
+- `/projects/[id]` with a technical profile, when data exists
 - `/standards/`
 - `/accessibility/`
 

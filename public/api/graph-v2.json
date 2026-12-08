@@ -4,7 +4,7 @@
   "generated_at": "2026-12-07T09:09:30.752Z",
   "source_snapshot": {
     "projects": 288,
-    "organizations": 259,
+    "organizations": 258,
     "standards": 10,
     "relationships": 76
   },
@@ -2795,13 +2795,6 @@
       "kind": "organization",
       "label": "Aspire to Innovate (a2i) Programme (A Multinational Digital Transformation Catalyst from the Government of Bangladesh)",
       "searchText": "aspire to innovate (a2i) programme (a multinational digital transformation catalyst from the government of bangladesh) aspire-to-innovate-a2i-programme-a-multinational-digital-transformation-catalyst-from-the-government-of-bangladesh"
-    },
-    {
-      "key": "organization:drupal-association-501c3-and-dries-buytaert-drupal-founder",
-      "id": "drupal-association-501c3-and-dries-buytaert-drupal-founder",
-      "kind": "organization",
-      "label": "Drupal Association, 501c3 and Dries Buytaert, Drupal Founder.",
-      "searchText": "drupal association, 501c3 and dries buytaert, drupal founder. drupal-association-501c3-and-dries-buytaert-drupal-founder"
     },
     {
       "key": "organization:tip-global-health",
@@ -6471,22 +6464,6 @@
       "targetKind": "project",
       "asserted_by": "drupal-association",
       "evidenceIds": ["ev-93d9ce68d1987126"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["drupal"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:drupal-association-501c3-and-dries-buytaert-drupal-founder->project:drupal",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:drupal-association-501c3-and-dries-buytaert-drupal-founder",
-      "targetKey": "project:drupal",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "drupal-association-501c3-and-dries-buytaert-drupal-founder",
-      "evidenceIds": ["ev-cd4b91d83a7ade01"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["drupal"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
@@ -24441,17 +24418,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-cd4b91d83a7ade01",
-      "entity_kind": "organization",
-      "entity_id": "drupal-association-501c3-and-dries-buytaert-drupal-founder",
-      "field": "associated_projects",
-      "raw_value": "drupal",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-cd61062ffb4dafcb",
       "entity_kind": "organization",
       "entity_id": "university-of-oslo",
@@ -26476,9 +26442,9 @@
     { "field": "projects.standards_alignment", "value": "x86-64 Architecture", "count": 1 }
   ],
   "metadata_stats": {
-    "edges": 756,
+    "edges": 755,
     "byPredicate": [
-      { "predicate": "associated_with_project", "count": 307 },
+      { "predicate": "associated_with_project", "count": 306 },
       { "predicate": "has_steward", "count": 278 },
       { "predicate": "related_in_metadata", "count": 61 },
       { "predicate": "lists_standard_alignment", "count": 40 },
@@ -26487,7 +26453,7 @@
       { "predicate": "lists_framework", "count": 14 },
       { "predicate": "standard_stewarded_by", "count": 10 }
     ],
-    "evidence": 777,
+    "evidence": 776,
     "unresolved": 1359
   },
   "isolates": [
@@ -26812,7 +26778,6 @@
     "organization:digital-impact-alliance",
     "organization:direction-interminist-rielle-du-num-rique-dinum",
     "organization:aspire-to-innovate-a2i-programme-a-multinational-digital-transformation-catalyst-from-the-government-of-bangladesh",
-    "organization:drupal-association-501c3-and-dries-buytaert-drupal-founder",
     "organization:tip-global-health",
     "organization:element-creations-ltd",
     "organization:world-resources-institute",
@@ -26985,12 +26950,12 @@
   ],
   "issues": [],
   "stats": {
-    "entities": 557,
+    "entities": 556,
     "visibleNodes": 66,
     "visibleEdges": 76,
-    "isolates": 491,
+    "isolates": 490,
     "issues": 0,
-    "components": 493,
+    "components": 492,
     "largestComponent": 62
   }
 }

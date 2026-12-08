@@ -1012,12 +1012,55 @@ function responsivenessSignals(
     ]
   });
 
+  const periodClosure =
+    repository.issue_closure_period_rate == null ||
+    repository.issue_closure_period_closed == null ||
+    repository.issue_closure_period_sampled == null
+      ? null
+      : signal({
+          metric: "issue_closure_period_rate",
+          label: "Issue closure in the sampled period",
+          dimension: "responsiveness",
+          value: repository.issue_closure_period_rate,
+          display: `${count(repository.issue_closure_period_closed)} of ${count(
+            repository.issue_closure_period_sampled
+          )} sampled issues created in the period were closed (${Math.round(
+            repository.issue_closure_period_rate * 100
+          )}%)`,
+          state: "partial",
+          source,
+          source_url: repository.url,
+          retrieved_at: retrieved,
+          method:
+            "Issues are the latest sample created in the window (not a random sample). State is read at the snapshot; a closed issue is not necessarily resolved.",
+          confidence: "medium",
+          sample_size: repository.issue_closure_period_sampled,
+          sample: {
+            size: repository.issue_closure_period_sampled,
+            numerator: repository.issue_closure_period_closed,
+            denominator: repository.issue_closure_period_sampled,
+            period: {
+              start: repository.issue_closure_period_start,
+              end: repository.issue_closure_period_end
+            },
+            period_label: `Sampled issues created ${repository.issue_closure_period_start ?? "window start"} to ${repository.issue_closure_period_end ?? "snapshot date"}`,
+            bot_filtering: "not applied to issue states"
+          },
+          limitations: [
+            "This is a period sample, not the all-time closure proportion.",
+            "The sample is the latest issues created in the window, not a random or complete sample.",
+            "Closed does not mean resolved, valid, or answered well.",
+            "Bot and automated issues are not filtered."
+          ]
+        });
+
   return [
     openSignal,
     closedSignal,
     openedPeriodSignal,
     closedPeriodSignal,
     closureSignal,
+    ...(periodClosure ? [periodClosure] : []),
     medianSignal,
     staleSignal,
     issueBotSignal

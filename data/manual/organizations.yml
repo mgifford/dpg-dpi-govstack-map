@@ -12,6 +12,9 @@
   github_org: drupal
   linkedin: https://www.linkedin.com/company/drupal-association/
   governance_role: steward
+  aliases:
+    - "Drupal Association, 501c3 and Dries Buytaert, Drupal Founder."
+  external_ids: {}
   provenance: {}
 
 - id: iiit-bangalore

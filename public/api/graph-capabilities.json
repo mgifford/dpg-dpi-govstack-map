@@ -3,7 +3,7 @@
   "generated_at": "2026-12-07T09:09:30.752Z",
   "source_snapshot": {
     "projects": 288,
-    "organizations": 259,
+    "organizations": 258,
     "standards": 10,
     "relationships": 76
   },
@@ -9023,7 +9023,7 @@
     "social-protection": { "projects": 7, "organizations": 10 },
     "health": { "projects": 62, "organizations": 63 },
     "education": { "projects": 24, "organizations": 23 },
-    "government-service-delivery": { "projects": 14, "organizations": 20 },
+    "government-service-delivery": { "projects": 14, "organizations": 19 },
     "open-data": { "projects": 40, "organizations": 36 },
     "open-government": { "projects": 3, "organizations": 5 },
     "data-collection": { "projects": 38, "organizations": 42 },
@@ -9034,7 +9034,7 @@
     "citizen-communication": { "projects": 6, "organizations": 7 },
     "workflow-automation": { "projects": 11, "organizations": 13 },
     "machine-learning": { "projects": 8, "organizations": 8 },
-    "accessibility": { "projects": 3, "organizations": 4 },
+    "accessibility": { "projects": 3, "organizations": 3 },
     "sustainability": { "projects": 0, "organizations": 0 },
     "localization": { "projects": 0, "organizations": 0 },
     "offline-first": { "projects": 1, "organizations": 1 },
@@ -9340,7 +9340,6 @@
         "diia-engine-programme",
         "dimagi",
         "drupal-association",
-        "drupal-association-501c3-and-dries-buytaert-drupal-founder",
         "egov-foundation",
         "egovernments-foundation",
         "fao",
@@ -9684,7 +9683,6 @@
       "projects": ["accessible-kazakhstan", "drupal", "oobee"],
       "organizations": [
         "drupal-association",
-        "drupal-association-501c3-and-dries-buytaert-drupal-founder",
         "government-technology-agency-singapore",
         "public-fund-tandau-foundation"
       ]
@@ -9890,6 +9888,6 @@
     "themes": 37,
     "matrixRows": 17,
     "unmappedProjects": 103,
-    "organizationsWithTheme": 184
+    "organizationsWithTheme": 183
   }
 }

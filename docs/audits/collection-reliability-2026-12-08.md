@@ -100,20 +100,21 @@ with a previous value, 204/422, genuine zero and timeouts.
 | --------------------------------- | ------------- | --------------------------------------------------------------------------------- |
 | Parse the two trailing-slash URLs | Both rejected | Both parsed; identity is `github:unicefecar/parenting-app-bebbo-mobile` / `…-cms` |
 | Repository roles                  | No records    | `mobile application` and `backend`                                                |
-| Repository records                | 0             | Collection code creates 2; live collection is still required                      |
+| Repository records                | 0             | 2 live records collected                                                          |
 | Deduplication                     | N/A           | Trailing-slash and `.git` variants collapse to one identity                       |
 
-The live Bebbo refresh was not run in the sandbox because outbound GitHub collection was
-unavailable. The parser, role and multi-repository tests use the real Bebbo URLs and a fake GitHub
-fixture. `audit:collection` keeps Bebbo visible as a collection gap until a refresh succeeds.
+The live Bebbo refresh succeeded on 2026-12-08 after GitHub rate limits reset. It collected the
+mobile application and backend repositories, with the expected roles. The parser and
+multi-repository tests still use the real Bebbo URLs and a fake GitHub fixture.
 
 ## Collection health at this snapshot
 
 - 200 projects list at least one GitHub repository.
-- 152 are fully collected.
-- 48 have at least one missing repository record.
+- 153 are fully collected.
+- 47 have at least one missing repository record.
 - 0 have stale repository records by the 30-day policy.
-- The missing list includes Bebbo, Bahmni, Element, Eurosky, DEXA and Data Norge.
+- The missing list includes Bahmni, Element, Eurosky, DEXA and Data Norge. Bebbo is no longer
+  missing after the live refresh.
 
 A missing record is a collection gap, not evidence that the repository does not exist.
 

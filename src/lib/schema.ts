@@ -654,6 +654,18 @@ export const organizationSchema = z.object({
   github_org: z.string().optional().default(""),
   linkedin: z.string().optional().default(""),
   governance_role: z.string().optional().default(""),
+  /** Alternate names, including raw registry owner strings, for duplicate review and search. */
+  aliases: z.array(z.string()).default([]),
+  /** Stable external identifiers where verified; empty strings mean not recorded. */
+  external_ids: z
+    .object({
+      wikidata: z.string().default(""),
+      ror: z.string().default(""),
+      lei: z.string().default(""),
+      isni: z.string().default(""),
+      opencorporates: z.string().default("")
+    })
+    .default({ wikidata: "", ror: "", lei: "", isni: "", opencorporates: "" }),
   provenance: provenanceMapSchema
 });
 
@@ -708,6 +720,8 @@ export const repositoryRoleSchema = z.enum([
   "unknown"
 ]);
 
+export type RepositoryRole = z.infer<typeof repositoryRoleSchema>;
+
 export const repositorySchema = z.object({
   platform: z.enum(["github", "gitlab"]),
   url: z.string().url(),
@@ -755,6 +769,12 @@ export const repositorySchema = z.object({
   /** Window used for the first-response sample. */
   issue_response_period_start: z.string().nullable().default(null),
   issue_response_period_end: z.string().nullable().default(null),
+  /** Closure proportion among the sampled issues created in the period; not the all-time rate. */
+  issue_closure_period_rate: z.number().min(0).max(1).nullable().default(null),
+  issue_closure_period_closed: z.number().int().min(0).nullable().default(null),
+  issue_closure_period_sampled: z.number().int().min(0).nullable().default(null),
+  issue_closure_period_start: z.string().nullable().default(null),
+  issue_closure_period_end: z.string().nullable().default(null),
   /** Packages with a purl in the GitHub dependency-graph SBOM. */
   sbom_package_count: z.number().int().min(0).nullable().default(null),
   /** Packages whose exact version has at least one OSV advisory. */

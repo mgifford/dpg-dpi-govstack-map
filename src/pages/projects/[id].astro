@@ -6,25 +6,47 @@ import type { AtlasDataset, Project } from "../../lib/schema";
 import { withBase } from "../../lib/paths";
 import ProjectTypeBadges from "../../components/ProjectTypeBadges.astro";
 import CommunityHealthLabel from "../../components/CommunityHealthLabel.astro";
+import ProjectTechnicalProfilePanel from "../../components/ProjectTechnicalProfile.astro";
 import { communityLabel } from "../../lib/community-label";
 import { finalizeCommunityHealth } from "../../lib/community-health";
+import {
+  projectTechnicalProfile,
+  type ProjectTechnicalProfile
+} from "../../lib/technical-profile";
+import type { RepositoryTechnicalProfile } from "../../lib/technology";
 
 export async function getStaticPaths() {
   let dataset: AtlasDataset;
+  let technicalProfiles: RepositoryTechnicalProfile[] = [];
   try {
     const raw = await readFile(path.resolve("data/processed/atlas.json"), "utf8");
     dataset = JSON.parse(raw) as AtlasDataset;
   } catch {
     return [];
   }
+  try {
+    const raw = await readFile(path.resolve("data/processed/technical-profiles.json"), "utf8");
+    const parsed = JSON.parse(raw) as { repositories?: RepositoryTechnicalProfile[] };
+    technicalProfiles = parsed.repositories ?? [];
+  } catch {
+    technicalProfiles = [];
+  }
   return dataset.projects.map((project) => ({
     params: { id: project.id },
-    props: { project, dataset }
+    props: {
+      project,
+      dataset,
+      technicalProfile: projectTechnicalProfile(project, dataset.repositories, technicalProfiles)
+    }
   }));
 }
 
-interface Props { project: Project; dataset: AtlasDataset; }
-const { project, dataset } = Astro.props;
+interface Props {
+  project: Project;
+  dataset: AtlasDataset;
+  technicalProfile: ProjectTechnicalProfile | null;
+}
+const { project, dataset, technicalProfile } = Astro.props;
 const licenseBadgeClass = `badge badge--license-${project.license_model}`;
 const healthLabel = communityLabel(project, dataset.repositories);
 
@@ -107,6 +129,8 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
           <h2 id="health-heading" style="margin-bottom: var(--space-6);">Community Health</h2>
           <CommunityHealthLabel label={healthLabel} assessment={assessment} />
         </section>
+
+        {technicalProfile && <ProjectTechnicalProfilePanel profile={technicalProfile} />}
 
         {(project.govstack_building_blocks.length > 0 || project.govstack_listed) && (
           <section aria-labelledby="govstack-heading" style="margin-bottom: var(--space-10);">

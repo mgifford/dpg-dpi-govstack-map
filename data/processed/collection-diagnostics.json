@@ -7,11 +7,11 @@
   },
   "summary": {
     "projects_with_listed_repositories": 200,
-    "projects_fully_collected": 152,
-    "projects_with_missing_repositories": 48,
+    "projects_fully_collected": 153,
+    "projects_with_missing_repositories": 47,
     "projects_with_stale_repositories": 0,
-    "repositories": 185,
-    "roles": { "unknown": 185 }
+    "repositories": 186,
+    "roles": { "unknown": 184, "mobile application": 1, "backend": 1 }
   },
   "missing": [
     {
@@ -78,25 +78,6 @@
           "role": "unknown",
           "canonicalUrl": "https://github.com/Bahmni/bahmni-standard",
           "originalUrl": "https://github.com/Bahmni/bahmni-standard"
-        }
-      ],
-      "staleRepositoryUrls": []
-    },
-    {
-      "projectId": "bebbo-parenting-app",
-      "projectName": "Bebbo Parenting App",
-      "listedRepositories": 2,
-      "collectedRepositories": 0,
-      "missing": [
-        {
-          "role": "mobile application",
-          "canonicalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile",
-          "originalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/"
-        },
-        {
-          "role": "backend",
-          "canonicalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS",
-          "originalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/"
         }
       ],
       "staleRepositoryUrls": []
