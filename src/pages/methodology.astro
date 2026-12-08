@@ -186,6 +186,13 @@ import { withBase } from "../lib/paths";
         collector does not resolve transitive dependencies, and a technical profile is not a
         security, quality, accessibility or fitness-for-purpose assessment.
       </p>
+      <p style="max-width: 72ch; color: var(--color-text-muted); margin-bottom: var(--space-4);">
+        Project similarity compares the controlled technologies and languages in profiled
+        repositories. Rare shared technologies count more than common ones, runtime evidence counts
+        more than development evidence, and languages count less than technologies. A high score is a
+        discovery aid, not a recommendation or interoperability claim. Partial repository coverage
+        lowers confidence, and an unprofiled project is not evidence of absence.
+      </p>
       <p style="font-size: var(--text-sm); color: var(--color-text-muted);">
         Collection coverage and missing repository records are reported on
         <a href={withBase("/data-health/")}>data collection health</a>.

@@ -757,6 +757,12 @@ export const repositorySchema = z.object({
   /** Window used for the first-response sample. */
   issue_response_period_start: z.string().nullable().default(null),
   issue_response_period_end: z.string().nullable().default(null),
+  /** Closure proportion among the sampled issues created in the period; not the all-time rate. */
+  issue_closure_period_rate: z.number().min(0).max(1).nullable().default(null),
+  issue_closure_period_closed: z.number().int().min(0).nullable().default(null),
+  issue_closure_period_sampled: z.number().int().min(0).nullable().default(null),
+  issue_closure_period_start: z.string().nullable().default(null),
+  issue_closure_period_end: z.string().nullable().default(null),
   /** Packages with a purl in the GitHub dependency-graph SBOM. */
   sbom_package_count: z.number().int().min(0).nullable().default(null),
   /** Packages whose exact version has at least one OSV advisory. */

@@ -22,6 +22,7 @@ const routes = (
     "/graph/",
     "/capabilities/",
     "/technologies/",
+    "/technologies/similarity/",
     "/deployments/",
     "/data-health/",
     "/standards/",
@@ -94,6 +95,21 @@ for (const scheme of colorSchemes) {
           }
         } else {
           console.log(`[axe] ${label} — ok`);
+        }
+
+        // WCAG 2.2 SC 1.4.10: at 320 CSS px, content must reflow without two-dimensional page
+        // scrolling. Tables may scroll inside their own labelled region.
+        if (width <= 320) {
+          const overflow = await page.evaluate(() => ({
+            scrollWidth: document.documentElement.scrollWidth,
+            clientWidth: document.documentElement.clientWidth
+          }));
+          if (overflow.scrollWidth > overflow.clientWidth + 1) {
+            failed = true;
+            console.error(
+              `\n[axe] ${label} — page overflows horizontally: ${overflow.scrollWidth}px content in ${overflow.clientWidth}px viewport`
+            );
+          }
         }
       } catch (error) {
         failed = true;

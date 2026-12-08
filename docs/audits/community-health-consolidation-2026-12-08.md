@@ -62,8 +62,8 @@ primary repository; the CMS repository remains a separate component record.
 
 ## Remaining Phase 2 work
 
-- Add a period-based issue closure metric alongside the all-time proportion, with its own sample and
-  window. The current issue sample does not yet request issue state.
+- Period-based issue closure is now collected and displayed alongside the all-time proportion. It
+  uses the sampled issues created in the window and reports its own sample and limitations.
 - The contributors-responsible-for-50% count is now collected and displayed when a repository
   snapshot has per-author commit counts. Existing snapshots show the dimension's existing
   concentration signal; the new count appears after the next collection. It still needs a retained

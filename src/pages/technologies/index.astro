@@ -55,7 +55,8 @@ const number = (value: number) => value.toLocaleString("en");
       <p style="margin-top: var(--space-3);">
         <a href={withBase("/api/technologies.json")}>JSON</a> ·
         <a href={withBase("/api/technologies.csv")}>CSV</a> ·
-        <a href={withBase("/methodology/#technical-profile")}>Methodology</a>
+        <a href={withBase("/methodology/#technical-profile")}>Methodology</a> ·
+        <a href={withBase("/technologies/similarity/")}>Project similarity</a>
       </p>
     </header>
 
@@ -97,11 +98,12 @@ const number = (value: number) => value.toLocaleString("en");
                 </select>
               </div>
             </div>
-            <p id="technology-count" aria-live="polite" style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-2);">
+            <p id="technology-count" role="status" aria-live="polite" style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-2);">
               Showing {index.technologies.length} of {index.technologies.length} technologies.
             </p>
           </section>
 
+          <h2 id="index-heading" style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Technology index</h2>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Technology index">
             <table class="data-table" id="technology-table">
               <caption>Technologies detected in repository technical profiles</caption>

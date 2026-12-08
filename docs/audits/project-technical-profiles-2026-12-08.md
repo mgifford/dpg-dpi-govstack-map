@@ -1,7 +1,7 @@
 # Project technical profiles — Phase 4a (2026-12-08)
 
-Status: **aggregation, project section and methodology implemented**. Live profiles are not
-committed because GitHub API collection is rate-limited in this environment.
+Status: **aggregation, project section and methodology implemented with live profiles**. Bebbo
+(mobile + CMS) and Chamilo now have committed technical profiles.
 
 ## Aggregation
 
@@ -31,24 +31,23 @@ committed because GitHub API collection is rate-limited in this environment.
 Language shares are explicitly described as byte-weighted. A declaration is not a deployed version,
 and the profile is not a quality, security, accessibility or fitness-for-assessment.
 
-## Fixture verification
+## Live verification
 
-A temporary fixture was built from representative Bebbo and Chamilo manifests, rendered through the
-real project page and removed before commit. It verified:
+Live profiles were collected on 2026-12-08 and render through the real project pages:
 
-| Project | Languages                            | Runtime technologies                           | Axe          |
-| ------- | ------------------------------------ | ---------------------------------------------- | ------------ |
-| Chamilo | PHP, JavaScript, CSS (3 rows)        | Symfony, Doctrine (2 cards)                    | 0 violations |
-| Bebbo   | JavaScript, TypeScript, PHP (3 rows) | React Native, React, Drupal, Symfony (4 cards) | 0 violations |
+| Project | Profiled repositories | Languages                                                                                                     | Runtime technologies        | Axe                                 |
+| ------- | --------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------- | ----------------------------------- |
+| Bebbo   | 2/2                   | TypeScript, JavaScript, Kotlin, Swift, Ruby, Java, Objective-C, Shell, PHP, CSS, HTML, Twig, Dockerfile, Perl | React Native, React, Drupal | 0 violations (320/1280, light/dark) |
+| Chamilo | 1/1                   | PHP, JavaScript, Vue, HTML, Twig, Gherkin, Go Template, TypeScript, CSS, SCSS, Java, Shell                    | Symfony, Doctrine           | 0 violations (320/1280, light/dark) |
 
-Bebbo's fixture combines the mobile and CMS repositories; Chamilo's fixture is its single LMS
-repository. The fixture file was not committed and is not public data.
+Bebbo's section combines the mobile and CMS repositories; Chamilo's is its single LMS repository.
+Testing and development technologies (Jest, PHPUnit, TypeScript, Vue, GitHub Actions) remain in the
+non-runtime disclosure.
 
 ## Live status
 
-`npm run technical:collect` cannot populate Bebbo or Chamilo here because GitHub returns 403 rate
-limit exceeded without a token. The section is therefore absent from the committed static build.
-This is a collection-environment limitation, not an aggregation failure.
+Three of 186 repository records have profiles. The rest of the Atlas is unprofiled; the project
+section is absent for those projects rather than claiming they use no technology.
 
 ## Next
 
