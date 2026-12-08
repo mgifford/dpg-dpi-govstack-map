@@ -7,11 +7,42 @@
     "threshold": 0.15,
     "limitations": "A high score is not a recommendation, interoperability claim or quality judgement. Missing repositories and unprofiled projects are not evidence of absence; partial coverage lowers confidence. Projects with no shared controlled technology or language are omitted."
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": { "id": "bebbo-parenting-app", "name": "Bebbo Parenting App" },
+      "b": { "id": "chamilo", "name": "Chamilo" },
+      "score": 0.231,
+      "confidence": "high",
+      "shared_technologies": [
+        {
+          "id": "github-actions",
+          "name": "GitHub Actions",
+          "roles": ["deployment"],
+          "weight": 0.7
+        },
+        { "id": "phpunit", "name": "PHPUnit", "roles": ["testing"], "weight": 0.5 },
+        { "id": "typescript", "name": "TypeScript", "roles": ["development"], "weight": 0.35 }
+      ],
+      "shared_languages": [
+        "CSS",
+        "HTML",
+        "Java",
+        "JavaScript",
+        "PHP",
+        "Shell",
+        "Twig",
+        "TypeScript"
+      ],
+      "coverage": {
+        "a": { "profiled": 2, "total": 2, "complete": true },
+        "b": { "profiled": 1, "total": 1, "complete": true }
+      }
+    }
+  ],
   "stats": {
-    "projects_compared": 0,
-    "pairs": 0,
-    "high_confidence_pairs": 0,
+    "projects_compared": 2,
+    "pairs": 1,
+    "high_confidence_pairs": 1,
     "projects_with_partial_coverage": 0
   }
 }

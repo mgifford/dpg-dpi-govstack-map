@@ -1,8 +1,7 @@
 # Technical relationships and similarity — Phase 6a (2026-12-08)
 
 Status: **typed technical graph, rarity-weighted similarity, JSON APIs and similarity page
-implemented**. The committed snapshot has no profiles, so both views show explicit collection-gap
-states.
+implemented with live Bebbo/Chamilo profiles**.
 
 ## Typed technical graph
 
@@ -53,27 +52,30 @@ languages and coverage. It explains the weighting and limitations, and has an ex
 when fewer than two projects have profiles or no pair clears the threshold. It is linked from the
 technology explorer and included in axe and browser checks.
 
-## Fixture verification
+## Live verification
 
-A temporary Bebbo/Chamilo fixture produced:
+The committed live profiles produce:
 
-- 2 projects, 8 technologies, 4 languages, 16 technical edges;
-- one Bebbo–Chamilo pair at score 0.273, high confidence;
-- shared Symfony and PHPUnit, shared JavaScript and PHP;
+- 2 projects, 10 technologies, 20 languages, 41 technical edges and 51 evidence records;
+- one Bebbo–Chamilo pair at **0.231**, high confidence;
+- shared technologies: GitHub Actions, PHPUnit and TypeScript;
+- shared languages: CSS, HTML, Java, JavaScript, PHP, Shell, Twig and TypeScript;
 - coverage 2/2 for Bebbo and 1/1 for Chamilo;
-- axe 0 violations on the similarity page;
-- empty states verified after removing the fixture.
+- axe 0 violations on the similarity page at 1280/320 in light and dark.
 
-No fixture data is committed.
+The pair is driven by shared CI, testing and language evidence, not by a domain relationship. That
+is a useful limitation to inspect before treating a high score as meaningful: the similarity is a
+discovery aid, not a claim that the projects are interchangeable or interoperable. The empty state
+remains for snapshots with no profiles or no pairs above the threshold.
 
 ## Current live state
 
-The APIs contain empty arrays and the pages show collection-gap states because GitHub collection
-returns 403 rate limit exceeded without a token. This is not evidence that projects are unrelated or
-use no technology.
+Three of 186 repository records have profiles. The other 183 are unprofiled and do not contribute
+edges or pairs. They are not evidence of absence.
 
 ## Next
 
-- Collect live profiles with `GITHUB_TOKEN`, regenerate, and inspect the real similarity pairs for
-  false positives and coverage effects.
-- Phase 7–8: accessibility review and acceptance evidence for the technical views.
+- Extend profiles to the remaining repositories with a bounded token-backed run.
+- Review the live pair for false positives and add domain-relevant rules where the evidence supports
+  them.
+- Phase 7–8 are recorded in the accessibility and acceptance reports.

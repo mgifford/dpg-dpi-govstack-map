@@ -1,1 +1,11 @@
 technology_id,name,category,roles,project_count,repository_count,projects,declared_versions,evidence_count,last_observed
+doctrine,Doctrine,orm,runtime,1,1,Chamilo,^3.3,1,2026-12-08T16:00:15.582Z
+drupal,Drupal,cms,runtime,1,1,Bebbo Parenting App,^11.2,1,2026-12-08T16:00:19.659Z
+github-actions,GitHub Actions,ci,deployment,2,3,Bebbo Parenting App;Chamilo,,9,2026-12-08T16:00:19.659Z
+jest,Jest,testing,testing,1,1,Bebbo Parenting App,^29.6.3,2,2026-12-08T16:00:16.955Z
+phpunit,PHPUnit,testing,testing,2,2,Bebbo Parenting App;Chamilo,^11.5;^12.5,2,2026-12-08T16:00:19.659Z
+react,React,frontend-framework,runtime,1,1,Bebbo Parenting App,19.0.0,1,2026-12-08T16:00:16.955Z
+react-native,React Native,mobile-framework,runtime,1,1,Bebbo Parenting App,0.78.2,1,2026-12-08T16:00:16.955Z
+symfony,Symfony,framework,runtime,1,1,Chamilo,7.4.*,1,2026-12-08T16:00:15.582Z
+typescript,TypeScript,language,development,2,2,Bebbo Parenting App;Chamilo,5.0.4;^5.9.3,2,2026-12-08T16:00:16.955Z
+vue,Vue,frontend-framework,development,1,1,Chamilo,^3.5.44,1,2026-12-08T16:00:15.582Z

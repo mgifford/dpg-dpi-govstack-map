@@ -6,14 +6,931 @@
     "roles": "Runtime edges are separate from development, testing and deployment edges. A development dependency is never a runtime edge.",
     "limitations": "A declaration is not a deployed version. The graph does not prove integration, partnership, conformance, deployment or service use. Unprofiled projects are not evidence of absence."
   },
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    { "id": "language:css", "type": "language", "label": "CSS", "category": "language" },
+    {
+      "id": "language:dockerfile",
+      "type": "language",
+      "label": "Dockerfile",
+      "category": "language"
+    },
+    { "id": "language:gherkin", "type": "language", "label": "Gherkin", "category": "language" },
+    {
+      "id": "language:go-template",
+      "type": "language",
+      "label": "Go Template",
+      "category": "language"
+    },
+    { "id": "language:hack", "type": "language", "label": "Hack", "category": "language" },
+    { "id": "language:html", "type": "language", "label": "HTML", "category": "language" },
+    { "id": "language:java", "type": "language", "label": "Java", "category": "language" },
+    {
+      "id": "language:javascript",
+      "type": "language",
+      "label": "JavaScript",
+      "category": "language"
+    },
+    { "id": "language:kotlin", "type": "language", "label": "Kotlin", "category": "language" },
+    {
+      "id": "language:objective-c",
+      "type": "language",
+      "label": "Objective-C",
+      "category": "language"
+    },
+    { "id": "language:perl", "type": "language", "label": "Perl", "category": "language" },
+    { "id": "language:php", "type": "language", "label": "PHP", "category": "language" },
+    { "id": "language:ruby", "type": "language", "label": "Ruby", "category": "language" },
+    { "id": "language:scss", "type": "language", "label": "SCSS", "category": "language" },
+    { "id": "language:shell", "type": "language", "label": "Shell", "category": "language" },
+    { "id": "language:smarty", "type": "language", "label": "Smarty", "category": "language" },
+    { "id": "language:swift", "type": "language", "label": "Swift", "category": "language" },
+    { "id": "language:twig", "type": "language", "label": "Twig", "category": "language" },
+    {
+      "id": "language:typescript",
+      "type": "language",
+      "label": "TypeScript",
+      "category": "language"
+    },
+    { "id": "language:vue", "type": "language", "label": "Vue", "category": "language" },
+    { "id": "bebbo-parenting-app", "type": "project", "label": "Bebbo Parenting App" },
+    { "id": "chamilo", "type": "project", "label": "Chamilo" },
+    { "id": "technology:doctrine", "type": "technology", "label": "Doctrine", "category": "orm" },
+    { "id": "technology:drupal", "type": "technology", "label": "Drupal", "category": "cms" },
+    {
+      "id": "technology:github-actions",
+      "type": "technology",
+      "label": "GitHub Actions",
+      "category": "ci"
+    },
+    { "id": "technology:jest", "type": "technology", "label": "Jest", "category": "testing" },
+    { "id": "technology:phpunit", "type": "technology", "label": "PHPUnit", "category": "testing" },
+    {
+      "id": "technology:react",
+      "type": "technology",
+      "label": "React",
+      "category": "frontend-framework"
+    },
+    {
+      "id": "technology:react-native",
+      "type": "technology",
+      "label": "React Native",
+      "category": "mobile-framework"
+    },
+    {
+      "id": "technology:symfony",
+      "type": "technology",
+      "label": "Symfony",
+      "category": "framework"
+    },
+    {
+      "id": "technology:typescript",
+      "type": "technology",
+      "label": "TypeScript",
+      "category": "language"
+    },
+    {
+      "id": "technology:vue",
+      "type": "technology",
+      "label": "Vue",
+      "category": "frontend-framework"
+    }
+  ],
+  "edges": [
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:css|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:css",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:dockerfile|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:dockerfile",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:html|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:html",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:java|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:java",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:javascript|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:javascript",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:kotlin|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:kotlin",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:objective-c|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:objective-c",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:perl|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:perl",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:php|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:php",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:ruby|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:ruby",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:shell|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:shell",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:swift|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:swift",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:twig|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:twig",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-has-language|language:typescript|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "language:typescript",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-uses-technology|technology:drupal|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "technology:drupal",
+      "type": "project-uses-technology",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": "^11.2"
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-uses-development-technology|technology:github-actions|deployment",
+      "source": "bebbo-parenting-app",
+      "target": "technology:github-actions",
+      "type": "project-uses-development-technology",
+      "role": "deployment",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": ".github/workflows/pipelines.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/blob/HEAD/.github/workflows/pipelines.yml",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/Android_Prod.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/Android_Prod.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/android.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/android.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/ios_Prod.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/ios_Prod.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": ".github/workflows/ios.yml",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/.github/workflows/ios.yml",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-uses-development-technology|technology:jest|testing",
+      "source": "bebbo-parenting-app",
+      "target": "technology:jest",
+      "type": "project-uses-development-technology",
+      "role": "testing",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "jest.config.js",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/jest.config.js",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "declared",
+          "role": "testing",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "testing",
+          "declaredVersion": "^29.6.3"
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-uses-development-technology|technology:phpunit|testing",
+      "source": "bebbo-parenting-app",
+      "target": "technology:phpunit",
+      "type": "project-uses-development-technology",
+      "role": "testing",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:19.659Z",
+          "confidence": "confirmed",
+          "role": "testing",
+          "declaredVersion": "^11.5"
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-uses-technology|technology:react|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "technology:react",
+      "type": "project-uses-technology",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": "19.0.0"
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-uses-technology|technology:react-native|runtime",
+      "source": "bebbo-parenting-app",
+      "target": "technology:react-native",
+      "type": "project-uses-technology",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": "0.78.2"
+        }
+      ]
+    },
+    {
+      "id": "bebbo-parenting-app|project-uses-development-technology|technology:typescript|development",
+      "source": "bebbo-parenting-app",
+      "target": "technology:typescript",
+      "type": "project-uses-development-technology",
+      "role": "development",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:16.955Z",
+          "confidence": "confirmed",
+          "role": "development",
+          "declaredVersion": "5.0.4"
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:css|runtime",
+      "source": "chamilo",
+      "target": "language:css",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:gherkin|runtime",
+      "source": "chamilo",
+      "target": "language:gherkin",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:go-template|runtime",
+      "source": "chamilo",
+      "target": "language:go-template",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:hack|runtime",
+      "source": "chamilo",
+      "target": "language:hack",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:html|runtime",
+      "source": "chamilo",
+      "target": "language:html",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:java|runtime",
+      "source": "chamilo",
+      "target": "language:java",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:javascript|runtime",
+      "source": "chamilo",
+      "target": "language:javascript",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:php|runtime",
+      "source": "chamilo",
+      "target": "language:php",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:scss|runtime",
+      "source": "chamilo",
+      "target": "language:scss",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:shell|runtime",
+      "source": "chamilo",
+      "target": "language:shell",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:smarty|runtime",
+      "source": "chamilo",
+      "target": "language:smarty",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:twig|runtime",
+      "source": "chamilo",
+      "target": "language:twig",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:typescript|runtime",
+      "source": "chamilo",
+      "target": "language:typescript",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-has-language|language:vue|runtime",
+      "source": "chamilo",
+      "target": "language:vue",
+      "type": "project-has-language",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": null,
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-uses-technology|technology:doctrine|runtime",
+      "source": "chamilo",
+      "target": "technology:doctrine",
+      "type": "project-uses-technology",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": "^3.3"
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-uses-development-technology|technology:github-actions|deployment",
+      "source": "chamilo",
+      "target": "technology:github-actions",
+      "type": "project-uses-development-technology",
+      "role": "deployment",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/format_code.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/format_code.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/php_analysis.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/php_analysis.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/phpunit.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/phpunit.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        },
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": ".github/workflows/playwright.yml",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/.github/workflows/playwright.yml",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "declared",
+          "role": "deployment",
+          "declaredVersion": null
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-uses-development-technology|technology:phpunit|testing",
+      "source": "chamilo",
+      "target": "technology:phpunit",
+      "type": "project-uses-development-technology",
+      "role": "testing",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "testing",
+          "declaredVersion": "^12.5"
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-uses-technology|technology:symfony|runtime",
+      "source": "chamilo",
+      "target": "technology:symfony",
+      "type": "project-uses-technology",
+      "role": "runtime",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "composer.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/composer.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "runtime",
+          "declaredVersion": "7.4.*"
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-uses-development-technology|technology:typescript|development",
+      "source": "chamilo",
+      "target": "technology:typescript",
+      "type": "project-uses-development-technology",
+      "role": "development",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "development",
+          "declaredVersion": "^5.9.3"
+        }
+      ]
+    },
+    {
+      "id": "chamilo|project-uses-development-technology|technology:vue|development",
+      "source": "chamilo",
+      "target": "technology:vue",
+      "type": "project-uses-development-technology",
+      "role": "development",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/chamilo/chamilo-lms",
+          "sourcePath": "package.json",
+          "sourceUrl": "https://github.com/chamilo/chamilo-lms/blob/HEAD/package.json",
+          "observedAt": "2026-12-08T16:00:15.582Z",
+          "confidence": "confirmed",
+          "role": "development",
+          "declaredVersion": "^3.5.44"
+        }
+      ]
+    }
+  ],
   "stats": {
-    "projects": 0,
-    "technologies": 0,
-    "languages": 0,
-    "edges": 0,
-    "evidence_items": 0,
-    "unprofiled_projects": 200
+    "projects": 2,
+    "technologies": 10,
+    "languages": 20,
+    "edges": 41,
+    "evidence_items": 51,
+    "unprofiled_projects": 198
   }
 }

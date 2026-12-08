@@ -1,7 +1,8 @@
 # Technology explorer — Phase 5a (2026-12-08)
 
-Status: **index, detail pages, filters, JSON/CSV, navigation and search integration implemented**.
-The committed snapshot has no technical profiles yet, so the explorer shows an explicit empty state.
+Status: **index, detail pages, filters, JSON/CSV, navigation and search integration implemented with
+live Bebbo/Chamilo profiles**. The committed snapshot has 3 profiled repositories and 10 controlled
+technologies.
 
 ## Index
 
@@ -65,13 +66,14 @@ No fixture data is committed.
 
 ## Current live state
 
-No profiles are committed because GitHub collection returns 403 rate limit exceeded without a token.
-The explorer therefore shows “No technical profiles collected yet”, with links to data collection
-health and methodology. This is a collection gap, not a claim that projects use no technology.
+The committed explorer shows 10 technologies from 3 repositories across 2 projects: Doctrine,
+Drupal, GitHub Actions, Jest, PHPUnit, React, React Native, Symfony, TypeScript and Vue. Searching
+“React” reduces the table to React and React Native. `/technologies/react-native/` links to Bebbo.
+The remaining 183 repositories are unprofiled; the empty state still covers any future snapshot
+with no profiles.
 
 ## Next
 
-- Collect live Bebbo and Chamilo profiles with `GITHUB_TOKEN`, then regenerate and inspect the
-  explorer with real data.
+- Extend technical profiles to the remaining repositories with a bounded token-backed run.
 - Phase 6: typed technical relationships and rarity-weighted similarity.
 - Phase 7–8: accessibility and acceptance evidence for the technical views.
