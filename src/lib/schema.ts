@@ -106,7 +106,9 @@ export const accessibilityAssessmentSchema = z.object({
   assistive_technologies: z.array(z.string()).default([]),
   evidence_url: z.string().nullable().default(null),
   assessment_date: z.string().nullable().default(null),
-  known_barriers: z.array(z.string()).default([])
+  known_barriers: z.array(z.string()).default([]),
+  /** Numeric result from the assessment. Optional: many audits report findings, not a score. */
+  score: z.number().min(0).max(100).nullable().default(null)
 });
 
 const PERCENTAGE_METRICS = new Set(["issue_closure_rate", "issue_closure_percentage"]);
@@ -412,7 +414,7 @@ interface MaturityScoreInput {
   standards_alignment: string[];
   interoperability_frameworks: string[];
   licenses: string[];
-  accessibility_assessment?: { assessment_status: string } | undefined;
+  accessibility_assessment?: { assessment_status: string; score?: number | null } | undefined;
 }
 
 /**
@@ -444,10 +446,16 @@ export function deriveMaturityScores(project: MaturityScoreInput): MaturityScore
       rationale: "Estimated from known deployments."
     },
     accessibility: accessibilityAssessed
-      ? {
-          score: project.accessibility_score,
-          rationale: "Derived from the recorded accessibility assessment."
-        }
+      ? project.accessibility_assessment?.score != null
+        ? {
+            score: project.accessibility_assessment.score,
+            rationale: "Derived from the numeric result recorded in the accessibility assessment."
+          }
+        : {
+            score: null,
+            rationale:
+              "An accessibility assessment is recorded, but it has no numeric score; the legacy accessibility_score is not used."
+          }
       : {
           score: null,
           rationale:
@@ -759,31 +767,39 @@ export const standardSchema = z.object({
 
 export const entityKindSchema = z.enum(["project", "organization", "standard"]);
 
-export const relationshipSchema = z.object({
-  source: z.string(),
-  target: z.string(),
-  /** New records should carry both endpoint kinds; legacy rows may omit them. */
-  source_kind: entityKindSchema.optional(),
-  target_kind: entityKindSchema.optional(),
-  /** True only after a reviewer checked that the predicate direction is correct. */
-  direction_reviewed: z.boolean().optional(),
-  type: z.enum([
-    "funded_by",
-    "integrates_with",
-    "implements",
-    "aligned_with",
-    "governed_by",
-    "maintained_by",
-    "deployed_in",
-    "used_by",
-    "sponsored_by",
-    "participates_in"
-  ]),
-  strength: z.number().min(0).max(1).default(0.5),
-  evidence: z.string().optional().default(""),
-  confidence: z.number().min(0).max(1).default(0.8),
-  provenance: provenanceMapSchema
-});
+export const relationshipSchema = z
+  .object({
+    source: z.string(),
+    target: z.string(),
+    /** New records should carry both endpoint kinds; legacy rows may omit them. */
+    source_kind: entityKindSchema.optional(),
+    target_kind: entityKindSchema.optional(),
+    /** True only after a reviewer checked that the predicate direction is correct. */
+    direction_reviewed: z.boolean().optional(),
+    type: z.enum([
+      "funded_by",
+      "integrates_with",
+      "implements",
+      "aligned_with",
+      "governed_by",
+      "maintained_by",
+      "deployed_in",
+      "used_by",
+      "sponsored_by",
+      "participates_in"
+    ]),
+    strength: z.number().min(0).max(1).default(0.5),
+    evidence: z.string().optional().default(""),
+    confidence: z.number().min(0).max(1).default(0.8),
+    provenance: provenanceMapSchema
+  })
+  .refine(
+    (relationship) => (relationship.source_kind == null) === (relationship.target_kind == null),
+    {
+      message: "source_kind and target_kind must be provided together.",
+      path: ["source_kind"]
+    }
+  );
 
 export const atlasDatasetSchema = z.object({
   generated_at: z.string(),

@@ -66,15 +66,15 @@ const isolateCounts = {
 </p>
 
 <div role="tablist" aria-label="Graph or list view" id="graph-tabs" style="display:flex; gap:var(--space-2); margin-bottom:var(--space-4);">
-  <button role="tab" id="tab-graph-visual" aria-selected="true" aria-controls="graph-visual-panel" class="tab" type="button">Graph view</button>
-  <button role="tab" id="tab-graph-list" aria-selected="false" aria-controls="graph-list-panel" class="tab" type="button">List view</button>
+  <button role="tab" id="tab-graph-visual" aria-selected="true" aria-controls="graph-visual-panel" tabindex="0" class="tab" type="button">Graph view</button>
+  <button role="tab" id="tab-graph-list" aria-selected="false" aria-controls="graph-list-panel" tabindex="-1" class="tab" type="button">List view</button>
 </div>
 
 <div id="graph-visual-panel" role="tabpanel" aria-labelledby="tab-graph-visual">
   <p class="sr-only" id="graph-instructions">
     Relationship graph with {stats.visibleNodes} connected entities and {stats.visibleEdges} recorded relationships.
     {stats.isolates} isolated entities are listed under Needs research instead.
-    Use the arrow keys to move between nodes, Enter to select, and Escape to reset. Tab leaves the graph.
+    Use the Left and Right Arrow keys to move between nodes, and Escape to reset the view. Tab leaves the graph.
   </p>
   <div
     id="atlas-graph"
@@ -92,7 +92,7 @@ const isolateCounts = {
 
 <div id="graph-list-panel" role="tabpanel" aria-labelledby="tab-graph-list">
   <section id="graph-list-view" aria-labelledby="graph-list-heading">
-    <h3 id="graph-list-heading" tabindex="-1">Recorded relationships ({edges.length})</h3>
+    <h2 id="graph-list-heading" tabindex="-1">Recorded relationships ({edges.length})</h2>
     <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 72ch;">
       Recorded relationships only. Evidence is the curator's note, not an independent audit.
       Confidence and strength are curator-supplied labels, not probabilities or likelihoods.
@@ -197,10 +197,11 @@ const isolateCounts = {
           </tbody>
         </table>
       </div>
-      <h4 style="margin-top: var(--space-4);">Sample metadata links</h4>
+      <h3 style="margin-top: var(--space-4);">Sample metadata links</h3>
       <p style="font-size: var(--text-sm); color: var(--color-text-muted);">Up to five examples per predicate; the API has the complete set.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Metadata link examples">
         <table class="data-table">
+          <caption>Sample metadata-derived links. These are not recorded relationships.</caption>
           <thead>
             <tr><th scope="col">Source</th><th scope="col">Field</th><th scope="col">Raw value</th><th scope="col">Target</th><th scope="col">Derived predicate</th></tr>
           </thead>
@@ -223,12 +224,13 @@ const isolateCounts = {
       </div>
       {metadataUnresolved.length > 0 && (
         <>
-          <h4 style="margin-top: var(--space-4);">Unresolved labels — not mapped to a standard or entity</h4>
+          <h3 style="margin-top: var(--space-4);">Unresolved labels — not mapped to a standard or entity</h3>
           <p style="font-size: var(--text-sm); color: var(--color-text-muted);">
             Reported, not guessed. The most frequent are shown; the complete list is in the API.
           </p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Unresolved metadata labels">
             <table class="data-table">
+              <caption>Raw metadata labels that were not mapped to a standard.</caption>
               <thead><tr><th scope="col">Field</th><th scope="col">Raw value</th><th scope="col">Occurrences</th></tr></thead>
               <tbody>
                 {metadataUnresolved.slice(0, 15).map((item) => (
@@ -270,7 +272,7 @@ const isolateCounts = {
   is:inline
   type="application/json"
   id="graph-data"
-  set:html={JSON.stringify({ nodes, edges })}
+  set:html={JSON.stringify({ nodes, edges }).replace(/</g, "\\u003c")}
 ></script>
 
 <script>
@@ -306,6 +308,8 @@ const isolateCounts = {
       if (!tabVisual || !tabList || !visualPanel || !listPanel) return;
       tabVisual.setAttribute("aria-selected", String(isVisual));
       tabList.setAttribute("aria-selected", String(!isVisual));
+      tabVisual.tabIndex = isVisual ? 0 : -1;
+      tabList.tabIndex = isVisual ? -1 : 0;
       visualPanel.hidden = !isVisual;
       listPanel.hidden = isVisual;
       if (focus) {
@@ -327,13 +331,15 @@ const isolateCounts = {
       });
     });
     document.getElementById("graph-tabs")?.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight" && tabList) {
-        tabList.focus();
+      if ((event.key === "ArrowRight" || event.key === "End") && tabList) {
+        event.preventDefault();
         showTab("list");
+        tabList.focus();
       }
-      if (event.key === "ArrowLeft" && tabVisual) {
-        tabVisual.focus();
+      if ((event.key === "ArrowLeft" || event.key === "Home") && tabVisual) {
+        event.preventDefault();
         showTab("visual");
+        tabVisual.focus();
       }
     });
 
@@ -366,15 +372,95 @@ const isolateCounts = {
       const srSelected = document.getElementById("graph-selected");
       if (!container) return;
 
-      const isDark =
-        document.documentElement.getAttribute("data-theme") === "dark" ||
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      function cssColor(name: string, fallback: string): string {
+        const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      }
 
-      const kindColors = {
-        project: isDark ? "#4ade80" : "#166534",
-        organization: isDark ? "#58a6ff" : "#005fcc",
-        standard: isDark ? "#a78bfa" : "#7c3aed"
-      };
+      function graphStyle(): cytoscape.StylesheetStyle[] {
+        const colors = {
+          project: cssColor("--graph-project", "#166534"),
+          organization: cssColor("--graph-organization", "#005fcc"),
+          standard: cssColor("--graph-standard", "#7c3aed"),
+          edge: cssColor("--graph-edge", "#6e7781"),
+          selected: cssColor("--graph-edge-selected", "#b45309"),
+          text: cssColor("--color-text", "#1a1a2e"),
+          muted: cssColor("--color-text-muted", "#4a5568"),
+          border: cssColor("--color-border", "#d0d7de"),
+          surface: cssColor("--color-surface", "#f4f6f9")
+        };
+        const kindColors = {
+          project: colors.project,
+          organization: colors.organization,
+          standard: colors.standard
+        };
+        return [
+          {
+            selector: "node",
+            style: {
+              label: "data(label)",
+              "font-size": "11px",
+              "text-valign": "bottom",
+              "text-halign": "center",
+              "text-margin-y": 4,
+              "background-color": (element: any) =>
+                kindColors[element.data("kind") as keyof typeof kindColors] ?? colors.muted,
+              "border-width": 2,
+              "border-color": colors.border,
+              width: (element: any) =>
+                element.data("kind") === "organization"
+                  ? 30
+                  : element.data("kind") === "standard"
+                    ? 26
+                    : 22,
+              height: (element: any) =>
+                element.data("kind") === "organization"
+                  ? 30
+                  : element.data("kind") === "standard"
+                    ? 26
+                    : 22,
+              color: colors.text
+            }
+          },
+          {
+            selector: "node:selected",
+            style: { "border-color": colors.selected, "border-width": 3 }
+          },
+          {
+            selector: "edge",
+            style: {
+              width: 1.5,
+              "line-color": colors.edge,
+              "target-arrow-color": colors.edge,
+              "target-arrow-shape": "triangle",
+              "arrow-scale": 0.8,
+              "curve-style": "bezier",
+              label: "",
+              "text-rotation": "autorotate",
+              "text-background-opacity": 1,
+              "text-background-color": colors.surface,
+              "text-background-padding": "2px",
+              color: colors.muted
+            }
+          },
+          {
+            selector: 'edge[direction = "symmetric"]',
+            style: { "target-arrow-shape": "none" }
+          },
+          {
+            selector: 'edge[directionReviewed = "false"]',
+            style: { "line-style": "dashed", "target-arrow-shape": "none" }
+          },
+          {
+            selector: "edge:selected",
+            style: {
+              label: "data(label)",
+              "line-color": colors.selected,
+              "target-arrow-color": colors.selected
+            }
+          }
+        ];
+      }
 
       const cy = cytoscape({
         container,
@@ -397,61 +483,7 @@ const isolateCounts = {
             }
           }))
         ],
-        style: [
-          {
-            selector: "node",
-            style: {
-              label: "data(label)",
-              "font-size": "11px",
-              "text-valign": "bottom",
-              "text-halign": "center",
-              "text-margin-y": 4,
-              "background-color": (element: any) => kindColors[element.data("kind") as keyof typeof kindColors] ?? "#666",
-              "border-width": 2,
-              "border-color": isDark ? "#30363d" : "#fff",
-              width: (element: any) => (element.data("kind") === "organization" ? 30 : element.data("kind") === "standard" ? 26 : 22),
-              height: (element: any) => (element.data("kind") === "organization" ? 30 : element.data("kind") === "standard" ? 26 : 22),
-              color: isDark ? "#e6edf3" : "#1a1a2e"
-            }
-          },
-          {
-            selector: "node:selected",
-            style: { "border-color": "#f59e0b", "border-width": 3 }
-          },
-          {
-            selector: "edge",
-            style: {
-              width: 1.5,
-              "line-color": isDark ? "#30363d" : "#d0d7de",
-              "target-arrow-color": isDark ? "#30363d" : "#d0d7de",
-              "target-arrow-shape": "triangle",
-              "arrow-scale": 0.8,
-              "curve-style": "bezier",
-              label: "",
-              "text-rotation": "autorotate",
-              "text-background-opacity": 1,
-              "text-background-color": isDark ? "#161b22" : "#fff",
-              "text-background-padding": "2px",
-              color: isDark ? "#8b949e" : "#4a5568"
-            }
-          },
-          {
-            selector: 'edge[direction = "symmetric"]',
-            style: { "target-arrow-shape": "none" }
-          },
-          {
-            selector: 'edge[directionReviewed = "false"]',
-            style: { "line-style": "dashed" }
-          },
-          {
-            selector: "edge:selected",
-            style: {
-              label: "data(label)",
-              "line-color": "#f59e0b",
-              "target-arrow-color": "#f59e0b"
-            }
-          }
-        ],
+        style: graphStyle(),
         layout: {
           name: "cose",
           animate: !prefersReducedMotion,
@@ -461,6 +493,14 @@ const isolateCounts = {
           padding: 40
         }
       });
+
+      const refreshTheme = () => {
+        cy.style(graphStyle());
+      };
+      document.addEventListener("atlas-theme-change", refreshTheme);
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", refreshTheme);
 
       cy.on("select", "node", (event) => {
         const node = event.target;

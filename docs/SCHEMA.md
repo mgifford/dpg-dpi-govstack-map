@@ -149,19 +149,25 @@ Schema rules enforced by Zod:
 - A median/average with a value requires a sample size and bot-filtering note.
 - Accessibility with `assessment_status: "not-assessed"` must have a null value and state
   `not-assessed`; an assessed record must state its WCAG target, scope, evidence URL and date.
+  An assessed record with no numeric `score` is `partial` with a null value, not `measured`.
 - A composite score with a value requires coverage.
 
 ### AccessibilityAssessment
 
-| Field                    | Type                                                             | Description                       |
-| ------------------------ | ---------------------------------------------------------------- | --------------------------------- |
-| `assessment_status`      | `not-assessed \| self-declared \| third-party-audited \| tested` | Assessment state                  |
-| `wcag_target`            | `string \| null`                                                 | WCAG target and version           |
-| `scope`                  | `string \| null`                                                 | Pages or workflows tested         |
-| `assistive_technologies` | `string[]`                                                       | AT used                           |
-| `evidence_url`           | `string \| null`                                                 | Link to the report or declaration |
-| `assessment_date`        | `string \| null`                                                 | Date of the assessment            |
-| `known_barriers`         | `string[]`                                                       | Known barriers                    |
+| Field                    | Type                                                             | Description                            |
+| ------------------------ | ---------------------------------------------------------------- | -------------------------------------- |
+| `assessment_status`      | `not-assessed \| self-declared \| third-party-audited \| tested` | Assessment state                       |
+| `wcag_target`            | `string \| null`                                                 | WCAG target and version                |
+| `scope`                  | `string \| null`                                                 | Pages or workflows tested              |
+| `assistive_technologies` | `string[]`                                                       | AT used                                |
+| `evidence_url`           | `string \| null`                                                 | Link to the report or declaration      |
+| `assessment_date`        | `string \| null`                                                 | Date of the assessment                 |
+| `known_barriers`         | `string[]`                                                       | Known barriers                         |
+| `score`                  | `number \| null` (0–100)                                         | Numeric result; null when not reported |
+
+`score` is optional because many audits report findings and barriers rather than a single number.
+When it is absent, the accessibility signal is `partial` with a null value and the display says no
+numeric score was reported. The legacy `accessibility_score` is never used as the assessment result.
 
 `Repository.accessibility_file` only records whether `ACCESSIBILITY.md` exists. It is not WCAG
 conformance and a missing file is not a failed audit.
@@ -257,13 +263,24 @@ label shows them as Unknown and gives them no points.
 
 ## Relationship
 
-| Field      | Type               | Description                       |
-| ---------- | ------------------ | --------------------------------- |
-| `source`   | `string`           | Source entity ID (project or org) |
-| `target`   | `string`           | Target entity ID (project or org) |
-| `type`     | `RelationshipType` | Relationship type (see below)     |
-| `strength` | `number` (0–1)     | Relationship strength             |
-| `evidence` | `string`           | Source or description             |
+| Field                | Type                                             | Description                                                |
+| -------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
+| `source`             | `string`                                         | Source entity ID (project, organization or standard)       |
+| `target`             | `string`                                         | Target entity ID (project, organization or standard)       |
+| `source_kind`        | `project \| organization \| standard` (optional) | Declared source kind; must be provided with `target_kind`  |
+| `target_kind`        | `project \| organization \| standard` (optional) | Declared target kind; must be provided with `source_kind`  |
+| `direction_reviewed` | `boolean` (optional)                             | True only after a reviewer checked the predicate direction |
+| `type`               | `RelationshipType`                               | Relationship type (see below)                              |
+| `strength`           | `number` (0–1)                                   | Relationship strength                                      |
+| `confidence`         | `number` (0–1)                                   | Curator confidence, not a probability                      |
+| `evidence`           | `string`                                         | Source or description                                      |
+| `provenance`         | `ProvenanceMap`                                  | Source, retrieval date and method for each field           |
+
+Rows with both `source_kind` and `target_kind` are authoritative: the graph builder validates the
+raw IDs against those kinds and does not consult the legacy reviewed override. A row with only one
+of the two is invalid. Legacy rows without kinds may still resolve through a reviewed override.
+`direction_reviewed` is honoured for typed and legacy rows; without it (and without a reviewed
+override) the edge is drawn without an authoritative arrow.
 
 ### RelationshipType values
 

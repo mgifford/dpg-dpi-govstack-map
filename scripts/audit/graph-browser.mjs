@@ -31,9 +31,24 @@ try {
 
   check(
     "Graph uses only connected entities",
-    data.nodes.length < 100,
-    `${data.nodes.length} graph nodes`
+    data.nodes.length === api.stats.visibleNodes && data.nodes.length > 0,
+    `${data.nodes.length} page / ${api.stats.visibleNodes} visible API nodes`
   );
+  const backgroundBefore = await page.evaluate(
+    () => getComputedStyle(document.body).backgroundColor
+  );
+  await page.locator("#theme-toggle").click();
+  await page.waitForTimeout(150);
+  const backgroundAfter = await page.evaluate(
+    () => getComputedStyle(document.body).backgroundColor
+  );
+  check(
+    "Theme toggle changes the page colours",
+    backgroundBefore !== backgroundAfter,
+    `${backgroundBefore} → ${backgroundAfter}`
+  );
+  await page.locator("#theme-toggle").click();
+  await page.waitForTimeout(150);
   check("Recorded edges are exposed", data.edges.length > 0, `${data.edges.length} edges`);
   check("List view renders every edge", rowCount === data.edges.length, `${rowCount} rows`);
   check("Unmapped entities are listed separately", isolateCount > 0, `${isolateCount} isolates`);
@@ -103,13 +118,24 @@ try {
   );
 
   const axe = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
     .analyze();
   check(
     "Axe has no violations on the graph page",
     axe.violations.length === 0,
     `${axe.violations.length} violations`
   );
+
+  await page.locator("#tab-graph-visual").click();
+  await page.waitForTimeout(150);
+  await page.emulateMedia({ media: "print" });
+  const printedList = await page.locator("#graph-list-panel").isVisible();
+  check(
+    "Printed graph keeps the relationship list",
+    printedList,
+    printedList ? "list panel visible in print" : "list panel hidden in print"
+  );
+  await page.emulateMedia({ media: "screen" });
 
   await page.goto(new URL("capabilities/", baseUrl).toString(), { waitUntil: "networkidle" });
   const capabilities = await page.evaluate(async (apiUrl) => {
@@ -143,7 +169,7 @@ try {
     `${filteredUnmapped} of ${unmappedCount} visible`
   );
   const capabilitiesAxe = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
     .analyze();
   check(
     "Axe has no violations on the capabilities page",

@@ -258,7 +258,7 @@ npm install
 # Start dev server (with hot reload)
 npm run dev
 
-# Open http://localhost:3000
+# Open http://localhost:4321/dpg-dpi-govstack-map/
 ```
 
 ### Spec-Kitty-Driven Development
@@ -303,26 +303,27 @@ npm run preview
 ### Generate Datasets
 
 ```bash
-# Ingest DPG Registry, GovStack, and GitHub metadata
-npm run generate-datasets
+# Run the full monthly pipeline: ingest → enrich → generate → search index
+npm run ingest
 
-# Enrich with GitHub community health metrics
-npm run enrich-github
+# Refresh Community Health signals only
+npm run health:enrich
 
-# Generate search index
-npm run generate-search-index
+# Rebuild the search index from the current dataset
+npx tsx scripts/generate-search-index.ts
 
-# Validate all data against schema
-npm run validate
+# Validate all data against the schema
+npm run validate:data
 ```
 
 ### Monthly Update (Manual)
 
 ```bash
-npm run monthly-update
+npm run ingest
 ```
 
-This runs the complete pipeline: ingest → enrich → generate → validate → build.
+This runs ingest → enrich → generate → search index. Run `npm run validate:data` and
+`npm run build` afterwards; the build also runs `graph:generate` and `audit:graph-parity`.
 
 ---
 
@@ -375,14 +376,21 @@ This runs the complete pipeline: ingest → enrich → generate → validate →
 │   ├── ARCHITECTURE.md        # System architecture
 │   ├── SCHEMA.md              # Data model documentation
 │   ├── API.md                 # API documentation
-│   └── ACCESSIBILITY.md       # Accessibility statement
+│   ├── ACCESSIBILITY.md       # Accessibility statement
+│   └── audits/                # Session notes, graph phase reports and evidence audits
 ├── tests/
+│   ├── graph.test.ts          # Typed graph builder
+│   ├── graph-api.test.ts      # graph-v2 serialization
+│   ├── graph-metadata.test.ts # Metadata links and evidence
+│   ├── graph-capabilities.test.ts # Taxonomy and capability matrix
+│   ├── community-health.test.ts   # Community Health provenance
 │   ├── filters.test.ts
 │   ├── normalize.test.ts
 │   ├── schema.test.ts
 │   └── score.test.ts
 ├── .github/workflows/
 │   ├── ci.yml                 # Test on push
+│   ├── audits.yml             # Axe, Lighthouse and link checks
 │   ├── monthly-update.yml     # Data refresh cron
 │   └── deploy.yml             # Deploy to Pages
 └── [config files]
@@ -510,7 +518,7 @@ See [SUSTAINABILITY.md](docs/SUSTAINABILITY.md) for metrics and practices.
 Generate datasets first:
 
 ```bash
-npm run generate-datasets
+npm run ingest
 npm run build
 ```
 
@@ -523,8 +531,8 @@ Ensure MapLibre GL and Leaflet CSS are loaded. Check browser console for CORS er
 Regenerate and validate datasets:
 
 ```bash
-npm run generate-datasets
-npm run validate
+npm run ingest
+npm run validate:data
 ```
 
 ---
@@ -540,6 +548,7 @@ npm run validate
 - [API](docs/API.md) — API endpoints and examples
 - [Contributing](CONTRIBUTING.md) — How to contribute code and data
 - [Accessibility](docs/ACCESSIBILITY.md) — Accessibility practices
+- [Graph collaboration-discovery notes](docs/audits/session-lessons-2026-12-07.md) — Session lessons, next steps and the Phase 0–4 reports
 - [Sustainability](docs/SUSTAINABILITY.md) — Environmental impact
 - [Deployment](docs/DEPLOYMENT.md) — How to self-host
 

@@ -67,7 +67,9 @@ Project registry entries including:
   `limitations`, `conflicts`, `coverage` and, for accessibility, an `AccessibilityAssessment`
 - `community_health_method`: published once at the top of `projects.json`, with state definitions,
   dimension labels, the stale policy and the rules
-- `accessibility_assessment`: optional curator-supplied assessment on a project
+- `accessibility_assessment`: optional curator-supplied assessment on a project. It may carry a
+  numeric `score`; without a score the accessibility signal is `partial` and the display says no
+  numeric score was reported. The legacy `accessibility_score` is not used as the result.
 
 Legacy fields remain for compatibility. `accessibility_score`, `median_issue_response_hours`,
 `contributor_diversity_index`, `maturity_scores` and `ecosystem_score` are documented as legacy or
@@ -132,7 +134,10 @@ Contains:
   guidance)
 - `nodes`: every project, organization and standard, with a stable `kind:id` key
 - `edges`: recorded relationships only. Each edge has typed `sourceKey` / `targetKey`, predicate,
-  direction, `directionReviewed`, `swapped`, evidence, confidence, strength and provenance
+  direction, `directionReviewed`, `swapped`, evidence, confidence, strength and provenance. A
+  relationship record may carry `source_kind` / `target_kind` (both or neither) and
+  `direction_reviewed`; the builder treats those as authoritative and falls back to the reviewed
+  override only for legacy untyped rows
 - `isolates`: node keys with no recorded relationship. They are not deleted from `nodes`; the page
   hides them by default and lists them under “Needs research”
 - `metadata_edges`: **derived** links from catalogue fields such as related projects, stewards,

@@ -8,11 +8,14 @@
  *  - the legacy public/api/graph.json
  */
 
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { atlasDatasetSchema } from "../../src/lib/schema.js";
 import { buildGraph } from "../../src/lib/graph/build.js";
+import { RELATIONSHIP_OVERRIDES, relationshipKey } from "../../src/lib/graph/identity.js";
 import { serializeGraph, GRAPH_API_VERSION } from "../../src/lib/graph/serialize.js";
+import { serializeCapabilities } from "../../src/lib/graph/capabilities.js";
 
 const ATLAS_PATH = path.resolve("data/processed/atlas.json");
 const V2_PATH = path.resolve("public/api/graph-v2.json");
@@ -40,9 +43,28 @@ function equalSets(left: string[], right: string[]): boolean {
   return a.every((value, index) => value === b[index]);
 }
 
+/** Stable JSON so key order cannot hide (or cause) a false mismatch. */
+function stableJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
+  if (value != null && typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>).sort(([left], [right]) =>
+      left.localeCompare(right)
+    );
+    return `{${entries
+      .map(([key, nested]) => `${JSON.stringify(key)}:${stableJson(nested)}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "null";
+}
+
+function contentHash(value: unknown): string {
+  return createHash("sha256").update(stableJson(value)).digest("hex");
+}
+
 async function run(): Promise<void> {
   const dataset = atlasDatasetSchema.parse(JSON.parse(await readFile(ATLAS_PATH, "utf8")));
   const expected = serializeGraph(dataset);
+  const expectedCapabilities = serializeCapabilities(dataset);
   const actual = JSON.parse(await readFile(V2_PATH, "utf8"));
   const legacy = JSON.parse(await readFile(LEGACY_PATH, "utf8"));
   const html = await readFile(HTML_PATH, "utf8");
@@ -239,13 +261,35 @@ async function run(): Promise<void> {
       capabilitiesHtml.includes(capabilities.taxonomyVersion),
     `${capabilities.stats.memberships} memberships / ${capabilities.stats.matrixRows} rows`
   );
+  const recordedKeys = new Set(
+    dataset.relationships.map((relationship) =>
+      relationshipKey(relationship.source, relationship.type, relationship.target)
+    )
+  );
+  const unusedOverrides = Object.keys(RELATIONSHIP_OVERRIDES).filter(
+    (key) => !recordedKeys.has(key)
+  );
+  check(
+    "every reviewed relationship override matches a recorded relationship",
+    unusedOverrides.length === 0,
+    unusedOverrides.length === 0
+      ? `${Object.keys(RELATIONSHIP_OVERRIDES).length} overrides`
+      : unusedOverrides.join(", ")
+  );
+  check(
+    "every recorded relationship is drawn or reported",
+    graph.edges.length + graph.issues.length === dataset.relationships.length,
+    `${graph.edges.length} edges / ${graph.issues.length} issues / ${dataset.relationships.length} records`
+  );
   check(
     "graph-v2 matches a fresh build of the atlas",
-    actual.stats.visibleEdges === graph.stats.visibleEdges &&
-      actual.stats.visibleNodes === graph.stats.visibleNodes &&
-      actual.stats.isolates === graph.stats.isolates &&
-      actual.issues.length === graph.issues.length,
-    `${actual.stats.visibleNodes} nodes / ${actual.stats.visibleEdges} edges`
+    contentHash(actual) === contentHash(expected),
+    `${actual.stats.visibleNodes} nodes / ${actual.stats.visibleEdges} edges / ${actual.metadata_edges.length} metadata links`
+  );
+  check(
+    "capabilities API matches a fresh build of the atlas",
+    contentHash(capabilities) === contentHash(expectedCapabilities),
+    `${capabilities.stats.memberships} memberships / ${capabilities.stats.matrixRows} rows`
   );
 }
 

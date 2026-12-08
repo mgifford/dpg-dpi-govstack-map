@@ -132,6 +132,64 @@ describe("Community Health provenance", () => {
     expect(dimensionOf(assessment, "accessibility")?.state).toBe("not-assessed");
   });
 
+  it("uses the assessment score instead of the legacy accessibility_score", () => {
+    const assessed = project({
+      accessibility_assessment: {
+        assessment_status: "third-party-audited",
+        wcag_target: "WCAG 2.2 AA",
+        scope: "Public web application",
+        assistive_technologies: ["NVDA"],
+        evidence_url: "https://example.org/audit",
+        assessment_date: "2026-11-30",
+        known_barriers: [],
+        score: 78
+      }
+    });
+    const assessment = buildCommunityHealthAssessment(assessed, repository(), {
+      referenceDate: new Date("2026-12-07T12:00:00Z")
+    });
+    const accessibility = signalOf(assessment, "accessibility", "accessibility")!;
+
+    expect(accessibility.value).toBe(78);
+    expect(accessibility.state).toBe("measured");
+    expect(accessibility.display).toBe("78/100 from a third-party-audited assessment");
+    expect(accessibility.accessibility?.score).toBe(78);
+
+    const finalized = finalizeCommunityHealth(assessed, [repository()], {
+      referenceDate: new Date("2026-12-07T12:00:00Z")
+    });
+    expect(finalized.maturity_scores.accessibility.score).toBe(78);
+  });
+
+  it("does not turn the legacy placeholder into a score when an assessment has no number", () => {
+    const assessed = project({
+      accessibility_assessment: {
+        assessment_status: "third-party-audited",
+        wcag_target: "WCAG 2.2 AA",
+        scope: "Public web application",
+        assistive_technologies: ["NVDA"],
+        evidence_url: "https://example.org/audit",
+        assessment_date: "2026-11-30",
+        known_barriers: []
+      }
+    });
+    const assessment = buildCommunityHealthAssessment(assessed, repository(), {
+      referenceDate: new Date("2026-12-07T12:00:00Z")
+    });
+    const accessibility = signalOf(assessment, "accessibility", "accessibility")!;
+
+    expect(accessibility.value).toBeNull();
+    expect(accessibility.state).toBe("partial");
+    expect(accessibility.display).not.toContain("0/100");
+    expect(accessibility.display).toContain("no numeric score");
+
+    const finalized = finalizeCommunityHealth(assessed, [repository()], {
+      referenceDate: new Date("2026-12-07T12:00:00Z")
+    });
+    expect(finalized.maturity_scores.accessibility.score).toBeNull();
+    expect(finalized.accessibility_maturity).toBeNull();
+  });
+
   it("never serializes a missing or unassessed signal as zero", () => {
     const assessment = buildCommunityHealthAssessment(project(), repository(), {
       referenceDate: new Date("2026-12-07T12:00:00Z")

@@ -71,6 +71,28 @@ async function main(): Promise<void> {
         `Relationship target "${rel.target}" not found in projects, organizations, people, or standards`
       );
     }
+    if (rel.source_kind === "project" && !sourceInProjects) {
+      errors.push(`Relationship source "${rel.source}" is typed as project but is not a project`);
+    }
+    if (rel.source_kind === "organization" && !sourceInOrgs) {
+      errors.push(
+        `Relationship source "${rel.source}" is typed as organization but is not an organization`
+      );
+    }
+    if (rel.source_kind === "standard" && !sourceInStandards) {
+      errors.push(`Relationship source "${rel.source}" is typed as standard but is not a standard`);
+    }
+    if (rel.target_kind === "project" && !targetInProjects) {
+      errors.push(`Relationship target "${rel.target}" is typed as project but is not a project`);
+    }
+    if (rel.target_kind === "organization" && !targetInOrgs) {
+      errors.push(
+        `Relationship target "${rel.target}" is typed as organization but is not an organization`
+      );
+    }
+    if (rel.target_kind === "standard" && !targetInStandards) {
+      errors.push(`Relationship target "${rel.target}" is typed as standard but is not a standard`);
+    }
   }
 
   for (const dep of dataset.deployments) {

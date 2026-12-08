@@ -51,20 +51,24 @@ const kindCounts = {
 
     <div role="note" aria-label="Graph legend" style="display: flex; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); font-size: var(--text-sm);">
       <div style="display: flex; align-items: center; gap: var(--space-2);">
-        <span style="width: 14px; height: 14px; background: #166534; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
+        <span style="width: 14px; height: 14px; background: var(--graph-project); border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
         Project
       </div>
       <div style="display: flex; align-items: center; gap: var(--space-2);">
-        <span style="width: 14px; height: 14px; background: #005fcc; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
+        <span style="width: 14px; height: 14px; background: var(--graph-organization); border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
         Organization
       </div>
       <div style="display: flex; align-items: center; gap: var(--space-2);">
-        <span style="width: 14px; height: 14px; background: #7c3aed; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
+        <span style="width: 14px; height: 14px; background: var(--graph-standard); border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
         Standard or framework
       </div>
       <div style="display: flex; align-items: center; gap: var(--space-2);">
-        <span style="width: 22px; border-top: 2px dashed #4a5568; display: inline-block;" aria-hidden="true"></span>
-        Direction not reviewed
+        <span style="width: 22px; text-align: center; color: var(--graph-edge);" aria-hidden="true">→</span>
+        Reviewed direction
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <span style="width: 22px; border-top: 2px dashed var(--graph-edge); display: inline-block;" aria-hidden="true"></span>
+        Direction not reviewed (no arrow)
       </div>
     </div>
 

@@ -110,7 +110,7 @@ const { features, height = "560px" } = Astro.props;
   is:inline
   type="application/json"
   id="map-data"
-  set:html={JSON.stringify(features)}
+  set:html={JSON.stringify(features).replace(/</g, "\\u003c")}
 ></script>
 
 <script>

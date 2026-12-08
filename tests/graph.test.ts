@@ -123,3 +123,160 @@ describe("typed graph builder", () => {
     expect(graph.stats.visibleNodes).toBe(10);
   });
 });
+
+const typedRelationship = (
+  source: string,
+  type: string,
+  target: string,
+  extra: Record<string, unknown> = {}
+) => ({
+  source,
+  target,
+  type,
+  strength: 0.8,
+  evidence: "Test evidence.",
+  confidence: 0.8,
+  provenance: {},
+  ...extra
+});
+
+const typedSource: GraphSource = {
+  projects: [
+    { id: "shared", name: "Shared project" },
+    { id: "only-project", name: "Only project" },
+    { id: "other-project", name: "Other project" },
+    { id: "opencrvs", name: "OpenCRVS" }
+  ],
+  organizations: [
+    { id: "shared", name: "Shared organization" },
+    { id: "only-org", name: "Only organization" },
+    { id: "opencrvs", name: "OpenCRVS organization" }
+  ],
+  standards: [],
+  relationships: []
+};
+
+describe("explicit typed relationship endpoints", () => {
+  it("resolves a raw ID collision from explicit endpoint kinds", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("shared", "governed_by", "shared", {
+          source_kind: "project",
+          target_kind: "organization"
+        })
+      ]
+    });
+
+    expect(graph.issues).toHaveLength(0);
+    expect(graph.edges).toHaveLength(1);
+    expect(graph.edges[0].sourceKey).toBe("project:shared");
+    expect(graph.edges[0].targetKey).toBe("organization:shared");
+    expect(graph.edges[0].swapped).toBe(false);
+  });
+
+  it("honours direction_reviewed on a typed record", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("only-project", "integrates_with", "other-project", {
+          source_kind: "project",
+          target_kind: "project",
+          direction_reviewed: true
+        })
+      ]
+    });
+
+    expect(graph.issues).toHaveLength(0);
+    expect(graph.edges[0].directionReviewed).toBe(true);
+  });
+
+  it("honours direction_reviewed without typed endpoint kinds", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("only-project", "implements", "other-project", {
+          direction_reviewed: true
+        })
+      ]
+    });
+
+    expect(graph.issues).toHaveLength(0);
+    expect(graph.edges[0].directionReviewed).toBe(true);
+  });
+
+  it("does not treat an explicit typed record as reviewed by default", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("only-project", "integrates_with", "other-project", {
+          source_kind: "project",
+          target_kind: "project"
+        })
+      ]
+    });
+
+    expect(graph.issues).toHaveLength(0);
+    expect(graph.edges[0].directionReviewed).toBe(false);
+  });
+
+  it("rejects a record that sets only one endpoint kind", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("shared", "governed_by", "shared", { source_kind: "project" })
+      ]
+    });
+
+    expect(graph.edges).toHaveLength(0);
+    expect(graph.issues[0]?.reason).toBe("ambiguous");
+  });
+
+  it("rejects a declared kind that does not contain the raw ID", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("only-org", "governed_by", "only-project", {
+          source_kind: "project",
+          target_kind: "project"
+        })
+      ]
+    });
+
+    expect(graph.edges).toHaveLength(0);
+    expect(graph.issues[0]?.reason).toBe("dangling");
+  });
+
+  it("rejects a typed self-loop that resolves to the same entity", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("only-project", "governed_by", "only-project", {
+          source_kind: "project",
+          target_kind: "project"
+        })
+      ]
+    });
+
+    expect(graph.edges).toHaveLength(0);
+    expect(graph.issues[0]?.reason).toBe("self-loop");
+  });
+
+  it("uses explicit fields instead of the legacy reviewed override", () => {
+    const graph = buildGraph({
+      ...typedSource,
+      relationships: [
+        typedRelationship("opencrvs", "governed_by", "opencrvs", {
+          source_kind: "project",
+          target_kind: "organization",
+          direction_reviewed: false
+        })
+      ]
+    });
+
+    expect(graph.issues).toHaveLength(0);
+    expect(graph.edges[0].sourceKey).toBe("project:opencrvs");
+    expect(graph.edges[0].targetKey).toBe("organization:opencrvs");
+    expect(graph.edges[0].directionReviewed).toBe(false);
+  });
+});

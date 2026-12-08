@@ -7,8 +7,8 @@ capabilities API/CSV. It does not add similarity, complementarity or collaborati
 
 Taxonomy version: **2026.12.0**.
 
-- 17 sector themes
-- 8 cross-cutting practices
+- 16 sector themes
+- 9 cross-cutting practices
 - 12 GovStack building blocks
 - **37 themes** in total
 
@@ -49,7 +49,6 @@ new organization-to-organization links.
 | Public procurement                 |        2 |             2 |
 | Civil registration                 |        1 |             2 |
 | Land administration                |        1 |             1 |
-| Machine learning                   |        8 |             8 |
 
 Counts overlap because a project can belong to more than one theme. They are unique project IDs, not
 edges, and do not sum to 288.
@@ -58,6 +57,7 @@ edges, and do not sum to 288.
 
 | Practice                  | Projects | Organizations |
 | ------------------------- | -------: | ------------: |
+| Machine learning          |        8 |             8 |
 | Accessibility practice    |        3 |             4 |
 | Offline / low-bandwidth   |        1 |             1 |
 | Security and supply chain |        1 |             1 |
