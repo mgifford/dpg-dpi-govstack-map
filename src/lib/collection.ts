@@ -6,21 +6,24 @@
  * date, the attempt date and the failure state separate.
  */
 
-export type CollectionState =
-  | "fresh"
-  | "cached"
-  | "stale"
-  | "partial"
-  | "rate_limited"
-  | "timeout"
-  | "pending"
-  | "not_found"
-  | "permission_denied"
-  | "invalid_url"
-  | "unsupported"
-  | "not_applicable"
-  | "not_measured"
-  | "error";
+export const COLLECTION_STATES = [
+  "fresh",
+  "cached",
+  "stale",
+  "partial",
+  "rate_limited",
+  "timeout",
+  "pending",
+  "not_found",
+  "permission_denied",
+  "invalid_url",
+  "unsupported",
+  "not_applicable",
+  "not_measured",
+  "error"
+] as const;
+
+export type CollectionState = (typeof COLLECTION_STATES)[number];
 
 export type FailureState = Exclude<CollectionState, "fresh" | "cached" | "stale" | "partial">;
 
@@ -36,6 +39,31 @@ export interface Observation<T> {
   errorCode?: string;
   retryAfter?: string;
   method: string;
+}
+
+/** Serializable observation status stored on repository records (without the value). */
+export interface CollectionStatus {
+  state: CollectionState;
+  observedAt: string | null;
+  attemptedAt: string;
+  sourceUrl: string;
+  httpStatus?: number;
+  errorCode?: string;
+  retryAfter?: string;
+  method: string;
+}
+
+export function statusFromObservation<T>(observation: Observation<T>): CollectionStatus {
+  return {
+    state: observation.state,
+    observedAt: observation.observedAt,
+    attemptedAt: observation.attemptedAt,
+    sourceUrl: observation.sourceUrl,
+    httpStatus: observation.httpStatus,
+    errorCode: observation.errorCode,
+    retryAfter: observation.retryAfter,
+    method: observation.method
+  };
 }
 
 export function isSuccessfulState(state: CollectionState): boolean {

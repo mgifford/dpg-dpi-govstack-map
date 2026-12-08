@@ -5,6 +5,8 @@
 
 import type { Project, Repository } from "../src/lib/schema.js";
 import { finalizeCommunityHealth } from "../src/lib/community-health.js";
+import type { CollectionStatus } from "../src/lib/collection.js";
+import { statusFromObservation } from "../src/lib/collection.js";
 import {
   discoverProjectRepositories,
   inferRepositoryRole,
@@ -12,7 +14,7 @@ import {
   parseGitHubRepository,
   primaryRepository
 } from "../src/lib/repository.js";
-import { fetchJsonWithCache } from "./lib/fetch.js";
+import { fetchJsonObservation, fetchJsonWithCache } from "./lib/fetch.js";
 import {
   calculateActivityScore,
   calculateSustainabilityScore,
@@ -178,11 +180,12 @@ function gitlabHeaders(host: string): HeadersInit {
 export async function fetchStaleIssueCount(
   owner: string,
   repo: string,
-  cutoffDate: string
+  cutoffDate: string,
+  recorder?: CollectionRecorder
 ): Promise<number | null> {
   if (!process.env.GITHUB_TOKEN) return null;
   const query = "query($q:String!){search(query:$q,type:ISSUE){issueCount}}";
-  const data = await fetchJsonWithCache<{
+  const observation = await fetchJsonObservation<{
     data?: { search?: { issueCount?: number } };
   }>(`${GITHUB_API}/graphql`, {
     cacheKey: `github/graphql/${owner}-${repo}-stale-issues-${cutoffDate}`.replace(
@@ -197,14 +200,18 @@ export async function fetchStaleIssueCount(
     }),
     timeoutMs: TIMEOUT_MS
   });
-  return typeof data?.data?.search?.issueCount === "number" ? data.data.search.issueCount : null;
+  recorder?.set("stale_issues", statusFromObservation(observation));
+  return typeof observation.value?.data?.search?.issueCount === "number"
+    ? observation.value.data.search.issueCount
+    : null;
 }
 
 export async function fetchIssueSample(
   owner: string,
   repo: string,
   windowStart: Date,
-  windowEnd: Date
+  windowEnd: Date,
+  recorder?: CollectionRecorder
 ): Promise<{
   summary: ReturnType<typeof firstResponseSummary>;
   windowStart: string;
@@ -217,7 +224,7 @@ export async function fetchIssueSample(
     ISSUE_SAMPLE_SIZE +
     ",states:[OPEN,CLOSED],orderBy:{field:CREATED_AT,direction:DESC},filterBy:{since:$since}){" +
     "nodes{createdAt author{login __typename} comments(first:5){nodes{createdAt author{login __typename}}}}}}}";
-  const data = await fetchJsonWithCache<{
+  const observation = await fetchJsonObservation<{
     data?: { repository?: { issues?: { nodes?: GhIssueSampleNode[] } } | null };
   }>(`${GITHUB_API}/graphql`, {
     cacheKey: `github/graphql/${owner}-${repo}-issue-response-sample`.replace(
@@ -236,7 +243,8 @@ export async function fetchIssueSample(
     }),
     timeoutMs: TIMEOUT_MS
   });
-  const nodes = data?.data?.repository?.issues?.nodes;
+  recorder?.set("issue_response_sample", statusFromObservation(observation));
+  const nodes = observation.value?.data?.repository?.issues?.nodes;
   if (!Array.isArray(nodes)) return null;
   return {
     summary: firstResponseSummary(nodes, windowStart, windowEnd),
@@ -245,23 +253,38 @@ export async function fetchIssueSample(
   };
 }
 
-async function fetchScorecard(owner: string, repo: string): Promise<ScorecardResult | null> {
-  return fetchJsonWithCache<ScorecardResult>(
+async function fetchScorecard(
+  owner: string,
+  repo: string,
+  recorder?: CollectionRecorder
+): Promise<ScorecardResult | null> {
+  const observation = await fetchJsonObservation<ScorecardResult>(
     `https://api.scorecard.dev/projects/github.com/${owner}/${repo}`,
     {
       cacheKey: `scorecard/github.com-${owner}-${repo}`,
       timeoutMs: TIMEOUT_MS
     }
   );
+  recorder?.set("scorecard", statusFromObservation(observation));
+  return observation.value;
 }
 
-async function fetchJson<T>(url: string, { stats = false } = {}): Promise<T | null> {
+type CollectionRecorder = Map<string, CollectionStatus>;
+
+async function fetchJson<T>(
+  url: string,
+  {
+    stats = false,
+    recorder,
+    collectionKey
+  }: { stats?: boolean; recorder?: CollectionRecorder; collectionKey?: string } = {}
+): Promise<T | null> {
   const cacheKey = url
     .replace(/^https?:\/\/api\.github\.com\//, "")
     .replace(/[^a-zA-Z0-9/_-]+/g, "-")
     .replace(/-+/g, "-");
 
-  const data = await fetchJsonWithCache<T>(url, {
+  const observation = await fetchJsonObservation<T>(url, {
     cacheKey: `github/${cacheKey}`,
     headers: githubHeaders(),
     timeoutMs: TIMEOUT_MS,
@@ -273,12 +296,15 @@ async function fetchJson<T>(url: string, { stats = false } = {}): Promise<T | nu
         }
       : {})
   });
+  if (recorder && collectionKey) {
+    recorder.set(collectionKey, statusFromObservation(observation));
+  }
 
-  if (!data) {
+  if (!observation.value) {
     console.warn(`[enrich-github] No live or cached response for ${url}`);
   }
 
-  return data;
+  return observation.value;
 }
 
 /**
@@ -286,12 +312,16 @@ async function fetchJson<T>(url: string, { stats = false } = {}): Promise<T | nu
  * `open_issues_count` includes open pull requests and REST has no closed count. GraphQL needs a
  * token, so without one this returns null and the closure rate stays unmeasured.
  */
-async function fetchGitHubIssueCounts(owner: string, name: string): Promise<IssueCounts | null> {
+async function fetchGitHubIssueCounts(
+  owner: string,
+  name: string,
+  recorder?: CollectionRecorder
+): Promise<IssueCounts | null> {
   if (!process.env.GITHUB_TOKEN) return null;
   const query =
     "query($owner:String!,$name:String!){repository(owner:$owner,name:$name){" +
     "open:issues(states:OPEN){totalCount} closed:issues(states:CLOSED){totalCount}}}";
-  const data = await fetchJsonWithCache<{
+  const observation = await fetchJsonObservation<{
     data?: {
       repository?: { open?: { totalCount: number }; closed?: { totalCount: number } } | null;
     };
@@ -302,7 +332,8 @@ async function fetchGitHubIssueCounts(owner: string, name: string): Promise<Issu
     body: JSON.stringify({ query, variables: { owner, name } }),
     timeoutMs: TIMEOUT_MS
   });
-  const repository = data?.data?.repository;
+  recorder?.set("issue_counts", statusFromObservation(observation));
+  const repository = observation.value?.data?.repository;
   if (!repository?.open || !repository.closed) return null;
   return { open: repository.open.totalCount, closed: repository.closed.totalCount };
 }
@@ -366,6 +397,7 @@ export async function enrichWithGitHub(
   }
 
   const { owner, repo } = parsedRepo;
+  const collection: CollectionRecorder = new Map();
   const base = `${GITHUB_API}/repos/${owner}/${repo}`;
   const issueWindowEnd = new Date();
   const issueWindowStart = new Date(Date.now() - ONE_YEAR_MS);
@@ -385,21 +417,46 @@ export async function enrichWithGitHub(
     issueSample,
     staleIssueCount
   ] = await Promise.all([
-    fetchJson<GhRepo>(base),
-    fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, { stats: true }),
-    fetchJson<ContributorWeeks[]>(`${base}/stats/contributors`, { stats: true }),
+    fetchJson<GhRepo>(base, {
+      recorder: collection,
+      collectionKey: "metadata"
+    }),
+    fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, {
+      stats: true,
+      recorder: collection,
+      collectionKey: "commit_activity"
+    }),
+    fetchJson<ContributorWeeks[]>(`${base}/stats/contributors`, {
+      stats: true,
+      recorder: collection,
+      collectionKey: "contributor_statistics"
+    }),
     collectPages(
       (page) =>
-        fetchJson<GhContributor[]>(`${base}/contributors?per_page=100&anon=false&page=${page}`),
+        fetchJson<GhContributor[]>(`${base}/contributors?per_page=100&anon=false&page=${page}`, {
+          recorder: collection,
+          collectionKey: "contributors"
+        }),
       100,
       CONTRIBUTOR_PAGES
     ),
-    fetchJson<GhRelease[]>(`${base}/releases?per_page=50`),
-    fetchJson<GhContentItem[]>(`${base}/contents`),
-    fetchGitHubIssueCounts(owner, repo),
-    fetchScorecard(owner, repo),
-    fetchIssueSample(owner, repo, issueWindowStart, issueWindowEnd),
-    fetchStaleIssueCount(owner, repo, staleCutoff)
+    collectPages(
+      (page) =>
+        fetchJson<GhRelease[]>(`${base}/releases?per_page=100&page=${page}`, {
+          recorder: collection,
+          collectionKey: "releases"
+        }),
+      100,
+      5
+    ),
+    fetchJson<GhContentItem[]>(`${base}/contents`, {
+      recorder: collection,
+      collectionKey: "contents"
+    }),
+    fetchGitHubIssueCounts(owner, repo, collection),
+    fetchScorecard(owner, repo, collection),
+    fetchIssueSample(owner, repo, issueWindowStart, issueWindowEnd, collection),
+    fetchStaleIssueCount(owner, repo, staleCutoff, collection)
   ]);
 
   if (!ghRepo) {
@@ -416,19 +473,37 @@ export async function enrichWithGitHub(
   const contributorSummary = Array.isArray(contributorStats)
     ? contributorCommitSummary(contributorStats)
     : null;
-  const uniqueContributors = contributors
-    ? contributors.items.filter((contributor) => !isBotLogin(contributor.login)).length
-    : 0;
+  const contributorItems = contributors?.items ?? [];
+  const contributorLogins = Array.from(
+    new Set(
+      contributorItems
+        .filter((contributor) => !isBotLogin(contributor.login))
+        .map((contributor) => contributor.login)
+        .filter(Boolean)
+    )
+  );
+  const uniqueContributors = contributorItems.filter(
+    (contributor) => !isBotLogin(contributor.login)
+  ).length;
+  if (contributors && !contributors.complete) {
+    const status = collection.get("contributors");
+    if (status) collection.set("contributors", { ...status, state: "partial" });
+  }
+  const releaseItems = releases?.items ?? null;
+  if (releases && !releases.complete) {
+    const status = collection.get("releases");
+    if (status) collection.set("releases", { ...status, state: "partial" });
+  }
   const scorecardScore =
     typeof scorecard?.score === "number" && scorecard.score >= 0 ? scorecard.score : null;
   const closureRate = issueCounts ? issueClosureRate(issueCounts.open, issueCounts.closed) : null;
   const firstResponse = issueSample?.summary ?? null;
   const oneYearAgo = Date.now() - ONE_YEAR_MS;
-  const recentReleases = Array.isArray(releases)
-    ? releases.filter((release) => new Date(release.published_at).getTime() > oneYearAgo).length
+  const recentReleases = Array.isArray(releaseItems)
+    ? releaseItems.filter((release) => new Date(release.published_at).getTime() > oneYearAgo).length
     : 0;
   const latestRelease =
-    Array.isArray(releases) && releases.length > 0 ? releases[0].tag_name : null;
+    Array.isArray(releaseItems) && releaseItems.length > 0 ? releaseItems[0].tag_name : null;
   const busFactor = uniqueContributors > 10 ? 3 : uniqueContributors > 3 ? 2 : 1;
   const rootItems = Array.isArray(contents) ? contents : [];
   const communityDirs = rootItems.filter(
@@ -438,7 +513,10 @@ export async function enrichWithGitHub(
     { dir: "", names: rootItems.filter((item) => item.type === "file").map((item) => item.name) },
     ...(await Promise.all(
       communityDirs.map(async (dir) => {
-        const items = await fetchJson<GhContentItem[]>(`${base}/contents/${dir.name}`);
+        const items = await fetchJson<GhContentItem[]>(`${base}/contents/${dir.name}`, {
+          recorder: collection,
+          collectionKey: "contents"
+        });
         return {
           dir: dir.name,
           names: Array.isArray(items)
@@ -450,18 +528,22 @@ export async function enrichWithGitHub(
   ];
   const governanceFiles = detectGovernanceFiles(listings);
   const rootRead = Array.isArray(contents);
-  const downloads = releaseDownloads(Array.isArray(releases) ? releases : null);
+  const downloads = releaseDownloads(Array.isArray(releaseItems) ? releaseItems : null);
   const enrichedAt = new Date().toISOString();
 
   const repository: Repository = {
     platform: "github",
     url: repoUrl,
     role: inferRepositoryRole({ repo, canonicalUrl: parsedRepo.canonicalUrl }),
+    collection: Object.fromEntries(collection),
     license: project.licenses[0] ?? "",
     stars: ghRepo.stargazers_count,
     forks: ghRepo.forks_count,
     watchers: ghRepo.watchers_count,
     contributors: uniqueContributors,
+    contributor_logins: contributorLogins,
+    contributors_complete: contributors?.complete ?? null,
+    releases_complete: releases?.complete ?? null,
     top_contributor_share: contributorSummary?.topShare ?? null,
     top_contributor_commits: contributorSummary?.topCommits ?? null,
     contributor_commit_total: contributorSummary?.totalCommits ?? null,
@@ -807,11 +889,15 @@ async function enrichWithGitLab(
       repo: parsed.path.split("/").pop() ?? parsed.path,
       originalUrl: repoUrl
     }),
+    collection: {},
     license: project.licenses[0] ?? glProject.license?.nickname ?? glProject.license?.key ?? "",
     stars: glProject.star_count ?? 0,
     forks: glProject.forks_count ?? 0,
     watchers: glProject.star_count ?? 0,
     contributors: uniqueContributors,
+    contributor_logins: [],
+    contributors_complete: null,
+    releases_complete: null,
     // GitLab's contributor endpoint gives all-time commit counts, not the weekly distribution
     // needed for a comparable 12-month concentration measure.
     top_contributor_share: null,

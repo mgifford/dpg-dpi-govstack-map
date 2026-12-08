@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  dedupeContributorLogins,
   discoverProjectRepositories,
   inferRepositoryRole,
   parseGitHubRepository,
@@ -80,5 +81,24 @@ describe("project repository discovery", () => {
     expect(inferRepositoryRole({ repo: "sdk-js" })).toBe("sdk");
     expect(inferRepositoryRole({ repo: "frontend" })).toBe("frontend");
     expect(inferRepositoryRole({ repo: "mystery" })).toBe("unknown");
+  });
+});
+
+describe("contributor identity deduplication", () => {
+  it("deduplicates case-insensitive GitHub logins across repositories", () => {
+    const result = dedupeContributorLogins([
+      { contributor_logins: ["Alice", "bob"], contributors_complete: true },
+      { contributor_logins: ["alice", "carol"], contributors_complete: true }
+    ] as never);
+    expect(result).toEqual({ logins: ["alice", "bob", "carol"], complete: true });
+  });
+
+  it("reports incomplete repository pagination instead of a fake project total", () => {
+    const result = dedupeContributorLogins([
+      { contributor_logins: ["alice"], contributors_complete: true },
+      { contributor_logins: ["bob"], contributors_complete: false }
+    ] as never);
+    expect(result.logins).toEqual(["alice", "bob"]);
+    expect(result.complete).toBe(false);
   });
 });

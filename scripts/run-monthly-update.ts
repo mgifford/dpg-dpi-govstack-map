@@ -31,6 +31,7 @@ import {
 } from "./ingest-ohs.js";
 import { writeJsonFile } from "./lib/io.js";
 import { loadManualDataset } from "./lib/manual.js";
+import { checkRepositoryCoverage } from "./lib/publication-guard.js";
 
 const SEED_PATH = path.resolve("data/processed/atlas.json");
 const OUT_PATH = path.resolve("data/processed/atlas.json");
@@ -98,6 +99,9 @@ async function main(): Promise<void> {
   console.log("=== Digital Public Infrastructure Ecosystem Atlas — Monthly Update ===");
   const startTime = Date.now();
 
+  // 0. Keep the previous published snapshot for the publication guard and skipped enrichment.
+  const previousDataset = await loadSeed();
+
   // 1. Load curated manual dataset, with processed data as a fallback
   console.log("[1/8] Loading manual phase-one dataset…");
   let seed: AtlasDataset;
@@ -160,7 +164,7 @@ async function main(): Promise<void> {
   console.log("[6/8] Enriching with GitHub metadata…");
   const githubEnrichment =
     process.env.SKIP_GITHUB_ENRICHMENT === "true"
-      ? { projects: flaggedProjects, repositories: seed.repositories }
+      ? { projects: flaggedProjects, repositories: previousDataset.repositories }
       : await enrichProjectsBatch(flaggedProjects);
 
   // 7. Build final dataset
@@ -195,8 +199,18 @@ async function main(): Promise<void> {
     standards: seed.standards
   };
 
-  // 8. Persist updated dataset
-  console.log("[7/8] Persisting dataset…");
+  // 8. Publication guard: never replace a large share of successful collection with missing data.
+  const guard = checkRepositoryCoverage(previousDataset, dataset, {
+    allowDrop: process.env.ALLOW_COLLECTION_COVERAGE_DROP === "true"
+  });
+  console.log(`[run-monthly-update] ${guard.message}`);
+  if (!guard.ok) {
+    console.error("[run-monthly-update] Publication stopped by the repository coverage guard.");
+    process.exit(1);
+  }
+
+  // 9. Persist updated dataset
+  console.log("[8/8] Persisting dataset…");
   await writeJsonFile(OUT_PATH, dataset, { compact: true });
 
   // 9. Generate static API outputs
