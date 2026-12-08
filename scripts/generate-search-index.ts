@@ -3,13 +3,35 @@
  * Outputs: public/api/search-index.json
  */
 
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import lunr from "lunr";
 import type { AtlasDataset } from "../src/lib/schema.js";
+import type { RepositoryTechnicalProfile } from "../src/lib/technology.js";
+import { buildTechnologyIndex } from "../src/lib/technology-index.js";
 import { writeJsonFile } from "./lib/io.js";
 
 const OUT_PATH = "public/api/search-index.json";
 
 export async function generateSearchIndex(dataset: AtlasDataset): Promise<void> {
+  let technologyNames = new Map<string, string[]>();
+  try {
+    const raw = await readFile(path.resolve("data/processed/technical-profiles.json"), "utf8");
+    const profiles =
+      (JSON.parse(raw) as { repositories?: RepositoryTechnicalProfile[] }).repositories ?? [];
+    const technologyIndex = buildTechnologyIndex(dataset, profiles);
+    technologyNames = new Map();
+    for (const technology of technologyIndex.technologies) {
+      for (const project of technology.projects) {
+        const names = technologyNames.get(project.id) ?? [];
+        names.push(technology.name);
+        technologyNames.set(project.id, names);
+      }
+    }
+  } catch {
+    technologyNames = new Map();
+  }
+
   // Build a flat document list for Lunr
   const documents = dataset.projects.map((p) => ({
     id: p.id,
@@ -25,7 +47,8 @@ export async function generateSearchIndex(dataset: AtlasDataset): Promise<void> 
     dpi_domains: p.dpi_domains.join(" "),
     standards: p.standards_alignment.join(" "),
     governance: p.governance_model,
-    orgs: p.steward_organizations.join(" ")
+    orgs: p.steward_organizations.join(" "),
+    technologies: (technologyNames.get(p.id) ?? []).join(" ")
   }));
 
   const index = lunr(function () {
@@ -42,6 +65,7 @@ export async function generateSearchIndex(dataset: AtlasDataset): Promise<void> 
     this.field("governance");
     this.field("orgs");
     this.field("licenses");
+    this.field("technologies", { boost: 3 });
 
     documents.forEach((doc) => this.add(doc));
   });

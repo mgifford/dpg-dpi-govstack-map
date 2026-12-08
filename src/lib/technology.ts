@@ -324,6 +324,9 @@ export function technologyRuleFor(
 
 const TECHNOLOGY_NAMES: Record<string, string> = {
   "react-native": "React Native",
+  phpunit: "PHPUnit",
+  typescript: "TypeScript",
+  javascript: "JavaScript",
   nextjs: "Next.js",
   "ruby-on-rails": "Ruby on Rails",
   "spring-boot": "Spring Boot",

@@ -173,6 +173,25 @@ Contains:
 `GET /api/graph-capabilities.csv` exports the matrix as CSV: one row per matrix project and one
 column per building block.
 
+### `GET /api/technologies.json`
+
+Technology evidence aggregated from repository technical profiles. The file is valid when empty:
+`technologies: []` means no profiles were collected, not that projects use no technology.
+
+Contains:
+
+- `schema_version`, `generated_at`
+- `technologies`: stable technology id, display name, category, roles, projects, repositories,
+  declared versions, evidence count, last observation and per-project uses
+- `stats`: technology, project, repository, evidence and category counts
+
+Each technology entry keeps runtime, development, testing, deployment and external-service roles
+separate. A declared version is a repository declaration, not a deployed version. A technology's
+presence is not a quality, security, accessibility or fitness-for-purpose assessment.
+
+`GET /api/technologies.csv` exports one row per technology with id, name, category, roles, project
+and repository counts, project names, declared versions, evidence count and last observation.
+
 ### `GET /api/projects.csv`
 
 Flat project export for spreadsheet and procurement-style review workflows. The `project_types`
@@ -205,7 +224,9 @@ The last Open Health Stack scan, with what it flagged and added, is kept in the 
 
 ### `GET /api/search-index.json`
 
-Serialized Lunr.js search index used by the static frontend search experience.
+Serialized Lunr.js search index used by the static frontend search experience. Project documents
+include detected technology names when repository technical profiles exist, so a technology search
+returns its projects; technology detail pages have their own explorer and JSON/CSV exports.
 
 ---
 

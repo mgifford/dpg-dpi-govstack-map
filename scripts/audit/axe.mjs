@@ -21,6 +21,7 @@ const routes = (
     // AUDIT_ROUTES=/map/ to reproduce it.
     "/graph/",
     "/capabilities/",
+    "/technologies/",
     "/deployments/",
     "/data-health/",
     "/standards/",
