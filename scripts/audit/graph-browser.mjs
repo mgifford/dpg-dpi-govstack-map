@@ -190,6 +190,36 @@ try {
     `${capabilitiesAxe.violations.length} violations`
   );
 
+  await page.goto(new URL("projects/chamilo/", baseUrl).toString(), { waitUntil: "networkidle" });
+  const healthHeadings = await page.locator("h2, h3").allTextContents();
+  const headlineRows = await page
+    .locator(".health-label__table")
+    .first()
+    .locator("tbody tr")
+    .count();
+  const legacyDetails = await page.locator(".health-label__legacy").count();
+  const oldHeadlineSection = await page
+    .locator("h3", { hasText: "Headline counts at this snapshot" })
+    .count();
+  const adoptionHeading = await page.locator("#adoption-heading").count();
+  check(
+    "Community Health is one consolidated section",
+    headlineRows === 5 &&
+      legacyDetails === 1 &&
+      oldHeadlineSection === 0 &&
+      adoptionHeading === 1 &&
+      healthHeadings.filter((heading) => heading.trim() === "Community Health").length === 1,
+    `${headlineRows} headline rows / legacy details ${legacyDetails} / old section ${oldHeadlineSection}`
+  );
+  const healthAxe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    .analyze();
+  check(
+    "Axe has no violations on the consolidated health section",
+    healthAxe.violations.length === 0,
+    `${healthAxe.violations.length} violations`
+  );
+
   await page.goto(new URL("deployments/", baseUrl).toString(), { waitUntil: "networkidle" });
   const deployments = await page.evaluate(async (apiUrl) => {
     const response = await fetch(apiUrl);

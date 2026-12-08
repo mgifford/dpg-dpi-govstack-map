@@ -100,6 +100,8 @@ export interface ContributorCommitSummary {
   sampleSize: number;
   /** Bot accounts excluded from the sample. */
   botsExcluded: number;
+  /** Contributors whose combined commits reach at least half of the window total; null when there are no commits. */
+  contributorsForHalf: number | null;
 }
 
 /**
@@ -123,13 +125,22 @@ export function contributorCommitSummary(
   const botsExcluded = rows.length - humans.length;
   const totalCommits = humans.reduce((sum, row) => sum + row.commits, 0);
   const topCommits = humans.reduce((max, row) => Math.max(max, row.commits), 0);
+  const commitCounts = humans.map((row) => row.commits).sort((left, right) => right - left);
+  let cumulative = 0;
+  let contributorsForHalf = 0;
+  for (const commits of commitCounts) {
+    cumulative += commits;
+    contributorsForHalf += 1;
+    if (cumulative >= totalCommits / 2) break;
+  }
 
   return {
     totalCommits,
     topCommits,
     topShare: totalCommits > 0 ? Math.round((topCommits / totalCommits) * 1000) / 1000 : null,
     sampleSize: humans.length,
-    botsExcluded
+    botsExcluded,
+    contributorsForHalf: totalCommits > 0 ? contributorsForHalf : null
   };
 }
 

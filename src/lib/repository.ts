@@ -7,6 +7,8 @@
  * identity, while preserving the submitted URL for provenance.
  */
 
+import type { Repository } from "./schema.js";
+
 export type RepositoryPlatform = "github" | "gitlab";
 
 export type RepositoryRole =
@@ -237,4 +239,27 @@ export function primaryRepository(
       repositoryRolePriority(left.role) - repositoryRolePriority(right.role) ||
       left.canonicalUrl.localeCompare(right.canonicalUrl)
   )[0];
+}
+
+/**
+ * Union contributor logins across repository records. GitHub logins are case-insensitive, so the
+ * result is lower-cased. The result is marked incomplete when any repository's contributor
+ * pagination was incomplete or unknown; callers must not present it as a unique project total.
+ */
+export function dedupeContributorLogins(repositories: Repository[]): {
+  logins: string[];
+  complete: boolean;
+} {
+  const logins = new Set<string>();
+  for (const repository of repositories) {
+    for (const login of repository.contributor_logins ?? []) {
+      if (login.trim()) logins.add(login.trim().toLowerCase());
+    }
+  }
+  return {
+    logins: Array.from(logins).sort(),
+    complete:
+      repositories.length > 0 &&
+      repositories.every((repository) => repository.contributors_complete === true)
+  };
 }

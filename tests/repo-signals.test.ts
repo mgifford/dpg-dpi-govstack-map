@@ -100,7 +100,8 @@ describe("contributor and commit statistics", () => {
       topCommits: 3,
       topShare: 0.75,
       sampleSize: 2,
-      botsExcluded: 1
+      botsExcluded: 1,
+      contributorsForHalf: 1
     });
   });
 

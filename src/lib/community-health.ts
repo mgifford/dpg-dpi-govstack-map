@@ -1162,6 +1162,46 @@ function contributorHealthSignals(
           ]
         });
 
+  const contributorsForHalf =
+    repository.contributors_for_half == null
+      ? null
+      : signal({
+          metric: "contributors_for_half",
+          label: "Contributors responsible for 50% of commits",
+          dimension: "contributor_health",
+          value: repository.contributors_for_half,
+          display: `${count(repository.contributors_for_half)} ${
+            repository.contributors_for_half === 1 ? "contributor accounts" : "contributors account"
+          } for at least half of commits in the last 12 months (${count(
+            repository.contributor_sample_size ?? 0
+          )} authors${botNote})`,
+          state: "partial",
+          source,
+          source_url: repository.url,
+          retrieved_at: retrieved,
+          method:
+            "Authors are sorted by commits in the 365 days before the snapshot; the count needed to reach at least 50% of all non-bot commits is reported.",
+          confidence: "medium",
+          sample_size: repository.contributor_sample_size ?? null,
+          sample: {
+            size: repository.contributor_sample_size ?? null,
+            numerator: repository.contributors_for_half,
+            denominator: repository.contributor_sample_size ?? null,
+            period: { start: period.start, end: period.end },
+            period_label: period.label,
+            bot_filtering: botPolicy
+          },
+          limitations: [
+            "The statistics endpoint may cap the author list, so the count can be a lower bound on concentration.",
+            "Commits are not reviews, issue responses or decision-making influence.",
+            ...(botFiltered
+              ? [
+                  "Only logins ending [bot] were excluded; AI or automation accounts with ordinary logins remain."
+                ]
+              : ["Bots and automated accounts were not filtered."])
+          ]
+        });
+
   return [
     signal({
       metric: "contributors_total",
@@ -1227,6 +1267,7 @@ function contributorHealthSignals(
       ]
     }),
     concentration,
+    ...(contributorsForHalf ? [contributorsForHalf] : []),
     signal({
       metric: "contributor_diversity_index",
       label: "Contributor diversity index",

@@ -143,6 +143,8 @@ describe("enrichWithGitHub", () => {
     expect(repository?.openssf_score).toBe(7.5);
     expect(repository?.open_issues).toBe(20);
     expect(repository?.closed_issues).toBe(180);
+    expect(repository?.collection.metadata.state).toBe("fresh");
+    expect(repository?.collection.releases.state).toBe("fresh");
 
     expect(enriched.community_health.commits_last_12_months).toBe(260);
     expect(enriched.community_health.contributors_last_12_months).toBe(1);
@@ -218,5 +220,6 @@ describe("enrichWithGitHub", () => {
     expect(enriched.provenance.issue_closure_rate).toBeUndefined();
     expect(repository?.open_issues).toBe(31);
     expect(repository?.closed_issues).toBe(0);
+    expect(repository?.collection.contributor_statistics.state).toBe("pending");
   });
 });
