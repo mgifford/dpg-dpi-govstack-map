@@ -309,6 +309,27 @@ is not service use, and the profile is not a security or health assessment.
 
 ---
 
+## Project technical profile (derived view)
+
+A project technical profile aggregates the technical evidence of its profiled repositories.
+
+| Field                     | Type                  | Description                                                     |
+| ------------------------- | --------------------- | --------------------------------------------------------------- |
+| `projectId`               | `string`              | Atlas project id                                                |
+| `repositoryCount`         | `number`              | GitHub repositories listed by the project                       |
+| `profiledRepositoryCount` | `number`              | Repositories with a technical profile                           |
+| `languages`               | `ProjectLanguage[]`   | Raw bytes summed across profiled repositories, with share       |
+| `technologies`            | `ProjectTechnology[]` | Deduplicated evidence with roles, repository count and versions |
+| `observedAt`              | `string \| null`      | Latest observation date among the profiles                      |
+| `complete`                | `boolean`             | True only when every listed GitHub repository has a profile     |
+
+`ProjectTechnology.roles` preserves runtime, development, testing, deployment, external-service and
+unknown roles separately. A technology seen as both runtime and development appears once with both
+roles; it is not silently promoted or demoted. Language shares are weighted by repository byte
+counts, so repository size affects the project share.
+
+---
+
 ## Relationship
 
 | Field                | Type                                             | Description                                                |

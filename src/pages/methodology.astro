@@ -166,6 +166,32 @@ import { withBase } from "../lib/paths";
       </p>
     </section>
 
+    <section aria-labelledby="technical-profile" style="margin-bottom: var(--space-10);">
+      <h2 id="technical-profile" style="margin-bottom: var(--space-4);">Technical profiles</h2>
+      <p style="max-width: 72ch; color: var(--color-text-muted); margin-bottom: var(--space-4);">
+        A project technical profile aggregates evidence from its GitHub repositories. The collector
+        reads the languages endpoint and a bounded allow-list of manifests, CI workflows, deployment
+        descriptors, API definitions and testing/localization configuration. It parses text only;
+        it never installs or executes project code.
+      </p>
+      <p style="max-width: 72ch; color: var(--color-text-muted); margin-bottom: var(--space-4);">
+        Only controlled package and file rules produce evidence. Runtime, development, testing,
+        deployment and external-service roles are kept separate. A development dependency is never
+        reported as a runtime dependency, and an unknown package is ignored rather than guessed.
+        Language shares are calculated from GitHub's raw byte counts and are weighted by repository
+        size.
+      </p>
+      <p style="max-width: 72ch; color: var(--color-text-muted); margin-bottom: var(--space-4);">
+        A declaration is not a deployed version. SDK availability is not proof of service use, the
+        collector does not resolve transitive dependencies, and a technical profile is not a
+        security, quality, accessibility or fitness-for-purpose assessment.
+      </p>
+      <p style="font-size: var(--text-sm); color: var(--color-text-muted);">
+        Collection coverage and missing repository records are reported on
+        <a href={withBase("/data-health/")}>data collection health</a>.
+      </p>
+    </section>
+
     <section aria-labelledby="maturity-heading" style="margin-bottom: var(--space-10);">
       <h2 id="maturity-heading" style="margin-bottom: var(--space-4);">Maturity Dimensions</h2>
       <p style="margin-bottom: var(--space-4); max-width: 72ch; color: var(--color-text-muted);">

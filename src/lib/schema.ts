@@ -708,6 +708,8 @@ export const repositoryRoleSchema = z.enum([
   "unknown"
 ]);
 
+export type RepositoryRole = z.infer<typeof repositoryRoleSchema>;
+
 export const repositorySchema = z.object({
   platform: z.enum(["github", "gitlab"]),
   url: z.string().url(),
