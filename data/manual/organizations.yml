@@ -95,6 +95,9 @@
   github_org: openspp
   linkedin: https://www.linkedin.com/company/openspp/
   governance_role: steward
+  aliases:
+    - "OpenSPP"
+  external_ids: {}
   provenance: {}
 
 - id: ckan-association
@@ -255,6 +258,9 @@
   github_org: nordic-institute
   linkedin: ""
   governance_role: steward
+  aliases:
+    - "Nordic Institute for Interoperability Solutions (NIIS)"
+  external_ids: {}
   provenance: {}
 
 - id: opencrvs
@@ -271,6 +277,9 @@
   github_org: opencrvs
   linkedin: ""
   governance_role: steward
+  aliases:
+    - "OpenCRVS Limited"
+  external_ids: {}
   provenance: {}
 
 - id: openimis-initiative
@@ -335,6 +344,9 @@
   github_org: egovernments
   linkedin: ""
   governance_role: steward
+  aliases:
+    - "eGovernments Foundation"
+  external_ids: {}
   provenance: {}
 
 - id: ekstep-foundation
@@ -495,6 +507,9 @@
   github_org: openMF
   linkedin: ""
   governance_role: steward
+  aliases:
+    - "The Mifos Initiative"
+  external_ids: {}
   provenance: {}
 
 - id: odk-community
@@ -623,6 +638,9 @@
   github_org: ushahidi
   linkedin: ""
   governance_role: steward
+  aliases:
+    - "Ushahidi Inc."
+  external_ids: {}
   provenance: {}
 
 - id: fao
@@ -639,6 +657,10 @@
   github_org: OpenTenure
   linkedin: ""
   governance_role: steward
+  aliases:
+    - "Food and Agriculture Organization of the United Nations"
+    - "Food and Agriculture Organization of the United Nations (FAO)"
+  external_ids: {}
   provenance: {}
 
 - id: apache-software-foundation

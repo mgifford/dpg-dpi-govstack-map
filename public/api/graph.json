@@ -2641,13 +2641,6 @@
       "country": "Netherlands"
     },
     {
-      "id": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "label": "Food and Agriculture Organization of the United Nations (FAO)",
-      "type": "organization",
-      "org_type": "multilateral",
-      "country": "Italy"
-    },
-    {
       "id": "fao-regional-office-for-europe-and-central-asia",
       "label": "FAO Regional Office for Europe and Central Asia",
       "type": "organization",
@@ -2928,13 +2921,6 @@
       "country": "United States of America"
     },
     {
-      "id": "the-norwegian-digitalisation-agency",
-      "label": "The Norwegian Digitalisation Agency",
-      "type": "organization",
-      "org_type": "government",
-      "country": "Norway"
-    },
-    {
       "id": "igrant-io-sweden-lcubed-ab",
       "label": "iGrant.io, Sweden (LCubed AB)",
       "type": "organization",
@@ -2947,13 +2933,6 @@
       "type": "organization",
       "org_type": "academic",
       "country": "Norway"
-    },
-    {
-      "id": "egovernments-foundation",
-      "label": "eGovernments Foundation",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "India"
     },
     {
       "id": "digital-impact-alliance",
@@ -3073,13 +3052,6 @@
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "India"
-    },
-    {
-      "id": "food-and-agriculture-organization-of-the-united-nations",
-      "label": "Food and Agriculture Organization of the United Nations",
-      "type": "organization",
-      "org_type": "multilateral",
-      "country": "Italy"
     },
     {
       "id": "open-government-products-government-technology-agency-of-singapore",
@@ -3411,13 +3383,6 @@
       "country": "Norway"
     },
     {
-      "id": "the-mifos-initiative",
-      "label": "The Mifos Initiative",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "United States of America"
-    },
-    {
       "id": "international-institute-of-information-technology-bangalore",
       "label": "International Institute of Information Technology Bangalore",
       "type": "organization",
@@ -3465,13 +3430,6 @@
       "type": "organization",
       "org_type": "private",
       "country": "United States of America"
-    },
-    {
-      "id": "government-technology-agency-singapore",
-      "label": "Government Technology Agency, Singapore",
-      "type": "organization",
-      "org_type": "government",
-      "country": "Singapore"
     },
     {
       "id": "open-concept-lab-llc",
@@ -3537,13 +3495,6 @@
       "country": "Belgium"
     },
     {
-      "id": "opencrvs-limited",
-      "label": "OpenCRVS Limited",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "United Kingdom"
-    },
-    {
       "id": "the-university-of-washington-steward",
       "label": "The University of Washington (steward)",
       "type": "organization",
@@ -3579,13 +3530,6 @@
       "country": "South Africa"
     },
     {
-      "id": "bluesquare-sa",
-      "label": "Bluesquare SA",
-      "type": "organization",
-      "org_type": "private",
-      "country": "Belgium"
-    },
-    {
       "id": "deutsche-gesellschaft-f-r-internationale-zusammenarbeit-giz-swiss-agency-for-development-and-cooperation-sdc-as-licence-owner",
       "label": "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)/Swiss Agency for Development and Cooperation (SDC) as licence owner",
       "type": "organization",
@@ -3605,20 +3549,6 @@
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "United States of America"
-    },
-    {
-      "id": "management-sciences-for-health-msh",
-      "label": "Management Sciences for Health (MSH)",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "United States of America"
-    },
-    {
-      "id": "openspp",
-      "label": "OpenSPP",
-      "type": "organization",
-      "org_type": "private",
-      "country": "Singapore"
     },
     {
       "id": "openstreetmap-foundation-llc",
@@ -3943,13 +3873,6 @@
       "country": "India"
     },
     {
-      "id": "the-linux-foundation",
-      "label": "The Linux Foundation",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "United Kingdom"
-    },
-    {
       "id": "climate-action-data-trust-ltd",
       "label": "Climate Action Data Trust Ltd",
       "type": "organization",
@@ -3969,13 +3892,6 @@
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "United Kingdom"
-    },
-    {
-      "id": "ushahidi-inc",
-      "label": "Ushahidi Inc.",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "Kenya"
     },
     {
       "id": "tor-project",
@@ -4011,13 +3927,6 @@
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "Germany"
-    },
-    {
-      "id": "tattle-civic-technologies-pvt-ltd",
-      "label": "Tattle Civic Technologies Pvt Ltd",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "India"
     },
     {
       "id": "united-nations-industrial-development-organization-unido",
@@ -4088,13 +3997,6 @@
       "type": "organization",
       "org_type": "private",
       "country": "Netherlands"
-    },
-    {
-      "id": "nordic-institute-for-interoperability-solutions-niis",
-      "label": "Nordic Institute for Interoperability Solutions (NIIS)",
-      "type": "organization",
-      "org_type": "ngo non profit",
-      "country": "Estonia"
     },
     {
       "id": "gov-scan-source-eu-gov-scans",

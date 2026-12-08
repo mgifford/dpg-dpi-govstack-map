@@ -22,6 +22,7 @@
     "audit:graph": "tsx scripts/audit/graph-integrity.ts",
     "audit:collection": "tsx scripts/audit/collection-health.ts",
     "audit:organizations": "tsx scripts/audit/organization-duplicates.ts",
+    "organizations:merge": "tsx scripts/merge-organization-duplicates.ts",
     "refresh:collection": "tsx scripts/refresh-collection.ts",
     "technical:collect": "tsx scripts/collect-technical-profiles.ts",
     "generate:technical": "tsx scripts/generate-technical-datasets.ts",

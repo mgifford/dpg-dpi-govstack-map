@@ -3,7 +3,7 @@
   "generated_at": "2026-12-07T09:09:30.752Z",
   "source_snapshot": {
     "projects": 288,
-    "organizations": 258,
+    "organizations": 244,
     "standards": 10,
     "relationships": 76
   },
@@ -9017,22 +9017,22 @@
     ]
   },
   "counts": {
-    "identity": { "projects": 10, "organizations": 12 },
-    "civil-registration": { "projects": 1, "organizations": 2 },
-    "payments": { "projects": 10, "organizations": 11 },
-    "social-protection": { "projects": 7, "organizations": 10 },
-    "health": { "projects": 62, "organizations": 63 },
+    "identity": { "projects": 10, "organizations": 11 },
+    "civil-registration": { "projects": 1, "organizations": 1 },
+    "payments": { "projects": 10, "organizations": 10 },
+    "social-protection": { "projects": 7, "organizations": 9 },
+    "health": { "projects": 62, "organizations": 62 },
     "education": { "projects": 24, "organizations": 23 },
-    "government-service-delivery": { "projects": 14, "organizations": 19 },
-    "open-data": { "projects": 40, "organizations": 36 },
-    "open-government": { "projects": 3, "organizations": 5 },
-    "data-collection": { "projects": 38, "organizations": 42 },
-    "interoperability": { "projects": 25, "organizations": 25 },
+    "government-service-delivery": { "projects": 14, "organizations": 17 },
+    "open-data": { "projects": 40, "organizations": 34 },
+    "open-government": { "projects": 3, "organizations": 4 },
+    "data-collection": { "projects": 38, "organizations": 41 },
+    "interoperability": { "projects": 25, "organizations": 24 },
     "sovereign-infrastructure": { "projects": 5, "organizations": 5 },
     "public-procurement": { "projects": 2, "organizations": 2 },
     "land-administration": { "projects": 1, "organizations": 1 },
     "citizen-communication": { "projects": 6, "organizations": 7 },
-    "workflow-automation": { "projects": 11, "organizations": 13 },
+    "workflow-automation": { "projects": 11, "organizations": 12 },
     "machine-learning": { "projects": 8, "organizations": 8 },
     "accessibility": { "projects": 3, "organizations": 3 },
     "sustainability": { "projects": 0, "organizations": 0 },
@@ -9044,16 +9044,16 @@
     "data-portability": { "projects": 0, "organizations": 0 },
     "block-cloud-infrastructure": { "projects": 1, "organizations": 1 },
     "block-consent": { "projects": 0, "organizations": 0 },
-    "block-digital-registries": { "projects": 6, "organizations": 9 },
-    "block-digital-registries-apis": { "projects": 1, "organizations": 2 },
+    "block-digital-registries": { "projects": 6, "organizations": 8 },
+    "block-digital-registries-apis": { "projects": 1, "organizations": 1 },
     "block-e-marketplace": { "projects": 1, "organizations": 1 },
     "block-gis": { "projects": 1, "organizations": 1 },
     "block-identity": { "projects": 1, "organizations": 2 },
-    "block-information-mediator": { "projects": 1, "organizations": 2 },
+    "block-information-mediator": { "projects": 1, "organizations": 1 },
     "block-messaging": { "projects": 1, "organizations": 2 },
     "block-payment": { "projects": 4, "organizations": 5 },
-    "block-registration": { "projects": 2, "organizations": 4 },
-    "block-workflow": { "projects": 6, "organizations": 10 }
+    "block-registration": { "projects": 2, "organizations": 2 },
+    "block-workflow": { "projects": 6, "organizations": 8 }
   },
   "members": {
     "identity": {
@@ -9079,15 +9079,11 @@
         "linux-foundation",
         "mosip-foundation",
         "opencrvs",
-        "opencrvs-limited",
         "singapore-infocomm-media-development-authority-imda",
         "stichting-modal-eurosky"
       ]
     },
-    "civil-registration": {
-      "projects": ["opencrvs"],
-      "organizations": ["opencrvs", "opencrvs-limited"]
-    },
+    "civil-registration": { "projects": ["opencrvs"], "organizations": ["opencrvs"] },
     "payments": {
       "projects": [
         "apache-fineract",
@@ -9106,12 +9102,11 @@
         "ghost-foundation-ltd",
         "interledger-foundation",
         "international-institute-of-information-technology-bangalore",
+        "linux-foundation",
         "mifos-initiative",
         "mojaloop-foundation",
         "openg2p-foundation",
         "rumsan-associates-private-limited",
-        "the-linux-foundation",
-        "the-mifos-initiative",
         "unicef"
       ]
     },
@@ -9124,7 +9119,6 @@
         "international-institute-of-information-technology-bangalore",
         "openg2p-foundation",
         "openimis-initiative",
-        "openspp",
         "openspp-association",
         "regents-of-the-university-of-california",
         "rumsan-associates-private-limited"
@@ -9203,7 +9197,7 @@
         "bahmni-coalition",
         "bisa-health",
         "bitz-it-consulting",
-        "bluesquare-sa",
+        "bluesquare",
         "chemonics-international-inc",
         "cirrolytix-research-services",
         "columbia-department-of-biomedical-informatics",
@@ -9229,7 +9223,6 @@
         "janssen-pharmaceutica-nv-a-company-of-johnson-johnson",
         "johnson-johnson-global-public-health",
         "management-sciences-for-health",
-        "management-sciences-for-health-msh",
         "medtronic-labs",
         "mekom-solutions-pte-ltd",
         "odk-community",
@@ -9341,7 +9334,6 @@
         "dimagi",
         "drupal-association",
         "egov-foundation",
-        "egovernments-foundation",
         "fao",
         "get-odk-inc",
         "kobo-inc",
@@ -9349,7 +9341,6 @@
         "odk-community",
         "ona",
         "unesco",
-        "ushahidi-inc",
         "ushahidi-org"
       ]
     },
@@ -9405,8 +9396,6 @@
         "crosscut",
         "european-commission",
         "fao",
-        "food-and-agriculture-organization-of-the-united-nations",
-        "food-and-agriculture-organization-of-the-united-nations-fao",
         "global-legal-entity-identifier-foundation",
         "govdirectory",
         "human-rights-measurement-initiative-charitable-trust",
@@ -9441,7 +9430,6 @@
         "civicactions",
         "ckan-association",
         "open-knowledge-foundation",
-        "ushahidi-inc",
         "ushahidi-org"
       ]
     },
@@ -9503,7 +9491,7 @@
         "inria-and-fondation-inria",
         "kobo-inc",
         "kobotoolbox",
-        "management-sciences-for-health-msh",
+        "management-sciences-for-health",
         "medic-mobile-inc",
         "ministry-of-culture-france",
         "mozilla-foundation",
@@ -9526,7 +9514,6 @@
         "united-nations-development-programme",
         "united-nations-development-programme-undp",
         "united-nations-world-food-programme",
-        "ushahidi-inc",
         "ushahidi-org",
         "whistleblowing-solutions-impresa-sociale-s-r-l"
       ]
@@ -9574,7 +9561,6 @@
         "mojaloop-foundation",
         "mosip-foundation",
         "niis",
-        "nordic-institute-for-interoperability-solutions-niis",
         "ohs-foundation",
         "open-function-group",
         "openelis-global-foundation",
@@ -9646,7 +9632,6 @@
         "diia-engine-programme",
         "dimagi",
         "egov-foundation",
-        "egovernments-foundation",
         "fireform-core",
         "kfw-kreditanstalt-f-r-wiederaufbau",
         "ohs-foundation",
@@ -9683,7 +9668,7 @@
       "projects": ["accessible-kazakhstan", "drupal", "oobee"],
       "organizations": [
         "drupal-association",
-        "government-technology-agency-singapore",
+        "government-technology-agency-of-singapore",
         "public-fund-tandau-foundation"
       ]
     },
@@ -9715,13 +9700,12 @@
         "international-institute-of-information-technology-bangalore",
         "openg2p-foundation",
         "openimis-initiative",
-        "openspp",
         "openspp-association"
       ]
     },
     "block-digital-registries-apis": {
       "projects": ["digit"],
-      "organizations": ["egov-foundation", "egovernments-foundation"]
+      "organizations": ["egov-foundation"]
     },
     "block-e-marketplace": { "projects": ["prozorro-sale"], "organizations": ["prozorro-sale"] },
     "block-gis": { "projects": ["opentenure"], "organizations": ["fao"] },
@@ -9729,10 +9713,7 @@
       "projects": ["mosip"],
       "organizations": ["iiit-bangalore", "mosip-foundation"]
     },
-    "block-information-mediator": {
-      "projects": ["x-road"],
-      "organizations": ["niis", "nordic-institute-for-interoperability-solutions-niis"]
-    },
+    "block-information-mediator": { "projects": ["x-road"], "organizations": ["niis"] },
     "block-messaging": {
       "projects": ["rapidpro"],
       "organizations": ["united-nations-children-s-fund", "viamo"]
@@ -9749,12 +9730,7 @@
     },
     "block-registration": {
       "projects": ["digit", "opencrvs"],
-      "organizations": [
-        "egov-foundation",
-        "egovernments-foundation",
-        "opencrvs",
-        "opencrvs-limited"
-      ]
+      "organizations": ["egov-foundation", "opencrvs"]
     },
     "block-workflow": {
       "projects": ["camunda-platform", "digit", "diia-engine", "openg2p", "openspp", "rapidpro"],
@@ -9762,10 +9738,8 @@
         "camunda",
         "diia-engine-programme",
         "egov-foundation",
-        "egovernments-foundation",
         "international-institute-of-information-technology-bangalore",
         "openg2p-foundation",
-        "openspp",
         "openspp-association",
         "united-nations-children-s-fund",
         "viamo"
@@ -9888,6 +9862,6 @@
     "themes": 37,
     "matrixRows": 17,
     "unmappedProjects": 103,
-    "organizationsWithTheme": 183
+    "organizationsWithTheme": 172
   }
 }

@@ -91,3 +91,95 @@ export function organizationIdentityKeys(input: {
   }
   return Array.from(new Set(keys));
 }
+
+/** Normalized names for the display name and all aliases. */
+export function organizationNameKeys(input: { name: string; aliases?: string[] }): Set<string> {
+  return new Set(
+    [input.name, ...(input.aliases ?? [])]
+      .map((name) => normalizeOrganizationName(name))
+      .filter(Boolean)
+  );
+}
+
+/**
+ * Find an existing organization for an incoming record. Only explicit aliases, an official domain
+ * or a GitHub org with a strongly overlapping name are used. A shared GitHub org alone is not enough.
+ */
+export function findOrganizationMatch<
+  T extends {
+    name: string;
+    website?: string;
+    github_org?: string;
+    aliases?: string[];
+  }
+>(existing: T[], incoming: T): T | undefined {
+  const incomingNames = organizationNameKeys(incoming);
+  const incomingDomain = organizationDomain(incoming.website);
+  for (const candidate of existing) {
+    for (const key of organizationNameKeys(candidate)) {
+      if (incomingNames.has(key)) return candidate;
+    }
+  }
+  if (incomingDomain) {
+    const byDomain = existing.find(
+      (candidate) => organizationDomain(candidate.website) === incomingDomain
+    );
+    if (byDomain) return byDomain;
+  }
+  if (incoming.github_org) {
+    const byGithub = existing.find(
+      (candidate) =>
+        candidate.github_org?.toLowerCase() === incoming.github_org?.toLowerCase() &&
+        organizationNameSimilarity(candidate.name, incoming.name) >= 0.6
+    );
+    if (byGithub) return byGithub;
+  }
+  return undefined;
+}
+
+/** Merge incoming values into an existing organization without replacing curated identity fields. */
+export function mergeOrganizationRecords<
+  T extends {
+    name: string;
+    website?: string;
+    country: string;
+    city?: string;
+    coordinates?: unknown;
+    associated_projects: string[];
+    partnerships: string[];
+    funders: string[];
+    staff: string[];
+    github_org?: string;
+    linkedin?: string;
+    aliases?: string[];
+    provenance: Record<string, unknown[]>;
+  }
+>(canonical: T, incoming: T): T {
+  const union = (left: string[], right: string[]) => Array.from(new Set([...left, ...right]));
+  const provenance = { ...canonical.provenance };
+  for (const [key, entries] of Object.entries(incoming.provenance ?? {})) {
+    provenance[key] = [
+      ...((provenance[key] as unknown[] | undefined) ?? []),
+      ...(entries as unknown[])
+    ];
+  }
+  const aliases = union(canonical.aliases ?? [], [
+    incoming.name,
+    ...(incoming.aliases ?? [])
+  ]).filter((alias) => alias !== canonical.name);
+  return {
+    ...canonical,
+    website: canonical.website || incoming.website || "",
+    country: canonical.country || incoming.country,
+    city: canonical.city || incoming.city || "",
+    coordinates: canonical.coordinates ?? incoming.coordinates ?? null,
+    associated_projects: union(canonical.associated_projects, incoming.associated_projects),
+    partnerships: union(canonical.partnerships, incoming.partnerships),
+    funders: union(canonical.funders, incoming.funders),
+    staff: union(canonical.staff, incoming.staff),
+    github_org: canonical.github_org || incoming.github_org || "",
+    linkedin: canonical.linkedin || incoming.linkedin || "",
+    aliases,
+    provenance
+  };
+}
