@@ -5,6 +5,13 @@
 
 import type { Project, Repository } from "../src/lib/schema.js";
 import { finalizeCommunityHealth } from "../src/lib/community-health.js";
+import {
+  discoverProjectRepositories,
+  inferRepositoryRole,
+  normaliseRepositoryUrl,
+  parseGitHubRepository,
+  primaryRepository
+} from "../src/lib/repository.js";
 import { fetchJsonWithCache } from "./lib/fetch.js";
 import {
   calculateActivityScore,
@@ -259,7 +266,12 @@ async function fetchJson<T>(url: string, { stats = false } = {}): Promise<T | nu
     headers: githubHeaders(),
     timeoutMs: TIMEOUT_MS,
     // Statistics endpoints answer 202 while GitHub computes them; ask again rather than read 0.
-    ...(stats ? { retryOnAccepted: 4, retryDelayMs: 3_000 } : {})
+    ...(stats
+      ? {
+          retryOnAccepted: 4,
+          retryDelayMs: Number(process.env.ATLAS_STATS_RETRY_DELAY_MS ?? 3_000)
+        }
+      : {})
   });
 
   if (!data) {
@@ -293,12 +305,6 @@ async function fetchGitHubIssueCounts(owner: string, name: string): Promise<Issu
   const repository = data?.data?.repository;
   if (!repository?.open || !repository.closed) return null;
   return { open: repository.open.totalCount, closed: repository.closed.totalCount };
-}
-
-function ownerRepo(url: string): [string, string] | null {
-  const match = url.match(/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?$/);
-  if (!match) return null;
-  return [match[1], match[2]];
 }
 
 function gitlabProjectPath(url: string): { host: string; path: string } | null {
@@ -335,8 +341,12 @@ function mergeProvenance(project: Project, entries: Project["provenance"]): Proj
   return next;
 }
 
-export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichmentResult> {
-  const repoUrl = project.repository_urls.find((url) => url.includes("github.com"));
+export async function enrichWithGitHub(
+  project: Project,
+  repositoryUrl?: string
+): Promise<ProjectEnrichmentResult> {
+  const repoUrl =
+    repositoryUrl ?? project.repository_urls.find((url) => parseGitHubRepository(url) != null);
   if (!repoUrl) {
     const gitlabRepoUrl = project.repository_urls.find((url) => {
       const parsed = gitlabProjectPath(url);
@@ -350,12 +360,12 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
     return enrichWithGitLab(project, gitlabRepoUrl);
   }
 
-  const pair = ownerRepo(repoUrl);
-  if (!pair) {
+  const parsedRepo = parseGitHubRepository(repoUrl);
+  if (!parsedRepo) {
     return { project: finalizeCommunityHealth(project, []), repository: null };
   }
 
-  const [owner, repo] = pair;
+  const { owner, repo } = parsedRepo;
   const base = `${GITHUB_API}/repos/${owner}/${repo}`;
   const issueWindowEnd = new Date();
   const issueWindowStart = new Date(Date.now() - ONE_YEAR_MS);
@@ -446,6 +456,7 @@ export async function enrichWithGitHub(project: Project): Promise<ProjectEnrichm
   const repository: Repository = {
     platform: "github",
     url: repoUrl,
+    role: inferRepositoryRole({ repo, canonicalUrl: parsedRepo.canonicalUrl }),
     license: project.licenses[0] ?? "",
     stars: ghRepo.stargazers_count,
     forks: ghRepo.forks_count,
@@ -791,6 +802,10 @@ async function enrichWithGitLab(
   const repository: Repository = {
     platform: "gitlab",
     url: repoUrl,
+    role: inferRepositoryRole({
+      repo: parsed.path.split("/").pop() ?? parsed.path,
+      originalUrl: repoUrl
+    }),
     license: project.licenses[0] ?? glProject.license?.nickname ?? glProject.license?.key ?? "",
     stars: glProject.star_count ?? 0,
     forks: glProject.forks_count ?? 0,
@@ -961,6 +976,56 @@ async function enrichWithGitLab(
   };
 }
 
+/**
+ * Collect every unique GitHub repository for a project. Each repository is enriched independently;
+ * the project-level headline fields come from the role-prioritised primary repository rather than
+ * the first submitted URL. Counts are never summed across repositories.
+ */
+export async function enrichProjectRepositories(
+  project: Project
+): Promise<{ project: Project; repositories: Repository[] }> {
+  const discovered = discoverProjectRepositories(project.repository_urls);
+  if (discovered.length === 0) {
+    const result = await enrichWithGitHub(project);
+    return { project: result.project, repositories: result.repository ? [result.repository] : [] };
+  }
+
+  const results: ProjectEnrichmentResult[] = [];
+  for (const repository of discovered) {
+    results.push(await enrichWithGitHub(project, repository.originalUrl));
+  }
+
+  const repositories: Repository[] = [];
+  const seen = new Set<string>();
+  for (const result of results) {
+    if (!result.repository) continue;
+    const key = normaliseRepositoryUrl(result.repository.url);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    repositories.push(result.repository);
+  }
+
+  const primary = primaryRepository(discovered);
+  const primaryKey = primary ? normaliseRepositoryUrl(primary.originalUrl) : null;
+  const primaryResult =
+    results.find(
+      (result) =>
+        result.repository != null &&
+        primaryKey != null &&
+        normaliseRepositoryUrl(result.repository.url) === primaryKey
+    ) ?? results[0];
+
+  const projectWithRepositories: Project = {
+    ...primaryResult.project,
+    repository_urls: project.repository_urls
+  };
+
+  return {
+    project: finalizeCommunityHealth(projectWithRepositories, repositories),
+    repositories
+  };
+}
+
 export async function enrichProjectsBatch(
   projects: Project[]
 ): Promise<{ projects: Project[]; repositories: Repository[] }> {
@@ -969,13 +1034,11 @@ export async function enrichProjectsBatch(
 
   for (let index = 0; index < projects.length; index += 5) {
     const batch = projects.slice(index, index + 5);
-    const enriched = await Promise.all(batch.map((project) => enrichWithGitHub(project)));
+    const enriched = await Promise.all(batch.map((project) => enrichProjectRepositories(project)));
 
     for (const result of enriched) {
       enrichedProjects.push(result.project);
-      if (result.repository) {
-        repositories.push(result.repository);
-      }
+      repositories.push(...result.repositories);
     }
 
     if (index + 5 < projects.length) {

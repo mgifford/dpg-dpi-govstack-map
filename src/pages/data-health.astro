@@ -1,0 +1,191 @@
+---
+import Base from "../layouts/Base.astro";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { withBase } from "../lib/paths";
+
+interface MissingRepository {
+  role: string;
+  canonicalUrl: string;
+  originalUrl: string;
+}
+
+interface CollectionProject {
+  projectId: string;
+  projectName: string;
+  listedRepositories: number;
+  collectedRepositories: number;
+  missing: MissingRepository[];
+  staleRepositoryUrls: string[];
+}
+
+interface CollectionDiagnostics {
+  generated_at: string;
+  snapshot: string;
+  summary: {
+    projects_with_listed_repositories: number;
+    projects_fully_collected: number;
+    projects_with_missing_repositories: number;
+    projects_with_stale_repositories: number;
+    repositories: number;
+    roles: Record<string, number>;
+  };
+  missing: CollectionProject[];
+  stale: CollectionProject[];
+}
+
+const empty: CollectionDiagnostics = {
+  generated_at: "",
+  snapshot: "",
+  summary: {
+    projects_with_listed_repositories: 0,
+    projects_fully_collected: 0,
+    projects_with_missing_repositories: 0,
+    projects_with_stale_repositories: 0,
+    repositories: 0,
+    roles: {}
+  },
+  missing: [],
+  stale: []
+};
+
+let diagnostics: CollectionDiagnostics = empty;
+try {
+  diagnostics = JSON.parse(
+    await readFile(path.resolve("data/processed/collection-diagnostics.json"), "utf8")
+  ) as CollectionDiagnostics;
+} catch {
+  diagnostics = empty;
+}
+
+const roleRows = Object.entries(diagnostics.summary.roles).sort(
+  ([leftRole, leftCount], [rightRole, rightCount]) =>
+    rightCount - leftCount || leftRole.localeCompare(rightRole)
+);
+---
+
+<Base
+  title="Data collection health"
+  description="Repository collection coverage, missing records and stale observations for the DPI Ecosystem Atlas."
+  currentPage="/data-health/"
+>
+  <div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+    <header style="margin-bottom: var(--space-8); max-width: 78ch;">
+      <h1>Data collection health</h1>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
+        This page reports whether the Atlas has collected the repositories a project lists. It is a
+        collection-coverage view, not a quality, security or activity score. A missing repository
+        record is a gap in the Atlas, not evidence that the repository, project or community does not
+        exist.
+      </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
+        Snapshot {diagnostics.snapshot || "unavailable"}. Diagnostics generated
+        {diagnostics.generated_at || "unavailable"}.
+      </p>
+    </header>
+
+    <section aria-labelledby="summary-heading" style="margin-bottom: var(--space-10);">
+      <h2 id="summary-heading" style="margin-bottom: var(--space-3);">Coverage summary</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Repository collection coverage summary">
+        <table class="data-table">
+          <caption>Repository collection coverage for the current Atlas snapshot</caption>
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Count</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Projects listing at least one GitHub repository</th><td>{diagnostics.summary.projects_with_listed_repositories}</td></tr>
+            <tr><th scope="row">Projects with every listed repository collected</th><td>{diagnostics.summary.projects_fully_collected}</td></tr>
+            <tr><th scope="row">Projects with at least one missing repository record</th><td>{diagnostics.summary.projects_with_missing_repositories}</td></tr>
+            <tr><th scope="row">Projects with at least one stale repository record</th><td>{diagnostics.summary.projects_with_stale_repositories}</td></tr>
+            <tr><th scope="row">Collected repository records</th><td>{diagnostics.summary.repositories}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="missing-heading" style="margin-bottom: var(--space-10);">
+      <h2 id="missing-heading" style="margin-bottom: var(--space-3);">Missing repository records</h2>
+      <p style="max-width: 78ch; color: var(--color-text-muted);">
+        These projects list a GitHub repository that has no collected record. The list is capped at
+        50 projects in the diagnostic file; the full list is in the JSON.
+      </p>
+      {diagnostics.missing.length > 0 ? (
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Projects with missing repository records">
+          <table class="data-table">
+            <caption>Projects with at least one listed repository that has not been collected</caption>
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col">Listed</th><th scope="col">Collected</th><th scope="col">Missing repositories</th></tr>
+            </thead>
+            <tbody>
+              {diagnostics.missing.map((project) => (
+                <tr>
+                  <th scope="row"><a href={withBase(`/projects/${project.projectId}/`)}>{project.projectName}</a></th>
+                  <td>{project.listedRepositories}</td>
+                  <td>{project.collectedRepositories}</td>
+                  <td>
+                    <ul role="list" style="margin:0; padding-left: var(--space-4);">
+                      {project.missing.map((repository) => (
+                        <li><a href={repository.canonicalUrl}>{repository.canonicalUrl}</a> <span class="graph-kind">{repository.role}</span></li>
+                      ))}
+                    </ul>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p>No missing repository records in this snapshot.</p>
+      )}
+    </section>
+
+    <section aria-labelledby="stale-heading" style="margin-bottom: var(--space-10);">
+      <h2 id="stale-heading" style="margin-bottom: var(--space-3);">Stale repository records</h2>
+      <p style="max-width: 78ch; color: var(--color-text-muted);">
+        A record is stale when its last successful observation is older than 30 days. The value is
+        retained; a failed refresh does not replace it with null.
+      </p>
+      {diagnostics.stale.length > 0 ? (
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Projects with stale repository records">
+          <table class="data-table">
+            <caption>Projects with at least one repository record older than 30 days</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col">Stale repository URLs</th></tr></thead>
+            <tbody>
+              {diagnostics.stale.map((project) => (
+                <tr>
+                  <th scope="row"><a href={withBase(`/projects/${project.projectId}/`)}>{project.projectName}</a></th>
+                  <td>{project.staleRepositoryUrls.join(", ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p>No stale repository records in this snapshot.</p>
+      )}
+    </section>
+
+    <section aria-labelledby="roles-heading">
+      <h2 id="roles-heading" style="margin-bottom: var(--space-3);">Repository roles</h2>
+      <p style="max-width: 78ch; color: var(--color-text-muted);">
+        Roles are deterministic hints inferred from repository names. They are not verified facts.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Repository role distribution">
+        <table class="data-table">
+          <caption>Repository records by inferred role</caption>
+          <thead><tr><th scope="col">Role</th><th scope="col">Records</th></tr></thead>
+          <tbody>
+            {roleRows.map(([role, count]) => (
+              <tr><th scope="row">{role}</th><td>{count}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: var(--space-6); color: var(--color-text-muted); font-size: var(--text-sm);">
+        Machine-readable diagnostic: <a href={withBase("/api/")}>API documentation</a> lists the
+        public datasets. The collection diagnostic is an internal processing artefact, not a public
+        endpoint.
+      </p>
+    </section>
+  </div>
+</Base>

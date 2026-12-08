@@ -15,6 +15,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { atlasDatasetSchema, type AtlasDataset, type Repository } from "../src/lib/schema.js";
 import { finalizeCommunityHealthDataset } from "../src/lib/community-health.js";
+import { normaliseRepositoryUrl, parseGitHubRepository } from "../src/lib/repository.js";
 import { fetchJsonWithCache } from "./lib/fetch.js";
 import { writeJsonFile } from "./lib/io.js";
 import { generateDatasets } from "./generate-datasets.js";
@@ -49,11 +50,6 @@ function githubHeaders(): Record<string, string> {
     Authorization: `Bearer ${token}`,
     "X-GitHub-Api-Version": "2022-11-28"
   };
-}
-
-function ownerRepo(url: string): [string, string] | null {
-  const match = url.match(/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?$/);
-  return match ? [match[1], match[2]] : null;
 }
 
 function purlsOf(sbom: SbomResult): string[] {
@@ -125,13 +121,7 @@ async function main(): Promise<void> {
     JSON.parse(await readFile(ATLAS_PATH, "utf8"))
   ) as AtlasDataset;
   const repositoryByUrl = new Map(
-    dataset.repositories.map((repository) => [
-      repository.url
-        .toLowerCase()
-        .replace(/\.git$/, "")
-        .replace(/\/+$/, ""),
-      repository
-    ])
+    dataset.repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
   );
   const purlsByRepository = new Map<string, string[]>();
   const allPurls = new Set<string>();
@@ -140,19 +130,14 @@ async function main(): Promise<void> {
     const batch = dataset.projects.slice(index, index + 5);
     await Promise.all(
       batch.map(async (project) => {
-        const url = project.repository_urls.find((candidate) => candidate.includes("github.com"));
-        const repository = url
-          ? repositoryByUrl.get(
-              url
-                .toLowerCase()
-                .replace(/\.git$/, "")
-                .replace(/\/+$/, "")
-            )
-          : undefined;
+        const url = project.repository_urls.find(
+          (candidate) => parseGitHubRepository(candidate) != null
+        );
+        const repository = url ? repositoryByUrl.get(normaliseRepositoryUrl(url)) : undefined;
         if (!repository || repository.platform !== "github") return;
-        const pair = ownerRepo(repository.url);
-        if (!pair) return;
-        const sbom = await fetchSbom(pair[0], pair[1]);
+        const parsedRepo = parseGitHubRepository(repository.url);
+        if (!parsedRepo) return;
+        const sbom = await fetchSbom(parsedRepo.owner, parsedRepo.repo);
         if (!sbom) return;
         const purls = purlsOf(sbom);
         if (purls.length === 0) return;

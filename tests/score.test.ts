@@ -8,6 +8,7 @@ import { projectSchema, type Repository } from "../src/lib/schema";
 
 const baseRepo: Repository = {
   platform: "github",
+  role: "unknown",
   url: "https://github.com/test/repo",
   license: "MIT",
   stars: 500,

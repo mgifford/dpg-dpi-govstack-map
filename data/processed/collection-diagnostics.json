@@ -1,0 +1,986 @@
+{
+  "generated_at": "2026-12-07T09:09:30.752Z",
+  "snapshot": "2026-12-07T09:09:30.752Z",
+  "method": {
+    "note": "GitHub repository URLs only. A missing repository record is a collection gap, not evidence that the repository does not exist.",
+    "stale_after_days": 30
+  },
+  "summary": {
+    "projects_with_listed_repositories": 200,
+    "projects_fully_collected": 152,
+    "projects_with_missing_repositories": 48,
+    "projects_with_stale_repositories": 0,
+    "repositories": 185,
+    "roles": { "unknown": 185 }
+  },
+  "missing": [
+    {
+      "projectId": "accessible-medical-records-via-integrated-technologies",
+      "projectName": "Accessible Medical Records via Integrated Technologies",
+      "listedRepositories": 10,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/PSMRI/Inventory-UI",
+          "originalUrl": "https://github.com/PSMRI/Inventory-UI"
+        },
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/PSMRI/Common-UI",
+          "originalUrl": "https://github.com/PSMRI/Common-UI"
+        },
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/PSMRI/HWC-UI",
+          "originalUrl": "https://github.com/PSMRI/HWC-UI"
+        },
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/PSMRI/ADMIN-UI",
+          "originalUrl": "https://github.com/PSMRI/ADMIN-UI"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/PSMRI/Admin-API",
+          "originalUrl": "https://github.com/PSMRI/Admin-API"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/PSMRI/Common-API",
+          "originalUrl": "https://github.com/PSMRI/Common-API"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/PSMRI/Inventory-API",
+          "originalUrl": "https://github.com/PSMRI/Inventory-API"
+        },
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/PSMRI/FLW-Mobile-App",
+          "originalUrl": "https://github.com/PSMRI/FLW-Mobile-App"
+        },
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/PSMRI/HWC-Mobile-App",
+          "originalUrl": "https://github.com/PSMRI/HWC-Mobile-App"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "bahmni",
+      "projectName": "Bahmni",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Bahmni/bahmni-standard",
+          "originalUrl": "https://github.com/Bahmni/bahmni-standard"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "bebbo-parenting-app",
+      "projectName": "Bebbo Parenting App",
+      "listedRepositories": 2,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile",
+          "originalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS",
+          "originalUrl": "https://github.com/UNICEFECAR/parenting-app-bebbo-CMS/"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "bisa-health",
+      "projectName": "Bisa Health",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/BisaMhealth/BisaApp",
+          "originalUrl": "https://github.com/BisaMhealth/BisaApp"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "code-your-future",
+      "projectName": "Code Your Future",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/CodeYourFuture/immersive-go-course",
+          "originalUrl": "https://github.com/CodeYourFuture/immersive-go-course/"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "creative-commons-legal-tools",
+      "projectName": "Creative Commons Legal Tools",
+      "listedRepositories": 2,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "auxiliary tooling",
+          "canonicalUrl": "https://github.com/creativecommons/cc-legal-tools-app",
+          "originalUrl": "https://github.com/creativecommons/cc-legal-tools-app/"
+        },
+        {
+          "role": "auxiliary tooling",
+          "canonicalUrl": "https://github.com/creativecommons/cc-legal-tools-data",
+          "originalUrl": "https://github.com/creativecommons/cc-legal-tools-data"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "data-norge",
+      "projectName": "Data Norge",
+      "listedRepositories": 14,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-frontend",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-frontend"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-resource-service",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-resource-service"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-search-service",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-search-service"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-dataset-harvester",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-dataset-harvester"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-dataservice-harvester",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-dataservice-harvester"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-public-service-harvester",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-public-service-harvester"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-concept-harvester",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-concept-harvester"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-event-harvester",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-event-harvester"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-informationmodel-harvester",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-informationmodel-harvester"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-reasoning-service",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-reasoning-service"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-rdf-parse-event-publisher",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-rdf-parse-event-publisher"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-rdf-parser-service",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-rdf-parser-service"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Informasjonsforvaltning/fdk-rdf-parser",
+          "originalUrl": "https://github.com/Informasjonsforvaltning/fdk-rdf-parser"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "provenance-services-with-smart-data-agreements-using-data-exchange-protocols",
+      "projectName": "DEXA Protocol",
+      "listedRepositories": 3,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/decentralised-dataexchange/dexa-protocol",
+          "originalUrl": "https://github.com/decentralised-dataexchange/dexa-protocol"
+        },
+        {
+          "role": "sdk",
+          "canonicalUrl": "https://github.com/decentralised-dataexchange/dexa-sdk",
+          "originalUrl": "https://github.com/decentralised-dataexchange/dexa-sdk"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/decentralised-dataexchange/dexa-smartcontracts",
+          "originalUrl": "https://github.com/decentralised-dataexchange/dexa-smartcontracts"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "element",
+      "projectName": "Element",
+      "listedRepositories": 5,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/element-hq/element-x-ios",
+          "originalUrl": "https://github.com/element-hq/element-x-ios"
+        },
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/element-hq/element-x-android",
+          "originalUrl": "https://github.com/element-hq/element-x-android"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/element-hq/synapse",
+          "originalUrl": "https://github.com/element-hq/synapse"
+        },
+        {
+          "role": "deployment",
+          "canonicalUrl": "https://github.com/element-hq/ess-helm",
+          "originalUrl": "https://github.com/element-hq/ess-helm"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "eurosky-identity-platform",
+      "projectName": "Eurosky Identity Platform",
+      "listedRepositories": 3,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/eurosky-social/atproto",
+          "originalUrl": "https://github.com/eurosky-social/atproto"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/eurosky-social/eu-haul",
+          "originalUrl": "https://github.com/eurosky-social/eu-haul"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "farmstack",
+      "projectName": "FarmStack",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/digitalgreenorg/farmstack-frontend",
+          "originalUrl": "https://github.com/digitalgreenorg/farmstack-frontend"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "geoid",
+      "projectName": "GeoID",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/openforis/geoid-ui",
+          "originalUrl": "https://github.com/openforis/geoid-ui"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "gnu-health",
+      "projectName": "GNU Health",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/gnuhealth/health",
+          "originalUrl": "https://github.com/gnuhealth/health"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "health-claims-data-exchange-hcx-platform",
+      "projectName": "Health Claims Data Exchange",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Swasth-Digital-Health-Foundation/hcx-apps",
+          "originalUrl": "https://github.com/Swasth-Digital-Health-Foundation/hcx-apps"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "hot-tasking-manager",
+      "projectName": "HOT Tasking Manager",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/hotosm/tasking-manager",
+          "originalUrl": "https://github.com/hotosm/tasking-manager/"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "if-me",
+      "projectName": "if me",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/ifmeorg/ifme-languagetools",
+          "originalUrl": "https://github.com/ifmeorg/ifme-languagetools"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "interfacer",
+      "projectName": "Interfacer",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/interfacerproject/interfacer-gui",
+          "originalUrl": "https://github.com/interfacerproject/interfacer-gui/tree/main"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "ivttoken",
+      "projectName": "IVTToken",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/investtools/ivttoken",
+          "originalUrl": "https://github.com/investtools/ivttoken"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "kolibri",
+      "projectName": "Kolibri",
+      "listedRepositories": 7,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/learningequality/studio",
+          "originalUrl": "https://github.com/learningequality/studio"
+        },
+        {
+          "role": "documentation",
+          "canonicalUrl": "https://github.com/learningequality/kolibri-docs",
+          "originalUrl": "https://github.com/learningequality/kolibri-docs"
+        },
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/learningequality/kolibri-design-system",
+          "originalUrl": "https://github.com/learningequality/kolibri-design-system"
+        },
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/learningequality/kolibri-installer-android",
+          "originalUrl": "https://github.com/learningequality/kolibri-installer-android"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/learningequality/kolibri-app",
+          "originalUrl": "https://github.com/learningequality/kolibri-app"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/learningequality/ricecooker",
+          "originalUrl": "https://github.com/learningequality/ricecooker"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "ohs-kotlin-multiplatform-fhir-sdk",
+      "projectName": "Kotlin Multiplatform FHIR SDK",
+      "listedRepositories": 3,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/ohs-foundation/kotlin-fhir-engine",
+          "originalUrl": "https://github.com/ohs-foundation/kotlin-fhir-engine"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/ohs-foundation/kotlin-fhir-workflow",
+          "originalUrl": "https://github.com/ohs-foundation/kotlin-fhir-workflow"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "la-suite-drive-collaborative-file-sharing",
+      "projectName": "LaSuite Drive",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/suitenumerique/drive",
+          "originalUrl": "https://github.com/suitenumerique/drive/"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "libresign",
+      "projectName": "LibreSign",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/LibreSign/libresign",
+          "originalUrl": "https://github.com/LibreSign/libresign/"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "media-cloud",
+      "projectName": "Media Cloud",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/mediacloud/web-search",
+          "originalUrl": "https://github.com/mediacloud/web-search"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "mifos-x",
+      "projectName": "Mifos X",
+      "listedRepositories": 4,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/openMF/web-app",
+          "originalUrl": "https://github.com/openMF/web-app"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/openMF/community-app",
+          "originalUrl": "https://github.com/openMF/community-app"
+        },
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/openMF/mifos-mobile",
+          "originalUrl": "https://github.com/openMF/mifos-mobile"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "mosip",
+      "projectName": "MOSIP",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/mosip/mosip-platform",
+          "originalUrl": "https://github.com/mosip/mosip-platform"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "neotree",
+      "projectName": "neotree",
+      "listedRepositories": 5,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/neotree/neotree-react-native-app",
+          "originalUrl": "https://github.com/neotree/neotree-react-native-app"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/neotree/node-api",
+          "originalUrl": "https://github.com/neotree/node-api"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/neotree/neotree-editor",
+          "originalUrl": "https://github.com/neotree/neotree-editor"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/neotree/neotree-data-pipeline-kedro",
+          "originalUrl": "https://github.com/neotree/neotree-data-pipeline-kedro"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "odk",
+      "projectName": "ODK",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/getodk/central",
+          "originalUrl": "https://github.com/getodk/central"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "open-health-stack",
+      "projectName": "Open Health Stack",
+      "listedRepositories": 3,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/google/fhir-data-pipes",
+          "originalUrl": "https://github.com/google/fhir-data-pipes"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/google/fhir-gateway",
+          "originalUrl": "https://github.com/google/fhir-gateway"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "openchs",
+      "projectName": "OpenCHS",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/openchlai/rest_api",
+          "originalUrl": "https://github.com/openchlai/rest_api"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "openemis",
+      "projectName": "OpenEMIS",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "core application",
+          "canonicalUrl": "https://github.com/open-emis/openemis-core",
+          "originalUrl": "https://github.com/open-emis/openemis-core"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "openhexa",
+      "projectName": "OpenHexa",
+      "listedRepositories": 6,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/BLSQ/openhexa-app",
+          "originalUrl": "https://github.com/BLSQ/openhexa-app"
+        },
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/BLSQ/openhexa-frontend",
+          "originalUrl": "https://github.com/BLSQ/openhexa-frontend"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/BLSQ/openhexa-notebooks",
+          "originalUrl": "https://github.com/BLSQ/openhexa-notebooks"
+        },
+        {
+          "role": "sdk",
+          "canonicalUrl": "https://github.com/BLSQ/openhexa-sdk-python",
+          "originalUrl": "https://github.com/BLSQ/openhexa-sdk-python"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/BLSQ/openhexa-toolbox",
+          "originalUrl": "https://github.com/BLSQ/openhexa-toolbox"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "opentelerehab",
+      "projectName": "OpenTeleRehab",
+      "listedRepositories": 2,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/OpenTeleRehab/therapist-web-app",
+          "originalUrl": "https://github.com/OpenTeleRehab/therapist-web-app"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/OpenTeleRehab/patient-service",
+          "originalUrl": "https://github.com/OpenTeleRehab/patient-service"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "opentenure",
+      "projectName": "OpenTenure",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/OpenTenure/opentenure-android-client",
+          "originalUrl": "https://github.com/OpenTenure/opentenure-android-client"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "ozone-his",
+      "projectName": "Ozone",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/ozone-his/ozone",
+          "originalUrl": "https://github.com/ozone-his/ozone"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "peertube",
+      "projectName": "PeerTube",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Chocobozzz/PeerTube",
+          "originalUrl": "https://github.com/Chocobozzz/PeerTube/"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "preptime-analytics",
+      "projectName": "PrepTime Analytics",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/Scribble-Works/preptime-api",
+          "originalUrl": "https://github.com/Scribble-Works/preptime-api"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "productive-forests",
+      "projectName": "Productive Forests",
+      "listedRepositories": 2,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Bioverse-Labs/deep-learning",
+          "originalUrl": "https://github.com/Bioverse-Labs/deep-learning"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Bioverse-Labs/forest-map-app",
+          "originalUrl": "https://github.com/Bioverse-Labs/forest-map-app"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "quantification-analytics-tool",
+      "projectName": "Quantification Analytics Tool",
+      "listedRepositories": 3,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/FASP-QAT/fasp-core-ui",
+          "originalUrl": "https://github.com/FASP-QAT/fasp-core-ui"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/FASP-QAT/altiusUtilsMaven",
+          "originalUrl": "https://github.com/FASP-QAT/altiusUtilsMaven"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "rahat",
+      "projectName": "Rahat",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/rahataid/rahat-ui",
+          "originalUrl": "https://github.com/rahataid/rahat-ui"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "rer-dsp-rural-environmental-registry-data-sharing-platform",
+      "projectName": "Rural Environmental Registry Data Sharing Platform",
+      "listedRepositories": 6,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-backend",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-backend"
+        },
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-frontend",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-frontend"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-job-data-migration",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-job-data-migration"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-job-geo-file-generation",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-job-geo-file-generation"
+        },
+        {
+          "role": "documentation",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-docs",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/rer-dsp-docs"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "rural-environmental-registry-registration-module",
+      "projectName": "Rural Environmental Registry Registration Module",
+      "listedRepositories": 5,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/frontend",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/frontend"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/map_component",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/map_component"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/authentication",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/authentication"
+        },
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Rural-Environmental-Registry/gateway",
+          "originalUrl": "https://github.com/Rural-Environmental-Registry/gateway"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "smile",
+      "projectName": "SMILE",
+      "listedRepositories": 4,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/smile-health/backend",
+          "originalUrl": "https://github.com/smile-health/backend"
+        },
+        {
+          "role": "mobile application",
+          "canonicalUrl": "https://github.com/smile-health/mobile",
+          "originalUrl": "https://github.com/smile-health/mobile"
+        },
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/smile-health/frontend",
+          "originalUrl": "https://github.com/smile-health/frontend"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "sunbird",
+      "projectName": "Sunbird",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/Sunbird-Ed/SunbirdEd",
+          "originalUrl": "https://github.com/Sunbird-Ed/SunbirdEd"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "sunbird-lern",
+      "projectName": "Sunbird Lern",
+      "listedRepositories": 4,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/project-sunbird/sunbird-lms-service",
+          "originalUrl": "https://github.com/project-sunbird/sunbird-lms-service"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/project-sunbird/sunbird-course-service",
+          "originalUrl": "https://github.com/project-sunbird/sunbird-course-service"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/project-sunbird/groups-service",
+          "originalUrl": "https://github.com/project-sunbird/groups-service"
+        },
+        {
+          "role": "backend",
+          "canonicalUrl": "https://github.com/project-sunbird/sunbird-notification-service",
+          "originalUrl": "https://github.com/project-sunbird/sunbird-notification-service"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "sunbird-rc",
+      "projectName": "Sunbird RC",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/Sunbird-RC/sunbird-rc-ui",
+          "originalUrl": "https://github.com/Sunbird-RC/sunbird-rc-ui"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "synthea",
+      "projectName": "Synthea",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/synthetichealth/synthea-international",
+          "originalUrl": "https://github.com/synthetichealth/synthea-international"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "the-climate-action-data-trust",
+      "projectName": "The Climate Action Data Trust",
+      "listedRepositories": 2,
+      "collectedRepositories": 1,
+      "missing": [
+        {
+          "role": "frontend",
+          "canonicalUrl": "https://github.com/Chia-Network/cadt-ui",
+          "originalUrl": "https://github.com/Chia-Network/cadt-ui"
+        }
+      ],
+      "staleRepositoryUrls": []
+    },
+    {
+      "projectId": "wikirateorg",
+      "projectName": "Wikirate Data",
+      "listedRepositories": 1,
+      "collectedRepositories": 0,
+      "missing": [
+        {
+          "role": "unknown",
+          "canonicalUrl": "https://github.com/wikirate/wikirate",
+          "originalUrl": "https://github.com/wikirate/wikirate/"
+        }
+      ],
+      "staleRepositoryUrls": []
+    }
+  ],
+  "stale": []
+}
