@@ -160,3 +160,41 @@ Still open after the review:
 - The 18 edges counted as “direction not reviewed” include clearly correct edges that simply had no
   override. Reviewing a direction is now expressible in the data (`direction_reviewed`); use it
   instead of adding overrides.
+
+## 2026-12-08 follow-up
+
+The next session addressed the evidence and discovery work that was still open:
+
+- **Relationship evidence review applied.** All 23 `integrates_with` / `participates_in` records
+  described thematic overlap rather than a named interface, deployment, membership or
+  implementation record. They are now `aligned_with` with explicit endpoint kinds, six code
+  overrides were retired, and the one clearly directional `dkan implements drupal` record is marked
+  `direction_reviewed: true`. Result: 45 aligned-with edges, 0 integrates-with, 0 participates-in,
+  0 direction-unreviewed edges. See [the review](relationship-evidence-review-2026-12-08.md).
+- **Deployments are project-first and show coverage.** The curated table puts the project before the
+  country and shows how many countries each project lists. A coverage table lists every project with
+  its countries, and coverage examples show DHIS2 (10), MOSIP (6) and Drupal (5) without pretending
+  that a catalogue country list is a government deployment record.
+- **Theme drill-downs.** Every project and organization count on `/capabilities/` links to a theme
+  membership list with the project and organization names. The capabilities API now exposes
+  `members` at schema version 1.1.0. Duplicate display names show their ID.
+- **The FireForm organization is fixed.** The DPG owner field contained a licence paragraph; the
+  record is now `fireform-core` / “FireForm”. `ingest-dpg` normalizes the same pattern on future
+  runs, and a test covers it.
+- **Phase 5 started.** `src/lib/graph/similarity.ts` and `npm run audit:similarity` produce a
+  deterministic Jaccard/coverage baseline with explicit generic-term exclusions, specific-term
+  gating and a five-per-project cap. No similarity label is published. The review sample is in
+  [the Phase 5 note](graph-phase-5-2026-12-08.md).
+
+Verification after the follow-up: **200 tests**, 64 axe checks, 25 graph/capabilities/deployments
+browser checks, health parity, and `npm run build` with graph/capabilities parity. `npm run
+audit:similarity` writes a 1.3 MB diagnostic file.
+
+Still open:
+
+- Review the Phase 5 sample and record false positives before publishing any similarity label.
+- The override map still lacks per-record reviewer/date/evidence URL fields.
+- Duplicate project records exist (for example two projects named MOSIP); deduplication is a
+  curation decision, not a display fix.
+- The curated deployment table still records 28 specific government contexts. The coverage table is
+  metadata, not evidence of a government deployment in every listed country.

@@ -3068,8 +3068,8 @@
       "country": "India"
     },
     {
-      "id": "accountable-entity-the-intellectual-property-and-copyright-of-the-software-code-and-content-are-owned-by-the-original-core-creators-juan-lvarez-s-nchez-manuel-carriedo-garrido-vincent-harkins-marc-verg-s-and-jan-sans",
-      "label": "Accountable Entity: The intellectual property and copyright of the software code and content are owned by the original core creators: Juan Álvarez Sánchez, Manuel Carriedo Garrido, Vincent Harkins, Marc Vergés, and Jan Sans.",
+      "id": "fireform-core",
+      "label": "FireForm",
       "type": "organization",
       "org_type": "ngo non profit",
       "country": "United States of America"
@@ -4122,9 +4122,9 @@
     { "source": "drupal", "target": "ckan", "type": "aligned_with", "strength": 0.62 },
     { "source": "dkan", "target": "drupal", "type": "implements", "strength": 0.95 },
     { "source": "ckan", "target": "dkan", "type": "aligned_with", "strength": 0.76 },
-    { "source": "mosip", "target": "openspp", "type": "integrates_with", "strength": 0.8 },
-    { "source": "mojaloop", "target": "openspp", "type": "integrates_with", "strength": 0.84 },
-    { "source": "dhis2", "target": "openmrs", "type": "integrates_with", "strength": 0.88 },
+    { "source": "mosip", "target": "openspp", "type": "aligned_with", "strength": 0.8 },
+    { "source": "mojaloop", "target": "openspp", "type": "aligned_with", "strength": 0.84 },
+    { "source": "dhis2", "target": "openmrs", "type": "aligned_with", "strength": 0.88 },
     { "source": "mosip", "target": "w3c-did", "type": "aligned_with", "strength": 0.7 },
     { "source": "drupal-association", "target": "drupal", "type": "governed_by", "strength": 0.9 },
     {
@@ -4165,14 +4165,14 @@
       "strength": 0.9
     },
     { "source": "x-road", "target": "mosip", "type": "aligned_with", "strength": 0.73 },
-    { "source": "opencrvs", "target": "mosip", "type": "integrates_with", "strength": 0.82 },
-    { "source": "openimis", "target": "openmrs", "type": "integrates_with", "strength": 0.84 },
-    { "source": "rapidpro", "target": "dhis2", "type": "integrates_with", "strength": 0.78 },
+    { "source": "opencrvs", "target": "mosip", "type": "aligned_with", "strength": 0.82 },
+    { "source": "openimis", "target": "openmrs", "type": "aligned_with", "strength": 0.84 },
+    { "source": "rapidpro", "target": "dhis2", "type": "aligned_with", "strength": 0.78 },
     { "source": "bahmni", "target": "openmrs", "type": "implements", "strength": 0.96 },
     { "source": "digit", "target": "sunbird", "type": "aligned_with", "strength": 0.75 },
     { "source": "openg2p", "target": "openspp", "type": "aligned_with", "strength": 0.85 },
     { "source": "openemis", "target": "sunbird", "type": "aligned_with", "strength": 0.72 },
-    { "source": "openlmis", "target": "openmrs", "type": "integrates_with", "strength": 0.81 },
+    { "source": "openlmis", "target": "openmrs", "type": "aligned_with", "strength": 0.81 },
     {
       "source": "scs-community",
       "target": "sovereign-cloud-stack",
@@ -4204,11 +4204,11 @@
     { "source": "gnu-solidario", "target": "gnu-health", "type": "governed_by", "strength": 0.9 },
     { "source": "ona", "target": "opensrp", "type": "maintained_by", "strength": 0.84 },
     { "source": "openfn", "target": "openfn", "type": "governed_by", "strength": 0.86 },
-    { "source": "odk", "target": "dhis2", "type": "integrates_with", "strength": 0.76 },
+    { "source": "odk", "target": "dhis2", "type": "aligned_with", "strength": 0.76 },
     { "source": "kobotoolbox", "target": "odk", "type": "aligned_with", "strength": 0.73 },
     { "source": "gnu-health", "target": "openmrs", "type": "aligned_with", "strength": 0.71 },
-    { "source": "opensrp", "target": "dhis2", "type": "integrates_with", "strength": 0.82 },
-    { "source": "openfn", "target": "opensrp", "type": "integrates_with", "strength": 0.84 },
+    { "source": "opensrp", "target": "dhis2", "type": "aligned_with", "strength": 0.82 },
+    { "source": "openfn", "target": "opensrp", "type": "aligned_with", "strength": 0.84 },
     { "source": "dimagi", "target": "commcare", "type": "maintained_by", "strength": 0.88 },
     {
       "source": "openelis-global-foundation",
@@ -4225,12 +4225,7 @@
       "strength": 0.93
     },
     { "source": "commcare", "target": "rapidpro", "type": "aligned_with", "strength": 0.74 },
-    {
-      "source": "openelis-global",
-      "target": "openmrs",
-      "type": "integrates_with",
-      "strength": 0.86
-    },
+    { "source": "openelis-global", "target": "openmrs", "type": "aligned_with", "strength": 0.86 },
     { "source": "ushahidi", "target": "odk", "type": "aligned_with", "strength": 0.7 },
     { "source": "opentenure", "target": "digit", "type": "aligned_with", "strength": 0.68 },
     {
@@ -4262,23 +4257,18 @@
     { "source": "diia-engine", "target": "digit", "type": "aligned_with", "strength": 0.8 },
     { "source": "diia-engine", "target": "x-road", "type": "aligned_with", "strength": 0.72 },
     { "source": "prozorro-sale", "target": "x-road", "type": "aligned_with", "strength": 0.68 },
-    { "source": "dhis2", "target": "openhie", "type": "participates_in", "strength": 0.88 },
-    { "source": "openmrs", "target": "openhie", "type": "participates_in", "strength": 0.9 },
-    { "source": "openimis", "target": "openhie", "type": "participates_in", "strength": 0.78 },
-    { "source": "rapidpro", "target": "openhie", "type": "participates_in", "strength": 0.73 },
-    { "source": "bahmni", "target": "openhie", "type": "participates_in", "strength": 0.72 },
-    { "source": "openlmis", "target": "openhie", "type": "participates_in", "strength": 0.8 },
-    { "source": "odk", "target": "openhie", "type": "participates_in", "strength": 0.67 },
-    { "source": "gnu-health", "target": "openhie", "type": "participates_in", "strength": 0.68 },
-    { "source": "opensrp", "target": "openhie", "type": "participates_in", "strength": 0.77 },
-    { "source": "openfn", "target": "openhie", "type": "participates_in", "strength": 0.81 },
-    { "source": "commcare", "target": "openhie", "type": "participates_in", "strength": 0.71 },
-    {
-      "source": "openelis-global",
-      "target": "openhie",
-      "type": "participates_in",
-      "strength": 0.82
-    },
+    { "source": "dhis2", "target": "openhie", "type": "aligned_with", "strength": 0.88 },
+    { "source": "openmrs", "target": "openhie", "type": "aligned_with", "strength": 0.9 },
+    { "source": "openimis", "target": "openhie", "type": "aligned_with", "strength": 0.78 },
+    { "source": "rapidpro", "target": "openhie", "type": "aligned_with", "strength": 0.73 },
+    { "source": "bahmni", "target": "openhie", "type": "aligned_with", "strength": 0.72 },
+    { "source": "openlmis", "target": "openhie", "type": "aligned_with", "strength": 0.8 },
+    { "source": "odk", "target": "openhie", "type": "aligned_with", "strength": 0.67 },
+    { "source": "gnu-health", "target": "openhie", "type": "aligned_with", "strength": 0.68 },
+    { "source": "opensrp", "target": "openhie", "type": "aligned_with", "strength": 0.77 },
+    { "source": "openfn", "target": "openhie", "type": "aligned_with", "strength": 0.81 },
+    { "source": "commcare", "target": "openhie", "type": "aligned_with", "strength": 0.71 },
+    { "source": "openelis-global", "target": "openhie", "type": "aligned_with", "strength": 0.82 },
     { "source": "openhie", "target": "openehr", "type": "aligned_with", "strength": 0.64 }
   ]
 }

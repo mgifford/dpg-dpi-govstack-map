@@ -13,7 +13,30 @@ try {
   dataset = { generated_at: "", version: "0.2.0", sources: [], projects: [], organizations: [], people: [], deployments: [], repositories: [], relationships: [], standards: [] };
 }
 
-const deployments = [...dataset.deployments].sort((a, b) => a.country.localeCompare(b.country) || a.project.localeCompare(b.project));
+const projectById = new Map(dataset.projects.map((project) => [project.id, project]));
+const projectName = (id: string) => projectById.get(id)?.name ?? id;
+const deployments = [...dataset.deployments].sort(
+  (left, right) =>
+    projectName(left.project).localeCompare(projectName(right.project)) ||
+    left.country.localeCompare(right.country)
+);
+const coverage = dataset.projects
+  .filter((project) => project.deployment_countries.length > 0)
+  .map((project) => ({
+    project,
+    countries: [...project.deployment_countries].sort((left, right) => left.localeCompare(right))
+  }))
+  .sort((left, right) => left.project.name.localeCompare(right.project.name));
+const coveragePairs = coverage.reduce((sum, entry) => sum + entry.countries.length, 0);
+const curatedProjectIds = new Set(dataset.deployments.map((deployment) => deployment.project));
+const topCoverage = coverage
+  .filter((entry) => curatedProjectIds.has(entry.project.id))
+  .sort(
+    (left, right) =>
+      right.countries.length - left.countries.length ||
+      left.project.name.localeCompare(right.project.name)
+  )
+  .slice(0, 10);
 ---
 
 <Base title="Deployments" description="Public-sector deployment records for Atlas projects, with procurement and implementation context." currentPage="/deployments/">
@@ -21,43 +44,120 @@ const deployments = [...dataset.deployments].sort((a, b) => a.country.localeComp
     <header style="margin-bottom: var(--space-8); max-width: 72ch;">
       <h1>Deployments</h1>
       <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
-        Deployment evidence is central to public-sector maturity. This page lists known implementation contexts,
-        delivery partners, and confidence levels for the phase-one cohort.
+        Deployment evidence is central to public-sector maturity. The curated table records a specific
+        implementation context for a project. The coverage table lists every country in the project’s
+        catalogue metadata; a country in that list is not a government deployment record.
       </p>
     </header>
 
-    <div style="overflow-x: auto;">
-      <table class="data-table" aria-label="Project deployments">
-        <thead>
-          <tr>
-            <th scope="col">Country</th>
-            <th scope="col">Project</th>
-            <th scope="col">Government</th>
-            <th scope="col">Ministry</th>
-            <th scope="col">Type</th>
-            <th scope="col">Status</th>
-            <th scope="col">Partner</th>
-            <th scope="col">Confidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          {deployments.map((deployment) => {
-            const project = dataset.projects.find((entry) => entry.id === deployment.project);
-            return (
+    <section aria-labelledby="recorded-deployments-heading" style="margin-bottom: var(--space-10);">
+      <h2 id="recorded-deployments-heading" style="margin-bottom: var(--space-3);">Recorded public-sector deployments</h2>
+      <p style="color: var(--color-text-muted); max-width: 72ch;">
+        {deployments.length} curated deployment records. Evidence is the recorded source; confidence is
+        a curator label, not a probability.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Recorded deployment table">
+        <table class="data-table">
+          <caption>Curated public-sector deployment records by project</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Country</th>
+              <th scope="col">Listed countries</th>
+              <th scope="col">Government</th>
+              <th scope="col">Ministry</th>
+              <th scope="col">Type</th>
+              <th scope="col">Status</th>
+              <th scope="col">Partner</th>
+              <th scope="col">Confidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            {deployments.map((deployment) => {
+              const project = projectById.get(deployment.project);
+              return (
+                <tr>
+                  <th scope="row">
+                    {project ? (
+                      <a href={withBase(`/projects/${project.id}/`)}>{project.name}</a>
+                    ) : (
+                      deployment.project
+                    )}
+                  </th>
+                  <td>{deployment.country}</td>
+                  <td>{project ? project.deployment_countries.length : "—"}</td>
+                  <td>{deployment.government}</td>
+                  <td>{deployment.ministry}</td>
+                  <td>{deployment.deployment_type}</td>
+                  <td><span class={`badge badge--${deployment.deployment_status === "active" ? "mature" : deployment.deployment_status === "pilot" ? "growing" : "emerging"}`}>{deployment.deployment_status}</span></td>
+                  <td>{deployment.implementation_partner}</td>
+                  <td>{Math.round(deployment.confidence * 100)}%</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="coverage-heading">
+      <h2 id="coverage-heading" style="margin-bottom: var(--space-3);">Project deployment coverage</h2>
+      <p style="color: var(--color-text-muted); max-width: 72ch;">
+        {coverage.length} projects list at least one deployment country in their catalogue metadata, for
+        {coveragePairs} project–country pairs. This is a coverage view, not a claim that every listed
+        country has a recorded government deployment.
+      </p>
+      <h3 id="coverage-examples" style="margin-top: var(--space-5); margin-bottom: var(--space-3);">Coverage examples</h3>
+      <p style="color: var(--color-text-muted); max-width: 72ch;">
+        Projects with a recorded deployment and the most countries in their catalogue metadata.
+        The full list of all projects with countries is below.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Projects with the most listed countries">
+        <table class="data-table">
+          <caption>Recorded deployment projects with the most countries listed in their catalogue metadata</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Countries</th>
+              <th scope="col">Listed countries</th>
+            </tr>
+          </thead>
+          <tbody>
+            {topCoverage.map(({ project, countries }) => (
               <tr>
-                <td>{deployment.country}</td>
-                <td>{project ? <a href={withBase(`/projects/${project.id}/`)}>{project.name}</a> : deployment.project}</td>
-                <td>{deployment.government}</td>
-                <td>{deployment.ministry}</td>
-                <td>{deployment.deployment_type}</td>
-                <td><span class={`badge badge--${deployment.deployment_status === "active" ? "mature" : deployment.deployment_status === "pilot" ? "growing" : "emerging"}`}>{deployment.deployment_status}</span></td>
-                <td>{deployment.implementation_partner}</td>
-                <td>{Math.round(deployment.confidence * 100)}%</td>
+                <th scope="row"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></th>
+                <td>{countries.length}</td>
+                <td>{countries.join(", ")}</td>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <details style="margin-top: var(--space-5);">
+        <summary>Show all {coverage.length} projects with listed countries</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Project deployment country table" style="margin-top: var(--space-4);">
+          <table class="data-table">
+            <caption>Countries listed in each project’s catalogue metadata</caption>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Countries</th>
+                <th scope="col">Listed countries</th>
+              </tr>
+            </thead>
+            <tbody>
+              {coverage.map(({ project, countries }) => (
+                <tr>
+                  <th scope="row"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></th>
+                  <td>{countries.length}</td>
+                  <td>{countries.join(", ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
   </div>
 </Base>

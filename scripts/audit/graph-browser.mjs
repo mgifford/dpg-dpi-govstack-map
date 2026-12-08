@@ -168,6 +168,19 @@ try {
     filteredUnmapped > 0 && filteredUnmapped < unmappedCount,
     `${filteredUnmapped} of ${unmappedCount} visible`
   );
+  const identityLink = page.locator('a[href="#theme-identity"]').first();
+  const identityCount = Number((await identityLink.textContent()) ?? "0");
+  await identityLink.click();
+  await page.waitForTimeout(200);
+  const identityOpen = await page.locator("#theme-identity").evaluate((element) => element.open);
+  const identityProjects = await page.locator("#theme-identity ul").first().locator("li").count();
+  check(
+    "Theme counts link to a membership list",
+    identityCount === capabilities.counts.identity.projects &&
+      identityOpen &&
+      identityProjects === identityCount,
+    `${identityCount} link / ${identityProjects} listed / details ${identityOpen}`
+  );
   const capabilitiesAxe = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
     .analyze();
@@ -175,6 +188,49 @@ try {
     "Axe has no violations on the capabilities page",
     capabilitiesAxe.violations.length === 0,
     `${capabilitiesAxe.violations.length} violations`
+  );
+
+  await page.goto(new URL("deployments/", baseUrl).toString(), { waitUntil: "networkidle" });
+  const deployments = await page.evaluate(async (apiUrl) => {
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error(`deployments HTTP ${response.status}`);
+    return response.json();
+  }, new URL("api/deployments.json", baseUrl).toString());
+  const projects = await page.evaluate(async (apiUrl) => {
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error(`projects HTTP ${response.status}`);
+    return response.json();
+  }, new URL("api/projects.json", baseUrl).toString());
+  const deploymentRows = await page.locator("table").first().locator("tbody tr").count();
+  const headers = await page.locator("table").first().locator("thead th").allTextContents();
+  const coverageExpected = projects.projects.filter(
+    (project) => (project.deployment_countries ?? []).length > 0
+  ).length;
+  const coverageSummary = await page.locator("details summary").first().textContent();
+  await page.locator("details summary").first().click();
+  const coverageRows = await page.locator("details table tbody tr").count();
+  check(
+    "Deployments table puts the project first",
+    headers[0]?.trim() === "Project" && headers[1]?.trim() === "Country",
+    headers.slice(0, 2).join(", ")
+  );
+  check(
+    "Recorded deployment rows match the API",
+    deploymentRows === deployments.count && deploymentRows > 0,
+    `${deploymentRows} rows / ${deployments.count} API`
+  );
+  check(
+    "Deployment coverage lists every project with countries",
+    coverageSummary?.includes(String(coverageExpected)) && coverageRows === coverageExpected,
+    `${coverageRows} rows / ${coverageExpected} projects`
+  );
+  const deploymentsAxe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    .analyze();
+  check(
+    "Axe has no violations on the deployments page",
+    deploymentsAxe.violations.length === 0,
+    `${deploymentsAxe.violations.length} violations`
   );
 } catch (error) {
   failed = true;

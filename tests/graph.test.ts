@@ -6,7 +6,8 @@ const relationship = (
   source: string,
   type: string,
   target: string,
-  evidence = "Test evidence."
+  evidence = "Test evidence.",
+  extra: Record<string, unknown> = {}
 ) => ({
   source,
   target,
@@ -14,7 +15,8 @@ const relationship = (
   strength: 0.8,
   evidence,
   confidence: 0.8,
-  provenance: {}
+  provenance: {},
+  ...extra
 });
 
 const source: GraphSource = {
@@ -46,7 +48,8 @@ const source: GraphSource = {
       "mosip",
       "integrates_with",
       "openspp",
-      "Documented social protection integration."
+      "Documented social protection integration.",
+      { source_kind: "project", target_kind: "project" }
     ),
     relationship(
       "bahmni",
@@ -83,7 +86,7 @@ describe("typed graph builder", () => {
     expect(opencrvs?.swapped).toBe(false);
   });
 
-  it("uses the reviewed override for project/project collisions", () => {
+  it("uses typed endpoint kinds for project/project collisions", () => {
     const integration = graph.edges.find(
       (edge) => edge.sourceId === "mosip" && edge.targetId === "openspp"
     );

@@ -2572,8 +2572,8 @@
       }
     },
     {
-      "id": "accountable-entity-the-intellectual-property-and-copyright-of-the-software-code-and-content-are-owned-by-the-original-core-creators-juan-lvarez-s-nchez-manuel-carriedo-garrido-vincent-harkins-marc-verg-s-and-jan-sans",
-      "name": "Accountable Entity: The intellectual property and copyright of the software code and content are owned by the original core creators: Juan Álvarez Sánchez, Manuel Carriedo Garrido, Vincent Harkins, Marc Vergés, and Jan Sans.",
+      "id": "fireform-core",
+      "name": "FireForm",
       "type": "ngo non profit",
       "website": "",
       "country": "United States of America",
@@ -2594,6 +2594,15 @@
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
+          }
+        ],
+        "identity": [
+          {
+            "source": "Manual correction",
+            "retrieved_at": "2026-12-08T00:00:00.000Z",
+            "confidence": 1,
+            "kind": "manual",
+            "note": "The DPG owner field contained a licence paragraph; the organization is FireForm."
           }
         ]
       }

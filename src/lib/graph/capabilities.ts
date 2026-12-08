@@ -1,7 +1,7 @@
 import type { AtlasDataset } from "../schema.js";
 import { buildTaxonomy, type TaxonomyBuildResult } from "./taxonomy.js";
 
-export const CAPABILITIES_API_VERSION = "1.0.0";
+export const CAPABILITIES_API_VERSION = "1.1.0";
 
 export interface SerializedCapabilities extends TaxonomyBuildResult {
   schema_version: string;

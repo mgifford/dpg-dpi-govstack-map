@@ -653,3 +653,25 @@
   linkedin: ""
   governance_role: steward
   provenance: {}
+
+- id: fireform-core
+  name: FireForm
+  type: ngo non profit
+  website: ""
+  country: United States of America
+  city: ""
+  coordinates: null
+  associated_projects: [fireform]
+  partnerships: []
+  funders: []
+  staff: []
+  github_org: fireform-core
+  linkedin: ""
+  governance_role: steward
+  provenance:
+    identity:
+      - source: Manual correction
+        retrieved_at: "2026-12-08T00:00:00.000Z"
+        confidence: 1
+        kind: manual
+        note: "The DPG owner field contained a licence paragraph; the organization is FireForm."

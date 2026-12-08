@@ -549,6 +549,8 @@ npm run validate:data
 - [Contributing](CONTRIBUTING.md) — How to contribute code and data
 - [Accessibility](docs/ACCESSIBILITY.md) — Accessibility practices
 - [Graph collaboration-discovery notes](docs/audits/session-lessons-2026-12-07.md) — Session lessons, next steps and the Phase 0–4 reports
+- [Relationship evidence review](docs/audits/relationship-evidence-review-2026-12-08.md) — Predicate cleanup decisions for the 23 aligned-with records
+- [Graph Phase 5 baseline](docs/audits/graph-phase-5-2026-12-08.md) — Deterministic thematic-similarity candidates for review
 - [Sustainability](docs/SUSTAINABILITY.md) — Environmental impact
 - [Deployment](docs/DEPLOYMENT.md) — How to self-host
 
