@@ -115,11 +115,11 @@ Cache behavior:
   deployment, support, security, accessibility or fitness for purpose.
 - Similarity is omitted for projects with no shared controlled feature and is capped at five
   neighbours; partial coverage lowers confidence.
-- Period-based issue closure and contributor history remain Phase 2 follow-ups.
+- Contributor history and new-versus-returning trends remain Phase 2 follow-ups; period-based closure is now collected.
 
 ## Verification
 
-- **253 tests** across 27 files
+- **255 tests** across 27 files
 - `npm run check` — 0 errors
 - `npm run build` — 561 pages; graph/capabilities parity passed
 - `npm run audit:axe` — **76 checks** (light/dark, 1280/320) plus the 320px reflow check

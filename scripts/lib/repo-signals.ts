@@ -156,6 +156,8 @@ export interface IssueComment {
 
 export interface IssueNode {
   createdAt: string;
+  state?: "OPEN" | "CLOSED" | null;
+  closedAt?: string | null;
   author?: IssueAuthor | null;
   comments: { nodes: IssueComment[] };
 }
@@ -230,6 +232,38 @@ export function firstResponseSummary(
     noResponse,
     botsExcluded,
     sampled: inWindow.length
+  };
+}
+
+export interface PeriodClosureSummary {
+  sampled: number;
+  closed: number;
+  rate: number;
+}
+
+/**
+ * Closure proportion inside the issue sample, not the all-time closed/total proportion. Returns
+ * null when the sample has no issue state (for example from an older cache), rather than treating
+ * missing state as open.
+ */
+export function issueClosureSummary(
+  issues: IssueNode[],
+  since: Date,
+  until: Date
+): PeriodClosureSummary | null {
+  const sinceMs = since.getTime();
+  const untilMs = until.getTime();
+  const inWindow = issues.filter((issue) => {
+    const created = Date.parse(issue.createdAt);
+    return !Number.isNaN(created) && created >= sinceMs && created <= untilMs;
+  });
+  if (inWindow.length === 0) return null;
+  if (inWindow.some((issue) => issue.state == null)) return null;
+  const closed = inWindow.filter((issue) => issue.state === "CLOSED").length;
+  return {
+    sampled: inWindow.length,
+    closed,
+    rate: Math.round((closed / inWindow.length) * 1000) / 1000
   };
 }
 

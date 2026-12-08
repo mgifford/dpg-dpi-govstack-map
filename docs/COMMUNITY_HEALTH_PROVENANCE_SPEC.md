@@ -155,6 +155,9 @@ reported; the legacy `accessibility_score` is never used as the result.
 - **Contributors responsible for 50% of commits** is computed from the same non-bot, 12-month
   per-author commit counts as top-contributor share. It is a concentration measure, not a claim
   about decision-making influence.
+- **Issue closure in the sampled period** is separate from the all-time closed/total proportion.
+  It uses the latest issues created in the 12-month window, reports the sample size and states that
+  closed does not mean resolved. Missing issue state from an older cache is `not-measured`, never 0.
 
 - **Median first response** is a sample of the 50 most recent issues created in the last 365 days.
   The first non-author, non-bot comment is used; issues with no response are counted separately.

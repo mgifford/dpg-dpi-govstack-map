@@ -26,6 +26,7 @@ import {
   contributorCommitSummary,
   detectGovernanceFiles,
   firstResponseSummary,
+  issueClosureSummary,
   GITHUB_COMMUNITY_DIRS,
   GITLAB_COMMUNITY_DIRS,
   hasDocsFolder,
@@ -214,6 +215,7 @@ export async function fetchIssueSample(
   recorder?: CollectionRecorder
 ): Promise<{
   summary: ReturnType<typeof firstResponseSummary>;
+  periodClosure: ReturnType<typeof issueClosureSummary>;
   windowStart: string;
   windowEnd: string;
 } | null> {
@@ -223,7 +225,7 @@ export async function fetchIssueSample(
     "repository(owner:$owner,name:$name){issues(first:" +
     ISSUE_SAMPLE_SIZE +
     ",states:[OPEN,CLOSED],orderBy:{field:CREATED_AT,direction:DESC},filterBy:{since:$since}){" +
-    "nodes{createdAt author{login __typename} comments(first:5){nodes{createdAt author{login __typename}}}}}}}";
+    "nodes{createdAt state closedAt author{login __typename} comments(first:5){nodes{createdAt author{login __typename}}}}}}}";
   const observation = await fetchJsonObservation<{
     data?: { repository?: { issues?: { nodes?: GhIssueSampleNode[] } } | null };
   }>(`${GITHUB_API}/graphql`, {
@@ -248,6 +250,7 @@ export async function fetchIssueSample(
   if (!Array.isArray(nodes)) return null;
   return {
     summary: firstResponseSummary(nodes, windowStart, windowEnd),
+    periodClosure: issueClosureSummary(nodes, windowStart, windowEnd),
     windowStart: windowStart.toISOString(),
     windowEnd: windowEnd.toISOString()
   };
@@ -498,6 +501,7 @@ export async function enrichWithGitHub(
     typeof scorecard?.score === "number" && scorecard.score >= 0 ? scorecard.score : null;
   const closureRate = issueCounts ? issueClosureRate(issueCounts.open, issueCounts.closed) : null;
   const firstResponse = issueSample?.summary ?? null;
+  const periodClosure = issueSample?.periodClosure ?? null;
   const oneYearAgo = Date.now() - ONE_YEAR_MS;
   const recentReleases = Array.isArray(releaseItems)
     ? releaseItems.filter((release) => new Date(release.published_at).getTime() > oneYearAgo).length
@@ -559,6 +563,11 @@ export async function enrichWithGitHub(
     issue_response_bots_excluded: firstResponse?.botsExcluded ?? null,
     issue_response_period_start: issueSample?.windowStart.slice(0, 10) ?? null,
     issue_response_period_end: issueSample?.windowEnd.slice(0, 10) ?? null,
+    issue_closure_period_rate: periodClosure?.rate ?? null,
+    issue_closure_period_closed: periodClosure?.closed ?? null,
+    issue_closure_period_sampled: periodClosure?.sampled ?? null,
+    issue_closure_period_start: issueSample?.windowStart.slice(0, 10) ?? null,
+    issue_closure_period_end: issueSample?.windowEnd.slice(0, 10) ?? null,
     // SBOM/OSV scanning is a separate enrichment pass; do not overwrite existing values here.
     sbom_package_count: null,
     vulnerable_dependency_packages: null,
@@ -916,6 +925,11 @@ async function enrichWithGitLab(
     issue_response_bots_excluded: null,
     issue_response_period_start: null,
     issue_response_period_end: null,
+    issue_closure_period_rate: null,
+    issue_closure_period_closed: null,
+    issue_closure_period_sampled: null,
+    issue_closure_period_start: null,
+    issue_closure_period_end: null,
     sbom_package_count: null,
     vulnerable_dependency_packages: null,
     vulnerable_dependency_advisories: null,
