@@ -26,27 +26,13 @@
       "openspp",
       "prozorro-sale"
     ],
-    "typed_endpoint_records": 0,
+    "typed_endpoint_records": 23,
     "dangling_endpoints": 0,
-    "ambiguous_endpoints": 15,
+    "ambiguous_endpoints": 9,
     "raw_self_loops": 4,
     "reversed_directional_candidates": 24,
     "dangling_examples": [],
     "ambiguous_examples": [
-      {
-        "source": "mosip",
-        "target": "openspp",
-        "type": "integrates_with",
-        "sourceKinds": ["project"],
-        "targetKinds": ["project", "organization"]
-      },
-      {
-        "source": "mojaloop",
-        "target": "openspp",
-        "type": "integrates_with",
-        "sourceKinds": ["project"],
-        "targetKinds": ["project", "organization"]
-      },
       {
         "source": "opencrvs",
         "target": "opencrvs",
@@ -60,13 +46,6 @@
         "type": "governed_by",
         "sourceKinds": ["organization"],
         "targetKinds": ["project", "organization"]
-      },
-      {
-        "source": "opencrvs",
-        "target": "mosip",
-        "type": "integrates_with",
-        "sourceKinds": ["project", "organization"],
-        "targetKinds": ["project"]
       },
       {
         "source": "bahmni",
@@ -104,13 +83,6 @@
         "targetKinds": ["project"]
       },
       {
-        "source": "openfn",
-        "target": "opensrp",
-        "type": "integrates_with",
-        "sourceKinds": ["project", "organization"],
-        "targetKinds": ["project"]
-      },
-      {
         "source": "prozorro-sale",
         "target": "prozorro-sale",
         "type": "governed_by",
@@ -123,20 +95,6 @@
         "type": "aligned_with",
         "sourceKinds": ["project", "organization"],
         "targetKinds": ["project"]
-      },
-      {
-        "source": "bahmni",
-        "target": "openhie",
-        "type": "participates_in",
-        "sourceKinds": ["project", "organization"],
-        "targetKinds": ["standard"]
-      },
-      {
-        "source": "openfn",
-        "target": "openhie",
-        "type": "participates_in",
-        "sourceKinds": ["project", "organization"],
-        "targetKinds": ["standard"]
       }
     ],
     "raw_self_loop_examples": [
@@ -173,15 +131,15 @@
     ]
   },
   "graph": {
-    "valid_edges": 61,
-    "unique_typed_endpoints": 55,
-    "nodes_with_edges": 55,
-    "isolates": 502,
-    "isolates_by_kind": { "project": 260, "organization": 235, "standard": 7 },
-    "components": 506,
-    "largest_component": 43,
-    "component_sizes": [43, 6, 4, 2, 1, 1, 1, 1, 1, 1],
-    "degree_percentiles": { "p50": 2, "p90": 4, "p99": 11, "max": 11 },
+    "valid_edges": 67,
+    "unique_typed_endpoints": 59,
+    "nodes_with_edges": 59,
+    "isolates": 498,
+    "isolates_by_kind": { "project": 256, "organization": 235, "standard": 7 },
+    "components": 501,
+    "largest_component": 53,
+    "component_sizes": [53, 4, 2, 1, 1, 1, 1, 1, 1, 1],
+    "degree_percentiles": { "p50": 2, "p90": 4, "p99": 13, "max": 13 },
     "duplicate_edges": 0,
     "duplicate_edge_examples": []
   },
@@ -190,30 +148,28 @@
     "visible_nodes": 66,
     "isolates": 491,
     "issues": 0,
-    "direction_reviewed": 58,
-    "direction_unreviewed": 18,
-    "reviewed_overrides": 39,
+    "direction_reviewed": 76,
+    "direction_unreviewed": 0,
+    "reviewed_overrides": 33,
     "swapped_overrides": 25,
     "note": "Raw-record diagnostics above are not the typed graph. The builder applies reviewed overrides and excludes unresolved records."
   },
   "predicates": {
     "counts": [
+      { "value": "aligned_with", "count": 45 },
       { "value": "governed_by", "count": 24 },
-      { "value": "aligned_with", "count": 22 },
-      { "value": "participates_in", "count": 12 },
-      { "value": "integrates_with", "count": 11 },
       { "value": "maintained_by", "count": 5 },
       { "value": "implements", "count": 2 }
     ],
-    "directional_candidates": 42,
-    "symmetric_or_unreviewed": 19
+    "directional_candidates": 25,
+    "symmetric_or_unreviewed": 42
   },
   "evidence": {
-    "with_evidence_text": 61,
+    "with_evidence_text": 67,
     "without_evidence_text": 0,
     "with_provenance": 0,
     "confidence_values": [
-      { "value": "0.69", "count": 4 },
+      { "value": "0.69", "count": 5 },
       { "value": "0.80", "count": 4 },
       { "value": "0.86", "count": 4 },
       { "value": "0.88", "count": 4 },
@@ -221,40 +177,40 @@
       { "value": "0.70", "count": 3 },
       { "value": "0.74", "count": 3 },
       { "value": "0.75", "count": 3 },
+      { "value": "0.79", "count": 3 },
+      { "value": "0.82", "count": 3 },
       { "value": "0.87", "count": 3 },
       { "value": "0.89", "count": 3 },
       { "value": "0.71", "count": 2 },
+      { "value": "0.76", "count": 2 },
       { "value": "0.77", "count": 2 },
-      { "value": "0.82", "count": 2 },
+      { "value": "0.83", "count": 2 },
       { "value": "0.84", "count": 2 },
       { "value": "0.90", "count": 2 },
       { "value": "0.95", "count": 2 },
-      { "value": "0.61", "count": 1 },
-      { "value": "0.66", "count": 1 },
-      { "value": "0.67", "count": 1 },
-      { "value": "0.73", "count": 1 }
+      { "value": "0.61", "count": 1 }
     ],
     "strength_values": [
       { "value": "0.90", "count": 8 },
+      { "value": "0.84", "count": 6 },
       { "value": "0.88", "count": 5 },
       { "value": "0.71", "count": 4 },
-      { "value": "0.84", "count": 4 },
       { "value": "0.68", "count": 3 },
+      { "value": "0.72", "count": 3 },
       { "value": "0.77", "count": 3 },
+      { "value": "0.80", "count": 3 },
+      { "value": "0.82", "count": 3 },
       { "value": "0.89", "count": 3 },
       { "value": "0.70", "count": 2 },
-      { "value": "0.72", "count": 2 },
       { "value": "0.73", "count": 2 },
       { "value": "0.76", "count": 2 },
       { "value": "0.78", "count": 2 },
-      { "value": "0.80", "count": 2 },
-      { "value": "0.82", "count": 2 },
+      { "value": "0.81", "count": 2 },
       { "value": "0.86", "count": 2 },
       { "value": "0.87", "count": 2 },
       { "value": "0.93", "count": 2 },
       { "value": "0.95", "count": 2 },
-      { "value": "0.62", "count": 1 },
-      { "value": "0.64", "count": 1 }
+      { "value": "0.62", "count": 1 }
     ]
   },
   "metadataCoverage": {
@@ -356,15 +312,15 @@
     "page_nodes": 557,
     "standards_missing_from_graph_api": 10
   },
-  "payload": { "atlas_json_bytes": 11668337, "graph_json_bytes": 113227 },
+  "payload": { "atlas_json_bytes": 11672518, "graph_json_bytes": 112680 },
   "reviewTasks": [
     "Raw records: 14 IDs are shared across entity kinds (avyantra-health-technologies, bahmni, bisa-health, boxtribute, code-your-future, crosscut, farmos, govdirectory, kobotoolbox, open-food-facts, opencrvs, openfn, openspp, prozorro-sale). The typed builder uses record-level overrides; new records must carry source_kind/target_kind.",
-    "Raw records: 15 relationship endpoint(s) have an ambiguous kind. The typed builder resolves them with 39 reviewed overrides; migrate new records to explicit source_kind/target_kind.",
+    "Raw records: 9 relationship endpoint(s) have an ambiguous kind. The typed builder resolves them with 33 reviewed overrides; migrate new records to explicit source_kind/target_kind.",
     "No dangling relationship endpoints.",
     "Raw records: 4 relationship(s) reuse the same raw ID. The builder separates the reviewed project/organization kinds; do not add new raw self-loops.",
-    "Raw records: 24 directional predicate(s) are recorded organization to project. Reviewed stewardship overrides swap the supported cases; 18 directed edges still need direction review.",
+    "Raw records: 24 directional predicate(s) are recorded organization to project. Reviewed stewardship overrides swap the supported cases; 0 directed edges still need direction review.",
     "Legacy graph API project/organization node counts match; graph-v2 adds the standards.",
     "Legacy graph.json still omits 10 standards; graph-v2 and the page include them.",
-    "Raw records have 502 isolated entities; the typed page hides and lists them under Needs research. Keep that list current."
+    "Raw records have 498 isolated entities; the typed page hides and lists them under Needs research. Keep that list current."
   ]
 }

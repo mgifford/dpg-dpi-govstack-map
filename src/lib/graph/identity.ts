@@ -46,17 +46,6 @@ const directProjectToProject = (key: string, note: string): [string, Relationshi
   }
 ];
 
-const directProjectToStandard = (key: string, note: string): [string, RelationshipOverride] => [
-  key,
-  {
-    sourceKind: "project",
-    targetKind: "standard",
-    swapped: false,
-    directionReviewed: true,
-    note
-  }
-];
-
 /**
  * Reviewed legacy relationship overrides.
  *
@@ -110,11 +99,7 @@ export const RELATIONSHIP_OVERRIDES: Record<string, RelationshipOverride> = Obje
   ),
   // Ambiguous project/project or project/standard records reviewed from their evidence.
   ...[
-    "opencrvs|integrates_with|mosip",
     "bahmni|implements|openmrs",
-    "openfn|integrates_with|opensrp",
-    "mosip|integrates_with|openspp",
-    "mojaloop|integrates_with|openspp",
     "openg2p|aligned_with|openspp",
     "kobotoolbox|aligned_with|odk",
     "prozorro-sale|aligned_with|x-road"
@@ -122,12 +107,6 @@ export const RELATIONSHIP_OVERRIDES: Record<string, RelationshipOverride> = Obje
     directProjectToProject(
       key,
       "The raw ID is shared by a project and an organization; the evidence is a project-to-project relationship."
-    )
-  ),
-  ...["bahmni|participates_in|openhie", "openfn|participates_in|openhie"].map((key) =>
-    directProjectToStandard(
-      key,
-      "The raw ID is shared by a project and an organization; the evidence is a project-to-standard participation record."
     )
   )
 ]);

@@ -50,6 +50,13 @@ describe("capability taxonomy", () => {
     expect(taxonomy.counts["open-data"].organizations).toBe(1);
   });
 
+  it("exposes the members behind each theme count", () => {
+    expect(taxonomy.members.health.projects).toEqual(["health-one"]);
+    expect(taxonomy.members.health.organizations).toEqual(["steward"]);
+    expect(taxonomy.members["open-data"].projects).toEqual(["data-one"]);
+    expect(taxonomy.members["open-data"].organizations).toEqual(["data-org"]);
+  });
+
   it("builds a textual matrix with mapped and not-mapped states", () => {
     expect(taxonomy.matrix.rows).toHaveLength(1);
     expect(taxonomy.matrix.columns).toHaveLength(12);

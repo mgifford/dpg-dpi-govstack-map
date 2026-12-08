@@ -2,3 +2,6 @@
 data/processed/atlas.json
 public/api/atlas.json
 public/api/projects.json
+
+# Phase 5 diagnostics: large generated candidate set, written compactly.
+data/processed/similarity-diagnostics.json
