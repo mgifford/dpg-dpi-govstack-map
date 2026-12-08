@@ -22,6 +22,7 @@
     "audit:graph": "tsx scripts/audit/graph-integrity.ts",
     "audit:collection": "tsx scripts/audit/collection-health.ts",
     "refresh:collection": "tsx scripts/refresh-collection.ts",
+    "technical:collect": "tsx scripts/collect-technical-profiles.ts",
     "audit:graph-browser": "node scripts/audit/graph-browser.mjs",
     "audit:graph-parity": "tsx scripts/audit/graph-parity.ts",
     "audit:similarity": "tsx scripts/audit/similarity-baseline.ts",

@@ -285,6 +285,30 @@ attempt failed. A `pending` status is GitHub's 202 statistics computation, not a
 
 ---
 
+## Repository technical profile (processed artefact)
+
+`data/processed/technical-profiles.json` stores repository-level technical evidence. It is not yet
+part of the public API and does not change the repository records.
+
+| Field          | Type                             | Description                                           |
+| -------------- | -------------------------------- | ----------------------------------------------------- |
+| `repositoryId` | `string`                         | Submitted repository URL used as the profile identity |
+| `revision`     | `string \| null`                 | Last collected commit SHA/date                        |
+| `languages`    | `Record<string, number> \| null` | GitHub `/languages` raw byte counts                   |
+| `technologies` | `TechnologyEvidence[]`           | Deterministic package/file evidence                   |
+| `observedAt`   | `string \| null`                 | When the profile was collected                        |
+
+`TechnologyEvidence` contains `technologyId`, `category`, `role` (`runtime`, `development`,
+`testing`, `deployment`, `external_service`, `unknown`), `declaredVersion`, `confidence`
+(`confirmed`, `inferred`, `declared`), `repositoryId`, `sourcePath`, `sourceUrl`, `observedAt` and
+`detectionRule`.
+
+Only controlled `technologyRules` produce package evidence. A development dependency is never
+reported as runtime. A declaration on the default branch is not a deployed version, SDK availability
+is not service use, and the profile is not a security or health assessment.
+
+---
+
 ## Relationship
 
 | Field                | Type                                             | Description                                                |
