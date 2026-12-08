@@ -714,6 +714,8 @@ export const repositorySchema = z.object({
   contributor_commit_total: z.number().int().min(0).nullable().default(null),
   /** Non-bot authors with at least one commit in that window. */
   contributor_sample_size: z.number().int().min(0).nullable().default(null),
+  /** Contributors whose combined commits reach at least half of the window total. */
+  contributors_for_half: z.number().int().min(1).nullable().default(null),
   /** Bot accounts excluded from the contributor sample. */
   bots_excluded: z.number().int().min(0).nullable().default(null),
   /** Open issues with no update since `stale_issue_cutoff`, from GitHub search. */

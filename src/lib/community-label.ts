@@ -8,6 +8,7 @@
  * AIC, GovStack) is shown elsewhere and is never part of the score.
  */
 import type { Project, Repository } from "./schema";
+import { normaliseRepositoryUrl, repositoryRolePriority } from "./repository.js";
 
 /** Changes when the signals or points change. */
 export const COMMUNITY_LABEL_VERSION = "2026-12-07";
@@ -122,21 +123,28 @@ const tier = (value: number, steps: [number, number][]) =>
   steps.find(([threshold]) => value >= threshold)?.[1] ?? 0;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** The repository record for a project's first listed repository, if the Atlas has one. */
+/**
+ * The project-level headline repository for the legacy label. Uses the same canonical identity and
+ * role priority as the assessment, so a documentation or auxiliary repository does not win by
+ * being listed first.
+ */
 export function findRepository(
   project: Project,
   repositories: Repository[]
 ): Repository | undefined {
-  const normalise = (url: string) =>
-    url
-      .replace(/\.git$/, "")
-      .replace(/\/+$/, "")
-      .toLowerCase();
+  const byUrl = new Map(
+    repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
+  );
+  const found: Repository[] = [];
   for (const url of project.repository_urls) {
-    const found = repositories.find((repository) => normalise(repository.url) === normalise(url));
-    if (found) return found;
+    const repository = byUrl.get(normaliseRepositoryUrl(url));
+    if (repository && !found.includes(repository)) found.push(repository);
   }
-  return undefined;
+  return [...found].sort(
+    (left, right) =>
+      repositoryRolePriority(left.role ?? "unknown") -
+        repositoryRolePriority(right.role ?? "unknown") || left.url.localeCompare(right.url)
+  )[0];
 }
 
 function checkedAt(repository: Repository): string | null {

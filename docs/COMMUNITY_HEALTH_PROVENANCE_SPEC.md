@@ -152,6 +152,10 @@ reported; the legacy `accessibility_score` is never used as the result.
 
 ### Responsiveness and dependencies
 
+- **Contributors responsible for 50% of commits** is computed from the same non-bot, 12-month
+  per-author commit counts as top-contributor share. It is a concentration measure, not a claim
+  about decision-making influence.
+
 - **Median first response** is a sample of the 50 most recent issues created in the last 365 days.
   The first non-author, non-bot comment is used; issues with no response are counted separately.
 - **Stale open issues** are open GitHub issues with no update in 180 days, from a GraphQL search

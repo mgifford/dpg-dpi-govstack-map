@@ -1,18 +1,29 @@
 ---
 /**
- * The Community Health label: a score from a few community signals read from the project's first
- * listed repository, shown like a nutrition label. Static HTML; values are text, not colour or bars.
+ * The Community Health section: one coherent surface for the historical label score, the current
+ * assessment snapshot and the detailed evidence.
+ *
+ * The label score is a versioned historical measurement. The assessment is the current
+ * provenance layer and is authoritative for state, coverage, sample and freshness. The legacy
+ * score inputs stay available in a disclosure so the score can still be understood without
+ * presenting the same numbers as a second, unrelated section.
  */
+import type { CommunityHealthAssessment, CommunityHealthSignal } from "../lib/schema";
 import type { CommunityLabel } from "../lib/community-label";
+import { COMMUNITY_HEALTH_STATE_LABELS, signalOf } from "../lib/community-health";
 import { withBase } from "../lib/paths";
+import CommunityHealthAssessmentPanel from "./CommunityHealthAssessment.astro";
 
 interface Props {
   label: CommunityLabel;
+  assessment: CommunityHealthAssessment;
 }
 
-const { label } = Astro.props;
+const { label, assessment } = Astro.props;
 const forge = label.platform === "gitlab" ? "GitLab" : "GitHub";
 const scored = label.status === "scored";
+const stateLabel = (state: CommunityHealthSignal["state"]) =>
+  COMMUNITY_HEALTH_STATE_LABELS[state];
 const unscoredText =
   label.status === "archived"
     ? `Not scored: archived on ${forge}. The repository is read-only and accepts no changes.`
@@ -20,14 +31,39 @@ const unscoredText =
       ? "Not scored: the listed repository could not be read when the data was last refreshed."
       : "Not scored: no source repository is listed for this project.";
 const repositoryName = label.repository_url?.replace(/^https?:\/\//, "") ?? null;
+
+const commits = signalOf(assessment, "activity", "commits_last_12_months")!;
+const contributors = signalOf(assessment, "activity", "contributors_last_12_months")!;
+const releases = signalOf(assessment, "activity", "releases_last_12_months")!;
+const closure = signalOf(assessment, "responsiveness", "issue_closure_rate")!;
+const median = signalOf(assessment, "responsiveness", "median_issue_response_hours")!;
+const window = signalOf(assessment, "activity", "measurement_window");
+const lastPush = signalOf(assessment, "activity", "last_commit_date");
+
+const snapshot = assessment.snapshot;
+const snapshotDate = snapshot.checked_at?.slice(0, 10) ?? null;
+const freshness =
+  snapshot.state === "fresh"
+    ? `Fresh snapshot${snapshotDate ? ` from ${snapshotDate}` : ""}`
+    : snapshot.state === "stale"
+      ? `Stale snapshot${snapshotDate ? ` from ${snapshotDate}` : ""}`
+      : "Snapshot date unavailable";
+
+const headlineCounts = [
+  { label: "Commits in the last 12 months", signal: commits },
+  { label: "Contributors in the last 12 months", signal: contributors },
+  { label: "Releases in the last 12 months", signal: releases },
+  { label: "Issue closure rate", signal: closure },
+  { label: "Median first response time", signal: median }
+];
 ---
 
 <div class="health-label">
-  <h3 class="health-label__title">Community Health label</h3>
+  <h3 class="health-label__title">Score and measurements</h3>
   {
     scored ? (
       <p class="health-label__score">
-        <span class="health-label__score-label">Score</span>{" "}
+        <span class="health-label__score-label">Legacy label score</span>{" "}
         <strong>
           {label.score}
           <span aria-hidden="true">/100</span>
@@ -39,68 +75,115 @@ const repositoryName = label.repository_url?.replace(/^https?:\/\//, "") ?? null
       <p class="health-label__unscored">{unscoredText}</p>
     )
   }
+  <p class="health-evidence__coverage">
+    <strong>{assessment.coverage.label}</strong> · {freshness}
+  </p>
+  <p class="health-label__caption">
+    The score is the historical Open Care Commons label, version {label.version}. It is not a
+    probability and it does not rank projects. The assessment below is the current evidence layer.
+  </p>
+
+  <table class="health-label__table">
+    <caption>Headline measurements at this snapshot</caption>
+    <thead>
+      <tr>
+        <th scope="col">Measurement</th>
+        <th scope="col">Value</th>
+        <th scope="col">State</th>
+      </tr>
+    </thead>
+    <tbody>
+      {headlineCounts.map(({ label: metricLabel, signal }) => (
+        <tr>
+          <th scope="row">{metricLabel}</th>
+          <td>{signal.display}</td>
+          <td>
+            <span class={`state-badge state-badge--${signal.state}`}>
+              {stateLabel(signal.state)}
+            </span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="health-evidence__note" style="margin-top: var(--space-3);">
+    Measurement window: {window?.display ?? "Not measured"}. The last push date is
+    {lastPush?.display ?? "not measured"}.
+  </p>
+
   {
     label.signals.length > 0 && (
-      <table class="health-label__table">
-        <caption class="sr-only">Community signals</caption>
-        <thead>
-          <tr>
-            <th scope="col">Signal</th>
-            <th scope="col">Value</th>
-            {scored && (
-              <th scope="col" class="health-label__points">
-                Points
-              </th>
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {label.signals.map((signal) => (
+      <details class="health-label__legacy">
+        <summary>Legacy label score inputs (version {label.version})</summary>
+        <p class="health-label__caption">
+          These are the historical score inputs. The assessment below is authoritative for
+          measurement state and provenance; the two layers are versioned separately.
+        </p>
+        <table class="health-label__table">
+          <caption>Historical Open Care Commons label inputs</caption>
+          <thead>
             <tr>
-              <th scope="row">{signal.label}</th>
-              <td>
-                {signal.key === "recency" && signal.known ? (
-                  <time class="health-label__nowrap" datetime={signal.value}>
-                    {signal.value}
-                  </time>
-                ) : (
-                  signal.value
-                )}
-                {/* On narrow screens the Points column is hidden and the points show here. */}
-                {scored && (
-                  <span class="health-label__inline-points">
-                    {signal.points} of {signal.max} points
-                  </span>
-                )}
-              </td>
+              <th scope="col">Signal</th>
+              <th scope="col">Value</th>
               {scored && (
-                <td class="health-label__points">
-                  {signal.points} of {signal.max}
-                </td>
+                <th scope="col" class="health-label__points">
+                  Points
+                </th>
               )}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {label.signals.map((signal) => (
+              <tr>
+                <th scope="row">{signal.label}</th>
+                <td>
+                  {signal.key === "recency" && signal.known ? (
+                    <time class="health-label__nowrap" datetime={signal.value}>
+                      {signal.value}
+                    </time>
+                  ) : (
+                    signal.value
+                  )}
+                  {scored && (
+                    <span class="health-label__inline-points">
+                      {signal.points} of {signal.max} points
+                    </span>
+                  )}
+                </td>
+                {scored && (
+                  <td class="health-label__points">
+                    {signal.points} of {signal.max}
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     )
   }
+
   {
     repositoryName && label.checked_at && (
       <p class="health-label__checked">
-        Read from <a href={label.repository_url!}>{repositoryName}</a> on{" "}
+        Legacy label read from <a href={label.repository_url!}>{repositoryName}</a> on{" "}
         <time datetime={label.checked_at}>{label.checked_at}</time>.
       </p>
     )
   }
+
+  <CommunityHealthAssessmentPanel assessment={assessment} />
+
   <div class="health-label__footer">
     <p>
-      Built from a few facts that are easy to read on {forge}. It cannot tell you whether a lively
-      community stands behind the project. DPG, OHS and GovStack status are not part of the score.
+      The legacy score is built from a few facts that are easy to read on {forge}. It cannot tell
+      you whether a lively community stands behind the project. DPG, OHS and GovStack status are
+      not part of the score.
     </p>
     <p>
-      ACCESSIBILITY.md is a repository file check, not a WCAG audit. Its absence is not a failed
-      accessibility audit.
+      ACCESSIBILITY.md and SECURITY.md are repository file checks, not audits or conformance
+      evidence. Their absence is not a failed assessment.
     </p>
-    <p><a href={withBase("/methodology/#community-health-label")}>How this is scored</a></p>
+    <p><a href={withBase("/methodology/#community-health-label")}>How the legacy label is scored</a></p>
   </div>
 </div>

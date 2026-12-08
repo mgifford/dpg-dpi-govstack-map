@@ -6,13 +6,8 @@ import type { AtlasDataset, Project } from "../../lib/schema";
 import { withBase } from "../../lib/paths";
 import ProjectTypeBadges from "../../components/ProjectTypeBadges.astro";
 import CommunityHealthLabel from "../../components/CommunityHealthLabel.astro";
-import CommunityHealthAssessmentPanel from "../../components/CommunityHealthAssessment.astro";
 import { communityLabel } from "../../lib/community-label";
-import {
-  COMMUNITY_HEALTH_STATE_LABELS,
-  finalizeCommunityHealth,
-  signalOf
-} from "../../lib/community-health";
+import { finalizeCommunityHealth } from "../../lib/community-health";
 
 export async function getStaticPaths() {
   let dataset: AtlasDataset;
@@ -38,12 +33,6 @@ const healthLabel = communityLabel(project, dataset.repositories);
 // that would otherwise be left over from an earlier ingest.
 const assessedProject = finalizeCommunityHealth(project, dataset.repositories);
 const assessment = assessedProject.community_health.assessment!;
-const activitySignal = (metric: string) => signalOf(assessment, "activity", metric);
-const commitsSignal = activitySignal("commits_last_12_months")!;
-const contributorsSignal = activitySignal("contributors_last_12_months")!;
-const releasesSignal = activitySignal("releases_last_12_months")!;
-const closureSignal = signalOf(assessment, "responsiveness", "issue_closure_rate")!;
-const medianSignal = signalOf(assessment, "responsiveness", "median_issue_response_hours")!;
 
 const deploymentNotes = project.provenance.deployments ?? project.provenance.deployment_countries ?? [];
 
@@ -116,42 +105,7 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
         <!-- Community health -->
         <section aria-labelledby="health-heading" style="margin-bottom: var(--space-10);">
           <h2 id="health-heading" style="margin-bottom: var(--space-6);">Community Health</h2>
-          <CommunityHealthLabel label={healthLabel} />
-
-          <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Headline counts at this snapshot</h3>
-          <dl class="health-headlines">
-            {[
-              { label: "Commits in the last 12 months", signal: commitsSignal },
-              { label: "Contributors in the last 12 months", signal: contributorsSignal },
-              { label: "Releases in the last 12 months", signal: releasesSignal },
-              { label: "Issue closure rate", signal: closureSignal },
-              { label: "Median first response time", signal: medianSignal }
-            ].map(({ label, signal }) => (
-              <div class="health-headlines__item">
-                <dt>{label}</dt>
-                <dd>
-                  {signal.display}{" "}
-                  <span class={`state-badge state-badge--${signal.state}`}>
-                    {COMMUNITY_HEALTH_STATE_LABELS[signal.state]}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p class="health-evidence__note" style="margin-top: var(--space-3);">
-            Measurement window: {activitySignal("measurement_window")?.display ?? "Not measured"}.
-            The last push date is {activitySignal("last_commit_date")?.display ?? "not measured"}.
-          </p>
-
-          <CommunityHealthAssessmentPanel assessment={assessment} />
-
-          <p style="margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
-            Community Health methods and state definitions are explained on the
-            <a href={withBase("/methodology/#community-health-evidence")}>methodology page</a>.
-            This panel separates activity, responsiveness, contributor health, sustainability,
-            governance, documentation and accessibility. It does not rank projects or imply that
-            repository activity proves quality, safety, security, clinical suitability or accessibility.
-          </p>
+          <CommunityHealthLabel label={healthLabel} assessment={assessment} />
         </section>
 
         {(project.govstack_building_blocks.length > 0 || project.govstack_listed) && (
@@ -221,7 +175,7 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
                 {deploymentNotes.map((entry) => entry.note || entry.source).join(" ")}
               </p>
             )}
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Deployments">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Deployment records for this project">
               <table class="data-table">
                 <thead>
                   <tr>

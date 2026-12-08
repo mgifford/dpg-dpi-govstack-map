@@ -83,7 +83,7 @@ function evidenceText(signal: CommunityHealthSignal): string {
         const signal = primarySignal(dimension);
         return (
           <li class="health-evidence__summary-card">
-            <h5>{dimension.label}</h5>
+            <h4>{dimension.label}</h4>
             <dl>
               <div>
                 <dt>Evidence state</dt>
@@ -256,7 +256,7 @@ function evidenceText(signal: CommunityHealthSignal): string {
         <ul class="health-evidence__summary-list" role="list" aria-label="Ecosystem and adoption context">
           {adoption.signals.map((signal) => (
             <li class="health-evidence__summary-card">
-              <h5>{signal.label}</h5>
+              <h4>{signal.label}</h4>
               <dl>
                 <div>
                   <dt>Value</dt>

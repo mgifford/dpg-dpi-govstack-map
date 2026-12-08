@@ -466,6 +466,7 @@ export async function enrichWithGitHub(
     top_contributor_commits: contributorSummary?.topCommits ?? null,
     contributor_commit_total: contributorSummary?.totalCommits ?? null,
     contributor_sample_size: contributorSummary?.sampleSize ?? null,
+    contributors_for_half: contributorSummary?.contributorsForHalf ?? null,
     bots_excluded: contributorSummary?.botsExcluded ?? null,
     stale_open_issue_count: staleIssueCount,
     stale_issue_cutoff: staleIssueCount != null ? staleCutoff : null,
@@ -817,6 +818,7 @@ async function enrichWithGitLab(
     top_contributor_commits: null,
     contributor_commit_total: null,
     contributor_sample_size: null,
+    contributors_for_half: null,
     bots_excluded: null,
     // GitHub-specific issue search and first-response sampling are not implemented for GitLab.
     stale_open_issue_count: null,
