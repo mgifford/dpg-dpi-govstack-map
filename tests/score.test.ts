@@ -19,6 +19,7 @@ const baseRepo: Repository = {
   top_contributor_commits: null,
   contributor_commit_total: null,
   contributor_sample_size: null,
+  contributors_for_half: null,
   bots_excluded: null,
   stale_open_issue_count: null,
   stale_issue_cutoff: null,
