@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { COLLECTION_STATES } from "./collection.js";
 
 export const linkSchema = z.string().url();
 
@@ -684,6 +685,17 @@ export const deploymentSchema = z.object({
   provenance: provenanceMapSchema
 });
 
+export const collectionStatusSchema = z.object({
+  state: z.enum(COLLECTION_STATES),
+  observedAt: z.string().nullable(),
+  attemptedAt: z.string(),
+  sourceUrl: z.string(),
+  httpStatus: z.number().optional(),
+  errorCode: z.string().optional(),
+  retryAfter: z.string().optional(),
+  method: z.string()
+});
+
 export const repositoryRoleSchema = z.enum([
   "core application",
   "frontend",
@@ -701,11 +713,19 @@ export const repositorySchema = z.object({
   url: z.string().url(),
   /** Deterministic hint inferred from the repository name; curated data may override it later. */
   role: repositoryRoleSchema.default("unknown"),
+  /** Last observation status for each collected metric. Values live in the typed fields above. */
+  collection: z.record(z.string(), collectionStatusSchema).default({}),
   license: z.string().default(""),
   stars: z.number().min(0),
   forks: z.number().min(0),
   watchers: z.number().min(0),
   contributors: z.number().min(0),
+  /** Non-bot contributor logins from the paginated contributors endpoint, for cross-repository deduplication. */
+  contributor_logins: z.array(z.string()).default([]),
+  /** Whether the contributors endpoint pagination was complete; null when not read. */
+  contributors_complete: z.boolean().nullable().default(null),
+  /** Whether the releases endpoint pagination was complete; null when not read. */
+  releases_complete: z.boolean().nullable().default(null),
   /** Share of recent commits made by the most active contributor; null when not computed. */
   top_contributor_share: z.number().min(0).max(1).nullable().default(null),
   /** Commits by the most active non-bot author in the window; null when not computed. */
