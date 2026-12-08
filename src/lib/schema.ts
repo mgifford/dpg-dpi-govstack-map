@@ -684,9 +684,23 @@ export const deploymentSchema = z.object({
   provenance: provenanceMapSchema
 });
 
+export const repositoryRoleSchema = z.enum([
+  "core application",
+  "frontend",
+  "backend",
+  "mobile application",
+  "documentation",
+  "deployment",
+  "sdk",
+  "auxiliary tooling",
+  "unknown"
+]);
+
 export const repositorySchema = z.object({
   platform: z.enum(["github", "gitlab"]),
   url: z.string().url(),
+  /** Deterministic hint inferred from the repository name; curated data may override it later. */
+  role: repositoryRoleSchema.default("unknown"),
   license: z.string().default(""),
   stars: z.number().min(0),
   forks: z.number().min(0),

@@ -16,6 +16,7 @@
  * never counted as a Community Health dimension and never presented as health, safety, security,
  * clinical suitability or accessibility.
  */
+import { normaliseRepositoryUrl, repositoryRolePriority } from "./repository.js";
 import {
   communityHealthAssessmentSchema,
   communityHealthSignalSchema,
@@ -2152,21 +2153,33 @@ export function buildCommunityHealthAssessment(
   });
 }
 
-/** The first repository record matching the project's listed repository URLs. */
+/** Every repository record matching the project's listed repository URLs. */
+export function findRepositories(project: Project, repositories: Repository[]): Repository[] {
+  const byUrl = new Map(
+    repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
+  );
+  const found: Repository[] = [];
+  for (const url of project.repository_urls) {
+    const repository = byUrl.get(normaliseRepositoryUrl(url));
+    if (repository && !found.includes(repository)) found.push(repository);
+  }
+  return found;
+}
+
+/**
+ * The project-level headline repository. All repositories remain available through
+ * `findRepositories`; this only chooses the one whose project-level metrics are shown. Role
+ * priority prevents an auxiliary tooling or documentation repository from becoming the headline.
+ */
 export function findRepository(
   project: Project,
   repositories: Repository[]
 ): Repository | undefined {
-  const normalise = (url: string) =>
-    url
-      .replace(/\.git$/, "")
-      .replace(/\/+$/, "")
-      .toLowerCase();
-  for (const url of project.repository_urls) {
-    const found = repositories.find((repository) => normalise(repository.url) === normalise(url));
-    if (found) return found;
-  }
-  return undefined;
+  return [...findRepositories(project, repositories)].sort(
+    (left, right) =>
+      repositoryRolePriority(left.role ?? "unknown") -
+        repositoryRolePriority(right.role ?? "unknown") || left.url.localeCompare(right.url)
+  )[0];
 }
 
 /**

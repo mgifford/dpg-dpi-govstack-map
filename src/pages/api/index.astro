@@ -84,8 +84,12 @@ const curlExample = `curl -O ${endpoints[6].absoluteUrl}`;
 <Base title="API Documentation" description="Public API for the DPI Ecosystem Atlas — JSON, GeoJSON, and CSV endpoints." currentPage="/api/">
   <div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16); max-width: 900px;">
     <h1 style="margin-bottom: var(--space-4);">API Documentation</h1>
-    <p style="color: var(--color-text-muted); margin-bottom: var(--space-10);">
+    <p style="color: var(--color-text-muted); margin-bottom: var(--space-4);">
       All endpoints are static files. No authentication required. CORS-enabled. Updated monthly.
+    </p>
+    <p style="color: var(--color-text-muted); margin-bottom: var(--space-10);">
+      Repository collection coverage, missing records and stale observations are reported on the
+      <a href={withBase("/data-health/")}>data collection health</a> page.
     </p>
 
     <section aria-labelledby="endpoints-heading" style="margin-bottom: var(--space-12);">

@@ -18,6 +18,7 @@ import {
   type Repository
 } from "../src/lib/schema.js";
 import { finalizeCommunityHealthDataset } from "../src/lib/community-health.js";
+import { normaliseRepositoryUrl, parseGitHubRepository } from "../src/lib/repository.js";
 import { fetchIssueSample, fetchStaleIssueCount } from "./enrich-github.js";
 import { writeJsonFile } from "./lib/io.js";
 import { generateDatasets } from "./generate-datasets.js";
@@ -26,11 +27,6 @@ import { generateSearchIndex } from "./generate-search-index.js";
 const ATLAS_PATH = path.resolve("data/processed/atlas.json");
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 const STALE_ISSUE_DAYS = 180;
-
-function ownerRepo(url: string): [string, string] | null {
-  const match = url.match(/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?$/);
-  return match ? [match[1], match[2]] : null;
-}
 
 function mergeProvenance(
   repository: Repository,
@@ -47,9 +43,9 @@ async function enrichProject(
   staleCutoff: string
 ): Promise<{ project: Project; repository: Repository | undefined }> {
   if (!repository || repository.platform !== "github") return { project, repository };
-  const pair = ownerRepo(repository.url);
-  if (!pair) return { project, repository };
-  const [owner, repo] = pair;
+  const parsedRepo = parseGitHubRepository(repository.url);
+  if (!parsedRepo) return { project, repository };
+  const { owner, repo } = parsedRepo;
 
   const [sample, stale] = await Promise.all([
     fetchIssueSample(owner, repo, windowStart, windowEnd),
@@ -116,13 +112,7 @@ async function main(): Promise<void> {
     JSON.parse(await readFile(ATLAS_PATH, "utf8"))
   ) as AtlasDataset;
   const repositoryByUrl = new Map(
-    dataset.repositories.map((repository) => [
-      repository.url
-        .toLowerCase()
-        .replace(/\.git$/, "")
-        .replace(/\/+$/, ""),
-      repository
-    ])
+    dataset.repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
   );
   const now = new Date();
   const windowStart = new Date(now.getTime() - ONE_YEAR_MS);
@@ -137,15 +127,10 @@ async function main(): Promise<void> {
     const batch = dataset.projects.slice(index, index + 5);
     const enriched = await Promise.all(
       batch.map(async (project) => {
-        const url = project.repository_urls.find((candidate) => candidate.includes("github.com"));
-        const repository = url
-          ? repositoryByUrl.get(
-              url
-                .toLowerCase()
-                .replace(/\.git$/, "")
-                .replace(/\/+$/, "")
-            )
-          : undefined;
+        const url = project.repository_urls.find(
+          (candidate) => parseGitHubRepository(candidate) != null
+        );
+        const repository = url ? repositoryByUrl.get(normaliseRepositoryUrl(url)) : undefined;
         return enrichProject(project, repository, windowStart, now, staleCutoff);
       })
     );
@@ -164,22 +149,10 @@ async function main(): Promise<void> {
   }
 
   const byUrl = new Map(
-    repositories.map((repository) => [
-      repository.url
-        .toLowerCase()
-        .replace(/\.git$/, "")
-        .replace(/\/+$/, ""),
-      repository
-    ])
+    repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
   );
   const finalRepositories = dataset.repositories.map(
-    (repository) =>
-      byUrl.get(
-        repository.url
-          .toLowerCase()
-          .replace(/\.git$/, "")
-          .replace(/\/+$/, "")
-      ) ?? repository
+    (repository) => byUrl.get(normaliseRepositoryUrl(repository.url)) ?? repository
   );
 
   const finalized: AtlasDataset = {

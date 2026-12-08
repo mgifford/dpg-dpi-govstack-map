@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import path from "node:path";
-import { enrichWithGitHub } from "../scripts/enrich-github";
+import { enrichProjectRepositories, enrichWithGitHub } from "../scripts/enrich-github";
+import { findRepository } from "../src/lib/community-health";
 import { projectSchema, type Project } from "../src/lib/schema";
 
 // A real record, pointed at a repository that only this test's fake GitHub knows. Values the
@@ -34,13 +35,17 @@ function fakeGitHub(url: string, init?: RequestInit): Response {
       scorecard: { version: "v5.7.0" }
     });
   }
-  const p = u.pathname.replace("/repos/atlas-test-owner/atlas-test-repo", "");
   if (u.pathname === "/graphql") {
     expect(init?.method).toBe("POST");
     return json({
       data: { repository: { open: { totalCount: 20 }, closed: { totalCount: 180 } } }
     });
   }
+  const repositoryMatch = u.pathname.match(/^\/repos\/atlas-test-owner\/[^/]+(\/.*)?$/);
+  if (!repositoryMatch) {
+    return json({ message: "Not Found" }, 404);
+  }
+  const p = repositoryMatch[1] ?? "";
   if (p === "") {
     return json({
       stargazers_count: 10,
@@ -108,9 +113,11 @@ describe("enrichWithGitHub", () => {
       recursive: true,
       force: true
     });
-    await rm(path.resolve("data/raw/github/graphql/atlas-test-owner-atlas-test-repo-issues.json"), {
-      force: true
-    });
+    for (const repo of ["atlas-test-repo", "atlas-test-repo-mobile", "atlas-test-repo-cms"]) {
+      await rm(path.resolve(`data/raw/github/graphql/atlas-test-owner-${repo}-issues.json`), {
+        force: true
+      });
+    }
   });
 
   it("reads governance files, all contributors, issue counts and recent activity", async () => {
@@ -174,20 +181,37 @@ describe("enrichWithGitHub", () => {
     expect(enriched.community_health.issue_closure_rate).toBe(0.9);
   });
 
+  it("collects multiple repositories and does not sum project-level counts", async () => {
+    const multiple = projectSchema.parse({
+      ...project,
+      repository_urls: [
+        "https://github.com/atlas-test-owner/atlas-test-repo-mobile/",
+        "https://github.com/atlas-test-owner/atlas-test-repo-cms/"
+      ]
+    });
+    const result = await enrichProjectRepositories(multiple);
+
+    expect(result.repositories).toHaveLength(2);
+    expect(result.repositories.map((repository) => repository.role)).toEqual([
+      "mobile application",
+      "backend"
+    ]);
+    const primary = findRepository(result.project, result.repositories);
+    expect(primary?.role).toBe("mobile application");
+    expect(result.project.community_health.contributors_last_12_months).toBe(1);
+    expect(primary?.contributors).toBe(120);
+  });
+
   it("keeps the ingested figures when statistics and issue counts are unavailable", async () => {
     vi.stubEnv("GITHUB_TOKEN", "");
+    vi.stubEnv("ATLAS_STATS_RETRY_DELAY_MS", "0");
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) =>
         url.includes("/stats/") ? new Response("{}", { status: 202 }) : fakeGitHub(url, init)
       )
     );
-    // Skip the real waits between the retries GitHub's 202 answers trigger.
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    const pending = enrichWithGitHub(project);
-    await vi.runAllTimersAsync();
-    const { project: enriched, repository } = await pending;
-    vi.useRealTimers();
+    const { project: enriched, repository } = await enrichWithGitHub(project);
 
     expect(enriched.community_health.commits_last_12_months).toBe(77);
     expect(enriched.community_health.issue_closure_rate).toBeNull();

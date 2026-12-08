@@ -18,6 +18,7 @@ import {
   type Repository
 } from "../src/lib/schema.js";
 import { finalizeCommunityHealthDataset } from "../src/lib/community-health.js";
+import { normaliseRepositoryUrl, parseGitHubRepository } from "../src/lib/repository.js";
 import {
   contributorCommitSummary,
   recentContributorCount,
@@ -47,11 +48,6 @@ function githubHeaders(): Record<string, string> {
     Authorization: `Bearer ${token}`,
     "X-GitHub-Api-Version": "2022-11-28"
   };
-}
-
-function ownerRepo(url: string): [string, string] | null {
-  const match = url.match(/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?$/);
-  return match ? [match[1], match[2]] : null;
 }
 
 async function cachedContributorStats(
@@ -106,10 +102,10 @@ async function enrichProject(
   now: Date
 ): Promise<{ project: Project; repository: Repository | undefined }> {
   if (!repository || repository.platform !== "github") return { project, repository };
-  const pair = ownerRepo(repository.url);
-  if (!pair) return { project, repository };
+  const parsedRepo = parseGitHubRepository(repository.url);
+  if (!parsedRepo) return { project, repository };
 
-  const [owner, repo] = pair;
+  const { owner, repo } = parsedRepo;
   const [stats, scorecard] = FROM_CACHE
     ? [await cachedContributorStats(owner, repo), null]
     : await Promise.all([fetchContributorStats(owner, repo), fetchScorecard(owner, repo)]);
@@ -202,13 +198,7 @@ async function main(): Promise<void> {
     JSON.parse(await readFile(ATLAS_PATH, "utf8"))
   ) as AtlasDataset;
   const repositoryByUrl = new Map(
-    dataset.repositories.map((repository) => [
-      repository.url
-        .toLowerCase()
-        .replace(/\.git$/, "")
-        .replace(/\/+$/, ""),
-      repository
-    ])
+    dataset.repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
   );
   const now = new Date();
   const projects: Project[] = [];
@@ -218,15 +208,10 @@ async function main(): Promise<void> {
     const batch = dataset.projects.slice(index, index + 5);
     const enriched = await Promise.all(
       batch.map(async (project) => {
-        const url = project.repository_urls.find((candidate) => candidate.includes("github.com"));
-        const repository = url
-          ? repositoryByUrl.get(
-              url
-                .toLowerCase()
-                .replace(/\.git$/, "")
-                .replace(/\/+$/, "")
-            )
-          : undefined;
+        const url = project.repository_urls.find(
+          (candidate) => parseGitHubRepository(candidate) != null
+        );
+        const repository = url ? repositoryByUrl.get(normaliseRepositoryUrl(url)) : undefined;
         return enrichProject(project, repository, now);
       })
     );
@@ -246,22 +231,11 @@ async function main(): Promise<void> {
 
   // Preserve repository records for projects without a GitHub repository in this pass.
   const enrichedRepositoryByUrl = new Map(
-    repositories.map((repository) => [
-      repository.url
-        .toLowerCase()
-        .replace(/\.git$/, "")
-        .replace(/\/+$/, ""),
-      repository
-    ])
+    repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
   );
   const finalRepositories = dataset.repositories.map(
     (repository) =>
-      enrichedRepositoryByUrl.get(
-        repository.url
-          .toLowerCase()
-          .replace(/\.git$/, "")
-          .replace(/\/+$/, "")
-      ) ?? repository
+      enrichedRepositoryByUrl.get(normaliseRepositoryUrl(repository.url)) ?? repository
   );
 
   const finalized: AtlasDataset = {

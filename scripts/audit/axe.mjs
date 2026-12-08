@@ -22,6 +22,7 @@ const routes = (
     "/graph/",
     "/capabilities/",
     "/deployments/",
+    "/data-health/",
     "/standards/",
     "/methodology/",
     "/sustainability/",
