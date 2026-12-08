@@ -192,6 +192,38 @@ presence is not a quality, security, accessibility or fitness-for-purpose assess
 `GET /api/technologies.csv` exports one row per technology with id, name, category, roles, project
 and repository counts, project names, declared versions, evidence count and last observation.
 
+### `GET /api/technical-graph.json`
+
+Typed technical graph derived from repository technical profiles. It is **separate** from the
+recorded-relationship graph and its `relationships` data; an edge is evidence of a declaration, not
+a partnership, integration or deployment claim.
+
+Contains:
+
+- `nodes`: project, technology and language nodes with stable IDs and labels
+- `edges`: `project-uses-technology`, `project-uses-development-technology` and
+  `project-has-language`, with role and evidence records
+- `evidence`: repository URL, source path/URL, observation date, confidence, role and declared
+  version
+- `stats`: profiled projects, technologies, languages, edges, evidence items and unprofiled projects
+- `method`: description, role separation and limitations
+
+### `GET /api/technology-similarity.json`
+
+Rarity-weighted cosine similarity between projects that have technical profiles.
+
+Contains:
+
+- `pairs`: project A/B, score, confidence, shared technologies with roles/weights, shared languages
+  and repository coverage
+- `method`: weighting, threshold and limitations
+- `stats`: projects compared, pairs, high-confidence pairs and partial-coverage projects
+
+Technologies are weighted by role (runtime 1.0, deployment 0.7, external 0.6, testing 0.5,
+development 0.35, unknown 0.2); languages use 0.4. Weights are multiplied by inverse document
+frequency. A high score is not a recommendation or interoperability claim. Unprofiled projects are
+not evidence of absence, and partial coverage lowers confidence.
+
 ### `GET /api/projects.csv`
 
 Flat project export for spreadsheet and procurement-style review workflows. The `project_types`

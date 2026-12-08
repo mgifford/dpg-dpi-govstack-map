@@ -7,6 +7,8 @@ import path from "node:path";
 import { atlasDatasetSchema, type AtlasDataset } from "../src/lib/schema.js";
 import type { RepositoryTechnicalProfile } from "../src/lib/technology.js";
 import { buildTechnologyIndex } from "../src/lib/technology-index.js";
+import { buildTechnicalGraph } from "../src/lib/technical-graph.js";
+import { buildTechnicalSimilarity } from "../src/lib/technical-similarity.js";
 import { writeJsonFile } from "./lib/io.js";
 import { writeFile } from "node:fs/promises";
 
@@ -14,6 +16,8 @@ const ATLAS_PATH = path.resolve("data/processed/atlas.json");
 const PROFILES_PATH = path.resolve("data/processed/technical-profiles.json");
 const JSON_PATH = path.resolve("public/api/technologies.json");
 const CSV_PATH = path.resolve("public/api/technologies.csv");
+const GRAPH_PATH = path.resolve("public/api/technical-graph.json");
+const SIMILARITY_PATH = path.resolve("public/api/technology-similarity.json");
 
 function csvCell(value: string | number): string {
   const text = String(value);
@@ -36,6 +40,8 @@ async function main(): Promise<void> {
   );
   const profiles = await loadProfiles();
   const index = buildTechnologyIndex(dataset, profiles);
+  const graph = buildTechnicalGraph(dataset, profiles);
+  const similarity = buildTechnicalSimilarity(dataset, profiles);
   const publicIndex = {
     schema_version: index.schemaVersion,
     generated_at: index.generatedAt,
@@ -104,8 +110,44 @@ async function main(): Promise<void> {
   ];
   await writeFile(CSV_PATH, `${rows.map((row) => row.map(csvCell).join(",")).join("\n")}\n`);
 
+  await writeJsonFile(GRAPH_PATH, {
+    schema_version: graph.schemaVersion,
+    generated_at: graph.generatedAt,
+    method: graph.method,
+    nodes: graph.nodes,
+    edges: graph.edges,
+    stats: {
+      projects: graph.stats.projects,
+      technologies: graph.stats.technologies,
+      languages: graph.stats.languages,
+      edges: graph.stats.edges,
+      evidence_items: graph.stats.evidenceItems,
+      unprofiled_projects: graph.stats.unprofiledProjects
+    }
+  });
+  await writeJsonFile(SIMILARITY_PATH, {
+    schema_version: similarity.schemaVersion,
+    generated_at: similarity.generatedAt,
+    method: similarity.method,
+    pairs: similarity.pairs.map((pair) => ({
+      a: pair.a,
+      b: pair.b,
+      score: pair.score,
+      confidence: pair.confidence,
+      shared_technologies: pair.sharedTechnologies,
+      shared_languages: pair.sharedLanguages,
+      coverage: pair.coverage
+    })),
+    stats: {
+      projects_compared: similarity.stats.projectsCompared,
+      pairs: similarity.stats.pairs,
+      high_confidence_pairs: similarity.stats.highConfidencePairs,
+      projects_with_partial_coverage: similarity.stats.projectsWithPartialCoverage
+    }
+  });
+
   console.log(
-    `[technical-datasets] ${index.stats.technologies} technologies / ${index.stats.projectsWithProfiles} projects with profiles → ${JSON_PATH}`
+    `[technical-datasets] ${index.stats.technologies} technologies / ${index.stats.projectsWithProfiles} projects with profiles; ${graph.stats.edges} technical edges / ${similarity.stats.pairs} similarity pairs → ${JSON_PATH}`
   );
 }
 

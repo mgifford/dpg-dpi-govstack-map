@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07T09:09:30.752Z",
+  "method": {
+    "description": "Derived from repository technical profiles: manifest declarations, bounded deployment/testing configuration and GitHub language bytes.",
+    "roles": "Runtime edges are separate from development, testing and deployment edges. A development dependency is never a runtime edge.",
+    "limitations": "A declaration is not a deployed version. The graph does not prove integration, partnership, conformance, deployment or service use. Unprofiled projects are not evidence of absence."
+  },
+  "nodes": [],
+  "edges": [],
+  "stats": {
+    "projects": 0,
+    "technologies": 0,
+    "languages": 0,
+    "edges": 0,
+    "evidence_items": 0,
+    "unprofiled_projects": 200
+  }
+}

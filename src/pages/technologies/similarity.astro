@@ -1,0 +1,138 @@
+---
+import Base from "../../layouts/Base.astro";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import type { AtlasDataset } from "../../lib/schema";
+import type { RepositoryTechnicalProfile } from "../../lib/technology";
+import type { TechnicalSimilarity } from "../../lib/technical-similarity";
+import { buildTechnicalSimilarity } from "../../lib/technical-similarity";
+import { withBase } from "../../lib/paths";
+
+let similarity: TechnicalSimilarity = {
+  schemaVersion: "1.0.0",
+  generatedAt: "",
+  method: {
+    description: "",
+    weighting: "",
+    threshold: 0.15,
+    limitations: ""
+  },
+  pairs: [],
+  stats: { projectsCompared: 0, pairs: 0, highConfidencePairs: 0, projectsWithPartialCoverage: 0 }
+};
+try {
+  const dataset = JSON.parse(
+    await readFile(path.resolve("data/processed/atlas.json"), "utf8")
+  ) as AtlasDataset;
+  let profiles: RepositoryTechnicalProfile[] = [];
+  try {
+    const raw = await readFile(path.resolve("data/processed/technical-profiles.json"), "utf8");
+    profiles = (JSON.parse(raw) as { repositories?: RepositoryTechnicalProfile[] }).repositories ?? [];
+  } catch {
+    profiles = [];
+  }
+  similarity = buildTechnicalSimilarity(dataset, profiles);
+} catch {
+  similarity = similarity;
+}
+---
+
+<Base
+  title="Project similarity"
+  description="Rarity-weighted technical similarity between projects with repository technical profiles."
+  currentPage="/technologies/"
+>
+  <div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+    <nav aria-label="Breadcrumb" style="margin-bottom: var(--space-6); font-size: var(--text-sm);">
+      <ol role="list" style="list-style: none; display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap;">
+        <li><a href={withBase("/")}>Home</a></li>
+        <li aria-hidden="true" style="color: var(--color-text-muted);">/</li>
+        <li><a href={withBase("/technologies/")}>Technologies</a></li>
+        <li aria-hidden="true" style="color: var(--color-text-muted);">/</li>
+        <li aria-current="page" style="color: var(--color-text-muted);">Project similarity</li>
+      </ol>
+    </nav>
+
+    <header style="margin-bottom: var(--space-8); max-width: 78ch;">
+      <h1>Project similarity</h1>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
+        Projects are compared by the technologies and languages in their profiled repositories.
+        Rare shared technologies count more than common ones. A high score is a discovery aid, not a
+        recommendation, an interoperability claim or a quality judgement.
+      </p>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2); font-size: var(--text-sm);">
+        {similarity.stats.projectsCompared} projects compared · {similarity.stats.pairs} pairs ·
+        {similarity.stats.highConfidencePairs} high-confidence pairs ·
+        {similarity.stats.projectsWithPartialCoverage} projects with partial coverage.
+      </p>
+      <p style="margin-top: var(--space-3);">
+        <a href={withBase("/api/technology-similarity.json")}>JSON</a> ·
+        <a href={withBase("/api/technical-graph.json")}>Technical graph JSON</a> ·
+        <a href={withBase("/methodology/#technical-profile")}>Methodology</a>
+      </p>
+    </header>
+
+    {
+      similarity.pairs.length === 0 ? (
+        <section aria-labelledby="empty-heading" class="card" style="padding: var(--space-6);">
+          <h2 id="empty-heading" style="font-size: var(--text-xl); margin-bottom: var(--space-2);">
+            Not enough technical profiles to compare projects
+          </h2>
+          <p style="color: var(--color-text-muted); max-width: 78ch;">
+            Similarity needs at least two projects with profiled repositories and a shared controlled
+            technology or language. No pairs are available in this snapshot. This is a collection
+            gap, not evidence that projects are unrelated.
+          </p>
+        </section>
+      ) : (
+        <>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Project technical similarity pairs">
+            <table class="data-table">
+              <caption>Project pairs with rarity-weighted technical similarity</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Project A</th>
+                  <th scope="col">Project B</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Confidence</th>
+                  <th scope="col">Shared technologies</th>
+                  <th scope="col">Shared languages</th>
+                  <th scope="col">Coverage</th>
+                </tr>
+              </thead>
+              <tbody>
+                {similarity.pairs.map((pair) => (
+                  <tr>
+                    <th scope="row"><a href={withBase(`/projects/${pair.a.id}/`)}>{pair.a.name}</a></th>
+                    <td><a href={withBase(`/projects/${pair.b.id}/`)}>{pair.b.name}</a></td>
+                    <td>{pair.score.toFixed(3)}</td>
+                    <td>{pair.confidence}</td>
+                    <td>{pair.sharedTechnologies.map((technology) => technology.name).join(", ") || "None"}</td>
+                    <td>{pair.sharedLanguages.join(", ") || "None"}</td>
+                    <td>
+                      {pair.coverage.a.profiled}/{pair.coverage.a.total}
+                      {pair.coverage.a.complete ? "" : " partial"} ·{" "}
+                      {pair.coverage.b.profiled}/{pair.coverage.b.total}
+                      {pair.coverage.b.complete ? "" : " partial"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <details style="margin-top: var(--space-6);">
+            <summary>How the score is calculated</summary>
+            <p style="max-width: 78ch; color: var(--color-text-muted);">
+              {similarity.method.description} {similarity.method.weighting}
+            </p>
+            <p style="max-width: 78ch; color: var(--color-text-muted);">
+              Pairs below {similarity.method.threshold} and pairs with no shared controlled feature
+              are omitted. {similarity.method.limitations}
+            </p>
+          </details>
+        </>
+      )
+    }
+  </div>
+</Base>

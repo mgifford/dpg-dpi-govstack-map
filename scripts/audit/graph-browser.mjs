@@ -291,6 +291,25 @@ try {
     technologiesAxe.violations.length === 0,
     `${technologiesAxe.violations.length} violations`
   );
+
+  await page.goto(new URL("technologies/similarity/", baseUrl).toString(), {
+    waitUntil: "networkidle"
+  });
+  const similarityRows = await page.locator("table tbody tr").count();
+  const similarityEmpty = await page.locator("#empty-heading").count();
+  check(
+    "Project similarity shows pairs or an explicit collection gap",
+    similarityRows > 0 || similarityEmpty === 1,
+    `${similarityRows} rows / empty state ${similarityEmpty}`
+  );
+  const similarityAxe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    .analyze();
+  check(
+    "Axe has no violations on the project similarity page",
+    similarityAxe.violations.length === 0,
+    `${similarityAxe.violations.length} violations`
+  );
 } catch (error) {
   failed = true;
   console.error(`[graph-browser] ${error.message}`);
