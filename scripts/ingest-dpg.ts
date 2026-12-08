@@ -320,6 +320,15 @@ function extractGithubOrg(url?: string): string {
   }
 }
 
+/**
+ * Curated owner identities for registry strings that describe an entity already present in the
+ * manual catalogue. Keyed by the repository owner, which is more stable than the free-text owner
+ * name. Add entries only after checking that the names describe the same legal entity.
+ */
+const DPG_OWNER_ALIASES: Record<string, { id: string; name: string }> = {
+  drupal: { id: "drupal-association", name: "Drupal Association" }
+};
+
 /** DPG owner names occasionally contain a licence paragraph instead of an organization name. */
 const DPG_OWNER_OVERRIDES: Record<string, { id: string; name: string }> = {
   "fireform-core": { id: "fireform-core", name: "FireForm" }
@@ -333,6 +342,8 @@ export function dpgOwnerIdentity(item: {
   if (!rawName) return null;
 
   const githubOrg = extractGithubOrg(item.sourceURL);
+  const alias = githubOrg ? DPG_OWNER_ALIASES[githubOrg.toLowerCase()] : undefined;
+  if (alias) return alias;
   const override = githubOrg ? DPG_OWNER_OVERRIDES[githubOrg.toLowerCase()] : undefined;
   if (override) return override;
 

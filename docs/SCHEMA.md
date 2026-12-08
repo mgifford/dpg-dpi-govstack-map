@@ -176,22 +176,24 @@ conformance and a missing file is not a failed audit.
 
 ## Organization
 
-| Field                 | Type                                   | Description                                         |
-| --------------------- | -------------------------------------- | --------------------------------------------------- |
-| `id`                  | `string`                               | Unique slug                                         |
-| `name`                | `string`                               | Display name                                        |
-| `type`                | `string`                               | e.g., "academic", "ngo", "foundation", "government" |
-| `website`             | `string`                               | Website URL                                         |
-| `country`             | `string`                               | HQ country                                          |
-| `city`                | `string`                               | HQ city                                             |
-| `coordinates`         | `{ lat: number, lon: number } \| null` | Geographic coordinates                              |
-| `associated_projects` | `string[]`                             | Project IDs                                         |
-| `partnerships`        | `string[]`                             | Partner org IDs                                     |
-| `funders`             | `string[]`                             | Funder org IDs                                      |
-| `staff`               | `string[]`                             | Person IDs                                          |
-| `github_org`          | `string`                               | GitHub organization slug                            |
-| `linkedin`            | `string`                               | LinkedIn URL                                        |
-| `governance_role`     | `string`                               | e.g., "steward", "funder", "implementer"            |
+| Field                 | Type                                           | Description                                                                            |
+| --------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `id`                  | `string`                                       | Unique slug                                                                            |
+| `name`                | `string`                                       | Display name                                                                           |
+| `type`                | `string`                                       | e.g., "academic", "ngo", "foundation", "government"                                    |
+| `website`             | `string`                                       | Website URL                                                                            |
+| `country`             | `string`                                       | HQ country                                                                             |
+| `city`                | `string`                                       | HQ city                                                                                |
+| `coordinates`         | `{ lat: number, lon: number } \| null`         | Geographic coordinates                                                                 |
+| `associated_projects` | `string[]`                                     | Project IDs                                                                            |
+| `partnerships`        | `string[]`                                     | Partner org IDs                                                                        |
+| `funders`             | `string[]`                                     | Funder org IDs                                                                         |
+| `staff`               | `string[]`                                     | Person IDs                                                                             |
+| `github_org`          | `string`                                       | GitHub organization slug                                                               |
+| `linkedin`            | `string`                                       | LinkedIn URL                                                                           |
+| `governance_role`     | `string`                                       | e.g., "steward", "funder", "implementer"                                               |
+| `aliases`             | `string[]`                                     | Alternate names, including raw registry owner strings, for duplicate review and search |
+| `external_ids`        | `{ wikidata, ror, lei, isni, opencorporates }` | Verified external identifiers; empty string means not recorded                         |
 
 ---
 

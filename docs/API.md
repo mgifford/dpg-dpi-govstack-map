@@ -84,6 +84,8 @@ Organization records including:
 - coordinates
 - associated projects
 - partnerships and funders
+- aliases, including raw registry owner strings
+- external identifiers where recorded (`wikidata`, `ror`, `lei`, `isni`, `opencorporates`)
 
 ### `GET /api/deployments.json`
 

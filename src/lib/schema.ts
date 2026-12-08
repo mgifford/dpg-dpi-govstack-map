@@ -654,6 +654,18 @@ export const organizationSchema = z.object({
   github_org: z.string().optional().default(""),
   linkedin: z.string().optional().default(""),
   governance_role: z.string().optional().default(""),
+  /** Alternate names, including raw registry owner strings, for duplicate review and search. */
+  aliases: z.array(z.string()).default([]),
+  /** Stable external identifiers where verified; empty strings mean not recorded. */
+  external_ids: z
+    .object({
+      wikidata: z.string().default(""),
+      ror: z.string().default(""),
+      lei: z.string().default(""),
+      isni: z.string().default(""),
+      opencorporates: z.string().default("")
+    })
+    .default({ wikidata: "", ror: "", lei: "", isni: "", opencorporates: "" }),
   provenance: provenanceMapSchema
 });
 

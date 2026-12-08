@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-07T09:09:30.752Z",
-  "count": 259,
+  "count": 258,
   "organizations": [
     {
       "id": "drupal-association",
@@ -17,7 +17,19 @@
       "github_org": "drupal",
       "linkedin": "https://www.linkedin.com/company/drupal-association/",
       "governance_role": "steward",
-      "provenance": {}
+      "aliases": ["Drupal Association, 501c3 and Dries Buytaert, Drupal Founder."],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.405Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "iiit-bangalore",
@@ -34,6 +46,8 @@
       "github_org": "mosip",
       "linkedin": "https://www.linkedin.com/school/iiitb/",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -51,6 +65,8 @@
       "github_org": "mosip",
       "linkedin": "https://www.linkedin.com/company/mosip/",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -68,6 +84,8 @@
       "github_org": "dhis2",
       "linkedin": "https://www.linkedin.com/school/university-of-oslo/",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -85,6 +103,8 @@
       "github_org": "openmrs",
       "linkedin": "https://www.linkedin.com/company/openmrs-inc/",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -102,6 +122,8 @@
       "github_org": "openspp",
       "linkedin": "https://www.linkedin.com/company/openspp/",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -119,6 +141,8 @@
       "github_org": "ckan",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -136,6 +160,8 @@
       "github_org": "GetDKAN",
       "linkedin": "https://www.linkedin.com/company/civicactions/",
       "governance_role": "maintainer",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -153,6 +179,8 @@
       "github_org": "mojaloop",
       "linkedin": "https://www.linkedin.com/company/mojaloop-foundation/",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -170,6 +198,8 @@
       "github_org": "w3c",
       "linkedin": "",
       "governance_role": "standards-steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -187,6 +217,8 @@
       "github_org": "HL7",
       "linkedin": "",
       "governance_role": "standards-steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -204,6 +236,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "standards-steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -221,6 +255,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "framework-steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -238,6 +274,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "framework-steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -255,6 +293,8 @@
       "github_org": "openEHR",
       "linkedin": "",
       "governance_role": "standards-steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -272,6 +312,8 @@
       "github_org": "nordic-institute",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -289,6 +331,8 @@
       "github_org": "opencrvs",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -306,6 +350,8 @@
       "github_org": "openimis",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -323,6 +369,8 @@
       "github_org": "rapidpro",
       "linkedin": "",
       "governance_role": "maintainer",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -340,6 +388,8 @@
       "github_org": "Bahmni",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -357,6 +407,8 @@
       "github_org": "egovernments",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -374,6 +426,8 @@
       "github_org": "Sunbird-Ed",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -391,6 +445,8 @@
       "github_org": "camunda",
       "linkedin": "https://www.linkedin.com/company/camunda/",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -408,6 +464,8 @@
       "github_org": "diia-engine",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -425,6 +483,8 @@
       "github_org": "Prozorro-Sale-UA",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -442,6 +502,8 @@
       "github_org": "OpenG2P",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -459,6 +521,8 @@
       "github_org": "open-emis",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -476,6 +540,8 @@
       "github_org": "OpenLMIS",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -493,6 +559,8 @@
       "github_org": "SovereignCloudStack",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -510,6 +578,8 @@
       "github_org": "bram2w",
       "linkedin": "",
       "governance_role": "maintainer",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -527,6 +597,8 @@
       "github_org": "openMF",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -544,6 +616,8 @@
       "github_org": "getodk",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -561,6 +635,8 @@
       "github_org": "kobotoolbox",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -578,6 +654,8 @@
       "github_org": "gnuhealth",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -595,6 +673,8 @@
       "github_org": "opensrp",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -612,6 +692,8 @@
       "github_org": "OpenFn",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -629,6 +711,8 @@
       "github_org": "dimagi",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -646,6 +730,8 @@
       "github_org": "Bahmni",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -663,6 +749,8 @@
       "github_org": "ushahidi",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -688,6 +776,8 @@
       "github_org": "OpenTenure",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -705,6 +795,8 @@
       "github_org": "apache",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {}
     },
     {
@@ -722,6 +814,8 @@
       "github_org": "Aam-Digital",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -749,6 +843,8 @@
       "github_org": "qlt2020",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -776,6 +872,8 @@
       "github_org": "PSMRI",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -803,6 +901,8 @@
       "github_org": "unige-geohealth",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -830,6 +930,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -857,6 +959,8 @@
       "github_org": "global-asp",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -884,6 +988,8 @@
       "github_org": "advanceinsight",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -915,6 +1021,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -942,6 +1050,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -969,6 +1079,8 @@
       "github_org": "devgateway",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -996,6 +1108,8 @@
       "github_org": "Altinn",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1023,6 +1137,8 @@
       "github_org": "google",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1050,6 +1166,8 @@
       "github_org": "avniproject",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1077,6 +1195,8 @@
       "github_org": "Bahmni",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1110,6 +1230,8 @@
       "github_org": "primeroIMS",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1137,6 +1259,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1164,6 +1288,8 @@
       "github_org": "BisaMhealth",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1191,6 +1317,8 @@
       "github_org": "boxwise",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1218,6 +1346,8 @@
       "github_org": "camicroscope",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1245,6 +1375,8 @@
       "github_org": "coronasafe",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1272,6 +1404,8 @@
       "github_org": "cboard-org",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1299,6 +1433,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1326,6 +1462,8 @@
       "github_org": "chamilo",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1353,6 +1491,8 @@
       "github_org": "Global-Policy-Lab",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1380,6 +1520,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1407,6 +1549,8 @@
       "github_org": "intelligent-environments-lab",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1434,6 +1578,8 @@
       "github_org": "okfn",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1461,6 +1607,8 @@
       "github_org": "wmo-raf",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1488,6 +1636,8 @@
       "github_org": "CodeYourFuture",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1515,6 +1665,8 @@
       "github_org": "mlco2",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1542,6 +1694,8 @@
       "github_org": "codiplaykz",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1569,6 +1723,8 @@
       "github_org": "medic",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1596,6 +1752,8 @@
       "github_org": "betagouv",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1623,6 +1781,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1650,6 +1810,8 @@
       "github_org": "johnsonandjohnson",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1677,6 +1839,8 @@
       "github_org": "consul",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1704,6 +1868,8 @@
       "github_org": "ConvexityTeam",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1731,6 +1897,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1758,6 +1926,8 @@
       "github_org": "creativecommons",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1785,6 +1955,8 @@
       "github_org": "credebl",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1812,6 +1984,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1839,6 +2013,8 @@
       "github_org": "glific",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1866,6 +2042,8 @@
       "github_org": "Informasjonsforvaltning",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1893,6 +2071,8 @@
       "github_org": "datakind",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1925,6 +2105,8 @@
       "github_org": "undp",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1954,6 +2136,8 @@
       "github_org": "t18d",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -1981,6 +2165,8 @@
       "github_org": "decidim",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2008,6 +2194,8 @@
       "github_org": "drivendataorg",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2035,6 +2223,8 @@
       "github_org": "digdir",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2064,6 +2254,8 @@
       "github_org": "decentralised-dataexchange",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2091,6 +2283,8 @@
       "github_org": "dhis2",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2118,6 +2312,8 @@
       "github_org": "egovernments",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2145,6 +2341,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2176,6 +2374,8 @@
       "github_org": "suitenumerique",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2208,38 +2408,13 @@
       "github_org": "a2i-dpg",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
             "source": "DPG API",
             "retrieved_at": "2026-12-07T09:06:14.406Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "drupal-association-501c3-and-dries-buytaert-drupal-founder",
-      "name": "Drupal Association, 501c3 and Dries Buytaert, Drupal Founder.",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "Belgium",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["drupal"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
-      "linkedin": "",
-      "governance_role": "steward",
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.405Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2262,6 +2437,8 @@
       "github_org": "TIP-Global-Health",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2289,6 +2466,8 @@
       "github_org": "element-hq",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2316,6 +2495,8 @@
       "github_org": "energyaccessexplorer",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2343,6 +2524,8 @@
       "github_org": "epiverse-trace",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2370,6 +2553,8 @@
       "github_org": "ersilia-os",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2397,6 +2582,8 @@
       "github_org": "eurosky-social",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2424,6 +2611,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2451,6 +2640,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2478,6 +2669,8 @@
       "github_org": "farmOS",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2505,6 +2698,8 @@
       "github_org": "digitalgreenorg",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2532,6 +2727,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2559,6 +2756,8 @@
       "github_org": "tattle-made",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2586,6 +2785,8 @@
       "github_org": "fireform-core",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2622,6 +2823,8 @@
       "github_org": "Food-Fortification",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2649,6 +2852,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2676,6 +2881,8 @@
       "github_org": "opengovsg",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2703,6 +2910,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2730,6 +2939,8 @@
       "github_org": "4ian",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2757,6 +2968,8 @@
       "github_org": "terraframe",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2784,6 +2997,8 @@
       "github_org": "tryghost",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2811,6 +3026,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2838,6 +3055,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2865,6 +3084,8 @@
       "github_org": "intrahealth",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2892,6 +3113,8 @@
       "github_org": "globaleaks",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2919,6 +3142,8 @@
       "github_org": "WorldHealthOrganization",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2946,6 +3171,8 @@
       "github_org": "GooeyAI",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -2973,6 +3200,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3000,6 +3229,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3027,6 +3258,8 @@
       "github_org": "Zenysis",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3054,6 +3287,8 @@
       "github_org": "hcw-home",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3081,6 +3316,8 @@
       "github_org": "Swasth-Digital-Health-Foundation",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3108,6 +3345,8 @@
       "github_org": "hotosm",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3135,6 +3374,8 @@
       "github_org": "BLSQ",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3162,6 +3403,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3189,6 +3432,8 @@
       "github_org": "ifmeorg",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3216,6 +3461,8 @@
       "github_org": "iHRIS",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3243,6 +3490,8 @@
       "github_org": "cdsframework",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3270,6 +3519,8 @@
       "github_org": "bookbot-hive",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3297,6 +3548,8 @@
       "github_org": "interfacerproject",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3324,6 +3577,8 @@
       "github_org": "opengovsg",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3351,6 +3606,8 @@
       "github_org": "investtools",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3378,6 +3635,8 @@
       "github_org": "JanssenProject",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3405,6 +3664,8 @@
       "github_org": "jellow-aac",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3432,6 +3693,8 @@
       "github_org": "jembi",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3459,6 +3722,8 @@
       "github_org": "joomla",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3486,6 +3751,8 @@
       "github_org": "kobotoolbox",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3513,6 +3780,8 @@
       "github_org": "learningequality",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3540,6 +3809,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3567,6 +3838,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3594,6 +3867,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3621,6 +3896,8 @@
       "github_org": "LibreSign",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3648,6 +3925,8 @@
       "github_org": "epiverse-trace",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3675,6 +3954,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3702,6 +3983,8 @@
       "github_org": "unicef",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3729,6 +4012,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3756,6 +4041,8 @@
       "github_org": "nccrmoes",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3783,6 +4070,8 @@
       "github_org": "mastodon",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3810,6 +4099,8 @@
       "github_org": "mautic",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3837,6 +4128,8 @@
       "github_org": "hsbc",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3864,6 +4157,8 @@
       "github_org": "mediacloud",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3891,6 +4186,8 @@
       "github_org": "ArgusoftOpen",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3918,6 +4215,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3945,6 +4244,8 @@
       "github_org": "openMF",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3972,6 +4273,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -3999,6 +4302,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4026,6 +4331,8 @@
       "github_org": "ecaunicef",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4053,6 +4360,8 @@
       "github_org": "neotree",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4080,6 +4389,8 @@
       "github_org": "nextcloud",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4107,6 +4418,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4134,6 +4447,8 @@
       "github_org": "getodk",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4161,6 +4476,8 @@
       "github_org": "GovTechSG",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4188,6 +4505,8 @@
       "github_org": "OpenConceptLab",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4215,6 +4534,8 @@
       "github_org": "openfoodfacts",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4242,6 +4563,8 @@
       "github_org": "google",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4269,6 +4592,8 @@
       "github_org": "opensupplyhub",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4296,6 +4621,8 @@
       "github_org": "protontypes",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4323,6 +4650,8 @@
       "github_org": "OpenTermsArchive",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4350,6 +4679,8 @@
       "github_org": "pryv",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4377,6 +4708,8 @@
       "github_org": "BITZ-IT-Consulting-LTD",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4404,6 +4737,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4431,6 +4766,8 @@
       "github_org": "opencrvs",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4458,6 +4795,8 @@
       "github_org": "I-TECH-UW",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4485,6 +4824,8 @@
       "github_org": "somleng",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4512,6 +4853,8 @@
       "github_org": "AppertaFoundation",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4539,6 +4882,8 @@
       "github_org": "openfisca",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4566,6 +4911,8 @@
       "github_org": "OpenFn",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4593,6 +4940,8 @@
       "github_org": "BLSQ",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4620,6 +4969,8 @@
       "github_org": "openimis",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4647,6 +4998,8 @@
       "github_org": "OpenMandrivaSoftware",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4674,6 +5027,8 @@
       "github_org": "MSH",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4701,6 +5056,8 @@
       "github_org": "MSH",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4728,6 +5085,8 @@
       "github_org": "OpenSPP",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4755,6 +5114,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4782,6 +5143,8 @@
       "github_org": "OpenTeleRehab",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4809,6 +5172,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4836,6 +5201,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4863,6 +5230,8 @@
       "github_org": "ozone-his",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4890,6 +5259,8 @@
       "github_org": "Chocobozzz",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4917,6 +5288,8 @@
       "github_org": "penpot",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4944,6 +5317,8 @@
       "github_org": "1024pix",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4971,6 +5346,8 @@
       "github_org": "compdemocracy",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -4998,6 +5375,8 @@
       "github_org": "potlock",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5025,6 +5404,8 @@
       "github_org": "Scribble-Works",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5052,6 +5433,8 @@
       "github_org": "kvklrao",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5079,6 +5462,8 @@
       "github_org": "WFP-VAM",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5106,6 +5491,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5133,6 +5520,8 @@
       "github_org": "Bioverse-Labs",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5160,6 +5549,8 @@
       "github_org": "Cirrolytix",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5187,6 +5578,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5214,6 +5607,8 @@
       "github_org": "opengisch",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5241,6 +5636,8 @@
       "github_org": "qgis",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5268,6 +5665,8 @@
       "github_org": "FASP-QAT",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5295,6 +5694,8 @@
       "github_org": "ssi-quarkid",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5322,6 +5723,8 @@
       "github_org": "okfn-brasil",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5349,6 +5752,8 @@
       "github_org": "interledger",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5376,6 +5781,8 @@
       "github_org": "rahataid",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5403,6 +5810,8 @@
       "github_org": "rapidpro",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5430,6 +5839,8 @@
       "github_org": "shoqata-organika",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5457,6 +5868,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5484,6 +5897,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5514,6 +5929,8 @@
       "github_org": "Rural-Environmental-Registry",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5541,6 +5958,8 @@
       "github_org": "safeyou-space",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5568,6 +5987,8 @@
       "github_org": "santedb",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5595,6 +6016,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5622,6 +6045,8 @@
       "github_org": "simpledotorg",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5649,6 +6074,8 @@
       "github_org": "kelkalot",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5676,6 +6103,8 @@
       "github_org": "smile-health",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5703,6 +6132,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5730,6 +6161,8 @@
       "github_org": "Medtronic-LABS",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5757,6 +6190,8 @@
       "github_org": "statisticsnorway",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5784,6 +6219,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5811,6 +6248,8 @@
       "github_org": "Sunbird-Serve",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5838,6 +6277,8 @@
       "github_org": "SORMAS-Foundation",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5865,6 +6306,8 @@
       "github_org": "SUSE",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5892,6 +6335,8 @@
       "github_org": "openmined",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5919,6 +6364,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5946,6 +6393,8 @@
       "github_org": "synthetichealth",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -5973,6 +6422,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6000,6 +6451,8 @@
       "github_org": "tazama-lf",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6027,6 +6480,8 @@
       "github_org": "Chia-Network",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6054,6 +6509,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6081,6 +6538,8 @@
       "github_org": "the-turing-way",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6108,6 +6567,8 @@
       "github_org": "ushahidi",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6135,6 +6596,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6162,6 +6625,8 @@
       "github_org": "TradeTrust",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6189,6 +6654,8 @@
       "github_org": "openkfw",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6216,6 +6683,8 @@
       "github_org": "truenas",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6243,6 +6712,8 @@
       "github_org": "typo3",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6270,6 +6741,8 @@
       "github_org": "tattle-made",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6297,6 +6770,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6324,6 +6799,8 @@
       "github_org": "upyog",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6351,6 +6828,8 @@
       "github_org": "EL-BID",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6378,6 +6857,8 @@
       "github_org": "huridocs",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6405,6 +6886,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6432,6 +6915,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6459,6 +6944,8 @@
       "github_org": "johnsonandjohnson",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6486,6 +6973,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6513,6 +7002,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6540,6 +7031,8 @@
       "github_org": "wso2",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6567,6 +7060,8 @@
       "github_org": "nordic-institute",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6606,6 +7101,8 @@
       "github_org": "",
       "linkedin": "",
       "governance_role": "data-provider",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
@@ -6644,6 +7141,8 @@
       "github_org": "ohs-foundation",
       "linkedin": "",
       "governance_role": "steward",
+      "aliases": [],
+      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
