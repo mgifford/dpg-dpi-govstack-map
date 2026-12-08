@@ -322,6 +322,65 @@ export function technologyRuleFor(
   return RULE_MAP.get(`${ecosystem}:${packageName.trim().toLowerCase()}`);
 }
 
+const TECHNOLOGY_NAMES: Record<string, string> = {
+  "react-native": "React Native",
+  nextjs: "Next.js",
+  "ruby-on-rails": "Ruby on Rails",
+  "spring-boot": "Spring Boot",
+  "github-actions": "GitHub Actions",
+  "docker-compose": "Docker Compose",
+  ruby: "Ruby",
+  php: "PHP",
+  csharp: "C#",
+  cpp: "C++"
+};
+
+const CATEGORY_NAMES: Record<string, string> = {
+  cms: "CMS",
+  framework: "Framework",
+  "web-framework": "Web framework",
+  "frontend-framework": "Frontend framework",
+  "mobile-framework": "Mobile framework",
+  orm: "ORM",
+  testing: "Testing",
+  deployment: "Deployment",
+  ci: "CI",
+  api: "API",
+  language: "Language",
+  library: "Library",
+  development: "Development",
+  localization: "Localization",
+  runtime: "Runtime"
+};
+
+const ROLE_NAMES: Record<TechnologyRole, string> = {
+  runtime: "Runtime",
+  development: "Development",
+  testing: "Testing",
+  deployment: "Deployment",
+  external_service: "External service",
+  unknown: "Unknown"
+};
+
+export function technologyDisplayName(technologyId: string): string {
+  const id = canonicalTechnologyId(technologyId);
+  const known = TECHNOLOGY_NAMES[id];
+  if (known) return known;
+  return id
+    .split("-")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+export function technologyCategoryLabel(category: string): string {
+  return CATEGORY_NAMES[category.toLowerCase()] ?? category;
+}
+
+export function technologyRoleLabel(role: TechnologyRole): string {
+  return ROLE_NAMES[role] ?? role;
+}
+
 function evidenceFor(
   rule: TechnologyRule,
   input: ManifestInput,

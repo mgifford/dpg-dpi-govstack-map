@@ -1,0 +1,149 @@
+---
+/**
+ * Project technical profile, aggregated from repository evidence. Every value is text; the language
+ * table is the non-visual alternative to a chart.
+ */
+import type { ProjectTechnicalProfile } from "../lib/technical-profile";
+import {
+  technologyCategoryLabel,
+  technologyDisplayName,
+  technologyRoleLabel
+} from "../lib/technology";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  profile: ProjectTechnicalProfile;
+}
+
+const { profile } = Astro.props;
+const runtime = profile.technologies.filter((technology) => technology.roles.includes("runtime"));
+const other = profile.technologies.filter((technology) => !technology.roles.includes("runtime"));
+const observed = profile.observedAt?.slice(0, 10) ?? null;
+const number = (value: number) => value.toLocaleString("en");
+---
+
+<section aria-labelledby="technical-heading" style="margin-bottom: var(--space-10);">
+  <h2 id="technical-heading" style="margin-bottom: var(--space-4);">Technical profile</h2>
+  <p style="color: var(--color-text-muted); max-width: 78ch; margin-bottom: var(--space-4);">
+    Evidence from {profile.profiledRepositoryCount} of {profile.repositoryCount}
+    {profile.repositoryCount === 1 ? "repository" : "repositories"}
+    {observed ? <> observed on <time datetime={profile.observedAt!}>{observed}</time></> : null}.
+    A declaration is not a deployed version, and a language or framework is not a quality,
+    security or accessibility assessment.
+  </p>
+  {
+    !profile.complete && (
+      <p class="health-evidence__note" style="margin-bottom: var(--space-4);">
+        <strong>Partial coverage.</strong> Only some repositories have a technical profile. The
+        languages and technologies below describe the profiled repositories; they are not a complete
+        inventory of the project.
+      </p>
+    )
+  }
+
+  <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">Languages</h3>
+  {profile.languages.length > 0 ? (
+    <>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Language distribution from repository byte counts">
+        <table class="data-table">
+          <caption>Language distribution across profiled repositories, by raw bytes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Language</th>
+              <th scope="col">Share</th>
+              <th scope="col">Bytes</th>
+              <th scope="col">Repositories</th>
+            </tr>
+          </thead>
+          <tbody>
+            {profile.languages.map((language) => (
+              <tr>
+                <th scope="row">{language.language}</th>
+                <td>{language.percentage}%</td>
+                <td>{number(language.bytes)}</td>
+                <td>{language.repositoryCount}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="health-evidence__note" style="margin-top: var(--space-3);">
+        Shares are weighted by the raw bytes GitHub reports for each profiled repository. A
+        repository's size therefore affects the project share.
+      </p>
+    </>
+  ) : (
+    <p>No language bytes were collected for the profiled repositories.</p>
+  )}
+
+  <h3 style="font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-3);">Runtime technologies</h3>
+  {runtime.length > 0 ? (
+    <ul role="list" style="display: grid; gap: var(--space-3); padding: 0; list-style: none;">
+      {runtime.map((technology) => (
+        <li class="card" style="padding: var(--space-4);">
+          <strong>{technologyDisplayName(technology.technologyId)}</strong>{" "}
+          <span class="badge" style="background: var(--color-surface); color: var(--color-text-muted); border-color: var(--color-border);">
+            {technologyCategoryLabel(technology.category)}
+          </span>
+          <p style="margin: var(--space-2) 0 0; color: var(--color-text-muted); font-size: var(--text-sm);">
+            {technology.roles.map((role) => technologyRoleLabel(role)).join(", ")} ·{" "}
+            {technology.repositoryCount} of {profile.profiledRepositoryCount} profiled repositories ·{" "}
+            {technology.evidenceCount} {technology.evidenceCount === 1 ? "evidence item" : "evidence items"} ·{" "}
+            {technology.confidence} confidence
+            {technology.declaredVersions.length > 0
+              ? ` · declared ${technology.declaredVersions.join(", ")}`
+              : ""}
+          </p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No controlled runtime technology rule matched the profiled files. This is not evidence that the project uses no runtime technology.</p>
+  )}
+
+  {
+    other.length > 0 && (
+      <details style="margin-top: var(--space-6);">
+        <summary>Development, testing and deployment technologies ({other.length})</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Non-runtime technology evidence">
+          <table class="data-table">
+            <caption>Technologies detected in development, testing or deployment context</caption>
+            <thead>
+              <tr>
+                <th scope="col">Technology</th>
+                <th scope="col">Category</th>
+                <th scope="col">Roles</th>
+                <th scope="col">Repositories</th>
+                <th scope="col">Declared versions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {other.map((technology) => (
+                <tr>
+                  <th scope="row">{technologyDisplayName(technology.technologyId)}</th>
+                  <td>{technologyCategoryLabel(technology.category)}</td>
+                  <td>{technology.roles.map((role) => technologyRoleLabel(role)).join(", ")}</td>
+                  <td>{technology.repositoryCount}</td>
+                  <td>{technology.declaredVersions.length > 0 ? technology.declaredVersions.join(", ") : "Not declared"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    )
+  }
+
+  <details style="margin-top: var(--space-6);">
+    <summary>How this profile was collected</summary>
+    <p style="max-width: 78ch; color: var(--color-text-muted);">
+      The collector reads GitHub language byte counts and a bounded set of root manifests, CI
+      workflows, deployment descriptors, API definitions and testing configuration. It parses text
+      and never installs or executes project code. Only controlled technology rules produce
+      package evidence; development and testing dependencies are not reported as runtime
+      dependencies. It does not resolve transitive dependencies or verify that a declared
+      technology is deployed.
+    </p>
+    <p><a href={withBase("/methodology/#technical-profile")}>Technical profile methodology</a></p>
+  </details>
+</section>
