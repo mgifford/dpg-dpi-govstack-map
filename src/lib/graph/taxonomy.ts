@@ -95,6 +95,8 @@ export interface TaxonomyBuildResult {
   evidence: TaxonomyEvidence[];
   matrix: { columns: TaxonomyTheme[]; rows: MatrixRow[] };
   counts: Record<string, { projects: number; organizations: number }>;
+  /** Project and organization IDs behind each theme count, for drill-downs. */
+  members: Record<string, { projects: string[]; organizations: string[] }>;
   unmapped: { projects: string[]; organizations: string[] };
   stats: {
     projects: number;
@@ -523,14 +525,13 @@ export function buildTaxonomy(source: TaxonomySource): TaxonomyBuildResult {
       left.themeId.localeCompare(right.themeId) || left.entityKey.localeCompare(right.entityKey)
   );
 
-  const counts: Record<string, { projects: number; organizations: number }> = {};
+  const members: Record<string, { projects: string[]; organizations: string[] }> = {};
   for (const theme of TAXONOMY_THEMES) {
-    const projectIds = new Set(
-      membershipList
-        .filter((membership) => membership.themeId === theme.id)
-        .map((membership) => membership.entityKey.replace("project:", ""))
-    );
-    counts[theme.id] = { projects: projectIds.size, organizations: 0 };
+    members[theme.id] = { projects: [], organizations: [] };
+  }
+  for (const membership of membershipList) {
+    if (membership.entityKind !== "project") continue;
+    members[membership.themeId].projects.push(membership.entityKey.replace("project:", ""));
   }
 
   let organizationsWithTheme = 0;
@@ -546,8 +547,18 @@ export function buildTaxonomy(source: TaxonomySource): TaxonomyBuildResult {
     }
     if (themeIds.size > 0) organizationsWithTheme += 1;
     for (const themeId of themeIds) {
-      if (counts[themeId]) counts[themeId].organizations += 1;
+      if (members[themeId]) members[themeId].organizations.push(organization.id);
     }
+  }
+
+  const counts: Record<string, { projects: number; organizations: number }> = {};
+  for (const theme of TAXONOMY_THEMES) {
+    members[theme.id].projects.sort();
+    members[theme.id].organizations.sort();
+    counts[theme.id] = {
+      projects: members[theme.id].projects.length,
+      organizations: members[theme.id].organizations.length
+    };
   }
 
   const blockProjects = source.projects.filter(
@@ -580,6 +591,7 @@ export function buildTaxonomy(source: TaxonomySource): TaxonomyBuildResult {
     evidence: Array.from(evidence.values()).sort((left, right) => left.id.localeCompare(right.id)),
     matrix: { columns: BUILDING_BLOCKS, rows: matrixRows },
     counts,
+    members,
     unmapped: {
       projects: unmappedProjects,
       organizations: [] // Organization membership is a rollup of project membership; no org-only invention.

@@ -166,6 +166,7 @@ Contains:
 - `evidence`: exact catalogue-value evidence records
 - `matrix`: GovStack building-block matrix with `documented` / `not-mapped` states
 - `counts`: unique project and organization counts per theme
+- `members`: the project and organization IDs behind each theme count, for drill-downs
 - `unmapped`: projects with no exact taxonomy match
 - `stats`: taxonomy and mapping counts
 

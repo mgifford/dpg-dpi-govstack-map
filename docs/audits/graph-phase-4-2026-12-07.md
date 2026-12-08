@@ -86,7 +86,7 @@ is horizontally scrollable at narrow widths.
 
 ## API and exports
 
-- `public/api/graph-capabilities.json` — schema version 1.0.0, taxonomy version, themes, memberships,
+- `public/api/graph-capabilities.json` — schema version 1.1.0, taxonomy version, themes, memberships,
   evidence, matrix, counts, unmapped projects and stats.
 - `public/api/graph-capabilities.csv` — one row per matrix project and one column per building block.
 - `npm run audit:graph-parity` checks membership uniqueness, evidence references, matrix states, CSV

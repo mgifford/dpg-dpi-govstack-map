@@ -24,6 +24,7 @@
     "refresh:collection": "tsx scripts/refresh-collection.ts",
     "audit:graph-browser": "node scripts/audit/graph-browser.mjs",
     "audit:graph-parity": "tsx scripts/audit/graph-parity.ts",
+    "audit:similarity": "tsx scripts/audit/similarity-baseline.ts",
     "health:enrich": "tsx scripts/enrich-community-health-signals.ts",
     "health:enrich-issues": "tsx scripts/enrich-issue-signals.ts",
     "health:enrich-deps": "tsx scripts/enrich-dependency-signals.ts",

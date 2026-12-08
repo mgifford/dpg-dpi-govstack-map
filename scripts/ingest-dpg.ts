@@ -77,7 +77,8 @@ function mapDpgItem(item: DpgApiItem): Project {
   const sdgs = (item.sdgs ?? [])
     .map((s) => `SDG-${String(s.number ?? "").padStart(2, "0")}`)
     .filter((s) => s !== "SDG-undefined");
-  const orgs = item.ownerName ? [slugify(item.ownerName)] : [];
+  const owner = dpgOwnerIdentity(item);
+  const orgs = owner ? [owner.id] : [];
   const sourceUrls = collectSourceUrls(item);
   const repoUrls = sourceUrls.filter(isRepositoryUrl);
   const documentationUrls = [
@@ -212,9 +213,10 @@ function buildDpgOrganizations(items: DpgApiItem[], projects: Project[]): Organi
   const byId = new Map<string, Organization>();
 
   items.forEach((item, index) => {
-    if (!item.ownerName) return;
+    const owner = dpgOwnerIdentity(item);
+    if (!owner) return;
 
-    const id = slugify(item.ownerName);
+    const id = owner.id;
     const existing = byId.get(id);
     const associatedProject = projects[index]?.id;
     const nextAssociatedProjects = Array.from(
@@ -228,7 +230,7 @@ function buildDpgOrganizations(items: DpgApiItem[], projects: Project[]): Organi
       id,
       organizationSchema.parse({
         id,
-        name: item.ownerName,
+        name: owner.name,
         type: slugify((item.ownerType ?? ["unknown"])[0] ?? "unknown").replace(/-/g, " "),
         website: "",
         country: normalizeCountry(item.originCountry ?? "Unknown"),
@@ -316,6 +318,40 @@ function extractGithubOrg(url?: string): string {
   } catch {
     return "";
   }
+}
+
+/** DPG owner names occasionally contain a licence paragraph instead of an organization name. */
+const DPG_OWNER_OVERRIDES: Record<string, { id: string; name: string }> = {
+  "fireform-core": { id: "fireform-core", name: "FireForm" }
+};
+
+export function dpgOwnerIdentity(item: {
+  ownerName?: string;
+  sourceURL?: string;
+}): { id: string; name: string } | null {
+  const rawName = item.ownerName?.trim();
+  if (!rawName) return null;
+
+  const githubOrg = extractGithubOrg(item.sourceURL);
+  const override = githubOrg ? DPG_OWNER_OVERRIDES[githubOrg.toLowerCase()] : undefined;
+  if (override) return override;
+
+  const normalized = rawName.replace(/\s+/g, " ");
+  const looksLikeLicenceParagraph =
+    /^accountable entity\s*:/i.test(normalized) || normalized.length > 120;
+  if (looksLikeLicenceParagraph) {
+    // Do not create an organization whose name is a licence paragraph. Prefer the repository
+    // owner when one is available; otherwise leave the project without a generated steward.
+    if (!githubOrg) return null;
+    const name = githubOrg
+      .split("-")
+      .filter(Boolean)
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
+    return { id: slugify(githubOrg), name };
+  }
+
+  return { id: slugify(normalized), name: normalized };
 }
 
 function summarizeGithubMetrics(metrics: DpgApiItem["githubMetrics"]) {
