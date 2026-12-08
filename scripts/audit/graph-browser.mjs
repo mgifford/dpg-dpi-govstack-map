@@ -262,6 +262,35 @@ try {
     deploymentsAxe.violations.length === 0,
     `${deploymentsAxe.violations.length} violations`
   );
+
+  await page.goto(new URL("technologies/", baseUrl).toString(), { waitUntil: "networkidle" });
+  const technologyRows = await page.locator("#technology-table tbody tr").count();
+  const technologyEmpty = await page.locator("#empty-heading").count();
+  check(
+    "Technologies page shows an index or an explicit collection gap",
+    technologyRows > 0 || technologyEmpty === 1,
+    `${technologyRows} rows / empty state ${technologyEmpty}`
+  );
+  if (technologyRows > 0) {
+    const firstName =
+      (await page.locator("#technology-table tbody tr th a").first().textContent())?.trim() ?? "";
+    await page.locator("#technology-search").fill(firstName);
+    const filtered = await page.locator("#technology-table tbody tr:visible").count();
+    check(
+      "Technology search filters without deleting rows",
+      filtered > 0 && filtered <= technologyRows,
+      `${filtered} of ${technologyRows} visible`
+    );
+    await page.locator("#technology-search").fill("");
+  }
+  const technologiesAxe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    .analyze();
+  check(
+    "Axe has no violations on the technologies page",
+    technologiesAxe.violations.length === 0,
+    `${technologiesAxe.violations.length} violations`
+  );
 } catch (error) {
   failed = true;
   console.error(`[graph-browser] ${error.message}`);
