@@ -4,7 +4,7 @@
   "generated_at": "2026-12-07T09:09:30.752Z",
   "source_snapshot": {
     "projects": 288,
-    "organizations": 258,
+    "organizations": 244,
     "standards": 10,
     "relationships": 76
   },
@@ -2461,13 +2461,6 @@
       "searchText": "advance insight advance-insight"
     },
     {
-      "key": "organization:food-and-agriculture-organization-of-the-united-nations-fao",
-      "id": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "kind": "organization",
-      "label": "Food and Agriculture Organization of the United Nations (FAO)",
-      "searchText": "food and agriculture organization of the united nations (fao) food-and-agriculture-organization-of-the-united-nations-fao"
-    },
-    {
       "key": "organization:fao-regional-office-for-europe-and-central-asia",
       "id": "fao-regional-office-for-europe-and-central-asia",
       "kind": "organization",
@@ -2748,13 +2741,6 @@
       "searchText": "drivendata drivendata"
     },
     {
-      "key": "organization:the-norwegian-digitalisation-agency",
-      "id": "the-norwegian-digitalisation-agency",
-      "kind": "organization",
-      "label": "The Norwegian Digitalisation Agency",
-      "searchText": "the norwegian digitalisation agency the-norwegian-digitalisation-agency"
-    },
-    {
       "key": "organization:igrant-io-sweden-lcubed-ab",
       "id": "igrant-io-sweden-lcubed-ab",
       "kind": "organization",
@@ -2767,13 +2753,6 @@
       "kind": "organization",
       "label": "HISP Centre, University of Oslo",
       "searchText": "hisp centre, university of oslo hisp-centre-university-of-oslo"
-    },
-    {
-      "key": "organization:egovernments-foundation",
-      "id": "egovernments-foundation",
-      "kind": "organization",
-      "label": "eGovernments Foundation",
-      "searchText": "egovernments foundation egovernments-foundation"
     },
     {
       "key": "organization:digital-impact-alliance",
@@ -2893,13 +2872,6 @@
       "kind": "organization",
       "label": "PATH",
       "searchText": "path path"
-    },
-    {
-      "key": "organization:food-and-agriculture-organization-of-the-united-nations",
-      "id": "food-and-agriculture-organization-of-the-united-nations",
-      "kind": "organization",
-      "label": "Food and Agriculture Organization of the United Nations",
-      "searchText": "food and agriculture organization of the united nations food-and-agriculture-organization-of-the-united-nations"
     },
     {
       "key": "organization:open-government-products-government-technology-agency-of-singapore",
@@ -3231,13 +3203,6 @@
       "searchText": "norwegian meteorological institute norwegian-meteorological-institute"
     },
     {
-      "key": "organization:the-mifos-initiative",
-      "id": "the-mifos-initiative",
-      "kind": "organization",
-      "label": "The Mifos Initiative",
-      "searchText": "the mifos initiative the-mifos-initiative"
-    },
-    {
       "key": "organization:international-institute-of-information-technology-bangalore",
       "id": "international-institute-of-information-technology-bangalore",
       "kind": "organization",
@@ -3285,13 +3250,6 @@
       "kind": "organization",
       "label": "Get ODK Inc",
       "searchText": "get odk inc get-odk-inc"
-    },
-    {
-      "key": "organization:government-technology-agency-singapore",
-      "id": "government-technology-agency-singapore",
-      "kind": "organization",
-      "label": "Government Technology Agency, Singapore",
-      "searchText": "government technology agency, singapore government-technology-agency-singapore"
     },
     {
       "key": "organization:open-concept-lab-llc",
@@ -3357,13 +3315,6 @@
       "searchText": "frank verbeke and commercial edition by post-factum bv frank-verbeke-and-commercial-edition-by-post-factum-bv"
     },
     {
-      "key": "organization:opencrvs-limited",
-      "id": "opencrvs-limited",
-      "kind": "organization",
-      "label": "OpenCRVS Limited",
-      "searchText": "opencrvs limited opencrvs-limited"
-    },
-    {
       "key": "organization:the-university-of-washington-steward",
       "id": "the-university-of-washington-steward",
       "kind": "organization",
@@ -3399,13 +3350,6 @@
       "searchText": "open function group open-function-group"
     },
     {
-      "key": "organization:bluesquare-sa",
-      "id": "bluesquare-sa",
-      "kind": "organization",
-      "label": "Bluesquare SA",
-      "searchText": "bluesquare sa bluesquare-sa"
-    },
-    {
       "key": "organization:deutsche-gesellschaft-f-r-internationale-zusammenarbeit-giz-swiss-agency-for-development-and-cooperation-sdc-as-licence-owner",
       "id": "deutsche-gesellschaft-f-r-internationale-zusammenarbeit-giz-swiss-agency-for-development-and-cooperation-sdc-as-licence-owner",
       "kind": "organization",
@@ -3425,20 +3369,6 @@
       "kind": "organization",
       "label": "Management Sciences for Health",
       "searchText": "management sciences for health management-sciences-for-health"
-    },
-    {
-      "key": "organization:management-sciences-for-health-msh",
-      "id": "management-sciences-for-health-msh",
-      "kind": "organization",
-      "label": "Management Sciences for Health (MSH)",
-      "searchText": "management sciences for health (msh) management-sciences-for-health-msh"
-    },
-    {
-      "key": "organization:openspp",
-      "id": "openspp",
-      "kind": "organization",
-      "label": "OpenSPP",
-      "searchText": "openspp openspp"
     },
     {
       "key": "organization:openstreetmap-foundation-llc",
@@ -3763,13 +3693,6 @@
       "searchText": "indian institute of science (iisc), bangalore indian-institute-of-science-iisc-bangalore"
     },
     {
-      "key": "organization:the-linux-foundation",
-      "id": "the-linux-foundation",
-      "kind": "organization",
-      "label": "The Linux Foundation",
-      "searchText": "the linux foundation the-linux-foundation"
-    },
-    {
       "key": "organization:climate-action-data-trust-ltd",
       "id": "climate-action-data-trust-ltd",
       "kind": "organization",
@@ -3789,13 +3712,6 @@
       "kind": "organization",
       "label": "The project is hosted and funded by The Alan Turing Institute, and owned by the community and led by project leads, Dr. Kirstie Whitaker and Dr. Malvika Sharan",
       "searchText": "the project is hosted and funded by the alan turing institute, and owned by the community and led by project leads, dr. kirstie whitaker and dr. malvika sharan the-project-is-hosted-and-funded-by-the-alan-turing-institute-and-owned-by-the-community-and-led-by-project-leads-dr-kirstie-whitaker-and-dr-malvika-sharan"
-    },
-    {
-      "key": "organization:ushahidi-inc",
-      "id": "ushahidi-inc",
-      "kind": "organization",
-      "label": "Ushahidi Inc.",
-      "searchText": "ushahidi inc. ushahidi-inc"
     },
     {
       "key": "organization:tor-project",
@@ -3831,13 +3747,6 @@
       "kind": "organization",
       "label": "TYPO3 Association",
       "searchText": "typo3 association typo3-association"
-    },
-    {
-      "key": "organization:tattle-civic-technologies-pvt-ltd",
-      "id": "tattle-civic-technologies-pvt-ltd",
-      "kind": "organization",
-      "label": "Tattle Civic Technologies Pvt Ltd",
-      "searchText": "tattle civic technologies pvt ltd tattle-civic-technologies-pvt-ltd"
     },
     {
       "key": "organization:united-nations-industrial-development-organization-unido",
@@ -3908,13 +3817,6 @@
       "kind": "organization",
       "label": "WSO2 LLC",
       "searchText": "wso2 llc wso2-llc"
-    },
-    {
-      "key": "organization:nordic-institute-for-interoperability-solutions-niis",
-      "id": "nordic-institute-for-interoperability-solutions-niis",
-      "kind": "organization",
-      "label": "Nordic Institute for Interoperability Solutions (NIIS)",
-      "searchText": "nordic institute for interoperability solutions (niis) nordic-institute-for-interoperability-solutions-niis"
     },
     {
       "key": "organization:gov-scan-source-eu-gov-scans",
@@ -5845,17 +5747,17 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:bluesquare-sa->project:openhexa",
+      "id": "meta:associated_with_project:organization:bluesquare->project:openhexa",
       "layer": "metadata",
       "predicate": "associated_with_project",
       "predicateLabel": "Associated with project",
       "direction": "directed",
-      "sourceKey": "organization:bluesquare-sa",
+      "sourceKey": "organization:bluesquare",
       "targetKey": "project:openhexa",
       "sourceKind": "organization",
       "targetKind": "project",
-      "asserted_by": "bluesquare-sa",
-      "evidenceIds": ["ev-34a8dfc33e3e0741"],
+      "asserted_by": "bluesquare",
+      "evidenceIds": ["ev-16aeeca6fd0ac8f9"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["openhexa"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
@@ -6501,22 +6403,6 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:egovernments-foundation->project:digit",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:egovernments-foundation",
-      "targetKey": "project:digit",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "egovernments-foundation",
-      "evidenceIds": ["ev-1894d66b9a213497"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["digit"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
       "id": "meta:associated_with_project:organization:ekstep-foundation->project:cqube",
       "layer": "metadata",
       "predicate": "associated_with_project",
@@ -6773,6 +6659,22 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
+      "id": "meta:associated_with_project:organization:fao->project:food-price-monitoring-and-analysis-fpma-tool",
+      "layer": "metadata",
+      "predicate": "associated_with_project",
+      "predicateLabel": "Associated with project",
+      "direction": "directed",
+      "sourceKey": "organization:fao",
+      "targetKey": "project:food-price-monitoring-and-analysis-fpma-tool",
+      "sourceKind": "organization",
+      "targetKind": "project",
+      "asserted_by": "fao",
+      "evidenceIds": ["ev-4491564dc3670370"],
+      "fields": ["organizations.associated_projects"],
+      "rawValues": ["food-price-monitoring-and-analysis-fpma-tool"],
+      "note": "The organization metadata lists this associated project. This is not a governance finding."
+    },
+    {
       "id": "meta:associated_with_project:organization:fao->project:geoid",
       "layer": "metadata",
       "predicate": "associated_with_project",
@@ -6914,70 +6816,6 @@
       "evidenceIds": ["ev-5a317442e5d18c0b"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["fireform"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:food-and-agriculture-organization-of-the-united-nations->project:food-price-monitoring-and-analysis-fpma-tool",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:food-and-agriculture-organization-of-the-united-nations",
-      "targetKey": "project:food-price-monitoring-and-analysis-fpma-tool",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "food-and-agriculture-organization-of-the-united-nations",
-      "evidenceIds": ["ev-61b9bdef244a17b9"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["food-price-monitoring-and-analysis-fpma-tool"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:food-and-agriculture-organization-of-the-united-nations-fao->project:agris-open-data-set",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:food-and-agriculture-organization-of-the-united-nations-fao",
-      "targetKey": "project:agris-open-data-set",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "evidenceIds": ["ev-7f8da323daffe859"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["agris-open-data-set"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:food-and-agriculture-organization-of-the-united-nations-fao->project:agrontology",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:food-and-agriculture-organization-of-the-united-nations-fao",
-      "targetKey": "project:agrontology",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "evidenceIds": ["ev-3396df76955c2a44"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["agrontology"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:food-and-agriculture-organization-of-the-united-nations-fao->project:agrovoc-multilingual-thesaurus",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:food-and-agriculture-organization-of-the-united-nations-fao",
-      "targetKey": "project:agrovoc-multilingual-thesaurus",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "evidenceIds": ["ev-20150a5545abb37f"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["agrovoc-multilingual-thesaurus"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
@@ -7365,17 +7203,17 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:government-technology-agency-singapore->project:oobee",
+      "id": "meta:associated_with_project:organization:government-technology-agency-of-singapore->project:oobee",
       "layer": "metadata",
       "predicate": "associated_with_project",
       "predicateLabel": "Associated with project",
       "direction": "directed",
-      "sourceKey": "organization:government-technology-agency-singapore",
+      "sourceKey": "organization:government-technology-agency-of-singapore",
       "targetKey": "project:oobee",
       "sourceKind": "organization",
       "targetKind": "project",
-      "asserted_by": "government-technology-agency-singapore",
-      "evidenceIds": ["ev-765c7abe6c5f3e00"],
+      "asserted_by": "government-technology-agency-of-singapore",
+      "evidenceIds": ["ev-3a0a0b1e58756e53"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["oobee"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
@@ -7957,6 +7795,22 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
+      "id": "meta:associated_with_project:organization:linux-foundation->project:tazama",
+      "layer": "metadata",
+      "predicate": "associated_with_project",
+      "predicateLabel": "Associated with project",
+      "direction": "directed",
+      "sourceKey": "organization:linux-foundation",
+      "targetKey": "project:tazama",
+      "sourceKind": "organization",
+      "targetKind": "project",
+      "asserted_by": "linux-foundation",
+      "evidenceIds": ["ev-a8899530796eb670"],
+      "fields": ["organizations.associated_projects"],
+      "rawValues": ["tazama"],
+      "note": "The organization metadata lists this associated project. This is not a governance finding."
+    },
+    {
       "id": "meta:associated_with_project:organization:management-sciences-for-health->project:openrims",
       "layer": "metadata",
       "predicate": "associated_with_project",
@@ -7973,17 +7827,17 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:management-sciences-for-health-msh->project:openrims-pv",
+      "id": "meta:associated_with_project:organization:management-sciences-for-health->project:openrims-pv",
       "layer": "metadata",
       "predicate": "associated_with_project",
       "predicateLabel": "Associated with project",
       "direction": "directed",
-      "sourceKey": "organization:management-sciences-for-health-msh",
+      "sourceKey": "organization:management-sciences-for-health",
       "targetKey": "project:openrims-pv",
       "sourceKind": "organization",
       "targetKind": "project",
-      "asserted_by": "management-sciences-for-health-msh",
-      "evidenceIds": ["ev-0d4356a60670b111"],
+      "asserted_by": "management-sciences-for-health",
+      "evidenceIds": ["ev-adf276ab21bfdb67"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["openrims-pv"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
@@ -8130,6 +7984,38 @@
       "evidenceIds": ["ev-df4c2d155581b9fd"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["mifos-payment-hub-ee"],
+      "note": "The organization metadata lists this associated project. This is not a governance finding."
+    },
+    {
+      "id": "meta:associated_with_project:organization:mifos-initiative->project:mifos-payment-hub-ee-ph-ee",
+      "layer": "metadata",
+      "predicate": "associated_with_project",
+      "predicateLabel": "Associated with project",
+      "direction": "directed",
+      "sourceKey": "organization:mifos-initiative",
+      "targetKey": "project:mifos-payment-hub-ee-ph-ee",
+      "sourceKind": "organization",
+      "targetKind": "project",
+      "asserted_by": "mifos-initiative",
+      "evidenceIds": ["ev-130f4099b9bdefd0"],
+      "fields": ["organizations.associated_projects"],
+      "rawValues": ["mifos-payment-hub-ee-ph-ee"],
+      "note": "The organization metadata lists this associated project. This is not a governance finding."
+    },
+    {
+      "id": "meta:associated_with_project:organization:mifos-initiative->project:mifos-x",
+      "layer": "metadata",
+      "predicate": "associated_with_project",
+      "predicateLabel": "Associated with project",
+      "direction": "directed",
+      "sourceKey": "organization:mifos-initiative",
+      "targetKey": "project:mifos-x",
+      "sourceKind": "organization",
+      "targetKind": "project",
+      "asserted_by": "mifos-initiative",
+      "evidenceIds": ["ev-da1e299fa9fd880f"],
+      "fields": ["organizations.associated_projects"],
+      "rawValues": ["mifos-x"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
@@ -8309,22 +8195,6 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:nordic-institute-for-interoperability-solutions-niis->project:x-road",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:nordic-institute-for-interoperability-solutions-niis",
-      "targetKey": "project:x-road",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "nordic-institute-for-interoperability-solutions-niis",
-      "evidenceIds": ["ev-2475c3834e8ba8ee"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["x-road"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
       "id": "meta:associated_with_project:organization:norwegian-digitalisation-agency->project:altinn",
       "layer": "metadata",
       "predicate": "associated_with_project",
@@ -8338,6 +8208,22 @@
       "evidenceIds": ["ev-48d5a929d11d59c5"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["altinn"],
+      "note": "The organization metadata lists this associated project. This is not a governance finding."
+    },
+    {
+      "id": "meta:associated_with_project:organization:norwegian-digitalisation-agency->project:designsystemet",
+      "layer": "metadata",
+      "predicate": "associated_with_project",
+      "predicateLabel": "Associated with project",
+      "direction": "directed",
+      "sourceKey": "organization:norwegian-digitalisation-agency",
+      "targetKey": "project:designsystemet",
+      "sourceKind": "organization",
+      "targetKind": "project",
+      "asserted_by": "norwegian-digitalisation-agency",
+      "evidenceIds": ["ev-0eea8afb2f8cf66d"],
+      "fields": ["organizations.associated_projects"],
+      "rawValues": ["designsystemet"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
@@ -8805,22 +8691,6 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:opencrvs-limited->project:opencrvs",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:opencrvs-limited",
-      "targetKey": "project:opencrvs",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "opencrvs-limited",
-      "evidenceIds": ["ev-26a0ca810984a31d"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["opencrvs"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
       "id": "meta:associated_with_project:organization:openelis-global-foundation->project:openelis-global",
       "layer": "metadata",
       "predicate": "associated_with_project",
@@ -8978,22 +8848,6 @@
       "evidenceIds": ["ev-bb02d4b2564c089c"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["openmrs"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:openspp->project:openspp",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:openspp",
-      "targetKey": "project:openspp",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "openspp",
-      "evidenceIds": ["ev-1b1495fc402ca13a"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["openspp"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
@@ -9605,17 +9459,17 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:tattle-civic-technologies-pvt-ltd->project:uli",
+      "id": "meta:associated_with_project:organization:tattle-civic-tech->project:uli",
       "layer": "metadata",
       "predicate": "associated_with_project",
       "predicateLabel": "Associated with project",
       "direction": "directed",
-      "sourceKey": "organization:tattle-civic-technologies-pvt-ltd",
+      "sourceKey": "organization:tattle-civic-tech",
       "targetKey": "project:uli",
       "sourceKind": "organization",
       "targetKind": "project",
-      "asserted_by": "tattle-civic-technologies-pvt-ltd",
-      "evidenceIds": ["ev-c9ceb5970b3fa7d5"],
+      "asserted_by": "tattle-civic-tech",
+      "evidenceIds": ["ev-c21bf71893d1977d"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["uli"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
@@ -9653,54 +9507,6 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:the-linux-foundation->project:tazama",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:the-linux-foundation",
-      "targetKey": "project:tazama",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "the-linux-foundation",
-      "evidenceIds": ["ev-c1c42b908bc5f79f"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["tazama"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:the-mifos-initiative->project:mifos-payment-hub-ee-ph-ee",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:the-mifos-initiative",
-      "targetKey": "project:mifos-payment-hub-ee-ph-ee",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "the-mifos-initiative",
-      "evidenceIds": ["ev-00ed61c5426dd0ca"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["mifos-payment-hub-ee-ph-ee"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:the-mifos-initiative->project:mifos-x",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:the-mifos-initiative",
-      "targetKey": "project:mifos-x",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "the-mifos-initiative",
-      "evidenceIds": ["ev-28432134b49ff854"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["mifos-x"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
       "id": "meta:associated_with_project:organization:the-mitre-corporation->project:synthea",
       "layer": "metadata",
       "predicate": "associated_with_project",
@@ -9730,22 +9536,6 @@
       "evidenceIds": ["ev-1fbece0a894f0bc2"],
       "fields": ["organizations.associated_projects"],
       "rawValues": ["neotree"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
-      "id": "meta:associated_with_project:organization:the-norwegian-digitalisation-agency->project:designsystemet",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:the-norwegian-digitalisation-agency",
-      "targetKey": "project:designsystemet",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "the-norwegian-digitalisation-agency",
-      "evidenceIds": ["ev-e08ed8f66b09178e"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["designsystemet"],
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
@@ -10197,22 +9987,6 @@
       "note": "The organization metadata lists this associated project. This is not a governance finding."
     },
     {
-      "id": "meta:associated_with_project:organization:ushahidi-inc->project:ushahidi",
-      "layer": "metadata",
-      "predicate": "associated_with_project",
-      "predicateLabel": "Associated with project",
-      "direction": "directed",
-      "sourceKey": "organization:ushahidi-inc",
-      "targetKey": "project:ushahidi",
-      "sourceKind": "organization",
-      "targetKind": "project",
-      "asserted_by": "ushahidi-inc",
-      "evidenceIds": ["ev-01edb4b88b8529e1"],
-      "fields": ["organizations.associated_projects"],
-      "rawValues": ["ushahidi"],
-      "note": "The organization metadata lists this associated project. This is not a governance finding."
-    },
-    {
       "id": "meta:associated_with_project:organization:ushahidi-org->project:ushahidi",
       "layer": "metadata",
       "predicate": "associated_with_project",
@@ -10535,19 +10309,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:agris-open-data-set->organization:food-and-agriculture-organization-of-the-united-nations-fao",
+      "id": "meta:has_steward:project:agris-open-data-set->organization:fao",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:agris-open-data-set",
-      "targetKey": "organization:food-and-agriculture-organization-of-the-united-nations-fao",
+      "targetKey": "organization:fao",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "agris-open-data-set",
-      "evidenceIds": ["ev-39829f5b9ea45d46"],
+      "evidenceIds": ["ev-ec892e91e21d374a"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["food-and-agriculture-organization-of-the-united-nations-fao"],
+      "rawValues": ["fao"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -10567,35 +10341,35 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:agrontology->organization:food-and-agriculture-organization-of-the-united-nations-fao",
+      "id": "meta:has_steward:project:agrontology->organization:fao",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:agrontology",
-      "targetKey": "organization:food-and-agriculture-organization-of-the-united-nations-fao",
+      "targetKey": "organization:fao",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "agrontology",
-      "evidenceIds": ["ev-151136dd9a6b7af7"],
+      "evidenceIds": ["ev-347b84b53a09c1b4"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["food-and-agriculture-organization-of-the-united-nations-fao"],
+      "rawValues": ["fao"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:agrovoc-multilingual-thesaurus->organization:food-and-agriculture-organization-of-the-united-nations-fao",
+      "id": "meta:has_steward:project:agrovoc-multilingual-thesaurus->organization:fao",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:agrovoc-multilingual-thesaurus",
-      "targetKey": "organization:food-and-agriculture-organization-of-the-united-nations-fao",
+      "targetKey": "organization:fao",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "agrovoc-multilingual-thesaurus",
-      "evidenceIds": ["ev-b460f42cedc5464b"],
+      "evidenceIds": ["ev-b0955acb6175ab15"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["food-and-agriculture-organization-of-the-united-nations-fao"],
+      "rawValues": ["fao"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -11321,19 +11095,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:designsystemet->organization:the-norwegian-digitalisation-agency",
+      "id": "meta:has_steward:project:designsystemet->organization:norwegian-digitalisation-agency",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:designsystemet",
-      "targetKey": "organization:the-norwegian-digitalisation-agency",
+      "targetKey": "organization:norwegian-digitalisation-agency",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "designsystemet",
-      "evidenceIds": ["ev-ab224372d3bedde3"],
+      "evidenceIds": ["ev-685ac367afda3331"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["the-norwegian-digitalisation-agency"],
+      "rawValues": ["norwegian-digitalisation-agency"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -11773,19 +11547,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:food-price-monitoring-and-analysis-fpma-tool->organization:food-and-agriculture-organization-of-the-united-nations",
+      "id": "meta:has_steward:project:food-price-monitoring-and-analysis-fpma-tool->organization:fao",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:food-price-monitoring-and-analysis-fpma-tool",
-      "targetKey": "organization:food-and-agriculture-organization-of-the-united-nations",
+      "targetKey": "organization:fao",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "food-price-monitoring-and-analysis-fpma-tool",
-      "evidenceIds": ["ev-a5a89c34b9894eb1"],
+      "evidenceIds": ["ev-417cc0b075d1255b"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["food-and-agriculture-organization-of-the-united-nations"],
+      "rawValues": ["fao"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -12741,35 +12515,35 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:mifos-payment-hub-ee-ph-ee->organization:the-mifos-initiative",
+      "id": "meta:has_steward:project:mifos-payment-hub-ee-ph-ee->organization:mifos-initiative",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:mifos-payment-hub-ee-ph-ee",
-      "targetKey": "organization:the-mifos-initiative",
+      "targetKey": "organization:mifos-initiative",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "mifos-payment-hub-ee-ph-ee",
-      "evidenceIds": ["ev-45820f16e1eb7652"],
+      "evidenceIds": ["ev-e5eabd1e1d69df0c"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["the-mifos-initiative"],
+      "rawValues": ["mifos-initiative"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:mifos-x->organization:the-mifos-initiative",
+      "id": "meta:has_steward:project:mifos-x->organization:mifos-initiative",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:mifos-x",
-      "targetKey": "organization:the-mifos-initiative",
+      "targetKey": "organization:mifos-initiative",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "mifos-x",
-      "evidenceIds": ["ev-6811d79dc221b8e6"],
+      "evidenceIds": ["ev-0659869a392d6125"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["the-mifos-initiative"],
+      "rawValues": ["mifos-initiative"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -13111,19 +12885,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:oobee->organization:government-technology-agency-singapore",
+      "id": "meta:has_steward:project:oobee->organization:government-technology-agency-of-singapore",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:oobee",
-      "targetKey": "organization:government-technology-agency-singapore",
+      "targetKey": "organization:government-technology-agency-of-singapore",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "oobee",
-      "evidenceIds": ["ev-64c07b53e0eeee3f"],
+      "evidenceIds": ["ev-6eb87d8e48c067a8"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["government-technology-agency-singapore"],
+      "rawValues": ["government-technology-agency-of-singapore"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -13431,19 +13205,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:openhexa->organization:bluesquare-sa",
+      "id": "meta:has_steward:project:openhexa->organization:bluesquare",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:openhexa",
-      "targetKey": "organization:bluesquare-sa",
+      "targetKey": "organization:bluesquare",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "openhexa",
-      "evidenceIds": ["ev-0b0fa6b95bbbca27"],
+      "evidenceIds": ["ev-2138530fb3d0f4da"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["bluesquare-sa"],
+      "rawValues": ["bluesquare"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -13527,19 +13301,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:openrims-pv->organization:management-sciences-for-health-msh",
+      "id": "meta:has_steward:project:openrims-pv->organization:management-sciences-for-health",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:openrims-pv",
-      "targetKey": "organization:management-sciences-for-health-msh",
+      "targetKey": "organization:management-sciences-for-health",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "openrims-pv",
-      "evidenceIds": ["ev-cf229af3bafe111f"],
+      "evidenceIds": ["ev-b9a2a78b03496c69"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["management-sciences-for-health-msh"],
+      "rawValues": ["management-sciences-for-health"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -14475,19 +14249,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:tazama->organization:the-linux-foundation",
+      "id": "meta:has_steward:project:tazama->organization:linux-foundation",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:tazama",
-      "targetKey": "organization:the-linux-foundation",
+      "targetKey": "organization:linux-foundation",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "tazama",
-      "evidenceIds": ["ev-a55faf61f9056efc"],
+      "evidenceIds": ["ev-7a35f47aba196f01"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["the-linux-foundation"],
+      "rawValues": ["linux-foundation"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -14637,19 +14411,19 @@
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
-      "id": "meta:has_steward:project:uli->organization:tattle-civic-technologies-pvt-ltd",
+      "id": "meta:has_steward:project:uli->organization:tattle-civic-tech",
       "layer": "metadata",
       "predicate": "has_steward",
       "predicateLabel": "Has steward",
       "direction": "directed",
       "sourceKey": "project:uli",
-      "targetKey": "organization:tattle-civic-technologies-pvt-ltd",
+      "targetKey": "organization:tattle-civic-tech",
       "sourceKind": "project",
       "targetKind": "organization",
       "asserted_by": "uli",
-      "evidenceIds": ["ev-d9b2f6e27cb75511"],
+      "evidenceIds": ["ev-75de16426480ad75"],
       "fields": ["projects.steward_organizations"],
-      "rawValues": ["tattle-civic-technologies-pvt-ltd"],
+      "rawValues": ["tattle-civic-tech"],
       "note": "The project metadata names this steward. This is not a governance finding."
     },
     {
@@ -17653,17 +17427,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-00ed61c5426dd0ca",
-      "entity_kind": "organization",
-      "entity_id": "the-mifos-initiative",
-      "field": "associated_projects",
-      "raw_value": "mifos-payment-hub-ee-ph-ee",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-015ac26321aa021d",
       "entity_kind": "project",
       "entity_id": "ersilia-model-hub",
@@ -17680,17 +17443,6 @@
       "entity_id": "openimis-initiative",
       "field": "associated_projects",
       "raw_value": "openimis",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-01edb4b88b8529e1",
-      "entity_kind": "organization",
-      "entity_id": "ushahidi-inc",
-      "field": "associated_projects",
-      "raw_value": "ushahidi",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -17829,6 +17581,17 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
+      "id": "ev-0659869a392d6125",
+      "entity_kind": "project",
+      "entity_id": "mifos-x",
+      "field": "steward_organizations",
+      "raw_value": "mifos-initiative",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
       "id": "ev-0761f15d54d4ab32",
       "entity_kind": "project",
       "entity_id": "joomla-joomla-content-management-system",
@@ -17928,17 +17691,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-0b0fa6b95bbbca27",
-      "entity_kind": "project",
-      "entity_id": "openhexa",
-      "field": "steward_organizations",
-      "raw_value": "bluesquare-sa",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-0bd3de2f11e584e3",
       "entity_kind": "project",
       "entity_id": "localgov-drupal",
@@ -17966,17 +17718,6 @@
       "entity_id": "commcare",
       "field": "steward_organizations",
       "raw_value": "dimagi",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-0d4356a60670b111",
-      "entity_kind": "organization",
-      "entity_id": "management-sciences-for-health-msh",
-      "field": "associated_projects",
-      "raw_value": "openrims-pv",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -18054,6 +17795,17 @@
       "entity_id": "project-aedes",
       "field": "steward_organizations",
       "raw_value": "cirrolytix-research-services",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-0eea8afb2f8cf66d",
+      "entity_kind": "organization",
+      "entity_id": "norwegian-digitalisation-agency",
+      "field": "associated_projects",
+      "raw_value": "designsystemet",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -18203,6 +17955,17 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
+      "id": "ev-130f4099b9bdefd0",
+      "entity_kind": "organization",
+      "entity_id": "mifos-initiative",
+      "field": "associated_projects",
+      "raw_value": "mifos-payment-hub-ee-ph-ee",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
       "id": "ev-1367d9985ca6a4cf",
       "entity_kind": "organization",
       "entity_id": "development-gateway-inc",
@@ -18291,17 +18054,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-151136dd9a6b7af7",
-      "entity_kind": "project",
-      "entity_id": "agrontology",
-      "field": "steward_organizations",
-      "raw_value": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-1515fc14ed9c0a8b",
       "entity_kind": "organization",
       "entity_id": "ekstep-foundation",
@@ -18329,6 +18081,17 @@
       "entity_id": "direction-interminist-rielle-du-num-rique-dinum",
       "field": "associated_projects",
       "raw_value": "docs-collaborative-text-editing",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-16aeeca6fd0ac8f9",
+      "entity_kind": "organization",
+      "entity_id": "bluesquare",
+      "field": "associated_projects",
+      "raw_value": "openhexa",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -18373,17 +18136,6 @@
       "entity_id": "openchs",
       "field": "steward_organizations",
       "raw_value": "bitz-it-consulting",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-1894d66b9a213497",
-      "entity_kind": "organization",
-      "entity_id": "egovernments-foundation",
-      "field": "associated_projects",
-      "raw_value": "digit",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -18450,17 +18202,6 @@
       "entity_id": "scribble-works",
       "field": "associated_projects",
       "raw_value": "preptime-analytics",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-1b1495fc402ca13a",
-      "entity_kind": "organization",
-      "entity_id": "openspp",
-      "field": "associated_projects",
-      "raw_value": "openspp",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -18643,22 +18384,22 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-20150a5545abb37f",
-      "entity_kind": "organization",
-      "entity_id": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "field": "associated_projects",
-      "raw_value": "agrovoc-multilingual-thesaurus",
+      "id": "ev-20d5dac1d5aa7d62",
+      "entity_kind": "project",
+      "entity_id": "measuring-real-power-usage-of-software-applications",
+      "field": "steward_organizations",
+      "raw_value": "hsbc-global-services-uk-limited",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-20d5dac1d5aa7d62",
+      "id": "ev-2138530fb3d0f4da",
       "entity_kind": "project",
-      "entity_id": "measuring-real-power-usage-of-software-applications",
+      "entity_id": "openhexa",
       "field": "steward_organizations",
-      "raw_value": "hsbc-global-services-uk-limited",
+      "raw_value": "bluesquare",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -18736,17 +18477,6 @@
       "entity_id": "samanvay-foundation",
       "field": "associated_projects",
       "raw_value": "avni",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-2475c3834e8ba8ee",
-      "entity_kind": "organization",
-      "entity_id": "nordic-institute-for-interoperability-solutions-niis",
-      "field": "associated_projects",
-      "raw_value": "x-road",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -18841,17 +18571,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-26a0ca810984a31d",
-      "entity_kind": "organization",
-      "entity_id": "opencrvs-limited",
-      "field": "associated_projects",
-      "raw_value": "opencrvs",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-26bfd080f30816f8",
       "entity_kind": "organization",
       "entity_id": "govdirectory",
@@ -18901,17 +18620,6 @@
       "entity_id": "openimis",
       "field": "standards_alignment",
       "raw_value": "FHIR",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-28432134b49ff854",
-      "entity_kind": "organization",
-      "entity_id": "the-mifos-initiative",
-      "field": "associated_projects",
-      "raw_value": "mifos-x",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -19358,17 +19066,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-3396df76955c2a44",
-      "entity_kind": "organization",
-      "entity_id": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "field": "associated_projects",
-      "raw_value": "agrontology",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-33a2842c63fb04ae",
       "entity_kind": "project",
       "entity_id": "openlmis",
@@ -19380,11 +19077,11 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-34a8dfc33e3e0741",
-      "entity_kind": "organization",
-      "entity_id": "bluesquare-sa",
-      "field": "associated_projects",
-      "raw_value": "openhexa",
+      "id": "ev-347b84b53a09c1b4",
+      "entity_kind": "project",
+      "entity_id": "agrontology",
+      "field": "steward_organizations",
+      "raw_value": "fao",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -19512,22 +19209,22 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-39829f5b9ea45d46",
+      "id": "ev-399b87711d19c319",
       "entity_kind": "project",
-      "entity_id": "agris-open-data-set",
+      "entity_id": "suse-linux-enterprise-server",
       "field": "steward_organizations",
-      "raw_value": "food-and-agriculture-organization-of-the-united-nations-fao",
+      "raw_value": "suse-llc",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-399b87711d19c319",
-      "entity_kind": "project",
-      "entity_id": "suse-linux-enterprise-server",
-      "field": "steward_organizations",
-      "raw_value": "suse-llc",
+      "id": "ev-3a0a0b1e58756e53",
+      "entity_kind": "organization",
+      "entity_id": "government-technology-agency-of-singapore",
+      "field": "associated_projects",
+      "raw_value": "oobee",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -19787,6 +19484,17 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
+      "id": "ev-417cc0b075d1255b",
+      "entity_kind": "project",
+      "entity_id": "food-price-monitoring-and-analysis-fpma-tool",
+      "field": "steward_organizations",
+      "raw_value": "fao",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
       "id": "ev-4320009e76ccd275",
       "entity_kind": "project",
       "entity_id": "tor-browser",
@@ -19809,6 +19517,17 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
+      "id": "ev-4491564dc3670370",
+      "entity_kind": "organization",
+      "entity_id": "fao",
+      "field": "associated_projects",
+      "raw_value": "food-price-monitoring-and-analysis-fpma-tool",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
       "id": "ev-44ac6beb2704106e",
       "entity_kind": "organization",
       "entity_id": "ohs-foundation",
@@ -19825,17 +19544,6 @@
       "entity_id": "climweb",
       "field": "steward_organizations",
       "raw_value": "wmo-and-norcap",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-45820f16e1eb7652",
-      "entity_kind": "project",
-      "entity_id": "mifos-payment-hub-ee-ph-ee",
-      "field": "steward_organizations",
-      "raw_value": "the-mifos-initiative",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -20755,17 +20463,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-61b9bdef244a17b9",
-      "entity_kind": "organization",
-      "entity_id": "food-and-agriculture-organization-of-the-united-nations",
-      "field": "associated_projects",
-      "raw_value": "food-price-monitoring-and-analysis-fpma-tool",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-6203b9244132ceb4",
       "entity_kind": "project",
       "entity_id": "prozorro-sale",
@@ -20898,17 +20595,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-64c07b53e0eeee3f",
-      "entity_kind": "project",
-      "entity_id": "oobee",
-      "field": "steward_organizations",
-      "raw_value": "government-technology-agency-singapore",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-64d3ef9db7755222",
       "entity_kind": "organization",
       "entity_id": "united-nations-children-s-fund",
@@ -21019,17 +20705,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-6811d79dc221b8e6",
-      "entity_kind": "project",
-      "entity_id": "mifos-x",
-      "field": "steward_organizations",
-      "raw_value": "the-mifos-initiative",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-6819dae3f7b5f27a",
       "entity_kind": "standard",
       "entity_id": "un-sdgs",
@@ -21046,6 +20721,17 @@
       "entity_id": "rocky-linux",
       "field": "steward_organizations",
       "raw_value": "rocky-enterprise-software-foundation",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-685ac367afda3331",
+      "entity_kind": "project",
+      "entity_id": "designsystemet",
+      "field": "steward_organizations",
+      "raw_value": "norwegian-digitalisation-agency",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -21299,6 +20985,17 @@
       "entity_id": "nibio",
       "field": "associated_projects",
       "raw_value": "vips",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-6eb87d8e48c067a8",
+      "entity_kind": "project",
+      "entity_id": "oobee",
+      "field": "steward_organizations",
+      "raw_value": "government-technology-agency-of-singapore",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -21580,11 +21277,11 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-765c7abe6c5f3e00",
-      "entity_kind": "organization",
-      "entity_id": "government-technology-agency-singapore",
-      "field": "associated_projects",
-      "raw_value": "oobee",
+      "id": "ev-75de16426480ad75",
+      "entity_kind": "project",
+      "entity_id": "uli",
+      "field": "steward_organizations",
+      "raw_value": "tattle-civic-tech",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -21739,6 +21436,17 @@
       "entity_id": "codiplay-founder-zhanadil-taldybayev",
       "field": "associated_projects",
       "raw_value": "coditeach",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-7a35f47aba196f01",
+      "entity_kind": "project",
+      "entity_id": "tazama",
+      "field": "steward_organizations",
+      "raw_value": "linux-foundation",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -21948,17 +21656,6 @@
       "entity_id": "mautic-is-fiscally-hosted-by-open-source-collective-who-hold-the-trademarks-and-brand-on-behalf-of-the-project",
       "field": "associated_projects",
       "raw_value": "mautic",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-7f8da323daffe859",
-      "entity_kind": "organization",
-      "entity_id": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "field": "associated_projects",
-      "raw_value": "agris-open-data-set",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -23142,33 +22839,11 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-a55faf61f9056efc",
-      "entity_kind": "project",
-      "entity_id": "tazama",
-      "field": "steward_organizations",
-      "raw_value": "the-linux-foundation",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-a595d5139ec20c0e",
       "entity_kind": "project",
       "entity_id": "openg2p",
       "field": "related_projects",
       "raw_value": "mosip",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-a5a89c34b9894eb1",
-      "entity_kind": "project",
-      "entity_id": "food-price-monitoring-and-analysis-fpma-tool",
-      "field": "steward_organizations",
-      "raw_value": "food-and-agriculture-organization-of-the-united-nations",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -23241,6 +22916,17 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
+      "id": "ev-a8899530796eb670",
+      "entity_kind": "organization",
+      "entity_id": "linux-foundation",
+      "field": "associated_projects",
+      "raw_value": "tazama",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
       "id": "ev-a9e67b6a6ed175c6",
       "entity_kind": "project",
       "entity_id": "comparia-datatsets",
@@ -23268,17 +22954,6 @@
       "entity_id": "rahat",
       "field": "steward_organizations",
       "raw_value": "rumsan-associates-private-limited",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-ab224372d3bedde3",
-      "entity_kind": "project",
-      "entity_id": "designsystemet",
-      "field": "steward_organizations",
-      "raw_value": "the-norwegian-digitalisation-agency",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -23345,6 +23020,17 @@
       "entity_id": "openg2p-foundation",
       "field": "associated_projects",
       "raw_value": "openg2p",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-adf276ab21bfdb67",
+      "entity_kind": "organization",
+      "entity_id": "management-sciences-for-health",
+      "field": "associated_projects",
+      "raw_value": "openrims-pv",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -23422,6 +23108,17 @@
       "entity_id": "viamo",
       "field": "associated_projects",
       "raw_value": "rapidpro",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-b0955acb6175ab15",
+      "entity_kind": "project",
+      "entity_id": "agrovoc-multilingual-thesaurus",
+      "field": "steward_organizations",
+      "raw_value": "fao",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -23593,17 +23290,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-b460f42cedc5464b",
-      "entity_kind": "project",
-      "entity_id": "agrovoc-multilingual-thesaurus",
-      "field": "steward_organizations",
-      "raw_value": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-b4e9ab34700fa388",
       "entity_kind": "organization",
       "entity_id": "the-norwegian-digitalization-agency",
@@ -23730,6 +23416,17 @@
       "entity_id": "camunda-platform",
       "field": "related_projects",
       "raw_value": "rapidpro",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-b9a2a78b03496c69",
+      "entity_kind": "project",
+      "entity_id": "openrims-pv",
+      "field": "steward_organizations",
+      "raw_value": "management-sciences-for-health",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -24055,22 +23752,22 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-c1c42b908bc5f79f",
-      "entity_kind": "organization",
-      "entity_id": "the-linux-foundation",
-      "field": "associated_projects",
-      "raw_value": "tazama",
+      "id": "ev-c2160adc69103889",
+      "entity_kind": "project",
+      "entity_id": "openeyes",
+      "field": "steward_organizations",
+      "raw_value": "apperta-foundation-cic",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-c2160adc69103889",
-      "entity_kind": "project",
-      "entity_id": "openeyes",
-      "field": "steward_organizations",
-      "raw_value": "apperta-foundation-cic",
+      "id": "ev-c21bf71893d1977d",
+      "entity_kind": "organization",
+      "entity_id": "tattle-civic-tech",
+      "field": "associated_projects",
+      "raw_value": "uli",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -24258,17 +23955,6 @@
       "entity_id": "w3c-did",
       "field": "related_projects",
       "raw_value": "mosip",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-c9ceb5970b3fa7d5",
-      "entity_kind": "organization",
-      "entity_id": "tattle-civic-technologies-pvt-ltd",
-      "field": "associated_projects",
-      "raw_value": "uli",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -24478,17 +24164,6 @@
       "entity_id": "godata",
       "field": "standards_alignment",
       "raw_value": "FHIR",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
-      "id": "ev-cf229af3bafe111f",
-      "entity_kind": "project",
-      "entity_id": "openrims-pv",
-      "field": "steward_organizations",
-      "raw_value": "management-sciences-for-health-msh",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -24792,22 +24467,22 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-d9b2f6e27cb75511",
-      "entity_kind": "project",
-      "entity_id": "uli",
-      "field": "steward_organizations",
-      "raw_value": "tattle-civic-technologies-pvt-ltd",
+      "id": "ev-d9d9416bc323d543",
+      "entity_kind": "organization",
+      "entity_id": "fao",
+      "field": "associated_projects",
+      "raw_value": "global-administrative-unit-layers-gaul-2024",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-d9d9416bc323d543",
+      "id": "ev-da1e299fa9fd880f",
       "entity_kind": "organization",
-      "entity_id": "fao",
+      "entity_id": "mifos-initiative",
       "field": "associated_projects",
-      "raw_value": "global-administrative-unit-layers-gaul-2024",
+      "raw_value": "mifos-x",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -25078,17 +24753,6 @@
       "note": "Catalogue field value; this is not an audit or a claim of integration."
     },
     {
-      "id": "ev-e08ed8f66b09178e",
-      "entity_kind": "organization",
-      "entity_id": "the-norwegian-digitalisation-agency",
-      "field": "associated_projects",
-      "raw_value": "designsystemet",
-      "source": "data/processed/atlas.json",
-      "retrieved_at": "2026-12-07T09:09:30.752Z",
-      "derivation": "catalogue metadata",
-      "note": "Catalogue field value; this is not an audit or a claim of integration."
-    },
-    {
       "id": "ev-e0b6e43d68be5194",
       "entity_kind": "project",
       "entity_id": "baserow",
@@ -25314,6 +24978,17 @@
       "entity_id": "openspp-association",
       "field": "partnerships",
       "raw_value": "mojaloop-foundation",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-e5eabd1e1d69df0c",
+      "entity_kind": "project",
+      "entity_id": "mifos-payment-hub-ee-ph-ee",
+      "field": "steward_organizations",
+      "raw_value": "mifos-initiative",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -25556,6 +25231,17 @@
       "entity_id": "code-carbon",
       "field": "associated_projects",
       "raw_value": "codecarbon",
+      "source": "data/processed/atlas.json",
+      "retrieved_at": "2026-12-07T09:09:30.752Z",
+      "derivation": "catalogue metadata",
+      "note": "Catalogue field value; this is not an audit or a claim of integration."
+    },
+    {
+      "id": "ev-ec892e91e21d374a",
+      "entity_kind": "project",
+      "entity_id": "agris-open-data-set",
+      "field": "steward_organizations",
+      "raw_value": "fao",
       "source": "data/processed/atlas.json",
       "retrieved_at": "2026-12-07T09:09:30.752Z",
       "derivation": "catalogue metadata",
@@ -26442,9 +26128,9 @@
     { "field": "projects.standards_alignment", "value": "x86-64 Architecture", "count": 1 }
   ],
   "metadata_stats": {
-    "edges": 755,
+    "edges": 747,
     "byPredicate": [
-      { "predicate": "associated_with_project", "count": 306 },
+      { "predicate": "associated_with_project", "count": 298 },
       { "predicate": "has_steward", "count": 278 },
       { "predicate": "related_in_metadata", "count": 61 },
       { "predicate": "lists_standard_alignment", "count": 40 },
@@ -26453,7 +26139,7 @@
       { "predicate": "lists_framework", "count": 14 },
       { "predicate": "standard_stewarded_by", "count": 10 }
     ],
-    "evidence": 776,
+    "evidence": 768,
     "unresolved": 1359
   },
   "isolates": [
@@ -26730,7 +26416,6 @@
     "organization:community-health-impact-coalition-and-digital-medic-an-initiative-of-the-stanford-center-for-health-education",
     "organization:south-african-institution-for-distance-education-saide",
     "organization:advance-insight",
-    "organization:food-and-agriculture-organization-of-the-united-nations-fao",
     "organization:fao-regional-office-for-europe-and-central-asia",
     "organization:development-gateway-inc",
     "organization:norwegian-digitalisation-agency",
@@ -26771,10 +26456,8 @@
     "organization:tonk-nstler-on-the-bund",
     "organization:decidim-free-software-association",
     "organization:drivendata",
-    "organization:the-norwegian-digitalisation-agency",
     "organization:igrant-io-sweden-lcubed-ab",
     "organization:hisp-centre-university-of-oslo",
-    "organization:egovernments-foundation",
     "organization:digital-impact-alliance",
     "organization:direction-interminist-rielle-du-num-rique-dinum",
     "organization:aspire-to-innovate-a2i-programme-a-multinational-digital-transformation-catalyst-from-the-government-of-bangladesh",
@@ -26792,7 +26475,6 @@
     "organization:tattle-civic-tech",
     "organization:fireform-core",
     "organization:path",
-    "organization:food-and-agriculture-organization-of-the-united-nations",
     "organization:open-government-products-government-technology-agency-of-singapore",
     "organization:provincia-autonoma-di-bolzano-public-administration",
     "organization:gdevelop-ltd",
@@ -26840,7 +26522,6 @@
     "organization:media-ecosystems-analysis-group-inc-northeastern-university-university-of-massachusetts-amherst",
     "organization:argu-soft-india-limited",
     "organization:norwegian-meteorological-institute",
-    "organization:the-mifos-initiative",
     "organization:international-institute-of-information-technology-bangalore",
     "organization:mozilla-foundation",
     "organization:unicef-eastern-caribbean-area-office",
@@ -26848,7 +26529,6 @@
     "organization:nextcloud-gmbh",
     "organization:notesmaster-caribbean",
     "organization:get-odk-inc",
-    "organization:government-technology-agency-singapore",
     "organization:open-concept-lab-llc",
     "organization:open-food-facts",
     "organization:google-health",
@@ -26858,18 +26538,14 @@
     "organization:pryv-sa",
     "organization:bitz-it-consulting",
     "organization:frank-verbeke-and-commercial-edition-by-post-factum-bv",
-    "organization:opencrvs-limited",
     "organization:the-university-of-washington-steward",
     "organization:chatterbox-solutions",
     "organization:apperta-foundation-cic",
     "organization:openfisca-foundation",
     "organization:open-function-group",
-    "organization:bluesquare-sa",
     "organization:deutsche-gesellschaft-f-r-internationale-zusammenarbeit-giz-swiss-agency-for-development-and-cooperation-sdc-as-licence-owner",
     "organization:openmandriva-association",
     "organization:management-sciences-for-health",
-    "organization:management-sciences-for-health-msh",
-    "organization:openspp",
     "organization:openstreetmap-foundation-llc",
     "organization:humanity-inclusion",
     "organization:university-hospital-of-li-ge-osimis-s-a-and-uclouvain-university",
@@ -26916,17 +26592,14 @@
     "organization:pleias",
     "organization:the-mitre-corporation",
     "organization:indian-institute-of-science-iisc-bangalore",
-    "organization:the-linux-foundation",
     "organization:climate-action-data-trust-ltd",
     "organization:stiching-the-land-portal-land-portal-foundation",
     "organization:the-project-is-hosted-and-funded-by-the-alan-turing-institute-and-owned-by-the-community-and-led-by-project-leads-dr-kirstie-whitaker-and-dr-malvika-sharan",
-    "organization:ushahidi-inc",
     "organization:tor-project",
     "organization:singapore-infocomm-media-development-authority-imda",
     "organization:kfw-kreditanstalt-f-r-wiederaufbau",
     "organization:ixsystems",
     "organization:typo3-association",
-    "organization:tattle-civic-technologies-pvt-ltd",
     "organization:united-nations-industrial-development-organization-unido",
     "organization:national-institute-of-urban-affairs",
     "organization:inter-american-development-bank",
@@ -26937,7 +26610,6 @@
     "organization:wikimedia-foundation-inc",
     "organization:wikirate-international-e-v",
     "organization:wso2-llc",
-    "organization:nordic-institute-for-interoperability-solutions-niis",
     "organization:gov-scan-source-eu-gov-scans",
     "organization:ohs-foundation",
     "standard:fhir",
@@ -26950,12 +26622,12 @@
   ],
   "issues": [],
   "stats": {
-    "entities": 556,
+    "entities": 542,
     "visibleNodes": 66,
     "visibleEdges": 76,
-    "isolates": 490,
+    "isolates": 476,
     "issues": 0,
-    "components": 492,
+    "components": 478,
     "largestComponent": 62
   }
 }

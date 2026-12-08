@@ -32,6 +32,7 @@ import {
 import { writeJsonFile } from "./lib/io.js";
 import { loadManualDataset } from "./lib/manual.js";
 import { checkRepositoryCoverage } from "./lib/publication-guard.js";
+import { mergeOrganizationLists } from "../src/lib/organization-merge.js";
 
 const SEED_PATH = path.resolve("data/processed/atlas.json");
 const OUT_PATH = path.resolve("data/processed/atlas.json");
@@ -71,30 +72,6 @@ function mergeProjects(
   return Array.from(map.values());
 }
 
-function mergeOrganizations(
-  seed: AtlasDataset["organizations"],
-  incoming: AtlasDataset["organizations"]
-): AtlasDataset["organizations"] {
-  const map = new Map(seed.map((organization) => [organization.id, organization]));
-
-  for (const organization of incoming) {
-    const existing = map.get(organization.id);
-    if (!existing) {
-      map.set(organization.id, organization);
-      continue;
-    }
-
-    map.set(organization.id, {
-      ...existing,
-      associated_projects: Array.from(
-        new Set([...existing.associated_projects, ...organization.associated_projects])
-      )
-    });
-  }
-
-  return Array.from(map.values());
-}
-
 async function main(): Promise<void> {
   console.log("=== Digital Public Infrastructure Ecosystem Atlas — Monthly Update ===");
   const startTime = Date.now();
@@ -131,9 +108,15 @@ async function main(): Promise<void> {
     seed.projects,
     mergeProjects(dpgDataset.projects, govScanDataset.projects)
   );
-  const mergedOrganizations = mergeOrganizations(
-    seed.organizations,
-    mergeOrganizations(dpgDataset.organizations, govScanDataset.organizations)
+  // Keep the previous snapshot's organizations as the base so curated merges and aliases survive
+  // a monthly refresh even when an organization is not present in the manual seed.
+  const organizationSeed = mergeOrganizationLists(
+    previousDataset.organizations,
+    seed.organizations
+  );
+  const mergedOrganizations = mergeOrganizationLists(
+    organizationSeed,
+    mergeOrganizationLists(dpgDataset.organizations, govScanDataset.organizations)
   );
   console.log(`      → ${mergedProjects.length} projects total`);
 

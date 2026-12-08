@@ -23,11 +23,26 @@ After:
 
 ## Other candidates
 
-`npm run audit:organizations` writes `data/processed/organization-duplicates.json`. It found 19
-candidate pairs among 258 organizations (16 high, 3 medium). These are review candidates, not
-automatic merges.
+`npm run audit:organizations` writes `data/processed/organization-duplicates.json`. Before the
+curated cleanup it found 19 candidate pairs among 258 organizations. After applying 14 merges, it
+finds **5 candidates among 244 organizations**, all reviewed as false positives.
 
-### Recommended merge (same entity, high confidence)
+### Applied merges
+
+The following 14 duplicate records were folded into 13 canonical organizations, with project,
+relationship, funder and people references updated:
+
+`openspp`, `opencrvs-limited`, `the-mifos-initiative`, `ushahidi-inc`, two FAO variants,
+`the-norwegian-digitalisation-agency`, `government-technology-agency-singapore`,
+`the-linux-foundation`, `nordic-institute-for-interoperability-solutions-niis`,
+`management-sciences-for-health-msh`, `tattle-civic-technologies-pvt-ltd`, `bluesquare-sa` and
+`egovernments-foundation`.
+
+The merge map is in `scripts/lib/organization-merges.ts`; the applied cleanup is
+`npm run organizations:merge`. The monthly update now seeds organizations from the previous
+snapshot, so these aliases survive future refreshes.
+
+### Previously recommended merges (now applied)
 
 | Canonical                                   | Variant                                                               | Evidence                                                       |
 | ------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -45,7 +60,7 @@ automatic merges.
 | `bluesquare`                                | `bluesquare-sa`                                                       | same normalized name                                           |
 | `egov-foundation`                           | `egovernments-foundation`                                             | one name contains the other; shared project; medium confidence |
 
-### Keep separate unless new evidence appears
+### Remaining audit candidates (keep separate)
 
 | Pair                                                                 | Why it is not automatically a duplicate                           |
 | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -96,8 +111,8 @@ strings. Do not auto-merge by fuzzy name alone.
 
 ## Next steps
 
-- Curate and merge the recommended pairs above, choosing the record with verified website,
-  coordinates and provenance as canonical; union projects and aliases.
+- Add aliases for the canonical organizations that are not in the manual seed so future DPG owner
+  variants resolve directly; the previous-snapshot seed is the current safety net.
 - Add Wikidata/ROR/LEI/OpenCorporates IDs for the highest-impact organizations first.
 - Make the DPG owner alias table cover known registry strings; log unmatched owner names for review.
 - Keep the duplicate audit in the build so new duplicates are visible immediately.

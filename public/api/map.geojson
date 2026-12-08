@@ -371,9 +371,9 @@
         "org_type": "nonprofit",
         "country": "United States",
         "city": "Washington",
-        "associated_projects": ["mifos-payment-hub-ee"],
+        "associated_projects": ["mifos-payment-hub-ee", "mifos-payment-hub-ee-ph-ee", "mifos-x"],
         "popup_label": "Mifos Initiative — Washington, United States",
-        "popup_detail": "Projects: Mifos Payment Hub Enterprise Edition"
+        "popup_detail": "Projects: Mifos Payment Hub Enterprise Edition, Mifos Payment Hub-EE (PH-EE), Mifos X"
       }
     },
     {
@@ -483,10 +483,11 @@
           "faolex",
           "geoid",
           "hand-in-hand-geospatial-platform",
-          "wapor"
+          "wapor",
+          "food-price-monitoring-and-analysis-fpma-tool"
         ],
         "popup_label": "Food and Agriculture Organization of the United Nations — Rome, International",
-        "popup_detail": "Projects: OpenTenure, FAO Digital Services Portfolio, FAO Global Administrative Unit Layers, FAOLEX, GeoID, Hand-in-Hand Geospatial Platform, WaPOR"
+        "popup_detail": "Projects: OpenTenure, FAO Digital Services Portfolio, FAO Global Administrative Unit Layers, FAOLEX, GeoID, Hand-in-Hand Geospatial Platform, WaPOR, Food Price Monitoring and Analysis Tool"
       }
     },
     {

@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-07T09:09:30.752Z",
-  "count": 258,
+  "count": 244,
   "organizations": [
     {
       "id": "drupal-association",
@@ -122,9 +122,19 @@
       "github_org": "openspp",
       "linkedin": "https://www.linkedin.com/company/openspp/",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["OpenSPP"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {}
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.406Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "ckan-association",
@@ -312,9 +322,19 @@
       "github_org": "nordic-institute",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["Nordic Institute for Interoperability Solutions (NIIS)"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {}
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.407Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "opencrvs",
@@ -331,9 +351,19 @@
       "github_org": "opencrvs",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["OpenCRVS Limited"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {}
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.406Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "openimis-initiative",
@@ -407,9 +437,19 @@
       "github_org": "egovernments",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["eGovernments Foundation"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {}
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.405Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "ekstep-foundation",
@@ -590,16 +630,26 @@
       "country": "United States",
       "city": "Washington",
       "coordinates": { "lat": 38.9072, "lon": -77.0369 },
-      "associated_projects": ["mifos-payment-hub-ee"],
+      "associated_projects": ["mifos-payment-hub-ee", "mifos-payment-hub-ee-ph-ee", "mifos-x"],
       "partnerships": ["mojaloop-foundation"],
       "funders": [],
       "staff": [],
       "github_org": "openMF",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["The Mifos Initiative"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {}
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.406Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "odk-community",
@@ -749,9 +799,19 @@
       "github_org": "ushahidi",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["Ushahidi Inc."],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {}
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.407Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "fao",
@@ -768,7 +828,8 @@
         "faolex",
         "geoid",
         "hand-in-hand-geospatial-platform",
-        "wapor"
+        "wapor",
+        "food-price-monitoring-and-analysis-fpma-tool"
       ],
       "partnerships": ["united-nations"],
       "funders": [],
@@ -778,7 +839,17 @@
       "governance_role": "steward",
       "aliases": [],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {}
+      "provenance": {
+        "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.405Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          }
+        ]
+      }
     },
     {
       "id": "apache-software-foundation",
@@ -1003,39 +1074,6 @@
       }
     },
     {
-      "id": "food-and-agriculture-organization-of-the-united-nations-fao",
-      "name": "Food and Agriculture Organization of the United Nations (FAO)",
-      "type": "multilateral",
-      "website": "",
-      "country": "Italy",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": [
-        "agris-open-data-set",
-        "agrontology",
-        "agrovoc-multilingual-thesaurus"
-      ],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.405Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
       "id": "fao-regional-office-for-europe-and-central-asia",
       "name": "FAO Regional Office for Europe and Central Asia",
       "type": "multilateral",
@@ -1101,17 +1139,24 @@
       "country": "Norway",
       "city": "",
       "coordinates": null,
-      "associated_projects": ["altinn"],
+      "associated_projects": ["altinn", "designsystemet"],
       "partnerships": [],
       "funders": [],
       "staff": [],
       "github_org": "Altinn",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["The Norwegian Digitalisation Agency"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.405Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          },
           {
             "source": "DPG API",
             "retrieved_at": "2026-12-07T09:06:14.405Z",
@@ -2209,35 +2254,6 @@
       }
     },
     {
-      "id": "the-norwegian-digitalisation-agency",
-      "name": "The Norwegian Digitalisation Agency",
-      "type": "government",
-      "website": "",
-      "country": "Norway",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["designsystemet"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "digdir",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.405Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
       "id": "igrant-io-sweden-lcubed-ab",
       "name": "iGrant.io, Sweden (LCubed AB)",
       "type": "private",
@@ -2281,35 +2297,6 @@
       "funders": [],
       "staff": [],
       "github_org": "dhis2",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.405Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "egovernments-foundation",
-      "name": "eGovernments Foundation",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "India",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["digit"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "egovernments",
       "linkedin": "",
       "governance_role": "steward",
       "aliases": [],
@@ -2749,20 +2736,27 @@
       "country": "India",
       "city": "",
       "coordinates": null,
-      "associated_projects": ["feluda"],
+      "associated_projects": ["feluda", "uli"],
       "partnerships": [],
       "funders": [],
       "staff": [],
       "github_org": "tattle-made",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["Tattle Civic Technologies Pvt Ltd"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
             "source": "DPG API",
             "retrieved_at": "2026-12-07T09:06:14.405Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          },
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.407Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -2821,35 +2815,6 @@
       "funders": [],
       "staff": [],
       "github_org": "Food-Fortification",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.405Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "food-and-agriculture-organization-of-the-united-nations",
-      "name": "Food and Agriculture Organization of the United Nations",
-      "type": "multilateral",
-      "website": "",
-      "country": "Italy",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["food-price-monitoring-and-analysis-fpma-tool"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "",
       "linkedin": "",
       "governance_role": "steward",
       "aliases": [],
@@ -3367,17 +3332,24 @@
       "country": "Belgium",
       "city": "",
       "coordinates": null,
-      "associated_projects": ["iaso"],
+      "associated_projects": ["iaso", "openhexa"],
       "partnerships": [],
       "funders": [],
       "staff": [],
       "github_org": "BLSQ",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["Bluesquare SA"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.406Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          },
           {
             "source": "DPG API",
             "retrieved_at": "2026-12-07T09:06:14.406Z",
@@ -3570,17 +3542,24 @@
       "country": "Singapore",
       "city": "",
       "coordinates": null,
-      "associated_projects": ["isomer"],
+      "associated_projects": ["isomer", "oobee"],
       "partnerships": [],
       "funders": [],
       "staff": [],
       "github_org": "opengovsg",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["Government Technology Agency, Singapore"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.406Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          },
           {
             "source": "DPG API",
             "retrieved_at": "2026-12-07T09:06:14.406Z",
@@ -3628,20 +3607,27 @@
       "country": "United States of America",
       "city": "",
       "coordinates": null,
-      "associated_projects": ["janssen-project"],
+      "associated_projects": ["janssen-project", "tazama"],
       "partnerships": [],
       "funders": [],
       "staff": [],
       "github_org": "JanssenProject",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["The Linux Foundation"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
           {
             "source": "DPG API",
             "retrieved_at": "2026-12-07T09:06:14.406Z",
+            "confidence": 0.8,
+            "kind": "declared",
+            "note": "Organization generated from DPG owner metadata."
+          },
+          {
+            "source": "DPG API",
+            "retrieved_at": "2026-12-07T09:06:14.407Z",
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
@@ -4230,35 +4216,6 @@
       }
     },
     {
-      "id": "the-mifos-initiative",
-      "name": "The Mifos Initiative",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "United States of America",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["mifos-payment-hub-ee-ph-ee", "mifos-x"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "openMF",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.406Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
       "id": "international-institute-of-information-technology-bangalore",
       "name": "International Institute of Information Technology Bangalore",
       "type": "academic",
@@ -4445,35 +4402,6 @@
       "funders": [],
       "staff": [],
       "github_org": "getodk",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.406Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "government-technology-agency-singapore",
-      "name": "Government Technology Agency, Singapore",
-      "type": "government",
-      "website": "",
-      "country": "Singapore",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["oobee"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "GovTechSG",
       "linkedin": "",
       "governance_role": "steward",
       "aliases": [],
@@ -4752,35 +4680,6 @@
       }
     },
     {
-      "id": "opencrvs-limited",
-      "name": "OpenCRVS Limited",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "United Kingdom",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["opencrvs"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "opencrvs",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.406Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
       "id": "the-university-of-washington-steward",
       "name": "The University of Washington (steward)",
       "type": "academic",
@@ -4926,35 +4825,6 @@
       }
     },
     {
-      "id": "bluesquare-sa",
-      "name": "Bluesquare SA",
-      "type": "private",
-      "website": "",
-      "country": "Belgium",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["openhexa"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "BLSQ",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.406Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
       "id": "deutsche-gesellschaft-f-r-internationale-zusammenarbeit-giz-swiss-agency-for-development-and-cooperation-sdc-as-licence-owner",
       "name": "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)/Swiss Agency for Development and Cooperation (SDC) as licence owner",
       "type": "multilateral",
@@ -5020,14 +4890,14 @@
       "country": "United States of America",
       "city": "",
       "coordinates": null,
-      "associated_projects": ["openrims"],
+      "associated_projects": ["openrims", "openrims-pv"],
       "partnerships": [],
       "funders": [],
       "staff": [],
       "github_org": "MSH",
       "linkedin": "",
       "governance_role": "steward",
-      "aliases": [],
+      "aliases": ["Management Sciences for Health (MSH)"],
       "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
       "provenance": {
         "associated_projects": [
@@ -5037,58 +4907,7 @@
             "confidence": 0.8,
             "kind": "declared",
             "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "management-sciences-for-health-msh",
-      "name": "Management Sciences for Health (MSH)",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "United States of America",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["openrims-pv"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "MSH",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.406Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "openspp",
-      "name": "OpenSPP",
-      "type": "private",
-      "website": "",
-      "country": "Singapore",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["openspp"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "OpenSPP",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
+          },
           {
             "source": "DPG API",
             "retrieved_at": "2026-12-07T09:06:14.406Z",
@@ -6437,35 +6256,6 @@
       }
     },
     {
-      "id": "the-linux-foundation",
-      "name": "The Linux Foundation",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "United Kingdom",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["tazama"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "tazama-lf",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.407Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
       "id": "climate-action-data-trust-ltd",
       "name": "Climate Action Data Trust Ltd",
       "type": "ngo non profit",
@@ -6536,35 +6326,6 @@
       "funders": [],
       "staff": [],
       "github_org": "the-turing-way",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.407Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "ushahidi-inc",
-      "name": "Ushahidi Inc.",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "Kenya",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["ushahidi"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "ushahidi",
       "linkedin": "",
       "governance_role": "steward",
       "aliases": [],
@@ -6710,35 +6471,6 @@
       "funders": [],
       "staff": [],
       "github_org": "typo3",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.407Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "tattle-civic-technologies-pvt-ltd",
-      "name": "Tattle Civic Technologies Pvt Ltd",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "India",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["uli"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "tattle-made",
       "linkedin": "",
       "governance_role": "steward",
       "aliases": [],
@@ -7029,35 +6761,6 @@
       "funders": [],
       "staff": [],
       "github_org": "wso2",
-      "linkedin": "",
-      "governance_role": "steward",
-      "aliases": [],
-      "external_ids": { "wikidata": "", "ror": "", "lei": "", "isni": "", "opencorporates": "" },
-      "provenance": {
-        "associated_projects": [
-          {
-            "source": "DPG API",
-            "retrieved_at": "2026-12-07T09:06:14.407Z",
-            "confidence": 0.8,
-            "kind": "declared",
-            "note": "Organization generated from DPG owner metadata."
-          }
-        ]
-      }
-    },
-    {
-      "id": "nordic-institute-for-interoperability-solutions-niis",
-      "name": "Nordic Institute for Interoperability Solutions (NIIS)",
-      "type": "ngo non profit",
-      "website": "",
-      "country": "Estonia",
-      "city": "",
-      "coordinates": null,
-      "associated_projects": ["x-road"],
-      "partnerships": [],
-      "funders": [],
-      "staff": [],
-      "github_org": "nordic-institute",
       "linkedin": "",
       "governance_role": "steward",
       "aliases": [],
