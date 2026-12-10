@@ -112,6 +112,53 @@ function releaseRequestSlot(): void {
   if (next) next();
 }
 
+/* ── Request accounting ──────────────────────────────────────────────────── */
+
+export interface RateLimitReading {
+  limit: number;
+  remaining: number;
+  /** When the window resets, in seconds since the epoch. */
+  reset: number;
+}
+
+const requestCounts = new Map<string, number>();
+const rateLimits = new Map<string, RateLimitReading>();
+
+/** Count one request attempt, retries included, by host and method; note any rate-limit headers. */
+function countRequest(url: string, method: string, response?: Response): void {
+  let host = "unknown";
+  try {
+    host = new URL(url).host;
+  } catch {
+    // counted as unknown
+  }
+  const key = `${host} ${method}`;
+  requestCounts.set(key, (requestCounts.get(key) ?? 0) + 1);
+
+  const resource = response?.headers.get("x-ratelimit-resource");
+  const limit = Number(response?.headers.get("x-ratelimit-limit"));
+  const remaining = Number(response?.headers.get("x-ratelimit-remaining"));
+  const reset = Number(response?.headers.get("x-ratelimit-reset"));
+  if (!resource || !Number.isFinite(limit) || !Number.isFinite(remaining)) return;
+  const readingKey = `${host} ${resource}`;
+  const previous = rateLimits.get(readingKey);
+  // Responses arrive out of order: within one window keep the lowest remaining count seen.
+  if (!previous || reset > previous.reset || remaining < previous.remaining) {
+    rateLimits.set(readingKey, { limit, remaining, reset: Number.isFinite(reset) ? reset : 0 });
+  }
+}
+
+/** Requests made so far in this process, and the latest rate-limit reading per host and resource. */
+export function requestSummary(): {
+  requests: Record<string, number>;
+  rateLimits: Record<string, RateLimitReading>;
+} {
+  return {
+    requests: Object.fromEntries(requestCounts),
+    rateLimits: Object.fromEntries(rateLimits)
+  };
+}
+
 /* ── Retry and rate-limit helpers ────────────────────────────────────────── */
 
 function parseRetryAfterSeconds(response: Response): number | null {
@@ -225,7 +272,9 @@ export async function fetchJsonObservation<T>(
         },
         signal: controller.signal
       });
+      countRequest(url, method, response);
     } catch (error) {
+      countRequest(url, method);
       const timedOut =
         error instanceof Error && (error.name === "AbortError" || /aborted/i.test(error.message));
       const invalidUrl = error instanceof TypeError && !URL.canParse(url);
@@ -393,6 +442,7 @@ export async function fetchTextWithCache(
 
   try {
     const response = await fetch(url, { headers, signal: controller.signal });
+    countRequest(url, "GET", response);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const text = await response.text();
     await mkdir(path.dirname(filePath), { recursive: true });
