@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { rm } from "node:fs/promises";
 import path from "node:path";
-import { fetchJsonObservation } from "../scripts/lib/fetch";
+import { fetchJsonObservation, requestSummary } from "../scripts/lib/fetch";
 
 const cacheDir = path.resolve("data/raw-test");
 const url = "https://api.github.com/repos/owner/repo";
@@ -143,5 +143,28 @@ describe("fetchJsonObservation", () => {
     });
     expect(observation.state).toBe("timeout");
     expect(observation.value).toBeNull();
+  });
+
+  it("counts requests by host and method, and keeps the lowest rate limit left", async () => {
+    const before = requestSummary().requests["api.github.com GET"] ?? 0;
+    let remaining = 4_000;
+    mockFetch(() =>
+      json({ ok: true }, 200, {
+        "x-ratelimit-resource": "core",
+        "x-ratelimit-limit": "5000",
+        "x-ratelimit-remaining": String((remaining -= 1)),
+        "x-ratelimit-reset": "4102444800"
+      })
+    );
+    for (const key of ["github/count-1", "github/count-2", "github/count-3"]) {
+      await fetchJsonObservation(url, { cacheKey: key, cacheDir });
+    }
+    const { requests, rateLimits } = requestSummary();
+    expect(requests["api.github.com GET"] - before).toBe(3);
+    expect(rateLimits["api.github.com core"]).toEqual({
+      limit: 5000,
+      remaining: 3_997,
+      reset: 4102444800
+    });
   });
 });
