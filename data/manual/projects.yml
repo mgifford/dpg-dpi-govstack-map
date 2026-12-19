@@ -1658,10 +1658,10 @@
   website: https://www.openelis-global.org
   project_page: https://digitalpublicgoods.net
   repository_urls:
-    - https://github.com/Bahmni/OpenElis
+    - https://github.com/DIGI-UW/OpenELIS-Global-2
   documentation_urls:
     - https://openelis-global.org/documentation/
-  licenses: [GPL-3.0-or-later]
+  licenses: [MPL-2.0]
   tags: [lab, diagnostics, health, interoperability]
   governance_model: nonprofit
   funding_model: grant
