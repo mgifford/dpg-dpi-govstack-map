@@ -34,7 +34,7 @@
       ["standards/drupal", [33, 4.725, 34, 4.725, 35, 2.832, 36, 5.632, 37, 1.573]],
       ["governance/drupal", [38, 1.661]],
       ["orgs/drupal", [0, 4.101, 39, 3.652]],
-      ["licenses/drupal", [40, 1.677, 41, 0.969, 42, 3.076]],
+      ["licenses/drupal", [40, 1.697, 41, 0.959, 42, 3.194]],
       ["technologies/drupal", []],
       ["name/mosip", [43, 52.209]],
       [
@@ -56,7 +56,7 @@
       ["standards/mosip", [62, 3.28, 63, 4.725, 64, 3.203, 65, 4.456, 66, 5.632]],
       ["governance/mosip", [38, 1.661]],
       ["orgs/mosip", [38, 1.225, 43, 3.687, 67, 4.66, 68, 3.91]],
-      ["licenses/mosip", [41, 1.164, 69, 2.897]],
+      ["licenses/mosip", [41, 1.152, 69, 2.836]],
       ["technologies/mosip", []],
       ["name/dhis2", [70, 65.989]],
       [
@@ -81,7 +81,7 @@
       ["standards/dhis2", [87, 2.117, 88, 3.32, 89, 6.602]],
       ["governance/dhis2", [90, 3.595]],
       ["orgs/dhis2", [91, 4.413, 92, 6.118]],
-      ["licenses/dhis2", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/dhis2", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/dhis2", []],
       ["name/openmrs", [95, 52.209]],
       [
@@ -101,7 +101,7 @@
       ["standards/openmrs", [87, 2.316, 88, 3.633]],
       ["governance/openmrs", [108, 2.072]],
       ["orgs/openmrs", [95, 4.841, 109, 3.402]],
-      ["licenses/openmrs", [41, 1.164, 69, 2.897]],
+      ["licenses/openmrs", [41, 1.152, 69, 2.836]],
       ["technologies/openmrs", []],
       ["name/openspp", [110, 59.582]],
       [
@@ -120,7 +120,7 @@
       ["standards/openspp", [37, 2.228]],
       ["governance/openspp", [108, 2.072]],
       ["orgs/openspp", [39, 3.652, 110, 5.524]],
-      ["licenses/openspp", [121, 1.916, 122, 1.281]],
+      ["licenses/openspp", [121, 1.915, 122, 1.292]],
       ["technologies/openspp", []],
       ["name/ckan", [123, 59.582]],
       [
@@ -139,7 +139,7 @@
       ["standards/ckan", [131, 6.523, 132, 4.313]],
       ["governance/ckan", [38, 1.661]],
       ["orgs/ckan", [39, 3.652, 123, 5.524]],
-      ["licenses/ckan", [121, 1.916, 122, 1.281]],
+      ["licenses/ckan", [121, 1.915, 122, 1.292]],
       ["technologies/ckan", []],
       ["name/dkan", [133, 65.989]],
       [
@@ -158,7 +158,7 @@
       ["standards/dkan", [131, 5.961, 137, 1.403, 138, 5.539]],
       ["governance/dkan", [139, 3.181, 140, 3.284]],
       ["orgs/dkan", [141, 7.252]],
-      ["licenses/dkan", [40, 1.677, 41, 0.969, 42, 3.076]],
+      ["licenses/dkan", [40, 1.697, 41, 0.959, 42, 3.194]],
       ["technologies/dkan", []],
       ["name/mojaloop", [142, 55.361]],
       [
@@ -177,7 +177,7 @@
       ["standards/mojaloop", [154, 2.781, 155, 4.725, 156, 3.656, 157, 3.909, 158, 2.642]],
       ["governance/mojaloop", [38, 1.661]],
       ["orgs/mojaloop", [38, 1.608, 142, 5.133]],
-      ["licenses/mojaloop", [41, 1.164, 159, 1.616]],
+      ["licenses/mojaloop", [41, 1.152, 159, 1.615]],
       ["technologies/mojaloop", []],
       ["name/x-road", [160, 39.475, 161, 41.475]],
       [
@@ -197,7 +197,7 @@
       ["standards/x-road", [37, 1.697, 160, 4.577, 161, 4.809, 172, 3.946]],
       ["governance/x-road", [38, 1.661]],
       ["orgs/x-road", [173, 7.252]],
-      ["licenses/x-road", [174, 1.96]],
+      ["licenses/x-road", [174, 1.959]],
       ["technologies/x-road", []],
       ["name/opencrvs", [175, 59.582]],
       [
@@ -217,7 +217,7 @@
       ["standards/opencrvs", [37, 1.844, 87, 2.117, 88, 3.32]],
       ["governance/opencrvs", [108, 2.072]],
       ["orgs/opencrvs", [175, 6.548]],
-      ["licenses/opencrvs", [41, 1.164, 69, 2.897]],
+      ["licenses/opencrvs", [41, 1.152, 69, 2.836]],
       ["technologies/opencrvs", []],
       ["name/openimis", [183, 59.582]],
       [
@@ -236,7 +236,7 @@
       ["standards/openimis", [37, 2.018, 87, 2.316]],
       ["governance/openimis", [192, 5.707]],
       ["orgs/openimis", [183, 5.524, 193, 3.261]],
-      ["licenses/openimis", [121, 1.916, 122, 1.281]],
+      ["licenses/openimis", [121, 1.915, 122, 1.292]],
       ["technologies/openimis", []],
       ["name/rapidpro", [194, 65.989]],
       [
@@ -256,7 +256,7 @@
       ["standards/rapidpro", [37, 2.228]],
       ["governance/rapidpro", [139, 3.181, 140, 3.284]],
       ["orgs/rapidpro", [205, 7.252]],
-      ["licenses/rapidpro", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/rapidpro", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/rapidpro", []],
       ["name/bahmni", [206, 59.582]],
       [
@@ -275,7 +275,7 @@
       ["standards/bahmni", [87, 2.316, 88, 3.633]],
       ["governance/bahmni", [108, 2.072]],
       ["orgs/bahmni", [206, 5.524, 212, 5.524]],
-      ["licenses/bahmni", [121, 1.916, 122, 1.281]],
+      ["licenses/bahmni", [121, 1.915, 122, 1.292]],
       ["technologies/bahmni", []],
       ["name/digit", [13, 13.249]],
       [
@@ -294,7 +294,7 @@
       ["standards/digit", [37, 1.844, 137, 1.403, 218, 5.961]],
       ["governance/digit", [38, 1.661]],
       ["orgs/digit", [38, 1.608, 219, 6.118]],
-      ["licenses/digit", [174, 1.96]],
+      ["licenses/digit", [174, 1.959]],
       ["technologies/digit", []],
       ["name/sunbird", [220, 42.837]],
       [
@@ -313,7 +313,7 @@
       ["standards/sunbird", [37, 2.018, 224, 7.224]],
       ["governance/sunbird", [38, 1.661]],
       ["orgs/sunbird", [38, 1.608, 225, 4.607]],
-      ["licenses/sunbird", [174, 1.96]],
+      ["licenses/sunbird", [174, 1.959]],
       ["technologies/sunbird", []],
       ["name/openg2p", [226, 59.582]],
       [
@@ -332,7 +332,7 @@
       ["standards/openg2p", [37, 1.844, 64, 3.755, 117, 5.223]],
       ["governance/openg2p", [38, 1.661]],
       ["orgs/openg2p", [38, 1.608, 226, 5.524]],
-      ["licenses/openg2p", [41, 1.164, 69, 2.897]],
+      ["licenses/openg2p", [41, 1.152, 69, 2.836]],
       ["technologies/openg2p", []],
       ["name/openemis", [230, 65.989]],
       [
@@ -351,7 +351,7 @@
       ["standards/openemis", [37, 2.228]],
       ["governance/openemis", [239, 5.707]],
       ["orgs/openemis", [240, 7.252]],
-      ["licenses/openemis", [40, 2.014, 122, 1.281]],
+      ["licenses/openemis", [40, 2.038, 122, 1.292]],
       ["technologies/openemis", []],
       ["name/openlmis", [241, 59.582]],
       [
@@ -370,7 +370,7 @@
       ["standards/openlmis", [37, 2.018, 87, 2.316]],
       ["governance/openlmis", [108, 2.072]],
       ["orgs/openlmis", [193, 3.261, 241, 5.524]],
-      ["licenses/openlmis", [121, 1.916, 122, 1.281]],
+      ["licenses/openlmis", [121, 1.915, 122, 1.292]],
       ["technologies/openlmis", []],
       ["name/sovereign-cloud-stack", [213, 27.399, 250, 36.479, 251, 23.663]],
       [
@@ -389,7 +389,7 @@
       ["standards/sovereign-cloud-stack", [37, 2.228]],
       ["governance/sovereign-cloud-stack", [192, 5.707]],
       ["orgs/sovereign-cloud-stack", [108, 2.006, 257, 6.118]],
-      ["licenses/sovereign-cloud-stack", [41, 1.164, 159, 1.616]],
+      ["licenses/sovereign-cloud-stack", [41, 1.152, 159, 1.615]],
       ["technologies/sovereign-cloud-stack", []],
       ["name/baserow", [258, 59.582]],
       [
@@ -447,10 +447,10 @@
       ["countries/camunda-platform", []],
       ["sdgs/camunda-platform", [29, 0.176, 30, 2.864, 31, 7.86]],
       ["dpi_domains/camunda-platform", [11, 0.488, 14, 0.214, 32, 0.792, 76, 0.653]],
-      ["standards/camunda-platform", [37, 1.697, 41, 1.329, 277, 4.809, 280, 6.078]],
+      ["standards/camunda-platform", [37, 1.697, 41, 1.316, 277, 4.809, 280, 6.078]],
       ["governance/camunda-platform", [139, 3.181, 140, 3.284]],
       ["orgs/camunda-platform", [274, 6.548]],
-      ["licenses/camunda-platform", [41, 1.164, 159, 1.616]],
+      ["licenses/camunda-platform", [41, 1.152, 159, 1.615]],
       ["technologies/camunda-platform", []],
       ["name/diia-engine", [281, 65.989]],
       [
@@ -469,7 +469,7 @@
       ["standards/diia-engine", [37, 2.228]],
       ["governance/diia-engine", [14, 0.633, 140, 3.284]],
       ["orgs/diia-engine", [195, 3.158, 285, 5.291, 286, 2.942]],
-      ["licenses/diia-engine", [41, 1.164, 159, 1.616]],
+      ["licenses/diia-engine", [41, 1.152, 159, 1.615]],
       ["technologies/diia-engine", []],
       ["name/prozorro-sale", [287, 65.989]],
       [
@@ -488,7 +488,7 @@
       ["standards/prozorro-sale", [37, 2.018, 296, 6.061]],
       ["governance/prozorro-sale", [8, 1.179, 268, 3.401]],
       ["orgs/prozorro-sale", [290, 5.133, 297, 6.118]],
-      ["licenses/prozorro-sale", [41, 1.164, 159, 1.616]],
+      ["licenses/prozorro-sale", [41, 1.152, 159, 1.615]],
       ["technologies/prozorro-sale", []],
       ["name/odk", [298, 59.582]],
       [
@@ -508,7 +508,7 @@
       ["standards/odk", [37, 2.228]],
       ["governance/odk", [108, 2.072]],
       ["orgs/odk", [108, 2.006, 298, 5.524]],
-      ["licenses/odk", [41, 1.164, 159, 1.616]],
+      ["licenses/odk", [41, 1.152, 159, 1.615]],
       ["technologies/odk", []],
       ["name/kobotoolbox", [306, 59.582]],
       [
@@ -528,7 +528,7 @@
       ["standards/kobotoolbox", [37, 2.228]],
       ["governance/kobotoolbox", [273, 4.103]],
       ["orgs/kobotoolbox", [306, 6.548]],
-      ["licenses/kobotoolbox", [121, 1.916, 122, 1.281]],
+      ["licenses/kobotoolbox", [121, 1.915, 122, 1.292]],
       ["technologies/kobotoolbox", []],
       ["name/gnu-health", [71, 10.232, 315, 47.332]],
       [
@@ -547,7 +547,7 @@
       ["standards/gnu-health", [87, 2.316, 88, 3.633]],
       ["governance/gnu-health", [273, 4.103]],
       ["orgs/gnu-health", [315, 5.524, 318, 6.118]],
-      ["licenses/gnu-health", [40, 1.677, 42, 3.076, 122, 1.066]],
+      ["licenses/gnu-health", [40, 1.697, 42, 3.194, 122, 1.076]],
       ["technologies/gnu-health", []],
       ["name/opensrp", [319, 65.989]],
       [
@@ -567,7 +567,7 @@
       ["standards/opensrp", [37, 2.018, 87, 2.316]],
       ["governance/opensrp", [273, 4.103]],
       ["orgs/opensrp", [322, 7.252]],
-      ["licenses/opensrp", [41, 1.164, 159, 1.616]],
+      ["licenses/opensrp", [41, 1.152, 159, 1.615]],
       ["technologies/opensrp", []],
       ["name/openfn", [323, 59.582]],
       [
@@ -587,7 +587,7 @@
       ["standards/openfn", [37, 1.844, 137, 1.403, 218, 5.961]],
       ["governance/openfn", [273, 4.103]],
       ["orgs/openfn", [323, 6.548]],
-      ["licenses/openfn", [121, 1.916, 122, 1.281]],
+      ["licenses/openfn", [121, 1.915, 122, 1.292]],
       ["technologies/openfn", []],
       ["name/commcare", [326, 65.989]],
       [
@@ -607,7 +607,7 @@
       ["standards/commcare", [37, 2.018, 87, 2.316]],
       ["governance/commcare", [139, 4.103]],
       ["orgs/commcare", [327, 7.252]],
-      ["licenses/commcare", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/commcare", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/commcare", []],
       ["name/openelis-global", [1, 2.889, 73, 21.472]],
       [
@@ -629,7 +629,7 @@
       ["standards/openelis-global", [87, 2.316, 88, 3.633]],
       ["governance/openelis-global", [273, 4.103]],
       ["orgs/openelis-global", [1, 0.292, 38, 1.391, 73, 2.167]],
-      ["licenses/openelis-global", [40, 1.677, 42, 3.076, 122, 1.066]],
+      ["licenses/openelis-global", [41, 1.152, 69, 2.836]],
       ["technologies/openelis-global", []],
       ["name/ushahidi", [332, 59.582]],
       [
@@ -651,7 +651,7 @@
       ["standards/ushahidi", [37, 2.018, 340, 3.932]],
       ["governance/ushahidi", [273, 4.103]],
       ["orgs/ushahidi", [332, 5.524, 341, 4.841]],
-      ["licenses/ushahidi", [121, 1.916, 122, 1.281]],
+      ["licenses/ushahidi", [121, 1.915, 122, 1.292]],
       ["technologies/ushahidi", []],
       ["name/opentenure", [342, 65.989]],
       [
@@ -671,7 +671,7 @@
       ["standards/opentenure", [37, 2.018, 340, 3.932]],
       ["governance/opentenure", [239, 5.707]],
       ["orgs/opentenure", [348, 3.459]],
-      ["licenses/opentenure", [41, 1.164, 69, 2.897]],
+      ["licenses/opentenure", [41, 1.152, 69, 2.836]],
       ["technologies/opentenure", []],
       ["name/apache-fineract", [159, 15.917, 349, 52.422]],
       [
@@ -690,7 +690,7 @@
       ["standards/apache-fineract", [37, 1.844, 154, 3.261, 155, 5.539]],
       ["governance/apache-fineract", [38, 1.661]],
       ["orgs/apache-fineract", [38, 1.391, 143, 0.236, 159, 1.606]],
-      ["licenses/apache-fineract", [41, 1.164, 159, 1.616]],
+      ["licenses/apache-fineract", [41, 1.152, 159, 1.615]],
       ["technologies/apache-fineract", []],
       ["name/aam-digital", [13, 10.525, 353, 47.332]],
       [
@@ -728,7 +728,7 @@
       ],
       ["governance/aam-digital", [386, 1.678]],
       ["orgs/aam-digital", [13, 1.062, 353, 4.777, 387, 4.777]],
-      ["licenses/aam-digital", [40, 2.014, 122, 1.281]],
+      ["licenses/aam-digital", [40, 2.038, 122, 1.292]],
       ["technologies/aam-digital", []],
       ["name/accessible-kazakhstan", [18, 17.582, 388, 24.191]],
       [
@@ -747,7 +747,7 @@
       ["standards/accessible-kazakhstan", [380, 1.582, 381, 1.68, 382, 2.718, 397, 3.54]],
       ["governance/accessible-kazakhstan", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/accessible-kazakhstan", [8, 1.121, 38, 1.225, 400, 3.509, 401, 4.66]],
-      ["licenses/accessible-kazakhstan", [41, 1.164, 159, 1.616]],
+      ["licenses/accessible-kazakhstan", [41, 1.152, 159, 1.615]],
       ["technologies/accessible-kazakhstan", []],
       [
         "name/accessible-medical-records-via-integrated-technologies",
@@ -789,7 +789,7 @@
         "orgs/accessible-medical-records-via-integrated-technologies",
         [4, 0.635, 125, 2.094, 420, 4.164, 421, 4.164, 422, 2.368]
       ],
-      ["licenses/accessible-medical-records-via-integrated-technologies", [40, 2.014, 122, 1.281]],
+      ["licenses/accessible-medical-records-via-integrated-technologies", [40, 2.038, 122, 1.292]],
       ["technologies/accessible-medical-records-via-integrated-technologies", []],
       ["name/accessmod", [423, 59.582]],
       [
@@ -825,7 +825,7 @@
       ],
       ["governance/accessmod", [90, 3.595]],
       ["orgs/accessmod", [91, 3.361, 448, 4.66, 449, 4.66, 450, 3.509]],
-      ["licenses/accessmod", [122, 1.281, 451, 4.009]],
+      ["licenses/accessmod", [122, 1.292, 451, 4.006]],
       ["technologies/accessmod", []],
       [
         "name/advocacy-training-for-community-health-workers",
@@ -859,7 +859,7 @@
       ],
       [
         "licenses/advocacy-training-for-community-health-workers",
-        [467, 1.319, 468, 2.635, 469, 2.024, 470, 1.383]
+        [467, 1.317, 468, 2.633, 469, 2.022, 470, 1.382]
       ],
       ["technologies/advocacy-training-for-community-health-workers", []],
       ["name/african-storybook", [471, 24.589, 472, 43.979]],
@@ -890,7 +890,7 @@
         "orgs/african-storybook",
         [125, 1.893, 222, 1.388, 368, 1.277, 432, 3.398, 471, 1.765, 489, 3.764]
       ],
-      ["licenses/african-storybook", [467, 1.849, 470, 1.94]],
+      ["licenses/african-storybook", [467, 1.847, 470, 1.938]],
       ["technologies/african-storybook", []],
       ["name/agrios", [490, 59.582]],
       [
@@ -919,7 +919,7 @@
       ["standards/agrios", [137, 1.291, 384, 1.68, 385, 1.906, 447, 2.359]],
       ["governance/agrios", [386, 1.678]],
       ["orgs/agrios", [507, 3.749, 508, 4.413]],
-      ["licenses/agrios", [41, 0.83, 69, 2.066, 122, 0.914, 451, 2.859]],
+      ["licenses/agrios", [41, 0.821, 69, 2.022, 122, 0.922, 451, 2.856]],
       ["technologies/agrios", []],
       ["name/agris-open-data-set", [1, 2.047, 103, 18.683, 124, 1.066, 493, 27.973]],
       [
@@ -946,7 +946,7 @@
       ],
       ["governance/agris-open-data-set", [527, 2.702]],
       ["orgs/agris-open-data-set", [348, 3.459]],
-      ["licenses/agris-open-data-set", [467, 1.849, 470, 1.94]],
+      ["licenses/agris-open-data-set", [467, 1.847, 470, 1.938]],
       ["technologies/agris-open-data-set", []],
       ["name/agritech-observatory", [528, 47.332, 529, 43.979]],
       [
@@ -983,7 +983,7 @@
         "orgs/agritech-observatory",
         [348, 1.795, 533, 2.978, 534, 2.443, 535, 3.398, 536, 1.683, 537, 3.398]
       ],
-      ["licenses/agritech-observatory", [467, 1.849, 470, 1.94]],
+      ["licenses/agritech-observatory", [467, 1.847, 470, 1.938]],
       ["technologies/agritech-observatory", []],
       ["name/agrontology", [562, 59.582]],
       [
@@ -1007,7 +1007,7 @@
       ["standards/agrontology", [132, 3.629, 383, 1.329, 447, 2.359, 567, 5.099]],
       ["governance/agrontology", [527, 2.702]],
       ["orgs/agrontology", [348, 3.459]],
-      ["licenses/agrontology", [467, 1.849, 470, 1.94]],
+      ["licenses/agrontology", [467, 1.847, 470, 1.938]],
       ["technologies/agrontology", []],
       ["name/agrovoc-multilingual-thesaurus", [573, 36.479, 574, 36.479, 579, 31.363]],
       [
@@ -1036,7 +1036,7 @@
       ],
       ["governance/agrovoc-multilingual-thesaurus", [527, 2.702]],
       ["orgs/agrovoc-multilingual-thesaurus", [348, 3.459]],
-      ["licenses/agrovoc-multilingual-thesaurus", [467, 1.849, 470, 1.94]],
+      ["licenses/agrovoc-multilingual-thesaurus", [467, 1.847, 470, 1.938]],
       ["technologies/agrovoc-multilingual-thesaurus", []],
       ["name/aid-management-platform", [4, 6.635, 19, 8.174, 589, 25.958]],
       [
@@ -1061,7 +1061,7 @@
       ["standards/aid-management-platform", [137, 1.535, 597, 5.716]],
       ["governance/aid-management-platform", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/aid-management-platform", [109, 2.942, 503, 1.928, 598, 4.439]],
-      ["licenses/aid-management-platform", [40, 2.014, 122, 1.281]],
+      ["licenses/aid-management-platform", [40, 2.038, 122, 1.292]],
       ["technologies/aid-management-platform", []],
       ["name/altinn", [599, 59.582]],
       [
@@ -1081,14 +1081,14 @@
       [
         "standards/altinn",
         [
-          37, 0.775, 41, 0.607, 122, 0.668, 153, 0.843, 277, 2.196, 379, 0.88, 380, 0.722, 381,
+          37, 0.775, 41, 0.601, 122, 0.674, 153, 0.843, 277, 2.196, 379, 0.88, 380, 0.722, 381,
           0.767, 382, 1.241, 383, 0.607, 417, 0.964, 445, 1.137, 447, 1.077, 462, 1.281, 606, 1.261,
           607, 2.506, 608, 1.261, 609, 1.186, 610, 1.347
         ]
       ],
       ["governance/altinn", [14, 0.816]],
       ["orgs/altinn", [135, 3.242, 611, 3.984, 612, 4.439]],
-      ["licenses/altinn", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/altinn", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/altinn", []],
       ["name/android-fhir-sdk", [87, 13.941, 613, 32.743, 614, 30.18]],
       [
@@ -1117,7 +1117,7 @@
       ["standards/android-fhir-sdk", [87, 2.557]],
       ["governance/android-fhir-sdk", [386, 1.678]],
       ["orgs/android-fhir-sdk", [621, 5.738]],
-      ["licenses/android-fhir-sdk", [41, 1.164, 159, 1.616]],
+      ["licenses/android-fhir-sdk", [41, 1.152, 159, 1.615]],
       ["technologies/android-fhir-sdk", []],
       ["name/avni", [622, 65.989]],
       [
@@ -1142,7 +1142,7 @@
       ],
       ["governance/avni", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/avni", [38, 1.608, 628, 6.118]],
-      ["licenses/avni", [121, 1.916, 122, 1.281]],
+      ["licenses/avni", [121, 1.915, 122, 1.292]],
       ["technologies/avni", []],
       ["name/bebbo-parenting-app", [361, 23.663, 629, 39.26, 630, 39.26]],
       [
@@ -1176,7 +1176,7 @@
       ],
       ["governance/bebbo-parenting-app", [527, 2.702]],
       ["orgs/bebbo-parenting-app", [651, 4.861]],
-      ["licenses/bebbo-parenting-app", [40, 2.014, 122, 1.281]],
+      ["licenses/bebbo-parenting-app", [40, 2.038, 122, 1.292]],
       [
         "technologies/bebbo-parenting-app",
         [
@@ -1209,7 +1209,7 @@
       ["standards/biomass-prediction-model", [137, 1.403, 384, 1.825, 385, 2.071]],
       ["governance/biomass-prediction-model", [386, 1.678]],
       ["orgs/biomass-prediction-model", [661, 5.524, 681, 5.524]],
-      ["licenses/biomass-prediction-model", [174, 1.304, 467, 1.539, 470, 1.615]],
+      ["licenses/biomass-prediction-model", [174, 1.303, 467, 1.538, 470, 1.614]],
       ["technologies/biomass-prediction-model", []],
       ["name/bisa-health", [71, 10.232, 682, 43.979]],
       [
@@ -1228,7 +1228,7 @@
       ["standards/bisa-health", [154, 3.568, 687, 7.224]],
       ["governance/bisa-health", [386, 1.678]],
       ["orgs/bisa-health", [71, 1.194, 682, 5.133]],
-      ["licenses/bisa-health", [174, 1.96]],
+      ["licenses/bisa-health", [174, 1.959]],
       ["technologies/bisa-health", []],
       ["name/boxtribute", [688, 59.582]],
       [
@@ -1254,7 +1254,7 @@
       ["standards/boxtribute", [137, 1.291, 380, 1.582, 381, 1.68, 700, 3.946]],
       ["governance/boxtribute", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/boxtribute", [688, 6.548]],
-      ["licenses/boxtribute", [41, 1.164, 159, 1.616]],
+      ["licenses/boxtribute", [41, 1.152, 159, 1.615]],
       ["technologies/boxtribute", []],
       ["name/camicroscope", [701, 65.989]],
       [
@@ -1276,7 +1276,7 @@
       ],
       ["governance/camicroscope", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/camicroscope", [91, 4.413, 710, 6.118]],
-      ["licenses/camicroscope", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/camicroscope", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/camicroscope", []],
       ["name/care", [1, 1.787, 406, 9.638, 641, 20.431, 693, 16.94, 711, 22.504]],
       [
@@ -1296,7 +1296,7 @@
       ["standards/care", [380, 1.365, 381, 1.45, 382, 2.346, 383, 1.147, 417, 1.822, 716, 3.405]],
       ["governance/care", [386, 1.678]],
       ["orgs/care", [1, 0.292, 406, 1.573, 711, 3.672]],
-      ["licenses/care", [174, 1.96]],
+      ["licenses/care", [174, 1.959]],
       ["technologies/care", []],
       ["name/cboard", [717, 59.582]],
       [
@@ -1322,7 +1322,7 @@
       ["standards/cboard", [137, 1.695]],
       ["governance/cboard", [386, 1.678]],
       ["orgs/cboard", [158, 2.87, 728, 6.118]],
-      ["licenses/cboard", [40, 2.014, 122, 1.281]],
+      ["licenses/cboard", [40, 2.038, 122, 1.292]],
       ["technologies/cboard", []],
       ["name/cfr", [729, 65.989]],
       [
@@ -1341,7 +1341,7 @@
       ["standards/cfr", [153, 2.005, 379, 2.093, 383, 1.443]],
       ["governance/cfr", [386, 1.678]],
       ["orgs/cfr", [739, 3.91, 740, 3.687, 741, 4.66, 742, 4.66]],
-      ["licenses/cfr", [174, 1.96]],
+      ["licenses/cfr", [174, 1.959]],
       ["technologies/cfr", []],
       ["name/chamilo", [743, 55.361]],
       [
@@ -1383,7 +1383,7 @@
       ],
       ["governance/chamilo", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/chamilo", [39, 3.652, 743, 5.133]],
-      ["licenses/chamilo", [40, 2.014, 122, 1.281]],
+      ["licenses/chamilo", [40, 2.038, 122, 1.292]],
       [
         "technologies/chamilo",
         [652, 0.254, 653, 0.197, 655, 0.273, 658, 0.273, 795, 0.303, 796, 0.303, 797, 0.303]
@@ -1406,7 +1406,7 @@
       ["standards/cider", [137, 1.535, 384, 1.997]],
       ["governance/cider", [90, 3.595]],
       ["orgs/cider", [91, 3.816, 804, 5.291, 805, 5.291]],
-      ["licenses/cider", [93, 2.412, 94, 2.412, 609, 1.895]],
+      ["licenses/cider", [93, 2.41, 94, 2.41, 609, 1.893]],
       ["technologies/cider", []],
       ["name/ciel-terminology", [806, 41.475, 807, 43.979]],
       [
@@ -1439,7 +1439,7 @@
       ],
       ["governance/ciel-terminology", [90, 3.595]],
       ["orgs/ciel-terminology", [702, 4.208, 820, 4.66, 821, 4.66, 822, 4.66]],
-      ["licenses/ciel-terminology", [467, 1.849, 470, 1.94]],
+      ["licenses/ciel-terminology", [467, 1.847, 470, 1.938]],
       ["technologies/ciel-terminology", []],
       ["name/citylearn", [823, 59.582]],
       [
@@ -1467,7 +1467,7 @@
           3.156
         ]
       ],
-      ["licenses/citylearn", [174, 1.96]],
+      ["licenses/citylearn", [174, 1.959]],
       ["technologies/citylearn", []],
       ["name/climweb", [847, 65.989]],
       [
@@ -1502,7 +1502,7 @@
       ],
       ["governance/climweb", [527, 2.702]],
       ["orgs/climweb", [869, 5.524, 870, 6.118]],
-      ["licenses/climweb", [174, 1.96]],
+      ["licenses/climweb", [174, 1.959]],
       ["technologies/climweb", []],
       ["name/code-your-future", [259, 28.528, 871, 41.475]],
       [
@@ -1521,7 +1521,7 @@
       ["standards/code-your-future", [22, 4.384, 873, 6.078, 874, 5.099, 875, 6.078]],
       ["governance/code-your-future", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/code-your-future", [259, 3.33, 871, 4.841]],
-      ["licenses/code-your-future", [467, 1.153, 469, 1.77, 470, 1.21, 876, 2.305, 877, 2.035]],
+      ["licenses/code-your-future", [467, 1.152, 469, 1.768, 470, 1.209, 876, 2.302, 877, 2.033]],
       ["technologies/code-your-future", []],
       ["name/codecarbon", [878, 59.582]],
       [
@@ -1542,7 +1542,7 @@
       ["standards/codecarbon", [137, 1.535, 385, 2.266]],
       ["governance/codecarbon", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/codecarbon", [259, 3.33, 670, 4.246]],
-      ["licenses/codecarbon", [174, 1.96]],
+      ["licenses/codecarbon", [174, 1.959]],
       ["technologies/codecarbon", []],
       ["name/coditeach", [893, 59.582]],
       [
@@ -1568,7 +1568,7 @@
       ],
       ["governance/coditeach", [386, 1.678]],
       ["orgs/coditeach", [904, 4.66, 905, 4.66, 906, 4.66, 907, 4.66]],
-      ["licenses/coditeach", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/coditeach", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/coditeach", []],
       ["name/community-health-toolkit", [71, 8.487, 108, 14.256, 908, 30.18]],
       [
@@ -1606,7 +1606,7 @@
       ],
       ["governance/community-health-toolkit", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/community-health-toolkit", [96, 3.434, 109, 2.942, 313, 1.696]],
-      ["licenses/community-health-toolkit", [121, 1.916, 122, 1.281]],
+      ["licenses/community-health-toolkit", [121, 1.915, 122, 1.292]],
       ["technologies/community-health-toolkit", []],
       ["name/comparia", [915, 52.209]],
       [
@@ -1633,7 +1633,7 @@
       ],
       ["governance/comparia", [14, 0.816]],
       ["orgs/comparia", [14, 0.602, 27, 1.563, 232, 3.124, 933, 3.91]],
-      ["licenses/comparia", [41, 1.164, 159, 1.616]],
+      ["licenses/comparia", [41, 1.152, 159, 1.615]],
       ["technologies/comparia", []],
       ["name/comparia-datatsets", [915, 41.475, 934, 52.422]],
       [
@@ -1660,7 +1660,7 @@
       ["standards/comparia-datatsets", [137, 1.197, 153, 1.71, 379, 1.786, 383, 1.231, 384, 1.557]],
       ["governance/comparia-datatsets", [14, 0.816]],
       ["orgs/comparia-datatsets", [27, 1.774, 232, 3.546, 933, 4.439]],
-      ["licenses/comparia-datatsets", [467, 1.849, 470, 1.94]],
+      ["licenses/comparia-datatsets", [467, 1.847, 470, 1.938]],
       ["technologies/comparia-datatsets", []],
       ["name/connect-for-life", [64, 29.816, 944, 47.332]],
       [
@@ -1691,7 +1691,7 @@
       ],
       ["governance/connect-for-life", [386, 1.678]],
       ["orgs/connect-for-life", [139, 2.443, 955, 3.398, 956, 3.764, 957, 3.764, 958, 5.129]],
-      ["licenses/connect-for-life", [41, 1.164, 69, 2.897]],
+      ["licenses/connect-for-life", [41, 1.152, 69, 2.836]],
       ["technologies/connect-for-life", []],
       ["name/consul-democracy", [959, 43.979, 960, 41.475]],
       [
@@ -1734,7 +1734,7 @@
           977, 1.448, 978, 1.269
         ]
       ],
-      ["licenses/consul-democracy", [121, 1.916, 122, 1.281]],
+      ["licenses/consul-democracy", [121, 1.915, 122, 1.292]],
       ["technologies/consul-democracy", []],
       [
         "name/convexity-humanitarian-aid-transfer-solution-chats",
@@ -1773,7 +1773,7 @@
         "orgs/convexity-humanitarian-aid-transfer-solution-chats",
         [339, 2.764, 394, 3.816, 979, 4.777]
       ],
-      ["licenses/convexity-humanitarian-aid-transfer-solution-chats", [121, 1.916, 122, 1.281]],
+      ["licenses/convexity-humanitarian-aid-transfer-solution-chats", [121, 1.915, 122, 1.292]],
       ["technologies/convexity-humanitarian-aid-transfer-solution-chats", []],
       ["name/coop", [1001, 55.361]],
       [
@@ -1800,7 +1800,7 @@
       ],
       ["governance/coop", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/coop", [1, 0.23, 325, 1.706, 390, 2.368, 1012, 3.494, 1013, 3.295]],
-      ["licenses/coop", [41, 1.164, 159, 1.616]],
+      ["licenses/coop", [41, 1.152, 159, 1.615]],
       ["technologies/coop", []],
       ["name/cqube", [1014, 59.582]],
       [
@@ -1827,7 +1827,7 @@
       ],
       ["governance/cqube", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/cqube", [38, 1.608, 225, 4.607]],
-      ["licenses/cqube", [174, 1.96]],
+      ["licenses/cqube", [174, 1.959]],
       ["technologies/cqube", []],
       ["name/creative-commons-legal-tools", [325, 15.215, 1024, 33.54, 1025, 22.765, 1026, 26.793]],
       [
@@ -1879,7 +1879,7 @@
       ["standards/creative-commons-legal-tools", [153, 2.005, 379, 2.093, 383, 1.443]],
       ["governance/creative-commons-legal-tools", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/creative-commons-legal-tools", [1024, 5.524, 1025, 3.749]],
-      ["licenses/creative-commons-legal-tools", [467, 1.319, 470, 1.383, 876, 2.635, 877, 2.327]],
+      ["licenses/creative-commons-legal-tools", [467, 1.317, 470, 1.382, 876, 2.633, 877, 2.325]],
       ["technologies/creative-commons-legal-tools", []],
       ["name/credebl", [1069, 59.582]],
       [
@@ -1902,7 +1902,7 @@
       ["standards/credebl", [1077, 6.061, 1078, 6.523]],
       ["governance/credebl", [386, 1.678]],
       ["orgs/credebl", [1079, 7.252]],
-      ["licenses/credebl", [41, 1.164, 159, 1.616]],
+      ["licenses/credebl", [41, 1.152, 159, 1.615]],
       ["technologies/credebl", []],
       ["name/crosscut", [1080, 55.361]],
       [
@@ -1931,7 +1931,7 @@
       ],
       ["governance/crosscut", [386, 1.678]],
       ["orgs/crosscut", [1080, 6.084]],
-      ["licenses/crosscut", [876, 3.695, 877, 3.262]],
+      ["licenses/crosscut", [876, 3.692, 877, 3.26]],
       ["technologies/crosscut", []],
       ["name/dalgo", [1088, 59.582]],
       [
@@ -1957,7 +1957,7 @@
       ],
       ["governance/dalgo", [386, 1.678]],
       ["orgs/dalgo", [158, 2.87, 1091, 5.524]],
-      ["licenses/dalgo", [121, 1.916, 122, 1.281]],
+      ["licenses/dalgo", [121, 1.915, 122, 1.292]],
       ["technologies/dalgo", []],
       ["name/data-norge", [124, 1.504, 1092, 52.422]],
       [
@@ -1984,7 +1984,7 @@
       ],
       ["governance/data-norge", [14, 0.816]],
       ["orgs/data-norge", [13, 1.062, 135, 3.242, 611, 3.984]],
-      ["licenses/data-norge", [41, 1.164, 159, 1.616]],
+      ["licenses/data-norge", [41, 1.152, 159, 1.615]],
       ["technologies/data-norge", []],
       ["name/data-observation-toolkit", [124, 1.248, 908, 30.18, 1099, 43.482]],
       [
@@ -2007,7 +2007,7 @@
       ],
       ["governance/data-observation-toolkit", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/data-observation-toolkit", [1108, 7.252]],
-      ["licenses/data-observation-toolkit", [174, 1.96]],
+      ["licenses/data-observation-toolkit", [174, 1.959]],
       ["technologies/data-observation-toolkit", []],
       ["name/data-to-policy-navigator", [124, 1.248, 395, 34.402, 1109, 26.647]],
       [
@@ -2028,7 +2028,7 @@
       ["standards/data-to-policy-navigator", [380, 1.88, 381, 1.997]],
       ["governance/data-to-policy-navigator", [527, 2.702]],
       ["orgs/data-to-policy-navigator", [23, 0.953, 102, 2.261, 286, 2.592, 503, 1.698]],
-      ["licenses/data-to-policy-navigator", [122, 0.914, 467, 1.319, 468, 2.635, 469, 2.024]],
+      ["licenses/data-to-policy-navigator", [122, 0.922, 467, 1.317, 468, 2.633, 469, 2.022]],
       ["technologies/data-to-policy-navigator", []],
       [
         "name/database-of-greek-and-latin-conjectural-emendations-attested-in-mss",
@@ -2077,7 +2077,7 @@
       ],
       [
         "licenses/database-of-greek-and-latin-conjectural-emendations-attested-in-mss",
-        [877, 3.262, 1130, 4.212]
+        [877, 3.26, 1130, 4.209]
       ],
       ["technologies/database-of-greek-and-latin-conjectural-emendations-attested-in-mss", []],
       ["name/decidim", [1131, 55.361]],
@@ -2104,7 +2104,7 @@
       ],
       ["governance/decidim", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/decidim", [39, 2.782, 143, 0.208, 424, 1.909, 1131, 3.91]],
-      ["licenses/decidim", [121, 1.916, 122, 1.281]],
+      ["licenses/decidim", [121, 1.915, 122, 1.292]],
       ["technologies/decidim", []],
       ["name/deon", [1134, 59.582]],
       [
@@ -2125,7 +2125,7 @@
       ["standards/deon", [153, 1.846, 380, 1.582, 647, 3.176, 1145, 5.488]],
       ["governance/deon", [386, 1.678]],
       ["orgs/deon", [1146, 6.548]],
-      ["licenses/deon", [174, 1.96]],
+      ["licenses/deon", [174, 1.959]],
       ["technologies/deon", []],
       ["name/designsystemet", [1147, 59.582]],
       [
@@ -2154,7 +2154,7 @@
       ],
       ["governance/designsystemet", [14, 0.816]],
       ["orgs/designsystemet", [135, 3.242, 611, 3.984, 612, 4.439]],
-      ["licenses/designsystemet", [174, 1.96]],
+      ["licenses/designsystemet", [174, 1.959]],
       ["technologies/designsystemet", []],
       [
         "name/provenance-services-with-smart-data-agreements-using-data-exchange-protocols",
@@ -2209,7 +2209,7 @@
       ],
       [
         "licenses/provenance-services-with-smart-data-agreements-using-data-exchange-protocols",
-        [41, 1.164, 159, 1.616]
+        [41, 1.152, 159, 1.615]
       ],
       [
         "technologies/provenance-services-with-smart-data-agreements-using-data-exchange-protocols",
@@ -2243,7 +2243,7 @@
       ],
       ["governance/dicra", [527, 2.702]],
       ["orgs/dicra", [23, 0.953, 102, 2.261, 286, 2.592, 503, 1.698]],
-      ["licenses/dicra", [174, 1.96]],
+      ["licenses/dicra", [174, 1.959]],
       ["technologies/dicra", []],
       ["name/digital-impact-exchange", [13, 8.73, 162, 21.869, 465, 27.399]],
       [
@@ -2270,7 +2270,7 @@
       ],
       ["governance/digital-impact-exchange", []],
       ["orgs/digital-impact-exchange", [13, 1.062, 465, 3.334, 1187, 4.439]],
-      ["licenses/digital-impact-exchange", [121, 1.916, 122, 1.281]],
+      ["licenses/digital-impact-exchange", [121, 1.915, 122, 1.292]],
       ["technologies/digital-impact-exchange", []],
       [
         "name/docs-collaborative-text-editing",
@@ -2298,7 +2298,7 @@
         "orgs/docs-collaborative-text-editing",
         [1152, 2.476, 1193, 2.88, 1194, 2.88, 1195, 2.88, 1196, 2.88, 1197, 2.88, 1198, 2.88]
       ],
-      ["licenses/docs-collaborative-text-editing", [174, 1.96]],
+      ["licenses/docs-collaborative-text-editing", [174, 1.959]],
       ["technologies/docs-collaborative-text-editing", []],
       ["name/doptor-open-data", [1, 2.397, 124, 1.248, 1199, 39.26]],
       [
@@ -2329,7 +2329,7 @@
           2.15, 1209, 2.15, 1210, 2.046
         ]
       ],
-      ["licenses/doptor-open-data", [467, 1.849, 470, 1.94]],
+      ["licenses/doptor-open-data", [467, 1.847, 470, 1.938]],
       ["technologies/doptor-open-data", []],
       ["name/e-heza", [292, 36.385, 1211, 47.332]],
       [
@@ -2359,7 +2359,7 @@
       ],
       ["governance/e-heza", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/e-heza", [71, 1.033, 73, 2.167, 1214, 5.291]],
-      ["licenses/e-heza", [41, 1.164, 159, 1.616]],
+      ["licenses/e-heza", [41, 1.152, 159, 1.615]],
       ["technologies/e-heza", []],
       ["name/ekshop-marketplace", [293, 39.475, 1215, 47.332]],
       [
@@ -2395,7 +2395,7 @@
           2.15, 1209, 2.15, 1210, 2.046
         ]
       ],
-      ["licenses/ekshop-marketplace", [41, 1.164, 159, 1.616]],
+      ["licenses/ekshop-marketplace", [41, 1.152, 159, 1.615]],
       ["technologies/ekshop-marketplace", []],
       ["name/element", [526, 45.802]],
       [
@@ -2435,7 +2435,7 @@
       ],
       ["governance/element", [386, 1.678]],
       ["orgs/element", [526, 3.672, 1229, 4.186, 1230, 3.816]],
-      ["licenses/element", [121, 1.916, 122, 1.281]],
+      ["licenses/element", [121, 1.915, 122, 1.292]],
       ["technologies/element", []],
       ["name/energy-access-explorer", [18, 14.583, 541, 36.479, 834, 29.145]],
       [
@@ -2470,7 +2470,7 @@
       ],
       ["governance/energy-access-explorer", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/energy-access-explorer", [101, 2.879, 125, 2.661, 365, 3.081]],
-      ["licenses/energy-access-explorer", [174, 1.96]],
+      ["licenses/energy-access-explorer", [174, 1.959]],
       ["technologies/energy-access-explorer", []],
       ["name/epico", [1240, 65.989]],
       [
@@ -2489,7 +2489,7 @@
       ["standards/epico", []],
       ["governance/epico", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/epico", [739, 5.133, 740, 4.841]],
-      ["licenses/epico", [174, 1.96]],
+      ["licenses/epico", [174, 1.959]],
       ["technologies/epico", []],
       ["name/ersilia-model-hub", [267, 26.647, 389, 21.476, 1245, 36.479]],
       [
@@ -2515,7 +2515,7 @@
       ],
       ["governance/ersilia-model-hub", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/ersilia-model-hub", [1, 0.257, 2, 0.805, 193, 2.484, 1245, 3.91]],
-      ["licenses/ersilia-model-hub", [40, 2.014, 122, 1.281]],
+      ["licenses/ersilia-model-hub", [40, 2.038, 122, 1.292]],
       ["technologies/ersilia-model-hub", []],
       ["name/eurosky-identity-platform", [19, 8.174, 45, 20.396, 1254, 39.26]],
       [
@@ -2550,7 +2550,7 @@
       ["standards/eurosky-identity-platform", [137, 1.291, 383, 1.329, 868, 3.54, 1262, 3.83]],
       ["governance/eurosky-identity-platform", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/eurosky-identity-platform", [1254, 4.777, 1263, 5.291, 1264, 4.777]],
-      ["licenses/eurosky-identity-platform", [41, 0.969, 159, 1.346, 174, 1.304]],
+      ["licenses/eurosky-identity-platform", [41, 0.959, 159, 1.345, 174, 1.303]],
       ["technologies/eurosky-identity-platform", []],
       ["name/everwell-hub", [267, 32.126, 1265, 43.979]],
       [
@@ -2580,7 +2580,7 @@
       ["standards/everwell-hub", [154, 3.568, 1276, 6.523]],
       ["governance/everwell-hub", [386, 1.678]],
       ["orgs/everwell-hub", [71, 0.813, 981, 1.922, 1230, 3.004, 1265, 3.494, 1277, 4.164]],
-      ["licenses/everwell-hub", [174, 1.96]],
+      ["licenses/everwell-hub", [174, 1.959]],
       ["technologies/everwell-hub", []],
       [
         "name/fao-agricultural-stress-index-system",
@@ -2612,7 +2612,7 @@
       ["standards/fao-agricultural-stress-index-system", [137, 1.535, 384, 1.997]],
       ["governance/fao-agricultural-stress-index-system", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/fao-agricultural-stress-index-system", [348, 2.918, 1283, 5.524]],
-      ["licenses/fao-agricultural-stress-index-system", [467, 1.849, 470, 1.94]],
+      ["licenses/fao-agricultural-stress-index-system", [467, 1.847, 470, 1.938]],
       ["technologies/fao-agricultural-stress-index-system", []],
       ["name/fao-digital-services-portfolio", [11, 10.926, 13, 7.458, 348, 17.719, 1284, 33.54]],
       [
@@ -2650,7 +2650,7 @@
       ["standards/fao-digital-services-portfolio", [137, 1.403, 383, 1.443, 385, 2.071]],
       ["governance/fao-digital-services-portfolio", [527, 2.702]],
       ["orgs/fao-digital-services-portfolio", [348, 3.459]],
-      ["licenses/fao-digital-services-portfolio", [467, 1.849, 470, 1.94]],
+      ["licenses/fao-digital-services-portfolio", [467, 1.847, 470, 1.938]],
       ["technologies/fao-digital-services-portfolio", []],
       [
         "name/global-administrative-unit-layers-gaul-2024",
@@ -2680,7 +2680,7 @@
       ],
       ["governance/global-administrative-unit-layers-gaul-2024", [527, 2.702]],
       ["orgs/global-administrative-unit-layers-gaul-2024", [348, 3.459]],
-      ["licenses/global-administrative-unit-layers-gaul-2024", [467, 1.849, 470, 1.94]],
+      ["licenses/global-administrative-unit-layers-gaul-2024", [467, 1.847, 470, 1.938]],
       ["technologies/global-administrative-unit-layers-gaul-2024", []],
       ["name/faolex", [1323, 59.582]],
       [
@@ -2700,7 +2700,7 @@
       ["standards/faolex", [384, 2.205]],
       ["governance/faolex", [527, 2.702]],
       ["orgs/faolex", [348, 3.459]],
-      ["licenses/faolex", [122, 0.914, 467, 1.319, 468, 2.635, 469, 2.024]],
+      ["licenses/faolex", [122, 0.922, 467, 1.317, 468, 2.633, 469, 2.022]],
       ["technologies/faolex", []],
       ["name/farmos", [1329, 55.361]],
       [
@@ -2731,7 +2731,7 @@
       ],
       ["governance/farmos", [386, 1.678]],
       ["orgs/farmos", [1329, 6.084]],
-      ["licenses/farmos", [40, 2.014, 41, 1.164]],
+      ["licenses/farmos", [40, 2.038, 41, 1.152]],
       ["technologies/farmos", []],
       ["name/farmstack", [1331, 65.989]],
       [
@@ -2763,7 +2763,7 @@
       ],
       ["governance/farmstack", [386, 1.678]],
       ["orgs/farmstack", [13, 1.228, 1338, 5.133]],
-      ["licenses/farmstack", [41, 1.164, 159, 1.616]],
+      ["licenses/farmstack", [41, 1.152, 159, 1.615]],
       ["technologies/farmstack", []],
       ["name/fedora-linux", [1339, 47.332, 1340, 36.385]],
       [
@@ -2816,7 +2816,7 @@
       ],
       ["governance/fedora-linux", [1376, 3.681]],
       ["orgs/fedora-linux", [158, 2.87, 1339, 5.524]],
-      ["licenses/fedora-linux", [1377, 6.663]],
+      ["licenses/fedora-linux", [1377, 6.66]],
       ["technologies/fedora-linux", []],
       ["name/feluda", [1378, 59.582]],
       [
@@ -2838,7 +2838,7 @@
       ["standards/feluda", [137, 1.535, 385, 2.266]],
       ["governance/feluda", [386, 1.678]],
       ["orgs/feluda", [21, 3.816, 22, 3.816, 1388, 4.777]],
-      ["licenses/feluda", [40, 2.014, 122, 1.281]],
+      ["licenses/feluda", [40, 2.038, 122, 1.292]],
       ["technologies/feluda", []],
       ["name/finalsize", [1389, 59.582]],
       [
@@ -2859,7 +2859,7 @@
       ["standards/finalsize", [647, 3.774, 1400, 7.224]],
       ["governance/finalsize", [386, 1.678]],
       ["orgs/finalsize", [739, 5.133, 740, 4.841]],
-      ["licenses/finalsize", [174, 1.96]],
+      ["licenses/finalsize", [174, 1.959]],
       ["technologies/finalsize", []],
       ["name/fireform", [1401, 55.361]],
       [
@@ -2881,7 +2881,7 @@
       ["standards/fireform", [37, 1.573, 137, 1.197, 153, 1.71, 379, 1.786, 385, 1.766]],
       ["governance/fireform", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/fireform", [350, 3.48, 1401, 5.133]],
-      ["licenses/fireform", [174, 1.96]],
+      ["licenses/fireform", [174, 1.959]],
       ["technologies/fireform", []],
       [
         "name/ffqms-food-fortification-quality-management-system",
@@ -2908,7 +2908,7 @@
       [
         "standards/ffqms-food-fortification-quality-management-system",
         [
-          37, 1.215, 41, 0.951, 277, 3.443, 377, 1.477, 383, 0.951, 417, 1.511, 608, 1.977, 609,
+          37, 1.215, 41, 0.942, 277, 3.443, 377, 1.477, 383, 0.951, 417, 1.511, 608, 1.977, 609,
           1.86, 610, 2.112
         ]
       ],
@@ -2917,7 +2917,7 @@
         [363, 0.796, 398, 0.766, 399, 0.788]
       ],
       ["orgs/ffqms-food-fortification-quality-management-system", [1430, 7.252]],
-      ["licenses/ffqms-food-fortification-quality-management-system", [174, 1.96]],
+      ["licenses/ffqms-food-fortification-quality-management-system", [174, 1.959]],
       ["technologies/ffqms-food-fortification-quality-management-system", []],
       [
         "name/food-price-monitoring-and-analysis-fpma-tool",
@@ -2948,7 +2948,7 @@
       ],
       ["governance/food-price-monitoring-and-analysis-fpma-tool", [527, 2.702]],
       ["orgs/food-price-monitoring-and-analysis-fpma-tool", [348, 3.459]],
-      ["licenses/food-price-monitoring-and-analysis-fpma-tool", [467, 1.849, 470, 1.94]],
+      ["licenses/food-price-monitoring-and-analysis-fpma-tool", [467, 1.847, 470, 1.938]],
       ["technologies/food-price-monitoring-and-analysis-fpma-tool", []],
       ["name/formsg", [1441, 59.582]],
       [
@@ -2968,7 +2968,7 @@
       ["standards/formsg", [137, 1.403, 417, 2.293, 610, 3.204]],
       ["governance/formsg", [14, 0.816]],
       ["orgs/formsg", [1, 0.189, 14, 0.684, 135, 2.104, 339, 1.794, 872, 1.512, 1059, 1.426]],
-      ["licenses/formsg", [174, 1.96]],
+      ["licenses/formsg", [174, 1.959]],
       ["technologies/formsg", []],
       [
         "name/fuss-free-upgrade-for-a-digitally-sustainable-school",
@@ -3001,7 +3001,7 @@
         "orgs/fuss-free-upgrade-for-a-digitally-sustainable-school",
         [8, 0.906, 235, 2.247, 1459, 3.764, 1460, 3.764, 1461, 3.764, 1462, 3.764]
       ],
-      ["licenses/fuss-free-upgrade-for-a-digitally-sustainable-school", [121, 1.916, 122, 1.281]],
+      ["licenses/fuss-free-upgrade-for-a-digitally-sustainable-school", [121, 1.915, 122, 1.292]],
       ["technologies/fuss-free-upgrade-for-a-digitally-sustainable-school", []],
       ["name/gdevelop", [1463, 55.361]],
       [
@@ -3026,7 +3026,7 @@
       ["standards/gdevelop", [137, 1.403, 153, 2.005, 379, 2.093]],
       ["governance/gdevelop", [386, 1.678]],
       ["orgs/gdevelop", [1230, 4.413, 1463, 5.133]],
-      ["licenses/gdevelop", [174, 1.96]],
+      ["licenses/gdevelop", [174, 1.959]],
       ["technologies/gdevelop", []],
       ["name/geoid", [1468, 59.582]],
       [
@@ -3053,7 +3053,7 @@
       ["standards/geoid", [385, 2.266, 1262, 4.552]],
       ["governance/geoid", [527, 2.702]],
       ["orgs/geoid", [348, 3.459]],
-      ["licenses/geoid", [41, 0.969, 159, 1.346, 174, 1.304]],
+      ["licenses/geoid", [41, 0.959, 159, 1.345, 174, 1.303]],
       ["technologies/geoid", []],
       ["name/geoprism-registry", [113, 20.617, 1480, 47.332]],
       [
@@ -3087,7 +3087,7 @@
       ],
       ["governance/geoprism-registry", [386, 1.678]],
       ["orgs/geoprism-registry", [109, 3.402, 1487, 6.118]],
-      ["licenses/geoprism-registry", [122, 1.281, 451, 4.009]],
+      ["licenses/geoprism-registry", [122, 1.292, 451, 4.006]],
       ["technologies/geoprism-registry", []],
       ["name/ghost", [1488, 59.582]],
       [
@@ -3106,7 +3106,7 @@
       ["standards/ghost", [137, 1.291, 385, 1.906, 1491, 5.099, 1492, 6.078]],
       ["governance/ghost", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/ghost", [38, 1.391, 1230, 3.816, 1488, 4.777]],
-      ["licenses/ghost", [174, 1.96]],
+      ["licenses/ghost", [174, 1.959]],
       ["technologies/ghost", []],
       ["name/glific", [1493, 65.989]],
       [
@@ -3125,7 +3125,7 @@
       ["standards/glific", [35, 3.633, 708, 3.702]],
       ["governance/glific", [386, 1.678]],
       ["orgs/glific", [158, 2.87, 1091, 5.524]],
-      ["licenses/glific", [121, 1.916, 122, 1.281]],
+      ["licenses/glific", [121, 1.915, 122, 1.292]],
       ["technologies/glific", []],
       [
         "name/global-healthsites-mapping-project",
@@ -3180,7 +3180,7 @@
       ["orgs/global-healthsites-mapping-project", [1, 0.292, 1497, 4.777, 1502, 4.439]],
       [
         "licenses/global-healthsites-mapping-project",
-        [86, 1.462, 93, 1.807, 94, 1.807, 877, 2.035, 1130, 2.627]
+        [86, 1.461, 93, 1.805, 94, 1.805, 877, 2.033, 1130, 2.624]
       ],
       ["technologies/global-healthsites-mapping-project", []],
       ["name/global-human-settlement-layer", [73, 15.215, 163, 31.164, 429, 22.176, 1503, 33.54]],
@@ -3244,7 +3244,7 @@
       ["standards/global-human-settlement-layer", [384, 2.205]],
       ["governance/global-human-settlement-layer", [527, 2.702]],
       ["orgs/global-human-settlement-layer", [1516, 6.118, 1517, 6.118]],
-      ["licenses/global-human-settlement-layer", [467, 1.849, 470, 1.94]],
+      ["licenses/global-human-settlement-layer", [467, 1.847, 470, 1.938]],
       ["technologies/global-human-settlement-layer", []],
       ["name/global-open-facility-registry", [1, 2.047, 73, 15.215, 113, 14.61, 391, 26.793]],
       [
@@ -3263,7 +3263,7 @@
       ["standards/global-open-facility-registry", [87, 2.316, 384, 1.997]],
       ["governance/global-open-facility-registry", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/global-open-facility-registry", [976, 3.261, 1520, 5.524]],
-      ["licenses/global-open-facility-registry", [41, 1.164, 159, 1.616]],
+      ["licenses/global-open-facility-registry", [41, 1.152, 159, 1.615]],
       ["technologies/global-open-facility-registry", []],
       ["name/globaleaks", [1521, 59.582]],
       [
@@ -3294,7 +3294,7 @@
         "orgs/globaleaks",
         [111, 1.584, 730, 2.383, 981, 1.584, 1522, 3.1, 1524, 3.433, 1525, 2.88, 1526, 3.433]
       ],
-      ["licenses/globaleaks", [121, 1.916, 122, 1.281]],
+      ["licenses/globaleaks", [121, 1.915, 122, 1.292]],
       ["technologies/globaleaks", []],
       ["name/godata", [1527, 59.582]],
       [
@@ -3334,7 +3334,7 @@
       ],
       ["governance/godata", [527, 2.702]],
       ["orgs/godata", [71, 1.033, 260, 3.009, 365, 3.081]],
-      ["licenses/godata", [40, 2.014, 122, 1.281]],
+      ["licenses/godata", [40, 2.038, 122, 1.292]],
       ["technologies/godata", []],
       ["name/gooeyai", [1533, 59.582]],
       [
@@ -3360,7 +3360,7 @@
       ["standards/gooeyai", [137, 1.197, 385, 1.766, 608, 2.558, 609, 2.407, 1098, 4.062]],
       ["governance/gooeyai", [386, 1.678]],
       ["orgs/gooeyai", [109, 2.942, 711, 3.672, 1538, 5.291]],
-      ["licenses/gooeyai", [41, 1.164, 159, 1.616]],
+      ["licenses/gooeyai", [41, 1.152, 159, 1.615]],
       ["technologies/gooeyai", []],
       ["name/govdirectory", [1539, 59.582]],
       [
@@ -3392,7 +3392,7 @@
       ["standards/govdirectory", [447, 3.096]],
       ["governance/govdirectory", []],
       ["orgs/govdirectory", [1539, 6.548]],
-      ["licenses/govdirectory", [876, 3.695, 877, 3.262]],
+      ["licenses/govdirectory", [876, 3.692, 877, 3.26]],
       ["technologies/govdirectory", []],
       ["name/green-roads-toolkit", [161, 34.402, 908, 30.18, 1338, 36.479]],
       [
@@ -3423,7 +3423,7 @@
       ],
       ["governance/green-roads-toolkit", [386, 1.678]],
       ["orgs/green-roads-toolkit", [351, 3.672, 503, 1.928, 1557, 5.291]],
-      ["licenses/green-roads-toolkit", [467, 1.849, 470, 1.94]],
+      ["licenses/green-roads-toolkit", [467, 1.847, 470, 1.938]],
       ["technologies/green-roads-toolkit", []],
       ["name/grievance-redress-system-grs", [48, 8.767, 1558, 31.164, 1559, 33.54, 1560, 33.54]],
       [
@@ -3460,7 +3460,7 @@
           2.15, 1209, 2.15, 1210, 2.046
         ]
       ],
-      ["licenses/grievance-redress-system-grs", [41, 1.164, 159, 1.616]],
+      ["licenses/grievance-redress-system-grs", [41, 1.152, 159, 1.615]],
       ["technologies/grievance-redress-system-grs", []],
       ["name/hand-in-hand-geospatial-platform", [19, 6.983, 1172, 19.036, 1569, 50.782]],
       [
@@ -3506,7 +3506,7 @@
       ["standards/hand-in-hand-geospatial-platform", [137, 1.535, 384, 1.997]],
       ["governance/hand-in-hand-geospatial-platform", [527, 2.702]],
       ["orgs/hand-in-hand-geospatial-platform", [348, 3.459]],
-      ["licenses/hand-in-hand-geospatial-platform", [467, 1.849, 470, 1.94]],
+      ["licenses/hand-in-hand-geospatial-platform", [467, 1.847, 470, 1.938]],
       ["technologies/hand-in-hand-geospatial-platform", []],
       ["name/harmony", [1578, 59.582]],
       [
@@ -3537,7 +3537,7 @@
       ["standards/harmony", [380, 1.582, 381, 1.68, 383, 1.329, 384, 1.68]],
       ["governance/harmony", [386, 1.678]],
       ["orgs/harmony", [109, 2.942, 339, 2.764, 1582, 5.291]],
-      ["licenses/harmony", [121, 1.916, 122, 1.281]],
+      ["licenses/harmony", [121, 1.915, 122, 1.292]],
       ["technologies/harmony", []],
       ["name/hcw-at-home", [1583, 59.582]],
       [
@@ -3559,7 +3559,7 @@
       ["standards/hcw-at-home", [383, 1.231, 417, 1.956, 462, 2.599, 463, 2.686, 1010, 3.656]],
       ["governance/hcw-at-home", [386, 1.678]],
       ["orgs/hcw-at-home", [1592, 6.118, 1593, 6.118]],
-      ["licenses/hcw-at-home", [40, 2.014, 122, 1.281]],
+      ["licenses/hcw-at-home", [40, 2.038, 122, 1.292]],
       ["technologies/hcw-at-home", []],
       [
         "name/health-claims-data-exchange-hcx-platform",
@@ -3594,7 +3594,7 @@
         "orgs/health-claims-data-exchange-hcx-platform",
         [13, 0.936, 38, 1.225, 71, 0.91, 1595, 4.208]
       ],
-      ["licenses/health-claims-data-exchange-hcx-platform", [174, 1.96]],
+      ["licenses/health-claims-data-exchange-hcx-platform", [174, 1.959]],
       ["technologies/health-claims-data-exchange-hcx-platform", []],
       ["name/hope-humanitarian-cash-operations-and-programme-ecosystem", [1597, 59.582]],
       [
@@ -3645,7 +3645,7 @@
       ["orgs/hope-humanitarian-cash-operations-and-programme-ecosystem", [651, 4.861]],
       [
         "licenses/hope-humanitarian-cash-operations-and-programme-ecosystem",
-        [121, 1.916, 122, 1.281]
+        [121, 1.915, 122, 1.292]
       ],
       ["technologies/hope-humanitarian-cash-operations-and-programme-ecosystem", []],
       ["name/hot-tasking-manager", [4, 6.635, 1604, 39.26, 1605, 39.26]],
@@ -3700,7 +3700,7 @@
       ],
       ["governance/hot-tasking-manager", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/hot-tasking-manager", [312, 3.546, 1500, 3.816, 1607, 3.816]],
-      ["licenses/hot-tasking-manager", [93, 2.412, 94, 2.412, 609, 1.895]],
+      ["licenses/hot-tasking-manager", [93, 2.41, 94, 2.41, 609, 1.893]],
       ["technologies/hot-tasking-manager", []],
       ["name/iaso", [1610, 59.582]],
       [
@@ -3740,7 +3740,7 @@
       ],
       ["governance/iaso", [386, 1.678]],
       ["orgs/iaso", [1615, 6.548]],
-      ["licenses/iaso", [174, 1.96]],
+      ["licenses/iaso", [174, 1.959]],
       ["technologies/iaso", []],
       ["name/iati-data", [124, 1.504, 597, 41.475]],
       [
@@ -3761,7 +3761,7 @@
       ["standards/iati-data", [597, 5.716, 619, 3.568]],
       ["governance/iati-data", []],
       ["orgs/iati-data", [127, 2.592, 193, 2.484, 589, 2.782, 976, 2.484]],
-      ["licenses/iati-data", [467, 1.849, 470, 1.94]],
+      ["licenses/iati-data", [467, 1.847, 470, 1.938]],
       ["technologies/iati-data", []],
       ["name/if-me", []],
       [
@@ -3780,7 +3780,7 @@
       ["standards/if-me", [380, 1.718, 381, 1.825, 382, 2.952]],
       ["governance/if-me", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/if-me", [341, 5.738]],
-      ["licenses/if-me", [121, 1.916, 122, 1.281]],
+      ["licenses/if-me", [121, 1.915, 122, 1.292]],
       ["technologies/if-me", []],
       ["name/ihris", [1624, 59.582]],
       [
@@ -3810,7 +3810,7 @@
       ["standards/ihris", [87, 2.557]],
       ["governance/ihris", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/ihris", [1520, 6.548]],
-      ["licenses/ihris", [122, 1.281, 451, 4.009]],
+      ["licenses/ihris", [122, 1.292, 451, 4.006]],
       ["technologies/ihris", []],
       ["name/immunization-calculation-engine", [195, 25.958, 1628, 36.479, 1629, 43.482]],
       [
@@ -3832,13 +3832,13 @@
       ["standards/immunization-calculation-engine", [87, 2.117, 88, 3.32, 1631, 6.602]],
       ["governance/immunization-calculation-engine", [386, 1.678]],
       ["orgs/immunization-calculation-engine", [1502, 4.439, 1632, 5.291, 1633, 3.816]],
-      ["licenses/immunization-calculation-engine", [122, 1.281, 451, 4.009]],
+      ["licenses/immunization-calculation-engine", [122, 1.292, 451, 4.006]],
       ["technologies/immunization-calculation-engine", []],
       ["name/indonesian-phoneme-recognizer", [1561, 36.479, 1634, 39.26, 1635, 43.482]],
       [
         "description/indonesian-phoneme-recognizer",
         [
-          41, 7.461, 891, 20.373, 1561, 28.631, 1634, 30.814, 1636, 34.127, 1637, 34.127, 1638,
+          41, 7.39, 891, 20.373, 1561, 28.631, 1634, 30.814, 1636, 34.127, 1637, 34.127, 1638,
           34.127, 1639, 34.127, 1640, 34.127
         ]
       ],
@@ -3851,7 +3851,7 @@
       ["standards/indonesian-phoneme-recognizer", [1642, 7.224, 1643, 7.224]],
       ["governance/indonesian-phoneme-recognizer", [386, 1.678]],
       ["orgs/indonesian-phoneme-recognizer", [81, 2.027, 1644, 5.291, 1645, 5.291]],
-      ["licenses/indonesian-phoneme-recognizer", [41, 1.164, 159, 1.616]],
+      ["licenses/indonesian-phoneme-recognizer", [41, 1.152, 159, 1.615]],
       ["technologies/indonesian-phoneme-recognizer", []],
       ["name/interfacer", [808, 39.394]],
       [
@@ -3872,7 +3872,7 @@
       ["standards/interfacer", [377, 2.062, 383, 1.329, 648, 3.115, 716, 3.946]],
       ["governance/interfacer", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/interfacer", [38, 1.391, 341, 4.186, 1650, 5.291]],
-      ["licenses/interfacer", [121, 1.916, 122, 1.281]],
+      ["licenses/interfacer", [121, 1.915, 122, 1.292]],
       ["technologies/interfacer", []],
       ["name/isomer", [1651, 59.582]],
       [
@@ -3898,7 +3898,7 @@
       ],
       ["governance/isomer", [14, 0.816]],
       ["orgs/isomer", [14, 0.602, 135, 2.856, 339, 2.435, 1059, 1.936]],
-      ["licenses/isomer", [174, 1.96]],
+      ["licenses/isomer", [174, 1.959]],
       ["technologies/isomer", []],
       ["name/iverify", [1655, 65.989]],
       [
@@ -3931,7 +3931,7 @@
       ],
       ["governance/iverify", [527, 2.702]],
       ["orgs/iverify", [23, 0.953, 102, 2.261, 286, 2.592, 503, 1.698]],
-      ["licenses/iverify", [121, 1.916, 122, 1.281]],
+      ["licenses/iverify", [121, 1.915, 122, 1.292]],
       ["technologies/iverify", []],
       ["name/ivttoken", [1660, 65.989]],
       [
@@ -3951,7 +3951,7 @@
       ["standards/ivttoken", [137, 1.197, 377, 1.911, 383, 1.231, 500, 2.003, 1667, 5.632]],
       ["governance/ivttoken", [386, 1.678]],
       ["orgs/ivttoken", [1668, 7.252]],
-      ["licenses/ivttoken", [121, 1.916, 122, 1.281]],
+      ["licenses/ivttoken", [121, 1.915, 122, 1.292]],
       ["technologies/ivttoken", []],
       ["name/janssen-project", [158, 24.589, 955, 47.332]],
       [
@@ -3981,7 +3981,7 @@
       ["standards/janssen-project", [608, 2.998, 609, 2.822, 1077, 5.539]],
       ["governance/janssen-project", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/janssen-project", [38, 1.608, 1340, 4.246]],
-      ["licenses/janssen-project", [41, 1.164, 159, 1.616]],
+      ["licenses/janssen-project", [41, 1.152, 159, 1.615]],
       ["technologies/janssen-project", []],
       ["name/jellow-aac-communicator", [108, 14.256, 720, 32.743, 1672, 39.26]],
       [
@@ -4017,7 +4017,7 @@
         "orgs/jellow-aac-communicator",
         [13, 0.836, 339, 2.176, 386, 1.106, 394, 3.004, 1678, 4.164]
       ],
-      ["licenses/jellow-aac-communicator", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/jellow-aac-communicator", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/jellow-aac-communicator", []],
       ["name/jembi-master-patient-index", [1679, 59.582]],
       [
@@ -4037,7 +4037,7 @@
       ["standards/jembi-master-patient-index", [610, 3.871]],
       ["governance/jembi-master-patient-index", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/jembi-master-patient-index", [48, 1.1, 71, 0.91, 1686, 4.66, 1687, 4.66]],
-      ["licenses/jembi-master-patient-index", [41, 1.164, 69, 2.897]],
+      ["licenses/jembi-master-patient-index", [41, 1.152, 69, 2.836]],
       ["technologies/jembi-master-patient-index", []],
       ["name/joomla-joomla-content-management-system", [16, 41.475, 1688, 47.332]],
       [
@@ -4070,7 +4070,7 @@
         "orgs/joomla-joomla-content-management-system",
         [1, 0.257, 2, 0.805, 109, 2.592, 1693, 4.66]
       ],
-      ["licenses/joomla-joomla-content-management-system", [40, 2.014, 41, 1.164]],
+      ["licenses/joomla-joomla-content-management-system", [40, 2.038, 41, 1.152]],
       ["technologies/joomla-joomla-content-management-system", []],
       ["name/kindly", [1694, 59.582]],
       [
@@ -4090,7 +4090,7 @@
       ["standards/kindly", [137, 1.535, 385, 2.266]],
       ["governance/kindly", [527, 2.702]],
       ["orgs/kindly", [651, 4.861]],
-      ["licenses/kindly", [121, 1.916, 122, 1.281]],
+      ["licenses/kindly", [121, 1.915, 122, 1.292]],
       ["technologies/kindly", []],
       ["name/kolibri", [1699, 65.989]],
       [
@@ -4147,7 +4147,7 @@
       ],
       ["governance/kolibri", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/kolibri", [221, 2.694, 1700, 6.118]],
-      ["licenses/kolibri", [174, 1.96]],
+      ["licenses/kolibri", [174, 1.959]],
       ["technologies/kolibri", []],
       ["name/la-suite-drive-collaborative-file-sharing", [1701, 47.332, 1702, 47.332]],
       [
@@ -4176,7 +4176,7 @@
         "orgs/la-suite-drive-collaborative-file-sharing",
         [1152, 2.476, 1193, 2.88, 1194, 2.88, 1195, 2.88, 1196, 2.88, 1197, 2.88, 1198, 2.88]
       ],
-      ["licenses/la-suite-drive-collaborative-file-sharing", [174, 1.96]],
+      ["licenses/la-suite-drive-collaborative-file-sharing", [174, 1.959]],
       ["technologies/la-suite-drive-collaborative-file-sharing", []],
       ["name/la-suite-meet-simple-video-conferencing", [1701, 47.332, 1704, 47.332]],
       [
@@ -4203,7 +4203,7 @@
         "orgs/la-suite-meet-simple-video-conferencing",
         [1152, 2.476, 1193, 2.88, 1194, 2.88, 1195, 2.88, 1196, 2.88, 1197, 2.88, 1198, 2.88]
       ],
-      ["licenses/la-suite-meet-simple-video-conferencing", [174, 1.96]],
+      ["licenses/la-suite-meet-simple-video-conferencing", [174, 1.959]],
       ["technologies/la-suite-meet-simple-video-conferencing", []],
       ["name/lei", [1716, 55.361]],
       [
@@ -4236,7 +4236,7 @@
       ],
       ["governance/lei", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/lei", [38, 1.095, 73, 1.706, 1026, 3.004, 1070, 3.004, 1233, 2.89]],
-      ["licenses/lei", [876, 3.695, 877, 3.262]],
+      ["licenses/lei", [876, 3.692, 877, 3.26]],
       ["technologies/lei", []],
       ["name/lexsitus", [1727, 59.582]],
       [
@@ -4259,7 +4259,7 @@
         "orgs/lexsitus",
         [422, 2.141, 976, 2.006, 1109, 2.306, 1326, 2.715, 1730, 3.157, 1731, 3.398]
       ],
-      ["licenses/lexsitus", [467, 1.319, 468, 2.635, 469, 2.024, 470, 1.383]],
+      ["licenses/lexsitus", [467, 1.317, 468, 2.633, 469, 2.022, 470, 1.382]],
       ["technologies/lexsitus", []],
       ["name/libreoffice", [1732, 59.582]],
       [
@@ -4307,7 +4307,7 @@
       ],
       ["governance/libreoffice", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/libreoffice", [38, 1.608, 346, 3.972]],
-      ["licenses/libreoffice", [41, 1.164, 69, 2.897]],
+      ["licenses/libreoffice", [41, 1.152, 69, 2.836]],
       ["technologies/libreoffice", []],
       ["name/libresign", [1740, 59.582]],
       [
@@ -4333,7 +4333,7 @@
       ],
       ["governance/libresign", [1376, 3.681]],
       ["orgs/libresign", [1001, 5.133, 1748, 6.118]],
-      ["licenses/libresign", [121, 1.916, 122, 1.281]],
+      ["licenses/libresign", [121, 1.915, 122, 1.292]],
       ["technologies/libresign", []],
       ["name/linelist", [1749, 65.989]],
       [
@@ -4349,7 +4349,7 @@
       ["standards/linelist", [647, 4.167]],
       ["governance/linelist", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/linelist", [124, 0.176, 341, 4.841]],
-      ["licenses/linelist", [174, 1.96]],
+      ["licenses/linelist", [174, 1.959]],
       ["technologies/linelist", []],
       ["name/localgov-drupal", [0, 35.138, 1751, 47.332]],
       [
@@ -4369,7 +4369,7 @@
       ["standards/localgov-drupal", [153, 1.846, 379, 1.927, 383, 1.329, 385, 1.906]],
       ["governance/localgov-drupal", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/localgov-drupal", [1, 0.292, 13, 1.062, 1755, 5.291]],
-      ["licenses/localgov-drupal", [40, 2.014, 41, 1.164]],
+      ["licenses/localgov-drupal", [40, 2.038, 41, 1.152]],
       ["technologies/localgov-drupal", []],
       ["name/magasin", [1756, 59.582]],
       [
@@ -4398,7 +4398,7 @@
       ],
       ["governance/magasin", [527, 2.702]],
       ["orgs/magasin", [23, 0.77, 102, 1.826, 400, 2.834, 651, 2.523, 721, 3.157, 1525, 3.157]],
-      ["licenses/magasin", [41, 1.164, 159, 1.616]],
+      ["licenses/magasin", [41, 1.152, 159, 1.615]],
       ["technologies/magasin", []],
       ["name/mapbiomas-brazil", [316, 17.382, 1762, 43.979]],
       [
@@ -4437,7 +4437,7 @@
       ],
       ["governance/mapbiomas-brazil", []],
       ["orgs/mapbiomas-brazil", [711, 4.246, 1762, 5.133]],
-      ["licenses/mapbiomas-brazil", [467, 1.849, 470, 1.94]],
+      ["licenses/mapbiomas-brazil", [467, 1.847, 470, 1.938]],
       ["technologies/mapbiomas-brazil", []],
       ["name/marine-spatial-planing-sahav", [234, 24.114, 1572, 31.164, 1768, 33.54, 1769, 33.54]],
       [
@@ -4470,7 +4470,7 @@
           2.45, 1774, 2.921
         ]
       ],
-      ["licenses/marine-spatial-planing-sahav", [41, 1.164, 159, 1.616]],
+      ["licenses/marine-spatial-planing-sahav", [41, 1.152, 159, 1.615]],
       ["technologies/marine-spatial-planing-sahav", []],
       ["name/mastodon", [1775, 55.361]],
       [
@@ -4495,7 +4495,7 @@
       ["standards/mastodon", [1010, 4.69, 1262, 4.552]],
       ["governance/mastodon", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/mastodon", [1775, 5.133, 1777, 6.118]],
-      ["licenses/mastodon", [121, 1.916, 122, 1.281]],
+      ["licenses/mastodon", [121, 1.915, 122, 1.292]],
       ["technologies/mastodon", []],
       ["name/mautic", [1778, 55.361]],
       [
@@ -4546,7 +4546,7 @@
           2.541, 1782, 2.541, 1783, 2.541, 1784, 2.541
         ]
       ],
-      ["licenses/mautic", [40, 2.014, 122, 1.281]],
+      ["licenses/mautic", [40, 2.038, 122, 1.292]],
       ["technologies/mautic", []],
       [
         "name/measuring-real-power-usage-of-software-applications",
@@ -4573,7 +4573,7 @@
         "orgs/measuring-real-power-usage-of-software-applications",
         [11, 1.225, 73, 1.706, 394, 3.004, 1791, 4.164, 1792, 4.164]
       ],
-      ["licenses/measuring-real-power-usage-of-software-applications", [41, 1.164, 159, 1.616]],
+      ["licenses/measuring-real-power-usage-of-software-applications", [41, 1.152, 159, 1.615]],
       ["technologies/measuring-real-power-usage-of-software-applications", []],
       ["name/media-cloud", [251, 28.528, 1380, 34.029]],
       [
@@ -4605,7 +4605,7 @@
           2.718, 1795, 2.718
         ]
       ],
-      ["licenses/media-cloud", [41, 0.83, 121, 1.367, 122, 0.914, 159, 1.153]],
+      ["licenses/media-cloud", [41, 0.821, 121, 1.365, 122, 0.922, 159, 1.152]],
       ["technologies/media-cloud", []],
       ["name/medplat", [1796, 59.582]],
       [
@@ -4635,7 +4635,7 @@
       ],
       ["governance/medplat", [386, 1.678]],
       ["orgs/medplat", [80, 1.132, 394, 3.361, 1806, 4.66, 1807, 4.66]],
-      ["licenses/medplat", [41, 1.164, 1808, 5.323]],
+      ["licenses/medplat", [41, 1.152, 1808, 5.32]],
       ["technologies/medplat", []],
       ["name/met-norway-weather-api", [500, 13.21, 605, 15.215, 1304, 29.39, 1809, 33.54]],
       [
@@ -4689,7 +4689,7 @@
       ["standards/met-norway-weather-api", [37, 2.018, 340, 3.932]],
       ["governance/met-norway-weather-api", [14, 0.816]],
       ["orgs/met-norway-weather-api", [125, 2.661, 611, 3.984, 1312, 4.777]],
-      ["licenses/met-norway-weather-api", [467, 1.849, 470, 1.94]],
+      ["licenses/met-norway-weather-api", [467, 1.847, 470, 1.938]],
       ["technologies/met-norway-weather-api", []],
       [
         "name/mifos-payment-hub-ee-ph-ee",
@@ -4718,7 +4718,7 @@
       ["standards/mifos-payment-hub-ee-ph-ee", [62, 4.645]],
       ["governance/mifos-payment-hub-ee-ph-ee", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/mifos-payment-hub-ee-ph-ee", [193, 3.261, 266, 4.101]],
-      ["licenses/mifos-payment-hub-ee-ph-ee", [41, 1.164, 69, 2.897]],
+      ["licenses/mifos-payment-hub-ee-ph-ee", [41, 1.152, 69, 2.836]],
       ["technologies/mifos-payment-hub-ee-ph-ee", []],
       ["name/mifos-x", [160, 39.475, 266, 35.138]],
       [
@@ -4752,7 +4752,7 @@
       ["standards/mifos-x", [62, 3.845, 360, 0.67, 619, 3.261]],
       ["governance/mifos-x", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/mifos-x", [193, 3.261, 266, 4.101]],
-      ["licenses/mifos-x", [41, 1.164, 69, 2.897]],
+      ["licenses/mifos-x", [41, 1.152, 69, 2.836]],
       ["technologies/mifos-x", []],
       ["name/modular-open-source-identity-platform", [43, 52.209]],
       [
@@ -4796,7 +4796,7 @@
         "orgs/modular-open-source-identity-platform",
         [68, 3.494, 72, 1.212, 125, 2.094, 339, 2.176, 976, 2.22]
       ],
-      ["licenses/modular-open-source-identity-platform", [41, 1.164, 69, 2.897]],
+      ["licenses/modular-open-source-identity-platform", [41, 1.152, 69, 2.836]],
       ["technologies/modular-open-source-identity-platform", []],
       [
         "name/mozilla-common-voice-dataset",
@@ -4825,7 +4825,7 @@
       ],
       ["governance/mozilla-common-voice-dataset", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/mozilla-common-voice-dataset", [38, 1.608, 1821, 5.133]],
-      ["licenses/mozilla-common-voice-dataset", [876, 3.695, 877, 3.262]],
+      ["licenses/mozilla-common-voice-dataset", [876, 3.692, 877, 3.26]],
       ["technologies/mozilla-common-voice-dataset", []],
       ["name/mychild-helpline", [1823, 47.332, 1824, 43.979]],
       [
@@ -4855,7 +4855,7 @@
       ["standards/mychild-helpline", [340, 3.593, 377, 2.24, 385, 2.071]],
       ["governance/mychild-helpline", [527, 2.702]],
       ["orgs/mychild-helpline", [534, 2.703, 651, 2.791, 1083, 3.004, 1829, 4.164, 1830, 3.76]],
-      ["licenses/mychild-helpline", [174, 1.96]],
+      ["licenses/mychild-helpline", [174, 1.959]],
       ["technologies/mychild-helpline", []],
       ["name/national-carbon-credit-registry", [102, 18.026, 113, 14.61, 670, 25.783, 1819, 29.39]],
       [
@@ -4881,7 +4881,7 @@
       ["standards/national-carbon-credit-registry", [137, 1.403, 385, 2.071, 1010, 4.286]],
       ["governance/national-carbon-credit-registry", [527, 2.702]],
       ["orgs/national-carbon-credit-registry", [23, 0.953, 102, 2.261, 286, 2.592, 503, 1.698]],
-      ["licenses/national-carbon-credit-registry", [121, 1.916, 122, 1.281]],
+      ["licenses/national-carbon-credit-registry", [121, 1.915, 122, 1.292]],
       ["technologies/national-carbon-credit-registry", []],
       ["name/neotree", [1832, 55.361]],
       [
@@ -4909,7 +4909,7 @@
       ],
       ["governance/neotree", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/neotree", [1832, 5.133, 1834, 6.118]],
-      ["licenses/neotree", [174, 1.96]],
+      ["licenses/neotree", [174, 1.959]],
       ["technologies/neotree", []],
       ["name/nextcloud", [1255, 34.029, 1835, 43.979]],
       [
@@ -4971,7 +4971,7 @@
       ],
       ["governance/nextcloud", [386, 1.678]],
       ["orgs/nextcloud", [387, 5.524, 1835, 5.133]],
-      ["licenses/nextcloud", [121, 1.916, 122, 1.281]],
+      ["licenses/nextcloud", [121, 1.915, 122, 1.292]],
       ["technologies/nextcloud", []],
       ["name/nise3-skills-and-certification", [455, 34.402, 1844, 43.482, 1845, 36.479]],
       [
@@ -5008,7 +5008,7 @@
           2.15, 1209, 2.15, 1210, 2.046
         ]
       ],
-      ["licenses/nise3-skills-and-certification", [41, 1.164, 159, 1.616]],
+      ["licenses/nise3-skills-and-certification", [41, 1.152, 159, 1.615]],
       ["technologies/nise3-skills-and-certification", []],
       ["name/notesmaster", [1852, 55.361]],
       [
@@ -5038,7 +5038,7 @@
       ["standards/notesmaster", [35, 3.633, 708, 3.702]],
       ["governance/notesmaster", [386, 1.678]],
       ["orgs/notesmaster", [1830, 5.524, 1852, 5.133]],
-      ["licenses/notesmaster", [467, 1.539, 469, 2.363, 470, 1.615]],
+      ["licenses/notesmaster", [467, 1.538, 469, 2.361, 470, 1.614]],
       ["technologies/notesmaster", []],
       ["name/oky", [1862, 59.582]],
       [
@@ -5066,7 +5066,7 @@
       ],
       ["governance/oky", [527, 2.702]],
       ["orgs/oky", [651, 4.861]],
-      ["licenses/oky", [121, 1.916, 122, 1.281]],
+      ["licenses/oky", [121, 1.915, 122, 1.292]],
       ["technologies/oky", []],
       ["name/oobee", [1866, 59.582]],
       [
@@ -5087,7 +5087,7 @@
       ["standards/oobee", [137, 1.403, 380, 1.718, 447, 2.563]],
       ["governance/oobee", [14, 0.816]],
       ["orgs/oobee", [14, 0.602, 135, 2.856, 339, 2.435, 1059, 1.936]],
-      ["licenses/oobee", [174, 1.96]],
+      ["licenses/oobee", [174, 1.959]],
       ["technologies/oobee", []],
       ["name/open-concept-lab", [1, 2.397, 329, 28.226, 571, 31.363]],
       [
@@ -5112,7 +5112,7 @@
       ],
       ["governance/open-concept-lab", [386, 1.678]],
       ["orgs/open-concept-lab", [1, 0.257, 329, 3.025, 571, 3.361, 1633, 3.361]],
-      ["licenses/open-concept-lab", [41, 1.164, 69, 2.897]],
+      ["licenses/open-concept-lab", [41, 1.152, 69, 2.836]],
       ["technologies/open-concept-lab", []],
       ["name/open-contracting-portal-1", [1, 2.397, 12, 18.861, 1875, 39.26]],
       [
@@ -5132,7 +5132,7 @@
       ["standards/open-contracting-portal-1", [137, 1.535, 296, 6.061]],
       ["governance/open-contracting-portal-1", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/open-contracting-portal-1", [109, 2.942, 503, 1.928, 598, 4.439]],
-      ["licenses/open-contracting-portal-1", [174, 1.96]],
+      ["licenses/open-contracting-portal-1", [174, 1.959]],
       ["technologies/open-contracting-portal-1", []],
       ["name/open-data-editor", [1, 2.397, 124, 1.248, 1189, 36.479]],
       [
@@ -5163,7 +5163,7 @@
       ],
       ["governance/open-data-editor", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/open-data-editor", [1, 0.292, 38, 1.391, 531, 3.546]],
-      ["licenses/open-data-editor", [174, 1.96]],
+      ["licenses/open-data-editor", [174, 1.959]],
       ["technologies/open-data-editor", []],
       ["name/open-food-facts", [1, 2.397, 514, 25.958, 1385, 32.743]],
       [
@@ -5227,7 +5227,7 @@
       ],
       ["governance/open-food-facts", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/open-food-facts", [1, 0.292, 514, 3.158, 1385, 3.984]],
-      ["licenses/open-food-facts", [122, 0.799, 467, 1.153, 469, 1.77, 877, 2.035, 1130, 2.627]],
+      ["licenses/open-food-facts", [122, 0.806, 467, 1.152, 469, 1.768, 877, 2.033, 1130, 2.624]],
       ["technologies/open-food-facts", []],
       ["name/open-health-stack", [1, 2.397, 71, 8.487, 213, 27.399]],
       [
@@ -5255,7 +5255,7 @@
       ["standards/open-health-stack", [87, 2.117, 416, 3.845, 417, 2.293]],
       ["governance/open-health-stack", [386, 1.678]],
       ["orgs/open-health-stack", [71, 1.194, 621, 4.841]],
-      ["licenses/open-health-stack", [41, 1.164, 159, 1.616]],
+      ["licenses/open-health-stack", [41, 1.152, 159, 1.615]],
       ["technologies/open-health-stack", []],
       ["name/open-supply-hub", [1, 2.397, 243, 27.399, 267, 26.647]],
       [
@@ -5287,7 +5287,7 @@
       ],
       ["governance/open-supply-hub", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/open-supply-hub", [1, 0.257, 109, 2.592, 243, 2.937, 267, 2.856]],
-      ["licenses/open-supply-hub", [467, 1.539, 469, 2.363, 470, 1.615]],
+      ["licenses/open-supply-hub", [467, 1.538, 469, 2.361, 470, 1.614]],
       ["technologies/open-supply-hub", []],
       ["name/open-sustainable-technology", [1, 2.397, 339, 22.718, 673, 25.958]],
       [
@@ -5309,7 +5309,7 @@
       ["standards/open-sustainable-technology", [37, 1.697, 137, 1.291, 383, 1.329, 384, 1.68]],
       ["governance/open-sustainable-technology", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/open-sustainable-technology", [108, 2.006, 1900, 5.524]],
-      ["licenses/open-sustainable-technology", [467, 1.849, 470, 1.94]],
+      ["licenses/open-sustainable-technology", [467, 1.847, 470, 1.938]],
       ["technologies/open-sustainable-technology", []],
       ["name/open-terms-archive", [1, 2.397, 1876, 31.363, 1901, 34.402]],
       [
@@ -5331,7 +5331,7 @@
       ],
       ["governance/open-terms-archive", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/open-terms-archive", [1, 0.257, 299, 1.415, 1876, 3.361, 1901, 3.687]],
-      ["licenses/open-terms-archive", [1903, 5.323, 1904, 5.323]],
+      ["licenses/open-terms-archive", [1903, 5.32, 1904, 5.32]],
       ["technologies/open-terms-archive", []],
       ["name/open-pryvio", [1, 2.889, 1905, 47.332]],
       [
@@ -5357,7 +5357,7 @@
       ],
       ["governance/open-pryvio", [386, 1.678]],
       ["orgs/open-pryvio", [469, 3.261, 1909, 6.118]],
-      ["licenses/open-pryvio", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/open-pryvio", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/open-pryvio", []],
       ["name/openchs", [1910, 59.582]],
       [
@@ -5387,7 +5387,7 @@
       ],
       ["governance/openchs", [386, 1.678]],
       ["orgs/openchs", [1502, 5.133, 1913, 6.118]],
-      ["licenses/openchs", [40, 2.014, 122, 1.281]],
+      ["licenses/openchs", [40, 2.038, 122, 1.292]],
       ["technologies/openchs", []],
       ["name/openclinic-ga", [1914, 47.332, 1915, 47.332]],
       [
@@ -5418,7 +5418,7 @@
         "orgs/openclinic-ga",
         [269, 2.585, 1920, 3.433, 1921, 3.433, 1922, 2.88, 1923, 3.433, 1924, 3.433, 1925, 3.433]
       ],
-      ["licenses/openclinic-ga", [40, 2.014, 41, 1.164]],
+      ["licenses/openclinic-ga", [40, 2.038, 41, 1.152]],
       ["technologies/openclinic-ga", []],
       ["name/openews", [1926, 59.582]],
       [
@@ -5437,7 +5437,7 @@
       ["standards/openews", [137, 1.535, 385, 2.266]],
       ["governance/openews", [386, 1.678]],
       ["orgs/openews", [981, 2.823, 1929, 5.524]],
-      ["licenses/openews", [174, 1.96]],
+      ["licenses/openews", [174, 1.959]],
       ["technologies/openews", []],
       ["name/openeyes", [1930, 59.582]],
       [
@@ -5466,7 +5466,7 @@
       ],
       ["governance/openeyes", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/openeyes", [38, 1.391, 1939, 5.291, 1940, 5.291]],
-      ["licenses/openeyes", [121, 1.916, 122, 1.281]],
+      ["licenses/openeyes", [121, 1.915, 122, 1.292]],
       ["technologies/openeyes", []],
       ["name/openfisca", [1941, 55.361]],
       [
@@ -5509,7 +5509,7 @@
       ],
       ["governance/openfisca", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/openfisca", [38, 1.608, 1941, 5.133]],
-      ["licenses/openfisca", [121, 1.916, 122, 1.281]],
+      ["licenses/openfisca", [121, 1.915, 122, 1.292]],
       ["technologies/openfisca", []],
       ["name/openhexa", [1949, 65.989]],
       [
@@ -5537,7 +5537,7 @@
       ["standards/openhexa", [380, 1.582, 381, 1.68, 384, 1.68, 700, 3.946]],
       ["governance/openhexa", [386, 1.678]],
       ["orgs/openhexa", [1615, 6.548]],
-      ["licenses/openhexa", [174, 1.96]],
+      ["licenses/openhexa", [174, 1.959]],
       ["technologies/openhexa", []],
       ["name/openmandriva-lx", [1950, 47.332, 1951, 52.422]],
       [
@@ -5570,7 +5570,7 @@
       ],
       ["governance/openmandriva-lx", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/openmandriva-lx", [39, 3.652, 1950, 5.524]],
-      ["licenses/openmandriva-lx", [41, 1.164, 159, 1.616]],
+      ["licenses/openmandriva-lx", [41, 1.152, 159, 1.615]],
       ["technologies/openmandriva-lx", []],
       ["name/openrims", [1954, 52.209]],
       [
@@ -5596,7 +5596,7 @@
       ],
       ["governance/openrims", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/openrims", [4, 0.807, 71, 1.033, 942, 3.242]],
-      ["licenses/openrims", [40, 2.014, 122, 1.281]],
+      ["licenses/openrims", [40, 2.038, 122, 1.292]],
       ["technologies/openrims", []],
       ["name/openrims-pv", [1954, 41.475, 1960, 47.332]],
       [
@@ -5622,7 +5622,7 @@
       ["standards/openrims-pv", [37, 1.573, 137, 1.197, 385, 1.766, 397, 3.28, 1963, 5.085]],
       ["governance/openrims-pv", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/openrims-pv", [4, 0.807, 71, 1.033, 942, 3.242]],
-      ["licenses/openrims-pv", [40, 2.014, 122, 1.281]],
+      ["licenses/openrims-pv", [40, 2.038, 122, 1.292]],
       ["technologies/openrims-pv", []],
       ["name/openstreetmap", [1500, 47.597]],
       [
@@ -5690,7 +5690,7 @@
       ],
       ["governance/openstreetmap", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/openstreetmap", [38, 1.391, 1500, 3.816, 1633, 3.816]],
-      ["licenses/openstreetmap", [877, 3.262, 1130, 4.212]],
+      ["licenses/openstreetmap", [877, 3.26, 1130, 4.209]],
       ["technologies/openstreetmap", []],
       ["name/opentelerehab", [1969, 65.989]],
       ["description/opentelerehab", [1, 2.099, 2, 6.576, 143, 1.7, 1970, 38.077, 1971, 38.077]],
@@ -5703,7 +5703,7 @@
       ["standards/opentelerehab", [35, 3.633, 708, 3.702]],
       ["governance/opentelerehab", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/opentelerehab", [146, 3.652, 429, 3.652]],
-      ["licenses/opentelerehab", [41, 1.164, 159, 1.616]],
+      ["licenses/opentelerehab", [41, 1.152, 159, 1.615]],
       ["technologies/opentelerehab", []],
       ["name/orthanc", [1972, 59.582]],
       [
@@ -5733,7 +5733,7 @@
         "orgs/orthanc",
         [91, 3.577, 207, 1.989, 1525, 2.648, 1977, 3.156, 1978, 3.156, 1979, 3.156, 1980, 3.156]
       ],
-      ["licenses/orthanc", [121, 1.916, 122, 1.281]],
+      ["licenses/orthanc", [121, 1.915, 122, 1.292]],
       ["technologies/orthanc", []],
       [
         "name/oshwa-open-source-hardware-certification-program",
@@ -5769,7 +5769,7 @@
       ],
       [
         "licenses/oshwa-open-source-hardware-certification-program",
-        [467, 1.539, 469, 2.363, 470, 1.615]
+        [467, 1.538, 469, 2.361, 470, 1.614]
       ],
       ["technologies/oshwa-open-source-hardware-certification-program", []],
       ["name/ozone-his", [1985, 59.582]],
@@ -5800,7 +5800,7 @@
       ["standards/ozone-his", [87, 2.117, 868, 3.845, 1262, 4.16]],
       ["governance/ozone-his", [386, 1.678]],
       ["orgs/ozone-his", [981, 2.151, 1230, 3.361, 1989, 4.66, 1990, 4.66]],
-      ["licenses/ozone-his", [41, 1.164, 69, 2.897]],
+      ["licenses/ozone-his", [41, 1.152, 69, 2.836]],
       ["technologies/ozone-his", []],
       ["name/peertube", [1991, 59.582]],
       [
@@ -5835,7 +5835,7 @@
       ],
       ["governance/peertube", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/peertube", [1999, 7.252]],
-      ["licenses/peertube", [121, 1.916, 122, 1.281]],
+      ["licenses/peertube", [121, 1.915, 122, 1.292]],
       ["technologies/peertube", []],
       ["name/penpot", [2000, 59.582]],
       [
@@ -5857,7 +5857,7 @@
       ["standards/penpot", [137, 1.197, 380, 1.466, 381, 1.557, 606, 2.558, 2004, 5.632]],
       ["governance/penpot", [386, 1.678]],
       ["orgs/penpot", [2005, 7.252]],
-      ["licenses/penpot", [41, 1.164, 69, 2.897]],
+      ["licenses/penpot", [41, 1.152, 69, 2.836]],
       ["technologies/penpot", []],
       ["name/pix", [2006, 55.361]],
       [
@@ -5899,7 +5899,7 @@
       ],
       ["governance/pix", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/pix", [8, 0.906, 730, 2.612, 2006, 3.157, 2015, 3.764, 2016, 3.764, 2017, 3.764]],
-      ["licenses/pix", [121, 1.916, 122, 1.281]],
+      ["licenses/pix", [121, 1.915, 122, 1.292]],
       ["technologies/pix", []],
       ["name/polis", [2018, 65.989]],
       [
@@ -5920,7 +5920,7 @@
       ["standards/polis", [35, 2.832, 137, 1.197, 384, 1.557, 385, 1.766, 708, 2.886]],
       ["governance/polis", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/polis", [960, 4.841, 2023, 6.118]],
-      ["licenses/polis", [121, 1.916, 122, 1.281]],
+      ["licenses/polis", [121, 1.915, 122, 1.292]],
       ["technologies/polis", []],
       ["name/potlock", [2024, 65.989]],
       [
@@ -5940,7 +5940,7 @@
       ["standards/potlock", [377, 2.062, 383, 1.329, 445, 2.49, 606, 2.76]],
       ["governance/potlock", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/potlock", [38, 1.61, 273, 2.703, 771, 2.021, 2025, 3.76]],
-      ["licenses/potlock", [174, 1.96]],
+      ["licenses/potlock", [174, 1.959]],
       ["technologies/potlock", []],
       ["name/preptime-analytics", [75, 20.086, 2026, 47.332]],
       [
@@ -5959,7 +5959,7 @@
       ["standards/preptime-analytics", [380, 1.718, 381, 1.825, 397, 3.845]],
       ["governance/preptime-analytics", [386, 1.678]],
       ["orgs/preptime-analytics", [357, 3.652, 2029, 6.118]],
-      ["licenses/preptime-analytics", [40, 2.014, 122, 1.281]],
+      ["licenses/preptime-analytics", [40, 2.038, 122, 1.292]],
       ["technologies/preptime-analytics", []],
       [
         "name/avyantra-health-technologies",
@@ -5981,7 +5981,7 @@
       ["standards/avyantra-health-technologies", [2033, 7.224, 2034, 7.224]],
       ["governance/avyantra-health-technologies", [386, 1.678]],
       ["orgs/avyantra-health-technologies", [71, 1.033, 339, 2.764, 2035, 5.291]],
-      ["licenses/avyantra-health-technologies", [40, 2.014, 122, 1.281]],
+      ["licenses/avyantra-health-technologies", [40, 2.038, 122, 1.292]],
       ["technologies/avyantra-health-technologies", []],
       ["name/primero", [2036, 65.989]],
       [
@@ -6011,7 +6011,7 @@
       ["standards/primero", [384, 1.997, 462, 3.334]],
       ["governance/primero", [527, 2.702]],
       ["orgs/primero", [651, 4.861]],
-      ["licenses/primero", [121, 1.916, 122, 1.281]],
+      ["licenses/primero", [121, 1.915, 122, 1.292]],
       ["technologies/primero", []],
       ["name/prism", [2040, 59.582]],
       [
@@ -6032,7 +6032,7 @@
       ["standards/prism", [340, 3.308, 1773, 5.099, 2051, 6.078, 2052, 6.078]],
       ["governance/prism", [527, 2.702]],
       ["orgs/prism", [23, 0.852, 102, 2.021, 286, 2.316, 365, 2.425, 514, 2.486]],
-      ["licenses/prism", [174, 1.96]],
+      ["licenses/prism", [174, 1.959]],
       ["technologies/prism", []],
       ["name/product-catalog-management-tool", [4, 5.668, 325, 15.215, 513, 26.793, 872, 16.357]],
       [
@@ -6054,7 +6054,7 @@
       ["standards/product-catalog-management-tool", [87, 2.429, 88, 2.832, 137, 1.197, 385, 1.766]],
       ["governance/product-catalog-management-tool", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/product-catalog-management-tool", [2060, 7.252]],
-      ["licenses/product-catalog-management-tool", [122, 1.281, 2061, 5.323]],
+      ["licenses/product-catalog-management-tool", [122, 1.292, 2061, 5.32]],
       ["technologies/product-catalog-management-tool", []],
       ["name/productive-forests", [665, 43.979, 872, 23.083]],
       [
@@ -6077,7 +6077,7 @@
       ["standards/productive-forests", [137, 1.291, 384, 1.68, 445, 2.49, 446, 4.219]],
       ["governance/productive-forests", [386, 1.678]],
       ["orgs/productive-forests", [329, 3.972, 2065, 6.118]],
-      ["licenses/productive-forests", [174, 1.96]],
+      ["licenses/productive-forests", [174, 1.959]],
       ["technologies/productive-forests", []],
       ["name/project-aedes", [158, 24.589, 2066, 47.332]],
       [
@@ -6106,7 +6106,7 @@
       ],
       ["governance/project-aedes", [386, 1.678]],
       ["orgs/project-aedes", [11, 1.556, 422, 3.009, 2067, 4.777]],
-      ["licenses/project-aedes", [467, 1.539, 469, 2.363, 470, 1.615]],
+      ["licenses/project-aedes", [467, 1.538, 469, 2.361, 470, 1.614]],
       ["technologies/project-aedes", []],
       ["name/prospect", [2073, 59.582]],
       [
@@ -6141,7 +6141,7 @@
       ],
       ["governance/prospect", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/prospect", [18, 1.397, 125, 2.094, 834, 2.791, 1544, 3.76, 2078, 4.164]],
-      ["licenses/prospect", [121, 1.916, 122, 1.281]],
+      ["licenses/prospect", [121, 1.915, 122, 1.292]],
       ["technologies/prospect", []],
       ["name/qfield", [2079, 59.582]],
       [
@@ -6189,7 +6189,7 @@
       ["standards/qfield", [137, 1.291, 153, 1.846, 379, 1.927, 383, 1.329]],
       ["governance/qfield", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/qfield", [2086, 6.118, 2087, 6.118]],
-      ["licenses/qfield", [40, 2.014, 41, 1.164]],
+      ["licenses/qfield", [40, 2.038, 41, 1.152]],
       ["technologies/qfield", []],
       ["name/qgis", [2088, 55.361]],
       [
@@ -6227,7 +6227,7 @@
       ["standards/qgis", [619, 3.261, 1478, 5.539, 1773, 5.539]],
       ["governance/qgis", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/qgis", [39, 3.652, 2088, 5.133]],
-      ["licenses/qgis", [40, 2.014, 41, 1.164]],
+      ["licenses/qgis", [40, 2.038, 41, 1.152]],
       ["technologies/qgis", []],
       ["name/quantification-analytics-tool", [75, 16.66, 325, 17.81, 2097, 43.482]],
       [
@@ -6254,7 +6254,7 @@
       ],
       ["governance/quantification-analytics-tool", [386, 1.678]],
       ["orgs/quantification-analytics-tool", [109, 2.942, 976, 2.82, 2101, 5.291]],
-      ["licenses/quantification-analytics-tool", [41, 1.164, 159, 1.616]],
+      ["licenses/quantification-analytics-tool", [41, 1.152, 159, 1.615]],
       ["technologies/quantification-analytics-tool", []],
       ["name/quarkid", [2102, 59.582]],
       [
@@ -6275,7 +6275,7 @@
       ["standards/quarkid", [62, 3.28, 1078, 5.085, 1659, 4.241, 2106, 5.632, 2107, 5.632]],
       ["governance/quarkid", [14, 0.816]],
       ["orgs/quarkid", [14, 0.602, 973, 3.509, 2103, 4.208, 2104, 4.208]],
-      ["licenses/quarkid", [41, 1.164, 159, 1.616]],
+      ["licenses/quarkid", [41, 1.152, 159, 1.615]],
       ["technologies/quarkid", []],
       ["name/querido-diario", [2108, 47.332, 2109, 47.332]],
       [
@@ -6299,7 +6299,7 @@
       ["standards/querido-diario", [37, 1.573, 137, 1.197, 377, 1.911, 383, 1.231, 417, 1.956]],
       ["governance/querido-diario", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/querido-diario", [1, 0.257, 531, 3.124, 2111, 4.66, 2112, 4.66]],
-      ["licenses/querido-diario", [174, 1.96]],
+      ["licenses/querido-diario", [174, 1.959]],
       ["technologies/querido-diario", []],
       ["name/rafiki", [2113, 59.582]],
       [
@@ -6319,7 +6319,7 @@
       ["standards/rafiki", [383, 1.579, 868, 4.207]],
       ["governance/rafiki", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/rafiki", [38, 1.608, 2114, 5.524]],
-      ["licenses/rafiki", [41, 1.164, 159, 1.616]],
+      ["licenses/rafiki", [41, 1.152, 159, 1.615]],
       ["technologies/rafiki", []],
       ["name/rahat", [2115, 59.582]],
       [
@@ -6352,7 +6352,7 @@
       ["standards/rahat", [137, 1.403, 383, 1.443, 385, 2.071]],
       ["governance/rahat", [386, 1.678]],
       ["orgs/rahat", [39, 2.782, 386, 1.237, 394, 3.361, 2118, 4.66]],
-      ["licenses/rahat", [41, 1.164, 69, 2.897]],
+      ["licenses/rahat", [41, 1.152, 69, 2.836]],
       ["technologies/rahat", []],
       ["name/register-for-organic-agriculture", [260, 24.731, 504, 18.586, 1599, 34.402]],
       [
@@ -6384,7 +6384,7 @@
       ],
       ["governance/register-for-organic-agriculture", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/register-for-organic-agriculture", [39, 3.652, 2123, 6.118]],
-      ["licenses/register-for-organic-agriculture", [174, 1.96]],
+      ["licenses/register-for-organic-agriculture", [174, 1.959]],
       ["technologies/register-for-organic-agriculture", []],
       ["name/rights-tracker", [1496, 35.138, 1864, 47.332]],
       [
@@ -6427,7 +6427,7 @@
         "orgs/rights-tracker",
         [164, 2.523, 193, 2.006, 429, 2.247, 430, 2.612, 1496, 2.523, 2125, 3.764]
       ],
-      ["licenses/rights-tracker", [467, 1.539, 468, 3.076, 470, 1.615]],
+      ["licenses/rights-tracker", [467, 1.538, 468, 3.074, 470, 1.614]],
       ["technologies/rights-tracker", []],
       ["name/rocky-linux", [1340, 36.385, 2126, 43.979]],
       [
@@ -6478,7 +6478,7 @@
       ["standards/rocky-linux", [2129, 7.976]],
       ["governance/rocky-linux", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/rocky-linux", [38, 1.225, 143, 0.208, 268, 3.235, 2126, 3.91]],
-      ["licenses/rocky-linux", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/rocky-linux", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/rocky-linux", []],
       [
         "name/rer-dsp-rural-environmental-registry-data-sharing-platform",
@@ -6522,7 +6522,7 @@
       ],
       [
         "licenses/rer-dsp-rural-environmental-registry-data-sharing-platform",
-        [40, 2.014, 122, 1.281]
+        [40, 2.038, 122, 1.292]
       ],
       ["technologies/rer-dsp-rural-environmental-registry-data-sharing-platform", []],
       [
@@ -6558,7 +6558,7 @@
         "orgs/rural-environmental-registry-registration-module",
         [4, 0.524, 8, 0.826, 11, 1.01, 14, 0.443, 232, 2.301, 316, 1.138, 894, 1.999]
       ],
-      ["licenses/rural-environmental-registry-registration-module", [40, 2.014, 122, 1.281]],
+      ["licenses/rural-environmental-registry-registration-module", [40, 2.038, 122, 1.292]],
       ["technologies/rural-environmental-registry-registration-module", []],
       ["name/safe-you", [1445, 52.209]],
       [
@@ -6582,7 +6582,7 @@
       ],
       ["governance/safe-you", [386, 1.678]],
       ["orgs/safe-you", [125, 2.344, 465, 2.937, 894, 2.714, 1633, 3.361]],
-      ["licenses/safe-you", [121, 1.916, 122, 1.281]],
+      ["licenses/safe-you", [121, 1.915, 122, 1.292]],
       ["technologies/safe-you", []],
       ["name/santesuite", [2139, 59.582]],
       [
@@ -6613,7 +6613,7 @@
       ],
       ["governance/santesuite", [386, 1.678]],
       ["orgs/santesuite", [109, 2.942, 1224, 3.242, 2155, 5.291]],
-      ["licenses/santesuite", [41, 1.164, 159, 1.616]],
+      ["licenses/santesuite", [41, 1.152, 159, 1.615]],
       ["technologies/santesuite", []],
       [
         "name/sentinel-2-10m-land-useland-cover-time-series",
@@ -6654,7 +6654,7 @@
       ],
       ["governance/sentinel-2-10m-land-useland-cover-time-series", [386, 1.678]],
       ["orgs/sentinel-2-10m-land-useland-cover-time-series", [109, 2.942, 465, 3.334, 529, 4.439]],
-      ["licenses/sentinel-2-10m-land-useland-cover-time-series", [467, 1.849, 470, 1.94]],
+      ["licenses/sentinel-2-10m-land-useland-cover-time-series", [467, 1.847, 470, 1.938]],
       ["technologies/sentinel-2-10m-land-useland-cover-time-series", []],
       ["name/simple", [1015, 55.361]],
       [
@@ -6676,7 +6676,7 @@
       ["standards/simple", [87, 2.557]],
       ["governance/simple", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/simple", [1402, 3.984, 1992, 4.777, 2166, 5.291]],
-      ["licenses/simple", [174, 1.96]],
+      ["licenses/simple", [174, 1.959]],
       ["technologies/simple", []],
       ["name/simpleaudit", [2167, 65.989]],
       [
@@ -6697,7 +6697,7 @@
       ["standards/simpleaudit", [137, 1.403, 382, 2.952, 2173, 6.602]],
       ["governance/simpleaudit", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/simpleaudit", [211, 4.439, 422, 3.009, 2174, 5.291]],
-      ["licenses/simpleaudit", [174, 1.96]],
+      ["licenses/simpleaudit", [174, 1.959]],
       ["technologies/simpleaudit", []],
       ["name/smile", [2175, 59.582]],
       [
@@ -6719,7 +6719,7 @@
       ["standards/smile", [137, 1.115, 383, 1.147, 384, 1.45, 417, 1.822, 868, 3.055, 1262, 3.306]],
       ["governance/smile", [527, 2.702]],
       ["orgs/smile", [23, 0.852, 102, 2.021, 286, 2.316, 503, 1.517, 2176, 4.164]],
-      ["licenses/smile", [121, 1.916, 122, 1.281]],
+      ["licenses/smile", [121, 1.915, 122, 1.292]],
       ["technologies/smile", []],
       ["name/software-heritage", [143, 1.941, 1876, 31.363, 2177, 39.26]],
       [
@@ -6742,7 +6742,7 @@
       ],
       ["governance/software-heritage", [90, 3.595]],
       ["orgs/software-heritage", [2184, 7.262, 2185, 5.291]],
-      ["licenses/software-heritage", [467, 1.849, 470, 1.94]],
+      ["licenses/software-heritage", [467, 1.847, 470, 1.938]],
       ["technologies/software-heritage", []],
       ["name/somleng", [2186, 65.989]],
       [
@@ -6767,7 +6767,7 @@
       ["standards/somleng", [417, 2.509, 1077, 6.061]],
       ["governance/somleng", [386, 1.678]],
       ["orgs/somleng", [981, 2.823, 1929, 5.524]],
-      ["licenses/somleng", [174, 1.96]],
+      ["licenses/somleng", [174, 1.959]],
       ["technologies/somleng", []],
       ["name/spice", [2188, 59.582]],
       [
@@ -6801,7 +6801,7 @@
       ],
       ["governance/spice", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/spice", [329, 3.972, 2196, 6.118]],
-      ["licenses/spice", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/spice", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/spice", []],
       ["name/statbus-1", [2197, 59.582]],
       [
@@ -6827,7 +6827,7 @@
       ["standards/statbus-1", [37, 1.697, 383, 1.329, 385, 1.906, 417, 2.111]],
       ["governance/statbus-1", [14, 0.816]],
       ["orgs/statbus-1", [181, 3.242, 605, 2.167, 2199, 5.291]],
-      ["licenses/statbus-1", [41, 1.164, 159, 1.616]],
+      ["licenses/statbus-1", [41, 1.152, 159, 1.615]],
       ["technologies/statbus-1", []],
       ["name/storyweaver", [2200, 59.582]],
       [
@@ -6848,7 +6848,7 @@
       ["standards/storyweaver", [2204, 6.692]],
       ["governance/storyweaver", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/storyweaver", [2201, 5.524, 2205, 6.118]],
-      ["licenses/storyweaver", [467, 1.849, 470, 1.94]],
+      ["licenses/storyweaver", [467, 1.847, 470, 1.938]],
       ["technologies/storyweaver", []],
       ["name/sunbird-lern", [220, 34.029, 2206, 47.332]],
       [
@@ -6874,7 +6874,7 @@
       ["standards/sunbird-lern", [383, 1.443, 417, 2.293, 1262, 4.16]],
       ["governance/sunbird-lern", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/sunbird-lern", [38, 1.608, 225, 4.607]],
-      ["licenses/sunbird-lern", [174, 1.96]],
+      ["licenses/sunbird-lern", [174, 1.959]],
       ["technologies/sunbird-lern", []],
       ["name/sunbird-rc", [220, 34.029, 2216, 47.332]],
       [
@@ -6900,7 +6900,7 @@
       ],
       ["governance/sunbird-rc", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/sunbird-rc", [38, 1.608, 225, 4.607]],
-      ["licenses/sunbird-rc", [174, 1.96]],
+      ["licenses/sunbird-rc", [174, 1.959]],
       ["technologies/sunbird-rc", []],
       ["name/sunbird-saral", [220, 34.029, 2218, 47.332]],
       [
@@ -6921,7 +6921,7 @@
       ["standards/sunbird-saral", [383, 1.579, 417, 2.509]],
       ["governance/sunbird-saral", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/sunbird-saral", [38, 1.608, 225, 4.607]],
-      ["licenses/sunbird-saral", [174, 1.96]],
+      ["licenses/sunbird-saral", [174, 1.959]],
       ["technologies/sunbird-saral", []],
       ["name/sunbird-serve", [220, 34.029, 1184, 35.138]],
       [
@@ -6948,7 +6948,7 @@
       ],
       ["governance/sunbird-serve", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/sunbird-serve", [38, 1.608, 2235, 6.118]],
-      ["licenses/sunbird-serve", [174, 1.96]],
+      ["licenses/sunbird-serve", [174, 1.959]],
       ["technologies/sunbird-serve", []],
       [
         "name/surveillance-outbreak-response-management-and-analysis-system",
@@ -7003,7 +7003,7 @@
       ],
       [
         "licenses/surveillance-outbreak-response-management-and-analysis-system",
-        [40, 2.014, 122, 1.281]
+        [40, 2.038, 122, 1.292]
       ],
       ["technologies/surveillance-outbreak-response-management-and-analysis-system", []],
       [
@@ -7039,7 +7039,7 @@
       ["standards/suse-linux-enterprise-server", [1025, 4.046, 2244, 6.602, 2245, 6.602]],
       ["governance/suse-linux-enterprise-server", [386, 1.678]],
       ["orgs/suse-linux-enterprise-server", [1633, 4.413, 2241, 5.133]],
-      ["licenses/suse-linux-enterprise-server", [40, 2.163, 41, 0.83, 122, 0.914]],
+      ["licenses/suse-linux-enterprise-server", [40, 2.189, 41, 0.821, 122, 0.922]],
       ["technologies/suse-linux-enterprise-server", []],
       ["name/syft", [2246, 59.582]],
       [
@@ -7067,7 +7067,7 @@
       ["standards/syft", [37, 1.697, 416, 3.54, 608, 2.76, 609, 2.598]],
       ["governance/syft", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/syft", [38, 1.608, 2250, 6.118]],
-      ["licenses/syft", [41, 1.164, 159, 1.616]],
+      ["licenses/syft", [41, 1.152, 159, 1.615]],
       ["technologies/syft", []],
       ["name/synth", [2251, 59.582]],
       [
@@ -7088,7 +7088,7 @@
       ["standards/synth", []],
       ["governance/synth", [386, 1.678]],
       ["orgs/synth", [2258, 6.548]],
-      ["licenses/synth", [467, 1.539, 469, 2.363, 470, 1.615]],
+      ["licenses/synth", [467, 1.538, 469, 2.361, 470, 1.614]],
       ["technologies/synth", []],
       ["name/synthea", [2263, 59.582]],
       [
@@ -7114,7 +7114,7 @@
       ],
       ["governance/synthea", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/synthea", [1754, 5.524, 2268, 6.118]],
-      ["licenses/synthea", [41, 1.164, 159, 1.616]],
+      ["licenses/synthea", [41, 1.152, 159, 1.615]],
       ["technologies/synthea", []],
       ["name/syspin", [2269, 59.582]],
       [
@@ -7138,7 +7138,7 @@
       ["standards/syspin", [153, 2.194, 379, 2.291]],
       ["governance/syspin", [90, 3.595]],
       ["orgs/syspin", [68, 3.494, 125, 2.094, 942, 2.552, 2271, 3.494, 2281, 4.164]],
-      ["licenses/syspin", [467, 1.849, 470, 1.94]],
+      ["licenses/syspin", [467, 1.847, 470, 1.938]],
       ["technologies/syspin", []],
       ["name/tazama", [2282, 59.582]],
       [
@@ -7158,7 +7158,7 @@
       ["standards/tazama", [383, 1.579, 417, 2.509]],
       ["governance/tazama", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/tazama", [38, 1.608, 1340, 4.246]],
-      ["licenses/tazama", [41, 1.164, 159, 1.616]],
+      ["licenses/tazama", [41, 1.152, 159, 1.615]],
       ["technologies/tazama", []],
       ["name/the-climate-action-data-trust", [124, 1.066, 164, 24.899, 653, 24.114, 672, 23.407]],
       [
@@ -7191,7 +7191,7 @@
         "orgs/the-climate-action-data-trust",
         [124, 0.12, 164, 2.791, 653, 2.703, 672, 2.624, 1230, 3.004]
       ],
-      ["licenses/the-climate-action-data-trust", [41, 1.164, 159, 1.616]],
+      ["licenses/the-climate-action-data-trust", [41, 1.152, 159, 1.615]],
       ["technologies/the-climate-action-data-trust", []],
       ["name/the-land-portal", [12, 22.739, 343, 32.126]],
       [
@@ -7224,7 +7224,7 @@
       ],
       ["governance/the-land-portal", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/the-land-portal", [12, 2.464, 38, 0.989, 343, 3.481, 2309, 3.764]],
-      ["licenses/the-land-portal", [467, 1.849, 470, 1.94]],
+      ["licenses/the-land-portal", [467, 1.847, 470, 1.938]],
       ["technologies/the-land-portal", []],
       ["name/the-turing-way", [696, 32.126, 2310, 43.979]],
       [
@@ -7257,7 +7257,7 @@
           1.828
         ]
       ],
-      ["licenses/the-turing-way", [467, 1.849, 470, 1.94]],
+      ["licenses/the-turing-way", [467, 1.847, 470, 1.938]],
       ["technologies/the-turing-way", []],
       ["name/tor-browser", [1713, 41.475, 2319, 43.979]],
       [
@@ -7313,7 +7313,7 @@
       ],
       ["governance/tor-browser", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/tor-browser", [158, 2.87, 2319, 5.133]],
-      ["licenses/tor-browser", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/tor-browser", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/tor-browser", []],
       [
         "name/torkel-opsahl-academic-epublisher",
@@ -7340,7 +7340,7 @@
       ],
       [
         "licenses/torkel-opsahl-academic-epublisher",
-        [467, 1.319, 468, 2.635, 469, 2.024, 470, 1.383]
+        [467, 1.317, 468, 2.633, 469, 2.022, 470, 1.382]
       ],
       ["technologies/torkel-opsahl-academic-epublisher", []],
       ["name/trade-trust", [164, 35.138, 1831, 43.979]],
@@ -7371,7 +7371,7 @@
         "orgs/trade-trust",
         [503, 1.371, 971, 3.157, 1059, 1.563, 1380, 2.443, 2330, 3.764, 2331, 3.764]
       ],
-      ["licenses/trade-trust", [41, 1.164, 159, 1.616]],
+      ["licenses/trade-trust", [41, 1.152, 159, 1.615]],
       ["technologies/trade-trust", []],
       ["name/trubudget", [2332, 65.989]],
       [
@@ -7390,7 +7390,7 @@
       ["standards/trubudget", [380, 1.582, 381, 1.68, 382, 2.718, 385, 1.906]],
       ["governance/trubudget", [527, 2.702]],
       ["orgs/trubudget", [730, 2.89, 2333, 4.164, 2334, 4.164, 2335, 4.164, 2336, 4.164]],
-      ["licenses/trubudget", [40, 2.014, 122, 1.281]],
+      ["licenses/trubudget", [40, 2.038, 122, 1.292]],
       ["technologies/trubudget", []],
       ["name/truenas", [2337, 59.582]],
       [
@@ -7438,7 +7438,7 @@
       ["standards/truenas", [377, 2.24, 383, 1.443, 648, 3.383]],
       ["governance/truenas", [386, 1.678]],
       ["orgs/truenas", [2342, 7.252]],
-      ["licenses/truenas", [86, 1.952, 93, 2.412, 94, 2.412]],
+      ["licenses/truenas", [86, 1.95, 93, 2.41, 94, 2.41]],
       ["technologies/truenas", []],
       ["name/typo3", [2343, 55.361]],
       [
@@ -7483,7 +7483,7 @@
       ],
       ["governance/typo3", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/typo3", [39, 3.652, 2343, 5.133]],
-      ["licenses/typo3", [40, 2.014, 41, 1.164]],
+      ["licenses/typo3", [40, 2.038, 41, 1.152]],
       ["technologies/typo3", []],
       ["name/uli", [2347, 59.582]],
       [
@@ -7503,7 +7503,7 @@
       ["standards/uli", [137, 1.535, 385, 2.266]],
       ["governance/uli", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/uli", [21, 3.816, 22, 3.816, 1388, 4.777]],
-      ["licenses/uli", [40, 1.436, 122, 0.914, 467, 1.319, 470, 1.383]],
+      ["licenses/uli", [40, 1.453, 122, 0.922, 467, 1.317, 470, 1.382]],
       ["technologies/uli", []],
       [
         "name/unido-industrial-analytics-platform",
@@ -7533,7 +7533,7 @@
         "orgs/unido-industrial-analytics-platform",
         [23, 0.77, 102, 1.826, 260, 2.141, 503, 1.371, 1718, 2.715, 2352, 3.398]
       ],
-      ["licenses/unido-industrial-analytics-platform", [467, 1.539, 469, 2.363, 470, 1.615]],
+      ["licenses/unido-industrial-analytics-platform", [467, 1.538, 469, 2.361, 470, 1.614]],
       ["technologies/unido-industrial-analytics-platform", []],
       ["name/urban-platform-for-delivery-of-online-governance", [2358, 59.582]],
       [
@@ -7569,7 +7569,7 @@
         "orgs/urban-platform-for-delivery-of-online-governance",
         [102, 2.261, 125, 2.344, 2359, 3.91, 2368, 4.66]
       ],
-      ["licenses/urban-platform-for-delivery-of-online-governance", [174, 1.96]],
+      ["licenses/urban-platform-for-delivery-of-online-governance", [174, 1.959]],
       ["technologies/urban-platform-for-delivery-of-online-governance", []],
       ["name/urbanpy", [2369, 65.989]],
       [
@@ -7590,7 +7590,7 @@
       ["standards/urbanpy", [1087, 5.536]],
       ["governance/urbanpy", [527, 2.702]],
       ["orgs/urbanpy", [351, 3.235, 503, 1.698, 2373, 4.66, 2374, 4.66]],
-      ["licenses/urbanpy", [40, 2.014, 122, 1.281]],
+      ["licenses/urbanpy", [40, 2.038, 122, 1.292]],
       ["technologies/urbanpy", []],
       ["name/uwazi", [2375, 59.582]],
       [
@@ -7626,7 +7626,7 @@
       ],
       ["governance/uwazi", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/uwazi", [48, 0.888, 72, 1.095, 346, 2.443, 429, 2.247, 1496, 2.523, 2377, 3.764]],
-      ["licenses/uwazi", [174, 1.96]],
+      ["licenses/uwazi", [174, 1.959]],
       ["technologies/uwazi", []],
       ["name/vaccineledger", [2378, 59.582]],
       [
@@ -7649,7 +7649,7 @@
       ],
       ["governance/vaccineledger", [386, 1.678]],
       ["orgs/vaccineledger", [2383, 7.252]],
-      ["licenses/vaccineledger", [174, 1.96]],
+      ["licenses/vaccineledger", [174, 1.959]],
       ["technologies/vaccineledger", []],
       ["name/vips", [2384, 65.989]],
       [
@@ -7668,7 +7668,7 @@
       ["standards/vips", [380, 1.718, 381, 1.825, 383, 1.443]],
       ["governance/vips", [90, 3.595]],
       ["orgs/vips", [2386, 6.548]],
-      ["licenses/vips", [121, 1.916, 122, 1.281]],
+      ["licenses/vips", [121, 1.915, 122, 1.292]],
       ["technologies/vips", []],
       ["name/vxnaid", [2387, 59.582]],
       [
@@ -7704,7 +7704,7 @@
       ],
       ["governance/vxnaid", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/vxnaid", [8, 1.002, 71, 0.813, 73, 1.706, 958, 5.53]],
-      ["licenses/vxnaid", [41, 1.164, 159, 1.616]],
+      ["licenses/vxnaid", [41, 1.152, 159, 1.615]],
       ["technologies/vxnaid", []],
       ["name/wapor", [2393, 65.989]],
       [
@@ -7732,7 +7732,7 @@
       ["standards/wapor", [1478, 6.692]],
       ["governance/wapor", [527, 2.702]],
       ["orgs/wapor", [348, 3.459]],
-      ["licenses/wapor", [467, 1.319, 468, 2.635, 469, 2.024, 470, 1.383]],
+      ["licenses/wapor", [467, 1.317, 468, 2.633, 469, 2.022, 470, 1.382]],
       ["technologies/wapor", []],
       ["name/wikidata", [2394, 59.582]],
       [
@@ -7790,7 +7790,7 @@
       ],
       ["governance/wikidata", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/wikidata", [38, 1.391, 109, 2.942, 2398, 4.186]],
-      ["licenses/wikidata", [876, 3.695, 877, 3.262]],
+      ["licenses/wikidata", [876, 3.692, 877, 3.26]],
       ["technologies/wikidata", []],
       ["name/wikipedia", [2400, 55.361]],
       [
@@ -7846,7 +7846,7 @@
       ],
       ["governance/wikipedia", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/wikipedia", [38, 1.391, 109, 2.942, 2398, 4.186]],
-      ["licenses/wikipedia", [467, 1.539, 469, 2.363, 470, 1.615]],
+      ["licenses/wikipedia", [467, 1.538, 469, 2.361, 470, 1.614]],
       ["technologies/wikipedia", []],
       ["name/wikirateorg", [124, 1.504, 2405, 43.979]],
       [
@@ -7869,13 +7869,13 @@
       ["standards/wikirateorg", [137, 1.197, 380, 1.466, 381, 1.557, 384, 1.557, 700, 3.656]],
       ["governance/wikirateorg", [363, 0.796, 398, 0.766, 399, 0.788]],
       ["orgs/wikirateorg", [292, 3.235, 976, 2.484, 2405, 3.91, 2409, 4.66]],
-      ["licenses/wikirateorg", [467, 1.792, 469, 1.77, 470, 1.88]],
+      ["licenses/wikirateorg", [467, 1.791, 469, 1.768, 470, 1.879]],
       ["technologies/wikirateorg", []],
       ["name/wso2-identity-server", [45, 20.396, 1255, 28.226, 2410, 36.479]],
       [
         "description/wso2-identity-server",
         [
-          1, 1.807, 2, 3.948, 4, 5.001, 18, 7.668, 41, 4.998, 45, 17.972, 63, 19.181, 64, 13.004,
+          1, 1.807, 2, 3.948, 4, 5.001, 18, 7.668, 41, 4.951, 45, 17.972, 63, 19.181, 64, 13.004,
           166, 11.095, 291, 9.113, 402, 17.217, 619, 11.292, 810, 15.325, 852, 10.725, 981, 10.551,
           1010, 14.842, 1076, 15.325, 1255, 14.842, 1262, 14.407, 1469, 17.217, 1671, 19.181, 2410,
           19.181, 2411, 22.863, 2412, 20.643
@@ -7897,13 +7897,13 @@
       [
         "standards/wso2-identity-server",
         [
-          41, 0.9, 122, 0.991, 417, 1.43, 607, 3.718, 608, 1.87, 609, 1.76, 610, 1.998, 1010, 2.673,
-          1671, 3.455, 2412, 3.718
+          41, 0.892, 122, 1.001, 417, 1.43, 607, 3.718, 608, 1.87, 609, 1.76, 610, 1.998, 1010,
+          2.673, 1671, 3.455, 2412, 3.718
         ]
       ],
       ["governance/wso2-identity-server", [386, 1.678]],
       ["orgs/wso2-identity-server", [1633, 4.413, 2410, 5.133]],
-      ["licenses/wso2-identity-server", [41, 1.164, 159, 1.616]],
+      ["licenses/wso2-identity-server", [41, 1.152, 159, 1.615]],
       ["technologies/wso2-identity-server", []],
       ["name/zamba", [2415, 59.582]],
       [
@@ -7924,7 +7924,7 @@
       ["standards/zamba", [384, 1.557, 464, 3.451, 647, 2.942, 2424, 5.632, 2425, 5.632]],
       ["governance/zamba", [386, 1.678]],
       ["orgs/zamba", [1146, 6.548]],
-      ["licenses/zamba", [174, 1.96]],
+      ["licenses/zamba", [174, 1.959]],
       ["technologies/zamba", []],
       ["name/gov-scan-jquery", [2426, 55.361]],
       ["description/gov-scan-jquery", []],
@@ -7940,7 +7940,7 @@
       ["standards/gov-scan-jquery", []],
       ["governance/gov-scan-jquery", [1376, 3.681]],
       ["orgs/gov-scan-jquery", []],
-      ["licenses/gov-scan-jquery", [174, 1.96]],
+      ["licenses/gov-scan-jquery", [174, 1.959]],
       ["technologies/gov-scan-jquery", []],
       ["name/gov-scan-php", [2428, 59.582]],
       ["description/gov-scan-php", []],
@@ -7956,7 +7956,7 @@
       ["standards/gov-scan-php", []],
       ["governance/gov-scan-php", [1376, 3.681]],
       ["orgs/gov-scan-php", []],
-      ["licenses/gov-scan-php", [910, 3.197, 2428, 4.002, 2429, 4.432]],
+      ["licenses/gov-scan-php", [910, 3.194, 2428, 3.999, 2429, 4.429]],
       ["technologies/gov-scan-php", []],
       ["name/gov-scan-apache", [159, 20.036]],
       ["description/gov-scan-apache", []],
@@ -7972,7 +7972,7 @@
       ["standards/gov-scan-apache", []],
       ["governance/gov-scan-apache", [1376, 3.681]],
       ["orgs/gov-scan-apache", []],
-      ["licenses/gov-scan-apache", [41, 0.645, 159, 1.428, 383, 0.645, 910, 2.128, 1255, 1.915]],
+      ["licenses/gov-scan-apache", [41, 0.638, 159, 1.427, 383, 0.644, 910, 2.126, 1255, 1.913]],
       ["technologies/gov-scan-apache", []],
       ["name/gov-scan-bootstrap", [2430, 65.989]],
       ["description/gov-scan-bootstrap", []],
@@ -7988,7 +7988,7 @@
       ["standards/gov-scan-bootstrap", []],
       ["governance/gov-scan-bootstrap", [1376, 3.681]],
       ["orgs/gov-scan-bootstrap", []],
-      ["licenses/gov-scan-bootstrap", [174, 1.96]],
+      ["licenses/gov-scan-bootstrap", [174, 1.959]],
       ["technologies/gov-scan-bootstrap", []],
       ["name/gov-scan-mysql", [1963, 59.582]],
       ["description/gov-scan-mysql", []],
@@ -8006,7 +8006,7 @@
       ["orgs/gov-scan-mysql", []],
       [
         "licenses/gov-scan-mysql",
-        [40, 1.004, 41, 0.58, 108, 0.87, 910, 1.915, 1259, 2.397, 1922, 2.227, 2431, 2.655]
+        [40, 1.016, 41, 0.574, 108, 0.869, 910, 1.913, 1259, 2.394, 1922, 2.225, 2431, 2.652]
       ],
       ["technologies/gov-scan-mysql", []],
       ["name/gov-scan-wordpress", [2432, 65.989]],
@@ -8023,7 +8023,7 @@
       ["standards/gov-scan-wordpress", []],
       ["governance/gov-scan-wordpress", [1376, 3.681]],
       ["orgs/gov-scan-wordpress", []],
-      ["licenses/gov-scan-wordpress", [40, 1.677, 41, 0.969, 42, 3.076]],
+      ["licenses/gov-scan-wordpress", [40, 1.697, 41, 0.959, 42, 3.194]],
       ["technologies/gov-scan-wordpress", []],
       ["name/gov-scan-nginx", [2433, 65.989]],
       ["description/gov-scan-nginx", []],
@@ -8041,7 +8041,7 @@
       ["orgs/gov-scan-nginx", []],
       [
         "licenses/gov-scan-nginx",
-        [1, 0.163, 2, 0.51, 93, 1.606, 94, 1.606, 350, 1.678, 609, 1.261]
+        [1, 0.162, 2, 0.509, 93, 1.604, 94, 1.604, 350, 1.676, 609, 1.26]
       ],
       ["technologies/gov-scan-nginx", []],
       ["name/gov-scan-jquery-migrate", [2426, 43.979, 2434, 52.422]],
@@ -8058,7 +8058,7 @@
       ["standards/gov-scan-jquery-migrate", []],
       ["governance/gov-scan-jquery-migrate", [1376, 3.681]],
       ["orgs/gov-scan-jquery-migrate", []],
-      ["licenses/gov-scan-jquery-migrate", [174, 1.96]],
+      ["licenses/gov-scan-jquery-migrate", [174, 1.959]],
       ["technologies/gov-scan-jquery-migrate", []],
       ["name/gov-scan-jquery-ui", [2426, 43.979, 2435, 52.422]],
       ["description/gov-scan-jquery-ui", []],
@@ -8074,7 +8074,7 @@
       ["standards/gov-scan-jquery-ui", []],
       ["governance/gov-scan-jquery-ui", [1376, 3.681]],
       ["orgs/gov-scan-jquery-ui", []],
-      ["licenses/gov-scan-jquery-ui", [174, 1.96]],
+      ["licenses/gov-scan-jquery-ui", [174, 1.959]],
       ["technologies/gov-scan-jquery-ui", []],
       ["name/gov-scan-drupal", [0, 44.232]],
       ["description/gov-scan-drupal", []],
@@ -8090,7 +8090,7 @@
       ["standards/gov-scan-drupal", []],
       ["governance/gov-scan-drupal", [1376, 3.681]],
       ["orgs/gov-scan-drupal", []],
-      ["licenses/gov-scan-drupal", [40, 1.677, 41, 0.969, 42, 3.076]],
+      ["licenses/gov-scan-drupal", [40, 1.697, 41, 0.959, 42, 3.194]],
       ["technologies/gov-scan-drupal", []],
       ["name/gov-scan-yoast-seo", [2436, 52.422, 2437, 52.422]],
       ["description/gov-scan-yoast-seo", []],
@@ -8106,7 +8106,7 @@
       ["standards/gov-scan-yoast-seo", []],
       ["governance/gov-scan-yoast-seo", [1376, 3.681]],
       ["orgs/gov-scan-yoast-seo", []],
-      ["licenses/gov-scan-yoast-seo", [40, 1.677, 42, 3.076, 122, 1.066]],
+      ["licenses/gov-scan-yoast-seo", [40, 1.697, 42, 3.194, 122, 1.076]],
       ["technologies/gov-scan-yoast-seo", []],
       ["name/ohs-kotlin-fhir", [87, 16.807, 615, 33.032]],
       [
@@ -8131,7 +8131,7 @@
       ["standards/ohs-kotlin-fhir", [87, 2.557]],
       ["governance/ohs-kotlin-fhir", [38, 1.661]],
       ["orgs/ohs-kotlin-fhir", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-kotlin-fhir", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-kotlin-fhir", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-kotlin-fhir", []],
       ["name/ohs-kotlin-fhirpath", [615, 33.032, 2441, 43.979]],
       [
@@ -8156,7 +8156,7 @@
       ["standards/ohs-kotlin-fhirpath", [87, 2.557]],
       ["governance/ohs-kotlin-fhirpath", [38, 1.661]],
       ["orgs/ohs-kotlin-fhirpath", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-kotlin-fhirpath", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-kotlin-fhirpath", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-kotlin-fhirpath", []],
       [
         "name/ohs-kotlin-multiplatform-fhir-sdk",
@@ -8187,7 +8187,7 @@
       ["standards/ohs-kotlin-multiplatform-fhir-sdk", [87, 2.557]],
       ["governance/ohs-kotlin-multiplatform-fhir-sdk", [38, 1.661]],
       ["orgs/ohs-kotlin-multiplatform-fhir-sdk", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-kotlin-multiplatform-fhir-sdk", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-kotlin-multiplatform-fhir-sdk", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-kotlin-multiplatform-fhir-sdk", []],
       ["name/ohs-player", [620, 20.086, 2445, 34.029]],
       [
@@ -8213,7 +8213,7 @@
       ["standards/ohs-player", [87, 2.557]],
       ["governance/ohs-player", [38, 1.661]],
       ["orgs/ohs-player", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-player", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-player", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-player", []],
       [
         "name/ohs-reference-client-app",
@@ -8242,7 +8242,7 @@
       ["standards/ohs-reference-client-app", [87, 2.557]],
       ["governance/ohs-reference-client-app", [38, 1.661]],
       ["orgs/ohs-reference-client-app", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-reference-client-app", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-reference-client-app", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-reference-client-app", []],
       [
         "name/ohs-reference-web-portal",
@@ -8270,7 +8270,7 @@
       ["standards/ohs-reference-web-portal", [87, 2.557]],
       ["governance/ohs-reference-web-portal", [38, 1.661]],
       ["orgs/ohs-reference-web-portal", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-reference-web-portal", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-reference-web-portal", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-reference-web-portal", []],
       ["name/ohs-reference-backend", [414, 11.779, 620, 14.233, 2191, 22.765, 2445, 24.114]],
       [
@@ -8289,7 +8289,7 @@
       ["standards/ohs-reference-backend", []],
       ["governance/ohs-reference-backend", [38, 1.661]],
       ["orgs/ohs-reference-backend", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-reference-backend", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-reference-backend", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-reference-backend", []],
       ["name/ohs-labs", [329, 34.029, 620, 20.086]],
       [
@@ -8308,7 +8308,7 @@
       ["standards/ohs-labs", []],
       ["governance/ohs-labs", [38, 1.661]],
       ["orgs/ohs-labs", [38, 1.608, 620, 2.344]],
-      ["licenses/ohs-labs", [41, 1.164, 159, 1.616]],
+      ["licenses/ohs-labs", [41, 1.152, 159, 1.615]],
       ["technologies/ohs-labs", []]
     ],
     "invertedIndex": [
@@ -9820,6 +9820,7 @@
             "prozorro-sale": {},
             "odk": {},
             "opensrp": {},
+            "openelis-global": {},
             "opentenure": {},
             "apache-fineract": {},
             "accessible-kazakhstan": {},
@@ -10259,7 +10260,6 @@
             "kobotoolbox": {},
             "gnu-health": {},
             "openfn": {},
-            "openelis-global": {},
             "ushahidi": {},
             "aam-digital": {},
             "accessible-medical-records-via-integrated-technologies": {},
@@ -33766,7 +33766,6 @@
             "dkan": {},
             "openemis": {},
             "gnu-health": {},
-            "openelis-global": {},
             "aam-digital": {},
             "accessible-medical-records-via-integrated-technologies": {},
             "aid-management-platform": {},
@@ -41035,7 +41034,6 @@
             "drupal": {},
             "dkan": {},
             "gnu-health": {},
-            "openelis-global": {},
             "gov-scan-wordpress": {},
             "gov-scan-drupal": {},
             "gov-scan-yoast-seo": {}
@@ -45918,6 +45916,7 @@
             "openmrs": {},
             "opencrvs": {},
             "openg2p": {},
+            "openelis-global": {},
             "opentenure": {},
             "agrios": {},
             "connect-for-life": {},
