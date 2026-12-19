@@ -176,7 +176,7 @@ function roleFromText(text: string): RepositoryRole {
   if (/(^|[-_/ ])(tools?|tooling|scripts?|cli|lint|devtools)([-_/ ]|$)/.test(value)) {
     return "auxiliary tooling";
   }
-  if (/(^|[-_/ ])core([-_/ ]|$)/.test(value)) return "core application";
+  if (/(^|[-_/ ])([a-z0-9]+)?core([-_/ ]|$)/.test(value)) return "core application";
   return "unknown";
 }
 

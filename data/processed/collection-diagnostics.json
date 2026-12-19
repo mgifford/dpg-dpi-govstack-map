@@ -10,8 +10,8 @@
     "projects_fully_collected": 154,
     "projects_with_missing_repositories": 46,
     "projects_with_stale_repositories": 0,
-    "repositories": 188,
-    "roles": { "unknown": 185, "mobile application": 1, "backend": 1, "core application": 1 }
+    "repositories": 189,
+    "roles": { "unknown": 184, "mobile application": 1, "backend": 2, "core application": 2 }
   },
   "missing": [
     {
