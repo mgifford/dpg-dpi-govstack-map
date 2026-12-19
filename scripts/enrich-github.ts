@@ -1,6 +1,13 @@
 /**
  * Enrich projects with repository metadata from GitHub and GitLab-style forges.
- * GitHub uses the REST API; GitLab and compatible hosts use their /api/v4 endpoints.
+ *
+ * GitHub, with a token: one GraphQL query per repository (`scripts/lib/github-snapshot.ts`) reads
+ * the metadata, commits in the last year, releases, the root, `.github/` and `docs/` listings,
+ * issue counts, the issue sample and the stale-issue count. REST reads what GraphQL does not offer:
+ * the contributor list and contributor statistics. A piece the query could not read falls back to
+ * its REST or single GraphQL request. Without a token, GitHub is read through REST alone.
+ *
+ * GitLab and compatible hosts use their /api/v4 endpoints.
  */
 
 import type { Project, Repository } from "../src/lib/schema.js";
@@ -14,7 +21,21 @@ import {
   parseGitHubRepository,
   primaryRepository
 } from "../src/lib/repository.js";
-import { fetchJsonObservation, fetchJsonWithCache } from "./lib/fetch.js";
+import { fetchJsonObservation, fetchJsonWithCache, requestSummary } from "./lib/fetch.js";
+import {
+  ISSUE_SAMPLE_SIZE,
+  RELEASE_PAGES,
+  RELEASES_PAGE_QUERY,
+  SNAPSHOT_QUERY,
+  parseSnapshot,
+  releasePage,
+  type GqlIssueNode,
+  type ReleasePageState,
+  type ReleasesPageResponse,
+  type RepositorySnapshot,
+  type SnapshotResponse,
+  type SnapshotResult
+} from "./lib/github-snapshot.js";
 import {
   calculateActivityScore,
   calculateSustainabilityScore,
@@ -47,7 +68,6 @@ const CONTRIBUTOR_PAGES = 5;
 const COMMIT_PAGES = 10;
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 const STALE_ISSUE_DAYS = 180;
-const ISSUE_SAMPLE_SIZE = 50;
 
 const GITLAB_PUBLIC_HOSTS = new Set(["gitlab.com", "framagit.org"]);
 
@@ -248,12 +268,110 @@ export async function fetchIssueSample(
   recorder?.set("issue_response_sample", statusFromObservation(observation));
   const nodes = observation.value?.data?.repository?.issues?.nodes;
   if (!Array.isArray(nodes)) return null;
+  return summariseIssueSample(nodes, windowStart, windowEnd);
+}
+
+function summariseIssueSample(
+  nodes: GhIssueSampleNode[] | GqlIssueNode[],
+  windowStart: Date,
+  windowEnd: Date
+) {
   return {
-    summary: firstResponseSummary(nodes, windowStart, windowEnd),
-    periodClosure: issueClosureSummary(nodes, windowStart, windowEnd),
+    summary: firstResponseSummary(nodes as GhIssueSampleNode[], windowStart, windowEnd),
+    periodClosure: issueClosureSummary(nodes as GhIssueSampleNode[], windowStart, windowEnd),
     windowStart: windowStart.toISOString(),
     windowEnd: windowEnd.toISOString()
   };
+}
+
+/** Collection keys the snapshot can answer, by the piece of the snapshot that answers each. */
+const SNAPSHOT_KEYS: [string, (snapshot: RepositorySnapshot) => unknown][] = [
+  ["metadata", (snapshot) => snapshot.repo],
+  ["commit_activity", (snapshot) => snapshot.commitsLastYear],
+  ["releases", (snapshot) => snapshot.releases],
+  ["contents", (snapshot) => snapshot.root],
+  ["issue_counts", (snapshot) => snapshot.issueCounts],
+  ["issue_response_sample", (snapshot) => snapshot.issueSample],
+  ["stale_issues", (snapshot) => snapshot.staleIssueCount]
+];
+
+/**
+ * One GraphQL request for most of a repository's facts. Null without a token. Each piece the
+ * response answers is recorded under its usual collection key; the rest are left for the caller to
+ * read another way.
+ */
+async function fetchGitHubSnapshot(
+  owner: string,
+  repo: string,
+  since: Date,
+  staleCutoff: string,
+  recorder: CollectionRecorder
+): Promise<SnapshotResult | null> {
+  if (!process.env.GITHUB_TOKEN) return null;
+  const observation = await fetchJsonObservation<SnapshotResponse>(`${GITHUB_API}/graphql`, {
+    cacheKey: `github/graphql/${owner}-${repo}-snapshot`.replace(/[^a-zA-Z0-9/_-]+/g, "-"),
+    headers: { ...githubHeaders(), "Content-Type": "application/json" },
+    method: "POST",
+    body: JSON.stringify({
+      query: SNAPSHOT_QUERY,
+      variables: {
+        owner,
+        name: repo,
+        since: since.toISOString(),
+        issuesSince: since.toISOString(),
+        staleQuery: `repo:${owner}/${repo} is:issue is:open updated:<${staleCutoff}`
+      }
+    }),
+    timeoutMs: TIMEOUT_MS
+  });
+  const result = parseSnapshot(observation.value);
+  if (result.status === "ok") {
+    const status = statusFromObservation(observation);
+    for (const [key, piece] of SNAPSHOT_KEYS) {
+      if (piece(result.snapshot) !== undefined) recorder.set(key, status);
+    }
+  } else if (result.status === "not_found") {
+    console.warn(`[enrich-github] ${owner}/${repo} not found on GitHub`);
+  } else if (result.status === "failed") {
+    console.warn(
+      `[enrich-github] GraphQL snapshot for ${owner}/${repo} failed (${observation.state}: ${result.reason}); reading it through REST`
+    );
+  }
+  return result;
+}
+
+/** Read the release pages after the first, for the few repositories with more than one page. */
+async function completeReleases(
+  owner: string,
+  repo: string,
+  first: ReleasePageState,
+  recorder: CollectionRecorder
+): Promise<{ items: GhRelease[]; complete: boolean }> {
+  const items: GhRelease[] = [...first.items];
+  let page = first;
+  for (let read = 1; page.hasNextPage && page.endCursor && read < RELEASE_PAGES; read += 1) {
+    const observation = await fetchJsonObservation<ReleasesPageResponse>(`${GITHUB_API}/graphql`, {
+      cacheKey: `github/graphql/${owner}-${repo}-releases-${read + 1}`.replace(
+        /[^a-zA-Z0-9/_-]+/g,
+        "-"
+      ),
+      headers: { ...githubHeaders(), "Content-Type": "application/json" },
+      method: "POST",
+      body: JSON.stringify({
+        query: RELEASES_PAGE_QUERY,
+        variables: { owner, name: repo, after: page.endCursor }
+      }),
+      timeoutMs: TIMEOUT_MS
+    });
+    const releases = observation.value?.data?.repository?.releases;
+    if (!releases) {
+      recorder.set("releases", statusFromObservation(observation));
+      return { items, complete: false };
+    }
+    page = releasePage(releases);
+    items.push(...page.items);
+  }
+  return { items, complete: !page.hasNextPage };
 }
 
 async function fetchScorecard(
@@ -408,27 +526,10 @@ export async function enrichWithGitHub(
     .toISOString()
     .slice(0, 10);
 
-  const [
-    ghRepo,
-    commitActivity,
-    contributorStats,
-    contributors,
-    releases,
-    contents,
-    issueCounts,
-    scorecard,
-    issueSample,
-    staleIssueCount
-  ] = await Promise.all([
-    fetchJson<GhRepo>(base, {
-      recorder: collection,
-      collectionKey: "metadata"
-    }),
-    fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, {
-      stats: true,
-      recorder: collection,
-      collectionKey: "commit_activity"
-    }),
+  // GraphQL has no contributor list or contributor statistics, so those are read through REST
+  // alongside the snapshot.
+  const [snapshotResult, contributorStats, contributors, scorecard] = await Promise.all([
+    fetchGitHubSnapshot(owner, repo, issueWindowStart, staleCutoff, collection),
     fetchJson<ContributorWeeks[]>(`${base}/stats/contributors`, {
       stats: true,
       recorder: collection,
@@ -443,33 +544,64 @@ export async function enrichWithGitHub(
       100,
       CONTRIBUTOR_PAGES
     ),
-    collectPages(
-      (page) =>
-        fetchJson<GhRelease[]>(`${base}/releases?per_page=100&page=${page}`, {
-          recorder: collection,
-          collectionKey: "releases"
-        }),
-      100,
-      5
-    ),
-    fetchJson<GhContentItem[]>(`${base}/contents`, {
-      recorder: collection,
-      collectionKey: "contents"
-    }),
-    fetchGitHubIssueCounts(owner, repo, collection),
-    fetchScorecard(owner, repo, collection),
-    fetchIssueSample(owner, repo, issueWindowStart, issueWindowEnd, collection),
-    fetchStaleIssueCount(owner, repo, staleCutoff, collection)
+    fetchScorecard(owner, repo, collection)
   ]);
+
+  // GraphQL says the repository does not exist: REST would only repeat the 404s.
+  if (snapshotResult?.status === "not_found") {
+    return { project: finalizeCommunityHealth(project, []), repository: null };
+  }
+  const snapshot = snapshotResult?.status === "ok" ? snapshotResult.snapshot : null;
+
+  // Read through REST, or a single GraphQL query, only what the snapshot did not answer.
+  const [ghRepo, commitActivity, releases, contents, issueCounts, issueSample, staleIssueCount] =
+    await Promise.all([
+      snapshot
+        ? snapshot.repo
+        : fetchJson<GhRepo>(base, { recorder: collection, collectionKey: "metadata" }),
+      snapshot?.commitsLastYear !== undefined
+        ? null
+        : fetchJson<GhCommitActivity[]>(`${base}/stats/commit_activity`, {
+            stats: true,
+            recorder: collection,
+            collectionKey: "commit_activity"
+          }),
+      snapshot?.releases
+        ? completeReleases(owner, repo, snapshot.releases, collection)
+        : collectPages(
+            (page) =>
+              fetchJson<GhRelease[]>(`${base}/releases?per_page=100&page=${page}`, {
+                recorder: collection,
+                collectionKey: "releases"
+              }),
+            100,
+            RELEASE_PAGES
+          ),
+      snapshot && snapshot.root !== undefined
+        ? snapshot.root
+        : fetchJson<GhContentItem[]>(`${base}/contents`, {
+            recorder: collection,
+            collectionKey: "contents"
+          }),
+      snapshot?.issueCounts ?? fetchGitHubIssueCounts(owner, repo, collection),
+      snapshot?.issueSample
+        ? summariseIssueSample(snapshot.issueSample, issueWindowStart, issueWindowEnd)
+        : fetchIssueSample(owner, repo, issueWindowStart, issueWindowEnd, collection),
+      snapshot?.staleIssueCount ?? fetchStaleIssueCount(owner, repo, staleCutoff, collection)
+    ]);
 
   if (!ghRepo) {
     return { project: finalizeCommunityHealth(project, []), repository: null };
   }
 
-  // When GitHub has not computed its statistics, keep the ingested figures rather than write 0.
-  const commitsLast12 = Array.isArray(commitActivity)
-    ? commitsInLastYear(commitActivity)
-    : project.community_health.commits_last_12_months;
+  // When GitHub has not computed its statistics, or the repository is empty, keep the ingested
+  // figures rather than write 0.
+  const commitsLast12 =
+    typeof snapshot?.commitsLastYear === "number"
+      ? snapshot.commitsLastYear
+      : Array.isArray(commitActivity)
+        ? commitsInLastYear(commitActivity)
+        : project.community_health.commits_last_12_months;
   const recentContributors = Array.isArray(contributorStats)
     ? recentContributorCount(contributorStats)
     : project.community_health.contributors_last_12_months;
@@ -517,10 +649,15 @@ export async function enrichWithGitHub(
     { dir: "", names: rootItems.filter((item) => item.type === "file").map((item) => item.name) },
     ...(await Promise.all(
       communityDirs.map(async (dir) => {
-        const items = await fetchJson<GhContentItem[]>(`${base}/contents/${dir.name}`, {
-          recorder: collection,
-          collectionKey: "contents"
-        });
+        // The snapshot lists `.github/` and `docs/`; other spellings, such as `Docs/`, need REST.
+        const fromSnapshot = snapshot?.dirs[dir.name];
+        const items =
+          fromSnapshot !== undefined
+            ? fromSnapshot
+            : await fetchJson<GhContentItem[]>(`${base}/contents/${dir.name}`, {
+                recorder: collection,
+                collectionKey: "contents"
+              });
         return {
           dir: dir.name,
           names: Array.isArray(items)
@@ -602,14 +739,16 @@ export async function enrichWithGitHub(
           retrieved_at: enrichedAt,
           confidence: 0.99,
           kind: "scraped",
-          note: "Repository snapshot collected from the GitHub REST API."
+          note: snapshot
+            ? "Repository snapshot collected from the GitHub GraphQL API, with contributors from the REST API."
+            : "Repository snapshot collected from the GitHub REST API."
         }
       ],
       governance_files:
         governanceFiles.length > 0
           ? [
               {
-                source: "GitHub contents API",
+                source: snapshot ? "GitHub GraphQL API (repository tree)" : "GitHub contents API",
                 retrieved_at: enrichedAt,
                 confidence: 0.9,
                 kind: "scraped",
@@ -1128,11 +1267,33 @@ export async function enrichProjectRepositories(
   };
 }
 
+/** Log the requests made since `before`, by host and method, and the rate limits left. */
+function logRequests(before: Record<string, number>, repositories: number): void {
+  const { requests, rateLimits } = requestSummary();
+  const made = Object.entries(requests)
+    .map(([key, count]) => [key, count - (before[key] ?? 0)] as const)
+    .filter(([, count]) => count > 0)
+    .sort(([a], [b]) => a.localeCompare(b));
+  const total = made.reduce((sum, [, count]) => sum + count, 0);
+  console.log(
+    `[enrich-github] ${total} requests for ${repositories} repositories: ${made
+      .map(([key, count]) => `${key} ${count}`)
+      .join(", ")}`
+  );
+  for (const [key, reading] of Object.entries(rateLimits)) {
+    const resets = reading.reset ? new Date(reading.reset * 1000).toISOString().slice(11, 16) : "?";
+    console.log(
+      `[enrich-github] Rate limit ${key}: ${reading.remaining} of ${reading.limit} left, resets ${resets} UTC`
+    );
+  }
+}
+
 export async function enrichProjectsBatch(
   projects: Project[]
 ): Promise<{ projects: Project[]; repositories: Repository[] }> {
   const enrichedProjects: Project[] = [];
   const repositories: Repository[] = [];
+  const before = requestSummary().requests;
 
   for (let index = 0; index < projects.length; index += 5) {
     const batch = projects.slice(index, index + 5);
@@ -1148,5 +1309,6 @@ export async function enrichProjectsBatch(
     }
   }
 
+  logRequests(before, repositories.length);
   return { projects: enrichedProjects, repositories };
 }

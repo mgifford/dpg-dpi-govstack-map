@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { rm } from "node:fs/promises";
+import { readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { enrichProjectRepositories, enrichWithGitHub } from "../scripts/enrich-github";
 import { findRepository } from "../src/lib/community-health";
@@ -26,6 +26,46 @@ const project: Project = projectSchema.parse({
 const now = Date.now();
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
+// The GraphQL snapshot's answer for the same repository the REST routes below describe.
+const snapshotRepository = () => ({
+  stargazerCount: 10,
+  forkCount: 2,
+  pushedAt: "2026-12-01T00:00:00Z",
+  isArchived: false,
+  open: { totalCount: 20 },
+  closed: { totalCount: 180 },
+  sample: { nodes: [] },
+  releases: {
+    totalCount: 2,
+    pageInfo: { hasNextPage: false, endCursor: null as string | null },
+    nodes: [
+      { tagName: "v2", publishedAt: "2026-11-01T00:00:00Z" },
+      { tagName: "v1", publishedAt: "2026-05-01T00:00:00Z" }
+    ]
+  },
+  latestReleases: {
+    nodes: [
+      { tagName: "v2", releaseAssets: { nodes: [{ downloadCount: 7 }, { downloadCount: 5 }] } },
+      { tagName: "v1", releaseAssets: { nodes: [] } }
+    ]
+  },
+  defaultBranchRef: { target: { history: { totalCount: 260 } } },
+  root: {
+    entries: [
+      { name: "code_of_conduct.md", type: "blob" },
+      { name: "README.md", type: "blob" },
+      { name: ".github", type: "tree" },
+      // Git paths are case-sensitive, so "HEAD:docs" finds nothing here and REST reads Docs/.
+      { name: "Docs", type: "tree" },
+      { name: "src", type: "tree" }
+    ]
+  },
+  dotGithub: { entries: [{ name: "SECURITY.md", type: "blob" }] },
+  docs: null
+});
+let snapshotAnswer: () => Response = () =>
+  json({ data: { repository: snapshotRepository(), stale: { issueCount: 3 } } });
+
 function fakeGitHub(url: string, init?: RequestInit): Response {
   const u = new URL(url);
   if (u.hostname === "api.scorecard.dev") {
@@ -37,6 +77,7 @@ function fakeGitHub(url: string, init?: RequestInit): Response {
   }
   if (u.pathname === "/graphql") {
     expect(init?.method).toBe("POST");
+    if (String(init?.body).includes("RepositorySnapshot")) return snapshotAnswer();
     return json({
       data: { repository: { open: { totalCount: 20 }, closed: { totalCount: 180 } } }
     });
@@ -107,8 +148,15 @@ describe("enrichWithGitHub", () => {
   });
 
   afterEach(async () => {
+    snapshotAnswer = () =>
+      json({ data: { repository: snapshotRepository(), stale: { issueCount: 3 } } });
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
+    const graphqlCache = path.resolve("data/raw/github/graphql");
+    for (const file of await readdir(graphqlCache).catch(() => [] as string[])) {
+      if (file.startsWith("atlas-test-owner-"))
+        await rm(path.join(graphqlCache, file), { force: true });
+    }
     await rm(path.resolve("data/raw/github/repos/atlas-test-owner"), {
       recursive: true,
       force: true
@@ -155,7 +203,121 @@ describe("enrichWithGitHub", () => {
       "contributor statistics"
     );
     expect(enriched.provenance.openssf_scorecard?.[0]?.source).toBe("OpenSSF Scorecard API");
+    expect(repository?.stale_open_issue_count).toBe(3);
+    expect(repository?.provenance.url?.[0]?.note).toContain("GraphQL");
     expect(() => projectSchema.parse(enriched)).not.toThrow();
+  });
+
+  it("reads most facts in one GraphQL request, and only the rest through REST", async () => {
+    await enrichWithGitHub(project);
+    const urls = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+    const github = urls.filter((url) => url.startsWith("https://api.github.com/"));
+
+    expect(github.filter((url) => url.endsWith("/graphql"))).toHaveLength(1);
+    // REST: contributor statistics, two pages of contributors, and Docs/ (not spelt "docs").
+    expect(
+      github.filter((url) => !url.endsWith("/graphql")).map((url) => new URL(url).pathname)
+    ).toEqual(
+      expect.arrayContaining([
+        "/repos/atlas-test-owner/atlas-test-repo/stats/contributors",
+        "/repos/atlas-test-owner/atlas-test-repo/contributors",
+        "/repos/atlas-test-owner/atlas-test-repo/contents/Docs"
+      ])
+    );
+    expect(github).toHaveLength(5);
+    for (const unread of ["/stats/commit_activity", "/releases", "/contents/.github"]) {
+      expect(urls.some((url) => url.includes(unread))).toBe(false);
+    }
+  });
+
+  it("reads a piece the snapshot could not answer through REST", async () => {
+    snapshotAnswer = () =>
+      json({
+        data: {
+          repository: { ...snapshotRepository(), defaultBranchRef: { target: { history: null } } },
+          stale: { issueCount: 3 }
+        },
+        errors: [
+          {
+            type: "TIMEOUT",
+            message: "Timed out",
+            path: ["repository", "defaultBranchRef", "target", "history"]
+          }
+        ]
+      });
+    const { project: enriched, repository } = await enrichWithGitHub(project);
+
+    expect(enriched.community_health.commits_last_12_months).toBe(260);
+    expect(repository?.collection.commit_activity.sourceUrl).toContain("/stats/commit_activity");
+    expect(repository?.collection.metadata.sourceUrl).toContain("/graphql");
+  });
+
+  it("reads everything through REST when the snapshot fails", async () => {
+    snapshotAnswer = () => json({ message: "Bad credentials" }, 401);
+    const { project: enriched, repository } = await enrichWithGitHub(project);
+
+    expect(repository?.stars).toBe(10);
+    expect(repository?.release_downloads).toBe(12);
+    expect(repository?.governance_files).toEqual([
+      "CODE_OF_CONDUCT.md",
+      "SECURITY.md",
+      "ACCESSIBILITY.md"
+    ]);
+    expect(enriched.community_health.commits_last_12_months).toBe(260);
+    expect(repository?.provenance.url?.[0]?.note).toContain("REST");
+  });
+
+  it("does not repeat a missing repository through REST", async () => {
+    snapshotAnswer = () =>
+      json({
+        data: { repository: null, stale: { issueCount: 0 } },
+        errors: [{ type: "NOT_FOUND", message: "Could not resolve", path: ["repository"] }]
+      });
+    const { repository } = await enrichWithGitHub(project);
+
+    expect(repository).toBeNull();
+    const urls = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+    expect(urls.some((url) => url.endsWith("/repos/atlas-test-owner/atlas-test-repo"))).toBe(false);
+    expect(urls.some((url) => url.includes("/releases"))).toBe(false);
+  });
+
+  it("reads further release pages through GraphQL", async () => {
+    const daysAgo = (days: number) => new Date(now - days * 86_400_000).toISOString();
+    snapshotAnswer = () => {
+      const repository = snapshotRepository();
+      repository.releases = {
+        totalCount: 3,
+        pageInfo: { hasNextPage: true, endCursor: "cursor-1" },
+        nodes: [
+          { tagName: "v2", publishedAt: daysAgo(10) },
+          { tagName: "v1", publishedAt: daysAgo(100) }
+        ]
+      };
+      return json({ data: { repository, stale: { issueCount: 3 } } });
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) =>
+        String(init?.body).includes("RepositoryReleases")
+          ? json({
+              data: {
+                repository: {
+                  releases: {
+                    totalCount: 3,
+                    pageInfo: { hasNextPage: false, endCursor: null },
+                    nodes: [{ tagName: "v0", publishedAt: daysAgo(200) }]
+                  }
+                }
+              }
+            })
+          : fakeGitHub(url, init)
+      )
+    );
+    const { repository } = await enrichWithGitHub(project);
+
+    expect(repository?.releases).toBe(3);
+    expect(repository?.releases_complete).toBe(true);
+    expect(repository?.release_downloads).toBe(12);
   });
 
   it("keeps curated scores while refreshing repository facts", async () => {

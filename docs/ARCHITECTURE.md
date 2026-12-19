@@ -151,6 +151,12 @@ It is designed for long-term stewardship: no databases to operate, no servers to
       - flag OHS / AIC in project_types; add uncovered tools; write data/processed/ohs-scan.json
    d. Enrich each project with GitHub repo metadata → scripts/enrich-github.ts
       - stars, forks, commit frequency, contributor count, releases
+      - per GitHub repository, with a token: one GraphQL query
+        (scripts/lib/github-snapshot.ts) for metadata, commits in the last year,
+        releases, the root, .github/ and docs/ listings, issue counts, the issue
+        sample and stale issues; REST for the contributor list and statistics.
+        A piece the query cannot read falls back to its own request.
+      - logs the requests made and the rate limits left
       - recalculate activity_score, sustainability_score, maturity_level
    e. Persist updated atlas.json
    f. Generate static API outputs → scripts/generate-datasets.ts
@@ -245,7 +251,7 @@ Core accessibility features:
 - **CSP headers** — configured at the CDN/Pages level
 - **Dependency scanning** — GitHub Dependabot enabled
 - **No authentication data** — the platform is fully public-read
-- **API rate limiting** — the monthly update script processes in batches and adds delays between GitHub API calls
+- **API rate limiting** — the monthly update script processes in batches, adds delays between GitHub API calls, and reads most of each GitHub repository in one GraphQL query (about 3 requests per repository instead of 9–11)
 - **No cookies or tracking** — no analytics, no third-party cookies
 - **GITHUB_TOKEN scoped minimally** — `contents: write` only for the data-update job; `contents: read` for CI and build
 
@@ -269,7 +275,7 @@ Connect repository → set build command `npm run build` → output directory `d
 
 #### Environment variables
 
-| Variable                               | Used in            | Purpose                                          |
-| -------------------------------------- | ------------------ | ------------------------------------------------ |
-| `GITHUB_TOKEN` or `ATLAS_GITHUB_TOKEN` | monthly-update job | Higher GitHub API rate limits (5000/hr vs 60/hr) |
-| `SKIP_GITHUB_ENRICHMENT`               | any ingest run     | Set to `true` to skip GitHub API calls (dry run) |
+| Variable                               | Used in            | Purpose                                                                                                                                                                                                                                                |
+| -------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GITHUB_TOKEN` or `ATLAS_GITHUB_TOKEN` | monthly-update job | GitHub API access. A personal access token (`ATLAS_GITHUB_TOKEN`) allows 5,000 REST requests and 5,000 GraphQL points an hour; the workflow's own `GITHUB_TOKEN`, 1,000 an hour for this repository; no token, 60 REST requests an hour and no GraphQL |
+| `SKIP_GITHUB_ENRICHMENT`               | any ingest run     | Set to `true` to skip GitHub API calls (dry run)                                                                                                                                                                                                       |
