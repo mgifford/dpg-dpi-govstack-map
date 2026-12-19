@@ -32,6 +32,11 @@ const snapshotRepository = () => ({
   forkCount: 2,
   pushedAt: "2026-12-01T00:00:00Z",
   isArchived: false,
+  fundingLinks: [
+    { platform: "GITHUB", url: "https://github.com/sponsors/atlas-test-owner" },
+    { platform: "CUSTOM", url: "https://example.org/donate" }
+  ],
+  hasSponsorshipsEnabled: true,
   open: { totalCount: 20 },
   closed: { totalCount: 180 },
   sample: { nodes: [] },
@@ -176,6 +181,13 @@ describe("enrichWithGitHub", () => {
       "SECURITY.md",
       "ACCESSIBILITY.md"
     ]);
+    expect(repository?.funding_links).toEqual([
+      { platform: "GITHUB", url: "https://github.com/sponsors/atlas-test-owner" },
+      { platform: "CUSTOM", url: "https://example.org/donate" }
+    ]);
+    expect(repository?.has_sponsorships_enabled).toBe(true);
+    expect(repository?.collection.funding_links?.state).toBe("fresh");
+    expect(repository?.collection.sponsorships_enabled?.state).toBe("fresh");
     expect(repository?.accessibility_file).toBe(true);
     expect(repository?.docs_folder).toBe(true);
     expect(repository?.archived).toBe(false);
@@ -258,6 +270,8 @@ describe("enrichWithGitHub", () => {
 
     expect(repository?.stars).toBe(10);
     expect(repository?.release_downloads).toBe(12);
+    expect(repository?.funding_links).toBeNull();
+    expect(repository?.has_sponsorships_enabled).toBeNull();
     expect(repository?.governance_files).toEqual([
       "CODE_OF_CONDUCT.md",
       "SECURITY.md",

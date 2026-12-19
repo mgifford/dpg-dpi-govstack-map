@@ -792,6 +792,13 @@ export const repositorySchema = z.object({
   release_frequency: z.number().min(0).default(0),
   bus_factor: z.number().min(0),
   governance_files: z.array(z.string()).default([]),
+  /** GitHub fundingLinks (GitHub Sponsors, Open Collective, custom); null when not read. */
+  funding_links: z
+    .array(z.object({ platform: z.string().min(1), url: z.string().url() }))
+    .nullable()
+    .default(null),
+  /** Whether GitHub Sponsors is enabled for the repository owner; null when not read. */
+  has_sponsorships_enabled: z.boolean().nullable().default(null),
   code_of_conduct: z.boolean(),
   contributing_guidelines: z.boolean(),
   security_policy: z.boolean(),

@@ -195,6 +195,26 @@ describe("repositorySchema", () => {
   it("rejects negative star count", () => {
     expect(() => repositorySchema.parse({ ...validRepo, stars: -1 })).toThrow();
   });
+
+  it("accepts funding links and a nullable sponsorship flag", () => {
+    const parsed = repositorySchema.parse({
+      ...validRepo,
+      funding_links: [{ platform: "GITHUB", url: "https://github.com/sponsors/atlas-test-owner" }],
+      has_sponsorships_enabled: true
+    });
+    expect(parsed.funding_links).toHaveLength(1);
+    expect(parsed.has_sponsorships_enabled).toBe(true);
+    expect(repositorySchema.parse(validRepo).funding_links).toBeNull();
+  });
+
+  it("rejects a malformed funding link URL", () => {
+    expect(() =>
+      repositorySchema.parse({
+        ...validRepo,
+        funding_links: [{ platform: "GITHUB", url: "not a URL" }]
+      })
+    ).toThrow();
+  });
 });
 
 // ── Relationship schema ────────────────────────────────────────────────────

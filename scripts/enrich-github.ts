@@ -292,7 +292,9 @@ const SNAPSHOT_KEYS: [string, (snapshot: RepositorySnapshot) => unknown][] = [
   ["contents", (snapshot) => snapshot.root],
   ["issue_counts", (snapshot) => snapshot.issueCounts],
   ["issue_response_sample", (snapshot) => snapshot.issueSample],
-  ["stale_issues", (snapshot) => snapshot.staleIssueCount]
+  ["stale_issues", (snapshot) => snapshot.staleIssueCount],
+  ["funding_links", (snapshot) => snapshot.fundingLinks],
+  ["sponsorships_enabled", (snapshot) => snapshot.hasSponsorshipsEnabled]
 ];
 
 /**
@@ -719,6 +721,8 @@ export async function enrichWithGitHub(
     release_frequency: recentReleases / 12,
     bus_factor: busFactor,
     governance_files: governanceFiles,
+    funding_links: snapshot?.fundingLinks ?? null,
+    has_sponsorships_enabled: snapshot?.hasSponsorshipsEnabled ?? null,
     code_of_conduct: governanceFiles.includes("CODE_OF_CONDUCT.md"),
     contributing_guidelines:
       governanceFiles.includes("CONTRIBUTING.md") || governanceFiles.includes("PUBLICCODE.YML"),
@@ -1082,6 +1086,8 @@ async function enrichWithGitLab(
     release_frequency: recentReleases / 12,
     bus_factor: busFactor,
     governance_files: governanceFiles,
+    funding_links: null,
+    has_sponsorships_enabled: null,
     code_of_conduct: governanceFiles.includes("CODE_OF_CONDUCT.md"),
     contributing_guidelines:
       governanceFiles.includes("CONTRIBUTING.md") || governanceFiles.includes("PUBLICCODE.YML"),

@@ -52,6 +52,8 @@ const baseRepo: Repository = {
   release_frequency: 1,
   bus_factor: 3,
   governance_files: [],
+  funding_links: null,
+  has_sponsorships_enabled: null,
   code_of_conduct: true,
   contributing_guidelines: true,
   security_policy: false,
