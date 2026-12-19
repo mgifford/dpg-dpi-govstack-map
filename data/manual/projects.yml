@@ -691,7 +691,7 @@
   website: https://www.bahmni.org
   project_page: https://www.bahmni.org
   repository_urls:
-    - https://github.com/Bahmni/bahmni-standard
+    - https://github.com/Bahmni/bahmni-core
   documentation_urls: []
   licenses: [AGPL-3.0-only]
   tags: [hospital, emr, health, interoperability]
@@ -1505,7 +1505,8 @@
   website: https://smartregister.org
   project_page: https://digitalpublicgoods.net
   repository_urls:
-    - https://github.com/opensrp/opensrp-client-core
+    - https://github.com/opensrp/fhircore
+    - https://github.com/opensrp/opensrp-server-web
   documentation_urls:
     - https://docs.smartregister.org
   licenses: [MPL-2.0]
