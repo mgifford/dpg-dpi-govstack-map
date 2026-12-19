@@ -1506,6 +1506,7 @@
   project_page: https://digitalpublicgoods.net
   repository_urls:
     - https://github.com/opensrp/fhircore
+    - https://github.com/opensrp/opensrp-server-web
   documentation_urls:
     - https://docs.smartregister.org
   licenses: [Apache-2.0]

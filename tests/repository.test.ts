@@ -81,6 +81,7 @@ describe("project repository discovery", () => {
     expect(inferRepositoryRole({ repo: "sdk-js" })).toBe("sdk");
     expect(inferRepositoryRole({ repo: "frontend" })).toBe("frontend");
     expect(inferRepositoryRole({ repo: "mystery" })).toBe("unknown");
+    expect(inferRepositoryRole({ repo: "fhircore" })).toBe("core application");
   });
 });
 
