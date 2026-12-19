@@ -7,11 +7,11 @@
   },
   "summary": {
     "projects_with_listed_repositories": 200,
-    "projects_fully_collected": 153,
-    "projects_with_missing_repositories": 47,
+    "projects_fully_collected": 154,
+    "projects_with_missing_repositories": 46,
     "projects_with_stale_repositories": 0,
-    "repositories": 186,
-    "roles": { "unknown": 184, "mobile application": 1, "backend": 1 }
+    "repositories": 188,
+    "roles": { "unknown": 185, "mobile application": 1, "backend": 1, "core application": 1 }
   },
   "missing": [
     {
@@ -64,20 +64,6 @@
           "role": "mobile application",
           "canonicalUrl": "https://github.com/PSMRI/HWC-Mobile-App",
           "originalUrl": "https://github.com/PSMRI/HWC-Mobile-App"
-        }
-      ],
-      "staleRepositoryUrls": []
-    },
-    {
-      "projectId": "bahmni",
-      "projectName": "Bahmni",
-      "listedRepositories": 1,
-      "collectedRepositories": 0,
-      "missing": [
-        {
-          "role": "unknown",
-          "canonicalUrl": "https://github.com/Bahmni/bahmni-standard",
-          "originalUrl": "https://github.com/Bahmni/bahmni-standard"
         }
       ],
       "staleRepositoryUrls": []
