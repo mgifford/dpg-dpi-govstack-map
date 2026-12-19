@@ -154,8 +154,10 @@ It is designed for long-term stewardship: no databases to operate, no servers to
       - per GitHub repository, with a token: one GraphQL query
         (scripts/lib/github-snapshot.ts) for metadata, commits in the last year,
         releases, the root, .github/ and docs/ listings, issue counts, the issue
-        sample and stale issues; REST for the contributor list and statistics.
-        A piece the query cannot read falls back to its own request.
+        sample, stale issues, funding links and GitHub Sponsors availability;
+        REST for the contributor list and statistics. A piece the query cannot
+        read falls back to its own request (funding links have no REST
+        equivalent and stay null when unread).
       - logs the requests made and the rate limits left
       - recalculate activity_score, sustainability_score, maturity_level
    e. Persist updated atlas.json

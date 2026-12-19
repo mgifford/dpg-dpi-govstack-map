@@ -11,6 +11,11 @@ const repository = () => ({
   forkCount: 574,
   pushedAt: "2026-12-07T09:00:00Z",
   isArchived: false,
+  fundingLinks: [
+    { platform: "GITHUB", url: "https://github.com/sponsors/atlas-test-owner" },
+    { platform: "CUSTOM", url: "https://example.org/donate" }
+  ],
+  hasSponsorshipsEnabled: true,
   open: { totalCount: 40 },
   closed: { totalCount: 226 },
   sample: {
@@ -63,6 +68,11 @@ describe("parseSnapshot", () => {
       archived: false
     });
     expect(snapshot.commitsLastYear).toBe(812);
+    expect(snapshot.fundingLinks).toEqual([
+      { platform: "GITHUB", url: "https://github.com/sponsors/atlas-test-owner" },
+      { platform: "CUSTOM", url: "https://example.org/donate" }
+    ]);
+    expect(snapshot.hasSponsorshipsEnabled).toBe(true);
     expect(snapshot.issueCounts).toEqual({ open: 40, closed: 226 });
     expect(snapshot.issueSample).toHaveLength(1);
     expect(snapshot.staleIssueCount).toBe(7);
@@ -100,6 +110,16 @@ describe("parseSnapshot", () => {
     expect(snapshot.releases).toBeUndefined();
     expect(snapshot.issueCounts).toEqual({ open: 40, closed: 226 });
     expect(snapshot.commitsLastYear).toBe(812);
+    expect(snapshot.fundingLinks).toHaveLength(2);
+  });
+
+  it("leaves a funding field undefined when its GraphQL path has an error", () => {
+    const snapshot = ok({
+      data: { repository: repository(), stale: { issueCount: 3 } },
+      errors: [{ type: "TIMEOUT", path: ["repository", "fundingLinks"] }]
+    });
+    expect(snapshot.fundingLinks).toBeUndefined();
+    expect(snapshot.hasSponsorshipsEnabled).toBe(true);
   });
 
   it("tells an empty repository from one it could not read", () => {
@@ -143,6 +163,8 @@ describe("parseSnapshot", () => {
     for (const piece of [
       "stargazerCount",
       "isArchived",
+      "fundingLinks { platform url }",
+      "hasSponsorshipsEnabled",
       "open: issues",
       "closed: issues",
       `sample: issues(\n      first: ${ISSUE_SAMPLE_SIZE}`,

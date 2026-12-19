@@ -37,6 +37,8 @@ export const SNAPSHOT_QUERY = `query RepositorySnapshot(
     forkCount
     pushedAt
     isArchived
+    fundingLinks { platform url }
+    hasSponsorshipsEnabled
     open: issues(states: OPEN) { totalCount }
     closed: issues(states: CLOSED) { totalCount }
     sample: issues(
@@ -94,11 +96,17 @@ interface GqlReleasePage {
   pageInfo: { hasNextPage: boolean; endCursor: string | null };
   nodes: { tagName: string; publishedAt: string | null }[];
 }
+interface GqlFundingLink {
+  platform?: string | null;
+  url?: string | null;
+}
 interface GqlRepository {
   stargazerCount: number;
   forkCount: number;
   pushedAt: string | null;
   isArchived: boolean;
+  fundingLinks?: GqlFundingLink[] | null;
+  hasSponsorshipsEnabled?: boolean | null;
   open?: { totalCount: number } | null;
   closed?: { totalCount: number } | null;
   sample?: { nodes: GqlIssueNode[] } | null;
@@ -142,6 +150,11 @@ export interface ReleasePageState {
   endCursor: string | null;
 }
 
+export interface SnapshotFundingLink {
+  platform: string;
+  url: string;
+}
+
 export interface RepositorySnapshot {
   repo: {
     stargazers_count: number;
@@ -159,6 +172,10 @@ export interface RepositorySnapshot {
   releases?: ReleasePageState;
   /** Root listing; null for an empty repository. */
   root?: SnapshotContentItem[] | null;
+  /** GitHub funding links; undefined when the query did not answer. */
+  fundingLinks?: SnapshotFundingLink[];
+  /** GitHub Sponsors availability for the repository owner; undefined when unanswered. */
+  hasSponsorshipsEnabled?: boolean;
   /** Listings of `.github/` and `docs/` (exact names); null when the folder is absent. */
   dirs: Record<string, SnapshotContentItem[] | null | undefined>;
   staleIssueCount?: number;
@@ -256,6 +273,19 @@ export function parseSnapshot(response: SnapshotResponse | null): SnapshotResult
   const open = repository.open?.totalCount;
   const closed = repository.closed?.totalCount;
 
+  const fundingLinks = at("fundingLinks")
+    ? undefined
+    : Array.isArray(repository.fundingLinks)
+      ? repository.fundingLinks
+          .filter((link) => typeof link.platform === "string" && typeof link.url === "string")
+          .map((link) => ({ platform: link.platform as string, url: link.url as string }))
+      : undefined;
+  const hasSponsorshipsEnabled = at("hasSponsorshipsEnabled")
+    ? undefined
+    : typeof repository.hasSponsorshipsEnabled === "boolean"
+      ? repository.hasSponsorshipsEnabled
+      : undefined;
+
   return {
     status: "ok",
     snapshot: {
@@ -279,6 +309,8 @@ export function parseSnapshot(response: SnapshotResponse | null): SnapshotResult
           : undefined,
       releases,
       root: at("root") ? undefined : listing(repository.root),
+      fundingLinks,
+      hasSponsorshipsEnabled,
       dirs: {
         ".github": at("dotGithub") ? undefined : listing(repository.dotGithub),
         docs: at("docs") ? undefined : listing(repository.docs)
