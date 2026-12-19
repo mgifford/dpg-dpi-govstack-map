@@ -1509,7 +1509,7 @@
     - https://github.com/opensrp/opensrp-server-web
   documentation_urls:
     - https://docs.smartregister.org
-  licenses: [MPL-2.0]
+  licenses: [Apache-2.0]
   tags: [health, frontline, workflow, registries]
   governance_model: nonprofit
   funding_model: grant
