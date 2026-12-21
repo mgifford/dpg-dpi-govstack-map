@@ -97,12 +97,12 @@ const govstackHighlights = Array.from(
         <select id="sort-projects" name="sort" style="width: 100%; margin-bottom: var(--space-4);">
           <option value="ecosystem-desc">Ecosystem score</option>
           <option value="activity-desc">Activity score</option>
-          <option value="deployments-desc">Deployment footprint</option>
+          <option value="deployments-desc">Declared country coverage</option>
           <option value="name-asc">Name</option>
         </select>
         <p style="font-size: var(--text-xs); color: var(--color-text-muted);">
           Sorting is for discovery, not a quality, security, clinical-suitability or accessibility
-          ranking. Leading footprint now: {footprintLeaders.map((project) => project.name).join(", ")}.
+          ranking. Most declared countries now: {footprintLeaders.map((project) => project.name).join(", ")}.
         </p>
       </div>
     </section>
