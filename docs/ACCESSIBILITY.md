@@ -113,6 +113,14 @@ Future hardening work:
 - **Tables and reflow.** Community Health and technical tables are wrapped in labelled, focusable
   scroll regions so the page reflows at 320px without two-dimensional page scrolling. The axe audit
   checks this at 320px.
+- **Header and sidebars that stay on screen.** The site header sticks to the top only on viewports
+  at least 80rem wide and 40rem tall, where it fits on one row. Below that it scrolls away with the
+  page, and the navigation wraps on its own row. Until December 2026 it was always sticky: at 320px
+  the wrapped navigation made it 387px tall, covering 60% of a 640px screen and the focused element
+  (WCAG 1.4.10, 2.4.11). On wide screens `scroll-padding-top` keeps in-page links and focus clear of
+  it. The catalogue's filter sidebar sticks only beside the results, no taller than the viewport, and
+  scrolls inside itself so its last controls can take focus in view. The Details sidebars of project
+  and organization pages are text and stay in the page flow.
 - **Metadata links are separate.** The page has a collapsed “Metadata links” section for links
   derived from catalogue fields. They are not drawn in the recorded canvas, and the section explains
   that they are not integration, partnership or conformance claims.
@@ -154,7 +162,9 @@ Planned/required automated coverage:
 `npm run audit:axe` (`scripts/audit/axe.mjs`, run by the audits workflow) checks each route in light and dark
 (`prefers-color-scheme`). It fails a page that doesn't answer with a 2xx status, so it can't pass by auditing a 404 page.
 Until December 2026 it did exactly that: routes written as `/projects/` replaced the `/dpg-dpi-govstack-map/` base path.
-When adding a route, keep the leading `/`; the script resolves it under the base path. The default route
+At 320px it also fails a page that scrolls sideways. At every width it fails a sticky or fixed element at
+least half the viewport wide that stays on screen while the page scrolls and covers more than a quarter
+of the viewport's height. When adding a route, keep the leading `/`; the script resolves it under the base path. The default route
 list excludes `/map/` until nearby markers are clustered: its known `target-size` overlap is a manual
 check and can be reproduced with `AUDIT_ROUTES=/map/`.
 

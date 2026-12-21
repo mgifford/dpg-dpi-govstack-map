@@ -46,8 +46,9 @@ const partneredOrganizations = dataset.organizations.filter((candidate) => organ
       </ol>
     </nav>
 
-    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-10); align-items: start;">
-      <main>
+    <div class="project-layout">
+      <!-- Main content: a div, as the layout already provides the page's one main landmark -->
+      <div class="project-layout__main">
         <header style="margin-bottom: var(--space-8);">
           <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4);">
             <span class="badge" style="background: var(--color-surface); color: var(--color-text-muted); border-color: var(--color-border);">{organization.type}</span>
@@ -62,26 +63,28 @@ const partneredOrganizations = dataset.organizations.filter((candidate) => organ
         <section aria-labelledby="projects-heading" style="margin-bottom: var(--space-10);">
           <h2 id="projects-heading" style="margin-bottom: var(--space-4);">Associated Projects</h2>
           {projects.length > 0 ? (
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Project</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Governance</th>
-                  <th scope="col">Procurement Readiness</th>
-                </tr>
-              </thead>
-              <tbody>
-                {projects.map((project) => (
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Associated projects for this organization">
+              <table class="data-table">
+                <thead>
                   <tr>
-                    <td><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></td>
-                    <td><TypeBadges items={supportTypesOf(project).map((type) => ({ type }))} /></td>
-                    <td>{project.governance_model}</td>
-                    <td>{project.procurement_readiness ?? "n/a"}</td>
+                    <th scope="col">Project</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Governance</th>
+                    <th scope="col">Procurement Readiness</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {projects.map((project) => (
+                    <tr>
+                      <td><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></td>
+                      <td><TypeBadges items={supportTypesOf(project).map((type) => ({ type }))} /></td>
+                      <td>{project.governance_model}</td>
+                      <td>{project.procurement_readiness ?? "n/a"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : (
             <p>No associated projects are currently recorded.</p>
           )}
@@ -101,38 +104,40 @@ const partneredOrganizations = dataset.organizations.filter((candidate) => organ
           )}
 
           {inboundRelationships.length > 0 ? (
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Relationship</th>
-                  <th scope="col">With</th>
-                  <th scope="col">Confidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {inboundRelationships.map((relationship) => {
-                  const otherId = relationship.source === organization.id ? relationship.target : relationship.source;
-                  const otherProject = dataset.projects.find((project) => project.id === otherId);
-                  const otherOrganization = dataset.organizations.find((candidate) => candidate.id === otherId);
-                  return (
-                    <tr>
-                      <td>{relationship.type.replace(/_/g, " ")}</td>
-                      <td>
-                        {otherProject ? <a href={withBase(`/projects/${otherProject.id}/`)}>{otherProject.name}</a> : otherOrganization ? <a href={withBase(`/organizations/${otherOrganization.id}/`)}>{otherOrganization.name}</a> : otherId}
-                      </td>
-                      <td>{Math.round(relationship.confidence * 100)}%</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Relationships for this organization">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Relationship</th>
+                    <th scope="col">With</th>
+                    <th scope="col">Confidence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {inboundRelationships.map((relationship) => {
+                    const otherId = relationship.source === organization.id ? relationship.target : relationship.source;
+                    const otherProject = dataset.projects.find((project) => project.id === otherId);
+                    const otherOrganization = dataset.organizations.find((candidate) => candidate.id === otherId);
+                    return (
+                      <tr>
+                        <td>{relationship.type.replace(/_/g, " ")}</td>
+                        <td>
+                          {otherProject ? <a href={withBase(`/projects/${otherProject.id}/`)}>{otherProject.name}</a> : otherOrganization ? <a href={withBase(`/organizations/${otherOrganization.id}/`)}>{otherOrganization.name}</a> : otherId}
+                        </td>
+                        <td>{Math.round(relationship.confidence * 100)}%</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           ) : (
             <p>No explicit ecosystem relationships are currently recorded.</p>
           )}
         </section>
-      </main>
+      </div>
 
-      <aside aria-label="Organization details" style="position: sticky; top: calc(64px + var(--space-4));">
+      <aside aria-label="Organization details">
         <div class="card" style="padding: var(--space-5);">
           <h2 style="font-size: var(--text-base); margin-bottom: var(--space-5); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-3);">Details</h2>
           <dl style="display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-sm);">
