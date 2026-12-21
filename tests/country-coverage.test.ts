@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { describe, it, expect, beforeAll } from "vitest";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import {
@@ -11,8 +13,9 @@ import {
 import {
   DECLARED_COVERAGE_CAVEAT,
   declaredCoverageSource,
-  deploymentRecordPhrase,
-  reportedCountryLabelCount
+  DECLARED_COUNTRY_TOTAL_LABEL,
+  declaredCountryCount,
+  deploymentRecordPhrase
 } from "../src/lib/country-coverage";
 import ProjectPage from "../src/pages/projects/[id].astro";
 import HomePage from "../src/pages/index.astro";
@@ -161,13 +164,37 @@ describe("declared country coverage wording", () => {
     ).toBe("2 sourced deployment records (active)");
   });
 
-  it("counts distinct country labels as written, so spelling variants count separately", () => {
+  it("counts countries by ISO code, so spelling variants of a country count once", () => {
     expect(
-      reportedCountryLabelCount([
+      declaredCountryCount([
         { deployment_countries: ["Kenya", "Côte d'Ivoire"] },
         { deployment_countries: ["Kenya", "Côte d"] }
       ])
-    ).toBe(3);
+    ).toBe(2);
+    expect(
+      declaredCountryCount([
+        { deployment_countries: ['"Eswatini (fmr. "Swaziland")"', "Myanmar (formerly Burma)"] },
+        { deployment_countries: ['Eswatini (fmr. "Swaziland")', "Myanmar [Burma]", "Swaziland"] },
+        {
+          deployment_countries: [
+            "Democratic Republic of the Congo",
+            "Democratic Republic of the Congo [DRC]",
+            "Congo (Congo-Brazzaville)"
+          ]
+        },
+        { deployment_countries: ["Czechia (Czech Republic)", "Czech Republic"] }
+      ])
+    ).toBe(5);
+  });
+
+  it("counts a subdivision as its country and leaves out labels it cannot resolve", () => {
+    expect(
+      declaredCountryCount([
+        { deployment_countries: ["Scotland"] },
+        { deployment_countries: ["United Kingdom", "Ruritania"] }
+      ])
+    ).toBe(1);
+    expect(declaredCountryCount([{ deployment_countries: ["Hong Kong", "China"] }])).toBe(2);
   });
 
   it("reads the source of the declared list from its provenance", () => {
@@ -260,11 +287,22 @@ describe("homepage", () => {
     expect(cards[1]).toContain("1 sourced deployment record (pilot)");
   });
 
-  it("labels the country total as reported country labels and drops the old section name", async () => {
-    // The page reads data/processed/atlas.json at build time; only its labels are checked here.
+  it("labels the country total as countries and territories and drops the old section name", async () => {
+    // The page reads data/processed/atlas.json at build time.
     const html = await container.renderToString(HomePage);
 
-    expect(html).toMatch(/<span class="stat__label"[^>]*>Reported country labels<\/span>/);
+    const atlas = atlasDatasetSchema.parse(
+      JSON.parse(await readFile(path.resolve("data/processed/atlas.json"), "utf8"))
+    );
+    const total = declaredCountryCount(atlas.projects);
+
+    expect(DECLARED_COUNTRY_TOTAL_LABEL).toBe("Countries and territories");
+    expect(html).toMatch(
+      new RegExp(
+        `<span class="stat__value"[^>]*>${total}</span>\\s*<span class="stat__label"[^>]*>Countries and territories</span>`
+      )
+    );
+    expect(html).not.toContain("Reported country labels");
     expect(html).toContain("Declared Country Coverage");
     expect(html).not.toContain("Deployment Leaders");
   });

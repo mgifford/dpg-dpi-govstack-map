@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { emptyAtlasDataset, type AtlasDataset } from "../lib/schema";
 import { withBase } from "../lib/paths";
-import { reportedCountryLabelCount } from "../lib/country-coverage";
+import { DECLARED_COUNTRY_TOTAL_LABEL, declaredCountryCount } from "../lib/country-coverage";
 
 // Load dataset at build time
 let dataset: AtlasDataset;
@@ -24,7 +24,7 @@ const featuredProjects = dataset.projects
 const stats = {
   projects: dataset.projects.length,
   organizations: dataset.organizations.length,
-  countryLabels: reportedCountryLabelCount(dataset.projects),
+  countries: declaredCountryCount(dataset.projects),
   relationships: dataset.relationships.length,
 };
 
@@ -95,8 +95,8 @@ const coverageLeaders = [...dataset.projects]
           <span class="stat__label">Organizations</span>
         </div>
         <div class="stat">
-          <span class="stat__value">{stats.countryLabels}</span>
-          <span class="stat__label">Reported country labels</span>
+          <span class="stat__value">{stats.countries}</span>
+          <span class="stat__label">{DECLARED_COUNTRY_TOTAL_LABEL}</span>
         </div>
         <div class="stat">
           <span class="stat__value">{stats.relationships}</span>

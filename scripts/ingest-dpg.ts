@@ -10,11 +10,18 @@ import {
   type Project
 } from "../src/lib/schema.js";
 import { fetchJsonWithCache } from "./lib/fetch.js";
-import { normalizeCountry, normalizeLicense, slugify } from "./lib/normalize.js";
+import {
+  logCountryLabelChanges,
+  normalizeCountry,
+  normalizeCountryLabels,
+  normalizeLicense,
+  slugify,
+  type CountryLabelChange
+} from "./lib/normalize.js";
 
 const DPG_API = "https://app.digitalpublicgoods.net/api/v1/dpgs";
 
-interface DpgApiItem {
+export interface DpgApiItem {
   dpgId?: string;
   name: string;
   slug?: string;
@@ -64,16 +71,28 @@ export async function fetchDpgDataset(): Promise<{
     return { projects: [], organizations: [] };
   }
 
-  const projects = raw.map((item) => mapDpgItem(item));
+  const countryChanges: Array<CountryLabelChange & { project: string }> = [];
+  const projects = raw.map((item) => mapDpgItem(item, countryChanges));
+  logCountryLabelChanges("[ingest-dpg]", countryChanges);
   const organizations = buildDpgOrganizations(raw, projects);
 
   return { projects, organizations };
 }
 
-function mapDpgItem(item: DpgApiItem): Project {
+/**
+ * Maps one registry record to an Atlas project. Country labels are mapped to canonical names (see
+ * src/lib/countries.ts); what changed is appended to `countryChanges` for the ingest log.
+ */
+export function mapDpgItem(
+  item: DpgApiItem,
+  countryChanges: Array<CountryLabelChange & { project: string }> = []
+): Project {
   const id = item.slug ?? item.dpgId?.toLowerCase() ?? slugify(item.name);
   const licenses = (item.openLicense ?? []).filter(Boolean).map(normalizeLicense);
-  const countries = (item.deploymentCountries ?? []).map(normalizeCountry);
+  // The registry sends some labels malformed, e.g. a quoted "Eswatini (fmr. "Swaziland")" and a
+  // "Côte d" cut at the apostrophe. Both are in the API response itself, not made here.
+  const { countries, changes } = normalizeCountryLabels(item.deploymentCountries ?? []);
+  countryChanges.push(...changes.map((change) => ({ ...change, project: id })));
   const sdgs = (item.sdgs ?? [])
     .map((s) => `SDG-${String(s.number ?? "").padStart(2, "0")}`)
     .filter((s) => s !== "SDG-undefined");
