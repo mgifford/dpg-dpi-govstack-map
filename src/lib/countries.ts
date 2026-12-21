@@ -16,8 +16,9 @@
  * contains them, with the subdivision recorded; see `SUBDIVISIONS`. Dependent territories that have
  * their own ISO 3166-1 code (Greenland, Hong Kong, Puerto Rico) keep their own entry.
  *
- * Used at ingest time (scripts/lib/normalize.ts) and at build time (the homepage total). Nothing
- * here is sent to the browser.
+ * Also used for an organization's `country` (`normalizeCountry`). Used at ingest time
+ * (scripts/lib/normalize.ts) and at build time (the homepage total). Nothing here is sent to the
+ * browser.
  */
 
 export interface Country {

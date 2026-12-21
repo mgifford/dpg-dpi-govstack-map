@@ -89,7 +89,17 @@ the same names.
   `src/lib/countries.ts`.
 
 The homepage total counts distinct ISO codes across all lists, labelled "Countries and
-territories". Organization and deployment record `country` fields are not normalised this way.
+territories".
+
+An organization's `country`, where it is based, uses the same names. `normalizeCountry` maps the
+DPG Registry's `originCountry` when the record is imported. The monthly update then applies it to
+every organization after the lists are merged, because a merge keeps the earlier record's country,
+so values from `data/manual/organizations.yml` and the previous snapshot are rewritten too. A
+subdivision is recorded as its country. Two values that are not countries are kept, in one
+spelling: `International`, for international bodies, and `Unknown`, when no country is recorded.
+Other values that are not recognised are kept and reported, as for declared coverage.
+
+Deployment records' `country` (`data/manual/deployments.yml`) is curated and not normalised.
 
 ### Project type flags
 
@@ -213,7 +223,7 @@ conformance and a missing file is not a failed audit.
 | `name`                | `string`                                       | Display name                                                                           |
 | `type`                | `string`                                       | e.g., "academic", "ngo", "foundation", "government"                                    |
 | `website`             | `string`                                       | Website URL                                                                            |
-| `country`             | `string`                                       | HQ country                                                                             |
+| `country`             | `string`                                       | HQ country: canonical name (see "Country names"), `International` or `Unknown`         |
 | `city`                | `string`                                       | HQ city                                                                                |
 | `coordinates`         | `{ lat: number, lon: number } \| null`         | Geographic coordinates                                                                 |
 | `associated_projects` | `string[]`                                     | Project IDs                                                                            |

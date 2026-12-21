@@ -1,31 +1,134 @@
 import { describe, it, expect, vi } from "vitest";
 import {
   logCountryLabelChanges,
+  logOrganizationCountryChanges,
   normalizeCountry,
   normalizeCountryLabels,
   normalizeLicense,
   slugify,
-  withCanonicalCountries
+  withCanonicalCountries,
+  withCanonicalOrganizationCountries
 } from "../scripts/lib/normalize";
 
+// An organization's country: one value, where the organization is based.
 describe("normalizeCountry", () => {
-  it("normalises known abbreviations", () => {
-    expect(normalizeCountry("usa")).toBe("United States");
+  it("gives the canonical name used in deployment_countries", () => {
+    expect(normalizeCountry("usa")).toBe("United States of America");
+    expect(normalizeCountry("USA")).toBe("United States of America");
     expect(normalizeCountry("uk")).toBe("United Kingdom");
     expect(normalizeCountry("india")).toBe("India");
   });
 
-  it("preserves unknown country names", () => {
+  it("maps the variants organizations had on 2026-12-21", () => {
+    // Eight curated organizations in data/manual/organizations.yml.
+    expect(normalizeCountry("United States")).toBe("United States of America");
+    // suse-llc, from the DPG Registry's originCountry.
+    expect(normalizeCountry("Czech Republic")).toBe("Czechia");
+  });
+
+  it("keeps canonical names as they are", () => {
+    for (const country of ["United States of America", "Czechia", "Kosovo", "Kenya"]) {
+      expect(normalizeCountry(country)).toBe(country);
+    }
+  });
+
+  it("records a subdivision as its country", () => {
+    expect(normalizeCountry("Scotland")).toBe("United Kingdom");
+  });
+
+  it("keeps International and Unknown, in one spelling", () => {
+    expect(normalizeCountry("International")).toBe("International");
+    expect(normalizeCountry("Unknown")).toBe("Unknown");
+    expect(normalizeCountry(" unknown ")).toBe("Unknown");
+    expect(normalizeCountry("INTERNATIONAL")).toBe("International");
+  });
+
+  it("keeps an unrecognised value, tidied, and an empty value empty", () => {
     expect(normalizeCountry("Ruritania")).toBe("Ruritania");
+    expect(normalizeCountry('  "Ruritania" ')).toBe("Ruritania");
+    expect(normalizeCountry("")).toBe("");
+    expect(normalizeCountry("  ")).toBe("");
+  });
+});
+
+describe("withCanonicalOrganizationCountries", () => {
+  it("changes only country, and only where it changes", () => {
+    const canonicalOrg = { id: "a", name: "A", country: "Kenya" };
+    const curatedOrg = { id: "openmrs-inc", name: "OpenMRS Inc.", country: "United States" };
+    const internationalOrg = { id: "w3c", name: "W3C", country: "International" };
+    const { organizations, changes } = withCanonicalOrganizationCountries([
+      canonicalOrg,
+      curatedOrg,
+      internationalOrg
+    ]);
+
+    expect(organizations[0]).toBe(canonicalOrg);
+    expect(organizations[1]).toEqual({
+      id: "openmrs-inc",
+      name: "OpenMRS Inc.",
+      country: "United States of America"
+    });
+    expect(organizations[2]).toBe(internationalOrg);
+    expect(curatedOrg.country).toBe("United States");
+    expect(changes).toEqual([
+      {
+        organization: "openmrs-inc",
+        label: "United States",
+        country: "United States of America",
+        reason: "renamed"
+      }
+    ]);
   });
 
-  it("trims whitespace", () => {
-    expect(normalizeCountry("  india  ")).toBe("India");
+  it("reports subdivisions and unrecognised values, even when nothing changes", () => {
+    const { changes } = withCanonicalOrganizationCountries([
+      { id: "scottish-org", country: "Scotland" },
+      { id: "ruritanian-org", country: "Ruritania" },
+      { id: "unknown-org", country: "unknown" }
+    ]);
+    expect(changes).toEqual([
+      {
+        organization: "scottish-org",
+        label: "Scotland",
+        country: "United Kingdom",
+        reason: "subdivision",
+        subdivision: "GB-SCT"
+      },
+      {
+        organization: "ruritanian-org",
+        label: "Ruritania",
+        country: "Ruritania",
+        reason: "unrecognised"
+      },
+      { organization: "unknown-org", label: "unknown", country: "Unknown", reason: "renamed" }
+    ]);
+  });
+});
+
+describe("logOrganizationCountryChanges", () => {
+  it("logs each subdivision and unrecognised value, then a summary", () => {
+    const logger = { log: vi.fn(), warn: vi.fn() };
+    const { changes } = withCanonicalOrganizationCountries([
+      { id: "dimagi", country: "United States" },
+      { id: "scottish-org", country: "Scotland" },
+      { id: "ruritanian-org", country: "Ruritania" }
+    ]);
+    logOrganizationCountryChanges("[test]", changes, logger);
+
+    expect(logger.log.mock.calls.map(([line]) => line)).toEqual([
+      '[test] scottish-org: country "Scotland" is a subdivision (GB-SCT); recorded as United Kingdom.',
+      "[test] Organization countries: 1 renamed to a canonical name, 1 subdivisions recorded as their country, 1 not recognised."
+    ]);
+    expect(logger.warn.mock.calls.map(([line]) => line)).toEqual([
+      '[test] ruritanian-org: country "Ruritania" is not recognised; kept as "Ruritania". Add it to src/lib/countries.ts.'
+    ]);
   });
 
-  it("is case-insensitive for known keys", () => {
-    expect(normalizeCountry("USA")).toBe("United States");
-    expect(normalizeCountry("UK")).toBe("United Kingdom");
+  it("logs nothing when nothing changed", () => {
+    const logger = { log: vi.fn(), warn: vi.fn() };
+    logOrganizationCountryChanges("[test]", [], logger);
+    expect(logger.log).not.toHaveBeenCalled();
+    expect(logger.warn).not.toHaveBeenCalled();
   });
 });
 
