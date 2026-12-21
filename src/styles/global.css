@@ -292,19 +292,40 @@ a:hover {
 }
 
 /* ── Site header ───────────────────────────────────────────── */
+/*
+ * Narrow screens: the logo and theme toggle share the first row and the navigation wraps on its
+ * own row below them. The header scrolls away with the page: wrapped, it is up to a third of a
+ * phone screen, and a sticky header that tall covers the content and the focused element
+ * (WCAG 1.4.10 Reflow, 2.4.11 Focus Not Obscured).
+ *
+ * Wide screens: everything fits on one row, and the header sticks to the top only when the
+ * viewport is also tall enough for a one-row header to stay small. --site-header-height is that
+ * row's height plus a margin; sticky sidebars and in-page links leave room for it.
+ */
+:root {
+  --site-header-height: 4rem;
+  --sticky-top: var(--space-4);
+}
+
 .site-header {
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 100;
 }
 
 .site-header__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
   padding-block: var(--space-3);
+}
+
+.site-header__nav {
+  order: 1;
+  flex-basis: 100%;
 }
 
 .site-header__logo {
@@ -320,10 +341,10 @@ a:hover {
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
   list-style: none;
-  margin-left: auto;
 }
 
 .site-nav a {
@@ -342,6 +363,54 @@ a:hover {
 .site-nav a[aria-current="page"] {
   background: var(--color-brand);
   color: var(--color-on-brand);
+}
+
+.theme-toggle {
+  margin-left: auto;
+  padding: var(--space-2);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 80rem) {
+  .site-header__nav {
+    order: 0;
+    flex-basis: auto;
+  }
+  .theme-toggle {
+    margin-left: var(--space-4);
+  }
+}
+
+@media (min-width: 80rem) and (min-height: 40rem) {
+  :root {
+    --sticky-top: calc(var(--site-header-height) + var(--space-4));
+  }
+  html {
+    scroll-padding-top: var(--sticky-top);
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/*
+ * A sidebar sticks only beside a second column, on a viewport tall enough to keep it in view. It
+ * is no taller than the viewport and scrolls inside itself, so nothing near its foot is out of
+ * reach: a control scrolls into view when it takes focus. A sidebar with no control in reach, such
+ * as a project's Details, needs tabindex="0" so a keyboard user can focus it and scroll it.
+ */
+@media (min-width: 901px) and (min-height: 40rem) {
+  .sticky-aside {
+    position: sticky;
+    top: var(--sticky-top);
+    max-block-size: calc(100vh - var(--sticky-top) - var(--space-4));
+    overflow-y: auto;
+  }
 }
 
 /* ── Site footer ───────────────────────────────────────────── */
@@ -623,7 +692,7 @@ a:hover {
   color: var(--color-text-muted);
 }
 
-/* ── Project page layout: two columns, one below 900px ─────── */
+/* ── Project and organization page layout: two columns, one below 900px ── */
 .project-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -738,6 +807,8 @@ a:hover {
 }
 .health-label__checked {
   margin: var(--space-2) 0 0;
+  /* Long repository names, such as github.com/WorldHealthOrganization/godata, wrap at 320px. */
+  overflow-wrap: anywhere;
 }
 .health-label__footer {
   margin-block-start: var(--space-2);
@@ -1370,9 +1441,6 @@ details[open] > summary {
   }
   .catalog-overview {
     grid-template-columns: 1fr;
-  }
-  .site-nav {
-    flex-wrap: wrap;
   }
   #atlas-map,
   #atlas-graph {

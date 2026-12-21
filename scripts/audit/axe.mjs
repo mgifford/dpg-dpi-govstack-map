@@ -32,6 +32,8 @@ const routes = (
     // A project with a scored Community Health label.
     "/projects/chamilo/",
     "/projects/drupal/",
+    // An organization page: the same two-column layout as a project page.
+    "/organizations/drupal-association/",
     // A project whose repository could not be read, so its label is unscored.
     "/projects/mosip/",
     "/projects/cqube/",
@@ -110,6 +112,42 @@ for (const scheme of colorSchemes) {
               `\n[axe] ${label} — page overflows horizontally: ${overflow.scrollWidth}px content in ${overflow.clientWidth}px viewport`
             );
           }
+        }
+
+        // WCAG 2.2 SC 2.4.11 and 1.4.10: a header or sidebar that stays in place while the page
+        // scrolls must leave room for the content and the focused element. Scroll to the middle,
+        // scroll 100px further, and measure every sticky or fixed element that did not move and
+        // spans at least half the viewport's width. A narrower one, such as a sidebar beside the
+        // content, sits in its own column rather than over the content.
+        const pinned = await page.evaluate(() => {
+          const scrollable = document.documentElement.scrollHeight - innerHeight;
+          if (scrollable < 200) return [];
+          const middle = Math.round(scrollable / 2);
+          const at = (top) => window.scrollTo({ top, behavior: "instant" });
+          const candidates = [...document.body.querySelectorAll("*")].filter((element) =>
+            ["sticky", "fixed"].includes(getComputedStyle(element).position)
+          );
+          at(middle);
+          const before = candidates.map((element) => element.getBoundingClientRect().top);
+          at(middle + 100);
+          const found = candidates.flatMap((element, index) => {
+            const rect = element.getBoundingClientRect();
+            const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+            if (rect.top !== before[index] || visible <= 0 || rect.width < innerWidth / 2)
+              return [];
+            const name =
+              element.getAttribute("aria-label") ||
+              `${element.tagName.toLowerCase()}.${element.classList[0] ?? ""}`;
+            return [{ name, height: Math.round(visible), share: visible / innerHeight }];
+          });
+          at(0);
+          return found;
+        });
+        for (const element of pinned.filter((entry) => entry.share > 0.25)) {
+          failed = true;
+          console.error(
+            `\n[axe] ${label} — "${element.name}" stays on screen while scrolling and covers ${element.height}px, ${Math.round(element.share * 100)}% of the viewport`
+          );
         }
       } catch (error) {
         failed = true;
