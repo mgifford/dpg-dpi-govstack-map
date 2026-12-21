@@ -1,0 +1,47 @@
+---
+/**
+ * Homepage section: the projects whose source records list the most countries.
+ * The count is declared coverage, not deployments; each card states its sourced deployment
+ * records separately.
+ */
+import type { Deployment, Project } from "../lib/schema";
+import { withBase } from "../lib/paths";
+import { deploymentRecordPhrase, deploymentRecordsFor } from "../lib/country-coverage";
+
+export interface Props {
+  /** Already chosen and ordered by the page. */
+  projects: Project[];
+  deployments: Deployment[];
+}
+
+const { projects, deployments } = Astro.props;
+---
+
+<section style="background: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); padding-block: var(--space-12);" aria-labelledby="coverage-heading">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-8); gap: var(--space-4); flex-wrap: wrap;">
+      <div>
+        <h2 id="coverage-heading">Declared Country Coverage</h2>
+        <p style="color: var(--color-text-muted); margin-top: var(--space-2); max-width: 64ch;">
+          Projects whose source records list the most countries. These lists are not verified, and a
+          listed country does not establish an active or government deployment. Sourced deployment
+          records, each with a status, are on the <a href={withBase("/deployments/")}>Deployments page</a>.
+        </p>
+      </div>
+    </div>
+    <div class="leader-list" role="list">
+      {projects.map((project) => (
+        <article class="card leader-card" role="listitem">
+          <p class="collection-card__eyebrow">{project.deployment_countries.length} countries listed</p>
+          <h3 style="margin-bottom: var(--space-2);"><a href={withBase(`/projects/${project.id}/`)}>{project.name}</a></h3>
+          <p style="color: var(--color-text-muted); margin-bottom: var(--space-3);">{project.category}</p>
+          <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-2);">
+            {project.deployment_countries.slice(0, 4).join(", ")}
+            {project.deployment_countries.length > 4 && ` +${project.deployment_countries.length - 4} more`}
+          </p>
+          <p style="font-size: var(--text-sm);">{deploymentRecordPhrase(deploymentRecordsFor(project.id, deployments))}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

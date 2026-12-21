@@ -14,6 +14,13 @@ import {
   type ProjectTechnicalProfile
 } from "../../lib/technical-profile";
 import type { RepositoryTechnicalProfile } from "../../lib/technology";
+import {
+  DECLARED_COVERAGE_CAVEAT,
+  DECLARED_COVERAGE_LABEL,
+  declaredCoverageSource,
+  deploymentRecordPhrase,
+  deploymentRecordsFor
+} from "../../lib/country-coverage";
 
 export async function getStaticPaths() {
   let dataset: AtlasDataset;
@@ -56,7 +63,10 @@ const healthLabel = communityLabel(project, dataset.repositories);
 const assessedProject = finalizeCommunityHealth(project, dataset.repositories);
 const assessment = assessedProject.community_health.assessment!;
 
-const deploymentNotes = project.provenance.deployments ?? project.provenance.deployment_countries ?? [];
+// Notes about the deployment records only. The provenance of the declared country list belongs
+// with that list, in Details.
+const deploymentNotes = project.provenance.deployments ?? [];
+const coverageSource = declaredCoverageSource(project);
 
 // Find related projects
 const relatedProjects = dataset.projects.filter(
@@ -68,8 +78,8 @@ const rels = dataset.relationships.filter(
   (r) => r.source === project.id || r.target === project.id
 );
 
-// Find deployments
-const deployments = dataset.deployments.filter((d) => d.project === project.id);
+// Sourced deployment records, kept apart from the declared country list
+const deployments = deploymentRecordsFor(project.id, dataset.deployments ?? []);
 ---
 
 <Base
@@ -193,7 +203,7 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
         <!-- Deployments -->
         {deployments.length > 0 && (
           <section aria-labelledby="deployments-heading" style="margin-bottom: var(--space-10);">
-            <h2 id="deployments-heading" style="margin-bottom: var(--space-4);">Deployments</h2>
+            <h2 id="deployments-heading" style="margin-bottom: var(--space-4);">Deployment records</h2>
             {deploymentNotes.length > 0 && (
               <p style="margin-bottom: var(--space-4); color: var(--color-text-muted); max-width: 72ch;">
                 {deploymentNotes.map((entry) => entry.note || entry.source).join(" ")}
@@ -331,8 +341,19 @@ const deployments = dataset.deployments.filter((d) => d.project === project.id);
             )}
             {project.deployment_countries.length > 0 && (
               <div>
-                <dt style="font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-1);">Deployed in</dt>
-                <dd>{project.deployment_countries.join(", ")}</dd>
+                <dt style="font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-1);">{DECLARED_COVERAGE_LABEL}</dt>
+                <dd>
+                  <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-1);">{DECLARED_COVERAGE_CAVEAT}</p>
+                  <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-2);">
+                    Source: {coverageSource ?? "not recorded"}.{" "}
+                    {deployments.length > 0 ? (
+                      <><a href="#deployments-heading">{deploymentRecordPhrase(deployments)}</a>.</>
+                    ) : (
+                      `${deploymentRecordPhrase(deployments)}.`
+                    )}
+                  </p>
+                  <p>{project.deployment_countries.join(", ")}</p>
+                </dd>
               </div>
             )}
             {project.steward_organizations.length > 0 && (
