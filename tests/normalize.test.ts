@@ -1,5 +1,12 @@
-import { describe, it, expect } from "vitest";
-import { normalizeCountry, normalizeLicense, slugify } from "../scripts/lib/normalize";
+import { describe, it, expect, vi } from "vitest";
+import {
+  logCountryLabelChanges,
+  normalizeCountry,
+  normalizeCountryLabels,
+  normalizeLicense,
+  slugify,
+  withCanonicalCountries
+} from "../scripts/lib/normalize";
 
 describe("normalizeCountry", () => {
   it("normalises known abbreviations", () => {
@@ -19,6 +26,175 @@ describe("normalizeCountry", () => {
   it("is case-insensitive for known keys", () => {
     expect(normalizeCountry("USA")).toBe("United States");
     expect(normalizeCountry("UK")).toBe("United Kingdom");
+  });
+});
+
+// Each variant below was in data/processed/atlas.json on 2026-12-21, as the DPG Registry API sent it.
+describe("normalizeCountryLabels", () => {
+  const canonical = (labels: string[]) => normalizeCountryLabels(labels).countries;
+
+  it("removes the stray quotes around the registry's Eswatini label", () => {
+    expect(canonical(['"Eswatini (fmr. "Swaziland")"'])).toEqual(["Eswatini"]);
+    expect(normalizeCountryLabels(['"Eswatini (fmr. "Swaziland")"']).changes).toEqual([
+      {
+        label: '"Eswatini (fmr. "Swaziland")"',
+        country: "Eswatini",
+        reason: "renamed",
+        duplicate: false
+      }
+    ]);
+  });
+
+  it("maps every Eswatini spelling to one name", () => {
+    expect(canonical(['Eswatini (fmr. "Swaziland")'])).toEqual(["Eswatini"]);
+    expect(canonical(["Swaziland"])).toEqual(["Eswatini"]);
+    expect(
+      canonical(['"Eswatini (fmr. "Swaziland")"', 'Eswatini (fmr. "Swaziland")', "Swaziland"])
+    ).toEqual(["Eswatini"]);
+  });
+
+  it("repairs the Côte d'Ivoire label truncated at its apostrophe", () => {
+    expect(canonical(["Côte d"])).toEqual(["Côte d'Ivoire"]);
+    expect(canonical(["Côte d'Ivoire"])).toEqual(["Côte d'Ivoire"]);
+    expect(canonical(["Côte d", "Côte d'Ivoire"])).toEqual(["Côte d'Ivoire"]);
+    expect(normalizeCountryLabels(["Côte d'Ivoire"]).changes).toEqual([]);
+  });
+
+  it("matches Côte d'Ivoire without the accent or with a typographic apostrophe", () => {
+    expect(canonical(["Cote d'Ivoire"])).toEqual(["Côte d'Ivoire"]);
+    expect(canonical(["Côte d’Ivoire"])).toEqual(["Côte d'Ivoire"]);
+    expect(canonical(["Ivory Coast"])).toEqual(["Côte d'Ivoire"]);
+  });
+
+  it("drops Myanmar's former name", () => {
+    expect(canonical(["Myanmar (formerly Burma)"])).toEqual(["Myanmar"]);
+    expect(canonical(["Myanmar [Burma]"])).toEqual(["Myanmar"]);
+    expect(canonical(["Myanmar (formerly Burma)", "Myanmar [Burma]"])).toEqual(["Myanmar"]);
+  });
+
+  it("drops the [DRC] suffix and keeps the two Congos apart", () => {
+    expect(canonical(["Democratic Republic of the Congo [DRC]"])).toEqual([
+      "Democratic Republic of the Congo"
+    ]);
+    expect(
+      canonical(["Democratic Republic of the Congo", "Democratic Republic of the Congo [DRC]"])
+    ).toEqual(["Democratic Republic of the Congo"]);
+    expect(canonical(["Congo (Congo-Brazzaville)"])).toEqual(["Republic of the Congo"]);
+    expect(
+      canonical(["Democratic Republic of the Congo [DRC]", "Congo (Congo-Brazzaville)"])
+    ).toEqual(["Democratic Republic of the Congo", "Republic of the Congo"]);
+  });
+
+  it("names Czechia once", () => {
+    expect(canonical(["Czechia (Czech Republic)"])).toEqual(["Czechia"]);
+    expect(canonical(["Czech Republic"])).toEqual(["Czechia"]);
+    expect(canonical(["Czech Republic", "Czechia (Czech Republic)"])).toEqual(["Czechia"]);
+  });
+
+  it("lists Scotland as the United Kingdom and records the subdivision", () => {
+    expect(normalizeCountryLabels(["Scotland"])).toEqual({
+      countries: ["United Kingdom"],
+      changes: [
+        {
+          label: "Scotland",
+          country: "United Kingdom",
+          reason: "subdivision",
+          subdivision: "GB-SCT",
+          duplicate: false
+        }
+      ]
+    });
+  });
+
+  it("does not list the United Kingdom twice when Scotland is also listed", () => {
+    const result = normalizeCountryLabels(["United Kingdom", "Scotland", "Kenya"]);
+    expect(result.countries).toEqual(["United Kingdom", "Kenya"]);
+    expect(result.changes).toEqual([
+      {
+        label: "Scotland",
+        country: "United Kingdom",
+        reason: "subdivision",
+        subdivision: "GB-SCT",
+        duplicate: true
+      }
+    ]);
+  });
+
+  it("maps the other spellings found in the dataset", () => {
+    expect(canonical(["Palestine State"])).toEqual(["Palestine"]);
+    expect(canonical(["United States of America"])).toEqual(["United States"]);
+    expect(canonical(["USA", "United States of America"])).toEqual(["United States"]);
+  });
+
+  it("leaves canonical lists unchanged and keeps their order", () => {
+    const labels = ["Kenya", "Hong Kong", "Kosovo", "Taiwan", "Greenland", "Holy See"];
+    expect(normalizeCountryLabels(labels)).toEqual({ countries: labels, changes: [] });
+  });
+
+  it("drops repeated and empty labels", () => {
+    const result = normalizeCountryLabels(["Kenya", " ", "", "Kenya", "  Uganda "]);
+    expect(result.countries).toEqual(["Kenya", "Uganda"]);
+    expect(result.changes.map((change) => change.reason)).toEqual(["repeated", "renamed"]);
+  });
+
+  it("keeps an unrecognised label, tidied, and reports it", () => {
+    const result = normalizeCountryLabels(['"Ruritania"', "Kenya", "Ruritania"]);
+    expect(result.countries).toEqual(["Ruritania", "Kenya"]);
+    expect(result.changes).toEqual([
+      { label: '"Ruritania"', country: "Ruritania", reason: "unrecognised", duplicate: false },
+      { label: "Ruritania", country: "Ruritania", reason: "unrecognised", duplicate: true }
+    ]);
+  });
+});
+
+describe("withCanonicalCountries", () => {
+  it("changes only deployment_countries, and only where a label changes", () => {
+    const canonicalProject = { id: "a", name: "A", deployment_countries: ["Kenya"] };
+    const variantProject = {
+      id: "b",
+      name: "B",
+      deployment_countries: ["Scotland", "United Kingdom", "Côte d"]
+    };
+    const { projects, changes } = withCanonicalCountries([canonicalProject, variantProject]);
+
+    expect(projects[0]).toBe(canonicalProject);
+    expect(projects[1]).toEqual({
+      id: "b",
+      name: "B",
+      deployment_countries: ["United Kingdom", "Côte d'Ivoire"]
+    });
+    expect(variantProject.deployment_countries).toEqual(["Scotland", "United Kingdom", "Côte d"]);
+    expect(changes.map((change) => [change.project, change.label, change.reason])).toEqual([
+      ["b", "Scotland", "subdivision"],
+      ["b", "United Kingdom", "repeated"],
+      ["b", "Côte d", "renamed"]
+    ]);
+  });
+});
+
+describe("logCountryLabelChanges", () => {
+  it("logs each subdivision and unrecognised label, then a summary", () => {
+    const logger = { log: vi.fn(), warn: vi.fn() };
+    const { changes } = withCanonicalCountries([
+      { id: "nextcloud", deployment_countries: ["United Kingdom", "Scotland", "Myanmar [Burma]"] },
+      { id: "other", deployment_countries: ["Ruritania"] }
+    ]);
+    logCountryLabelChanges("[test]", changes, logger);
+
+    expect(logger.log.mock.calls.map(([line]) => line)).toEqual([
+      '[test] nextcloud: "Scotland" is a subdivision (GB-SCT); listed as United Kingdom, which was already listed.',
+      "[test] Country labels: 1 renamed to a canonical name, 1 subdivisions listed as their country, 1 duplicates dropped, 1 not recognised."
+    ]);
+    expect(logger.warn.mock.calls.map(([line]) => line)).toEqual([
+      '[test] other: country label "Ruritania" is not recognised; kept as "Ruritania". Add it to src/lib/countries.ts.'
+    ]);
+  });
+
+  it("logs nothing when nothing changed", () => {
+    const logger = { log: vi.fn(), warn: vi.fn() };
+    logCountryLabelChanges("[test]", [], logger);
+    expect(logger.log).not.toHaveBeenCalled();
+    expect(logger.warn).not.toHaveBeenCalled();
   });
 });
 

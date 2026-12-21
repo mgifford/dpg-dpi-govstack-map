@@ -31,6 +31,7 @@ import {
 } from "./ingest-ohs.js";
 import { writeJsonFile } from "./lib/io.js";
 import { loadManualDataset } from "./lib/manual.js";
+import { logCountryLabelChanges, withCanonicalCountries } from "./lib/normalize.js";
 import { checkRepositoryCoverage } from "./lib/publication-guard.js";
 import { mergeOrganizationLists } from "../src/lib/organization-merge.js";
 
@@ -104,10 +105,13 @@ async function main(): Promise<void> {
 
   // 4. Merge all sources (seed wins to preserve curated data)
   console.log("[4/8] Merging datasets…");
-  const mergedProjects = mergeProjects(
-    seed.projects,
-    mergeProjects(dpgDataset.projects, govScanDataset.projects)
+  // One canonical name per country in every declared list, whatever the source: the DPG import
+  // already does this, and this pass covers curated records and the seed fallback.
+  const canonical = withCanonicalCountries(
+    mergeProjects(seed.projects, mergeProjects(dpgDataset.projects, govScanDataset.projects))
   );
+  logCountryLabelChanges("[run-monthly-update]", canonical.changes);
+  const mergedProjects = canonical.projects;
   // Keep the previous snapshot's organizations as the base so curated merges and aliases survive
   // a monthly refresh even when an organization is not present in the manual seed.
   const organizationSeed = mergeOrganizationLists(

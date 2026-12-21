@@ -6,6 +6,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { atlasDatasetSchema } from "../src/lib/schema.js";
+import { isCanonicalCountryName, resolveCountry } from "../src/lib/countries.js";
 
 const DATASET_PATH = path.resolve("data/processed/atlas.json");
 
@@ -372,6 +373,30 @@ async function main(): Promise<void> {
         );
       }
     }
+  }
+
+  // Declared country labels. Reported, not errors: the monthly ingest rewrites variants to the
+  // canonical name, and a new label should not stop a data refresh. See src/lib/countries.ts.
+  const countryLabels = Array.from(
+    new Set(dataset.projects.flatMap((project) => project.deployment_countries))
+  ).sort((a, b) => a.localeCompare(b));
+  const countryCodes = new Set(countryLabels.flatMap((label) => resolveCountry(label)?.code ?? []));
+  const variantLabels = countryLabels.filter(
+    (label) => resolveCountry(label) && !isCanonicalCountryName(label)
+  );
+  const unrecognisedLabels = countryLabels.filter((label) => !resolveCountry(label));
+  console.log(
+    `  Country labels: ${countryLabels.length} distinct, ${countryCodes.size} countries and territories`
+  );
+  if (variantLabels.length > 0) {
+    console.warn(
+      `[validate-data] ⚠ ${variantLabels.length} declared country labels are not the canonical name; the next ingest rewrites them: ${variantLabels.map((label) => JSON.stringify(label)).join(", ")}`
+    );
+  }
+  if (unrecognisedLabels.length > 0) {
+    console.warn(
+      `[validate-data] ⚠ ${unrecognisedLabels.length} declared country labels are not recognised; add them to src/lib/countries.ts: ${unrecognisedLabels.map((label) => JSON.stringify(label)).join(", ")}`
+    );
   }
 
   if (errors.length > 0) {
