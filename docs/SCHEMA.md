@@ -101,7 +101,11 @@ subdivision is recorded as its country. Two values that are not countries are ke
 spelling: `International`, for international bodies, and `Unknown`, when no country is recorded.
 Other values that are not recognised are kept and reported, as for declared coverage.
 
-Deployment records' `country` (`data/manual/deployments.yml`) is curated and not normalised.
+Deployment records' `country` (`data/manual/deployments.yml`) is curated, so it is not rewritten:
+it must already be the canonical name, and `npm run validate:data` fails if it is not.
+
+When organization records are merged, `Unknown` gives way to a country that a later record knows.
+A known country is never replaced by `Unknown` or an empty value.
 
 ### Project type flags
 
@@ -244,7 +248,7 @@ conformance and a missing file is not a failed audit.
 
 | Field                    | Type                                    | Description                              |
 | ------------------------ | --------------------------------------- | ---------------------------------------- |
-| `country`                | `string`                                | Country name                             |
+| `country`                | `string`                                | Canonical country name                   |
 | `government`             | `string`                                | Government entity name                   |
 | `ministry`               | `string`                                | Ministry or department                   |
 | `project`                | `string`                                | Project ID                               |

@@ -101,6 +101,16 @@ async function main(): Promise<void> {
     if (!projectIds.has(dep.project)) {
       errors.push(`Deployment references unknown project "${dep.project}"`);
     }
+    // Deployment records are curated (data/manual/deployments.yml), so a country that is not the
+    // canonical name is an error to fix there, unlike imported labels.
+    if (!isCanonicalCountryName(dep.country)) {
+      const canonical = resolveCountry(dep.country);
+      errors.push(
+        canonical
+          ? `Deployment of "${dep.project}" names "${dep.country}"; use the canonical name "${canonical.name}" in data/manual/deployments.yml`
+          : `Deployment of "${dep.project}" names "${dep.country}", which is not a recognised country; see src/lib/countries.ts`
+      );
+    }
   }
 
   for (const project of dataset.projects) {
