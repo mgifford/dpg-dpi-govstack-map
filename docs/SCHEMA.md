@@ -16,7 +16,7 @@ The top-level data container, stored at `data/processed/atlas.json`.
 | `projects`      | `Project[]`         | All projects                               |
 | `organizations` | `Organization[]`    | All organizations                          |
 | `people`        | `Person[]`          | Public persons (curated only)              |
-| `deployments`   | `Deployment[]`      | Known country deployments                  |
+| `deployments`   | `Deployment[]`      | Sourced deployment records                 |
 | `repositories`  | `Repository[]`      | Raw GitHub repository metadata snapshots   |
 | `relationships` | `Relationship[]`    | Directional relationships between entities |
 
@@ -43,7 +43,7 @@ The top-level data container, stored at `data/processed/atlas.json`.
 | `funding_model`               | `string`                                                 | e.g., "grant", "government", "mixed"                              |
 | `standards_alignment`         | `string[]`                                               | Aligned standards (e.g., "FHIR", "W3C DID")                       |
 | `interoperability_frameworks` | `string[]`                                               | Frameworks (e.g., "GovStack", "G2P Connect")                      |
-| `deployment_countries`        | `string[]`                                               | Countries where deployed                                          |
+| `deployment_countries`        | `string[]`                                               | Declared country coverage; not verified deployments               |
 | `steward_organizations`       | `string[]`                                               | Primary stewards                                                  |
 | `maintainers`                 | `string[]`                                               | Named maintainer groups                                           |
 | `related_projects`            | `string[]`                                               | IDs of related projects                                           |

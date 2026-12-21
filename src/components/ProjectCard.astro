@@ -59,7 +59,7 @@ const scoreWidth = (signal: typeof activitySignal) =>
   <p class="project-card__desc">{project.description}</p>
 
   <div class="project-card__stats" aria-label="Project summary">
-    <span><strong>{footprintCount}</strong> known countries</span>
+    <span><strong>{footprintCount}</strong> countries declared</span>
     <span>{summaryValue(contributorSignal)}</span>
     <span>{summaryValue(releaseSignal)}</span>
   </div>
@@ -117,7 +117,7 @@ const scoreWidth = (signal: typeof activitySignal) =>
   <!-- Countries -->
   {project.deployment_countries.length > 0 && (
     <p class="project-card__countries">
-      <span style="font-weight: 600; color: var(--color-text);">Footprint:</span>{" "}
+      <span style="font-weight: 600; color: var(--color-text);">Declared countries:</span>{" "}
       {project.deployment_countries.slice(0, 4).join(", ")}
       {project.deployment_countries.length > 4 && ` +${project.deployment_countries.length - 4} more`}
     </p>
