@@ -105,7 +105,7 @@ describe("DPG organization country", () => {
   it("records the owner's originCountry as its canonical name", () => {
     // The registry sends "Czech Republic" for SUSE's owner record.
     expect(organizationCountry("Czech Republic")).toBe("Czechia");
-    expect(organizationCountry("United States of America")).toBe("United States of America");
+    expect(organizationCountry("United States of America")).toBe("United States");
     expect(organizationCountry("Kosovo")).toBe("Kosovo");
   });
 

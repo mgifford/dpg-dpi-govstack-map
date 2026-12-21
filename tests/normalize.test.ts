@@ -13,21 +13,21 @@ import {
 // An organization's country: one value, where the organization is based.
 describe("normalizeCountry", () => {
   it("gives the canonical name used in deployment_countries", () => {
-    expect(normalizeCountry("usa")).toBe("United States of America");
-    expect(normalizeCountry("USA")).toBe("United States of America");
+    expect(normalizeCountry("usa")).toBe("United States");
+    expect(normalizeCountry("USA")).toBe("United States");
     expect(normalizeCountry("uk")).toBe("United Kingdom");
     expect(normalizeCountry("india")).toBe("India");
   });
 
   it("maps the variants organizations had on 2026-12-21", () => {
-    // Eight curated organizations in data/manual/organizations.yml.
-    expect(normalizeCountry("United States")).toBe("United States of America");
+    // 63 organizations, from the DPG Registry's originCountry.
+    expect(normalizeCountry("United States of America")).toBe("United States");
     // suse-llc, from the DPG Registry's originCountry.
     expect(normalizeCountry("Czech Republic")).toBe("Czechia");
   });
 
   it("keeps canonical names as they are", () => {
-    for (const country of ["United States of America", "Czechia", "Kosovo", "Kenya"]) {
+    for (const country of ["United States", "Czechia", "Kosovo", "Kenya"]) {
       expect(normalizeCountry(country)).toBe(country);
     }
   });
@@ -54,27 +54,31 @@ describe("normalizeCountry", () => {
 describe("withCanonicalOrganizationCountries", () => {
   it("changes only country, and only where it changes", () => {
     const canonicalOrg = { id: "a", name: "A", country: "Kenya" };
-    const curatedOrg = { id: "openmrs-inc", name: "OpenMRS Inc.", country: "United States" };
+    const registryOrg = {
+      id: "registry-owner",
+      name: "Registry Owner",
+      country: "United States of America"
+    };
     const internationalOrg = { id: "w3c", name: "W3C", country: "International" };
     const { organizations, changes } = withCanonicalOrganizationCountries([
       canonicalOrg,
-      curatedOrg,
+      registryOrg,
       internationalOrg
     ]);
 
     expect(organizations[0]).toBe(canonicalOrg);
     expect(organizations[1]).toEqual({
-      id: "openmrs-inc",
-      name: "OpenMRS Inc.",
-      country: "United States of America"
+      id: "registry-owner",
+      name: "Registry Owner",
+      country: "United States"
     });
     expect(organizations[2]).toBe(internationalOrg);
-    expect(curatedOrg.country).toBe("United States");
+    expect(registryOrg.country).toBe("United States of America");
     expect(changes).toEqual([
       {
-        organization: "openmrs-inc",
-        label: "United States",
-        country: "United States of America",
+        organization: "registry-owner",
+        label: "United States of America",
+        country: "United States",
         reason: "renamed"
       }
     ]);
@@ -109,7 +113,7 @@ describe("logOrganizationCountryChanges", () => {
   it("logs each subdivision and unrecognised value, then a summary", () => {
     const logger = { log: vi.fn(), warn: vi.fn() };
     const { changes } = withCanonicalOrganizationCountries([
-      { id: "dimagi", country: "United States" },
+      { id: "registry-owner", country: "United States of America" },
       { id: "scottish-org", country: "Scotland" },
       { id: "ruritanian-org", country: "Ruritania" }
     ]);

@@ -416,8 +416,13 @@ async function main(): Promise<void> {
     (change) => change.reason === "unrecognised"
   );
   if (organizationVariants.length > 0) {
+    const rewrites = new Map<string, number>();
+    for (const change of organizationVariants) {
+      const rewrite = `${JSON.stringify(change.label)} → ${JSON.stringify(change.country)}`;
+      rewrites.set(rewrite, (rewrites.get(rewrite) ?? 0) + 1);
+    }
     console.warn(
-      `[validate-data] ⚠ ${organizationVariants.length} organization countries are not the canonical name; the next ingest rewrites them: ${organizationVariants.map((change) => `${change.organization} (${JSON.stringify(change.label)} → ${JSON.stringify(change.country)})`).join(", ")}`
+      `[validate-data] ⚠ ${organizationVariants.length} organization countries are not the canonical name; the next ingest rewrites them: ${Array.from(rewrites, ([rewrite, count]) => `${rewrite} (${count})`).join(", ")}`
     );
   }
   if (organizationUnrecognised.length > 0) {
