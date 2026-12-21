@@ -79,7 +79,8 @@ Current behavior:
 - supports manual dispatch
 - runs the ingestion pipeline
 - validates the dataset
-- commits updated processed data and API files
+- runs the tests against the updated dataset (the data commit starts no CI run)
+- commits updated processed data and API files, only if validation and tests pass
 
 If GitHub API enrichment is needed, provide:
 

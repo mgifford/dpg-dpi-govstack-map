@@ -166,8 +166,10 @@ It is designed for long-term stewardship: no databases to operate, no servers to
         relationships.json, deployments.json, map.geojson, projects.csv, graph.json,
         graph-v2.json
    g. Build Lunr search index → scripts/generate-search-index.ts
-3. Commit changed data files to main branch
-4. Commit triggers deploy.yml → Astro build → GitHub Pages
+3. Validate the dataset (npm run validate:data) and run the tests (npm test);
+   a failure stops the run before anything is committed
+4. Commit changed data files to main branch
+5. Commit triggers deploy.yml → Astro build → GitHub Pages
 ```
 
 ---
