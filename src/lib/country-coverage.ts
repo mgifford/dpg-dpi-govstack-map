@@ -7,6 +7,7 @@
  * names a government body, a status and a source. The site shows the two separately, and these
  * helpers keep its wording the same wherever either appears.
  */
+import { resolveCountry } from "./countries";
 import type { Deployment, Project } from "./schema";
 
 export const DECLARED_COVERAGE_LABEL = "Declared country coverage";
@@ -44,12 +45,23 @@ export function deploymentRecordPhrase(records: Deployment[]): string {
   return `${records.length} sourced deployment ${noun} (${statuses})`;
 }
 
+/** The homepage label for `declaredCountryCount`. */
+export const DECLARED_COUNTRY_TOTAL_LABEL = "Countries and territories";
+
 /**
- * Distinct country labels across all projects' declared lists. Labels are counted as written, so
- * spelling variants of one country count separately: this is not a count of countries.
+ * Distinct countries and territories across all projects' declared lists, counted by ISO 3166-1
+ * code (src/lib/countries.ts). Spelling variants of a country count once, and a subdivision such as
+ * Scotland counts as its country. Territories with their own code, such as Hong Kong, count
+ * separately, hence "and territories". A label the table does not recognise is not counted; the
+ * ingest log and `npm run validate:data` report it.
  */
-export function reportedCountryLabelCount(
-  projects: Pick<Project, "deployment_countries">[]
-): number {
-  return new Set(projects.flatMap((project) => project.deployment_countries)).size;
+export function declaredCountryCount(projects: Pick<Project, "deployment_countries">[]): number {
+  const codes = new Set<string>();
+  for (const project of projects) {
+    for (const label of project.deployment_countries) {
+      const country = resolveCountry(label);
+      if (country) codes.add(country.code);
+    }
+  }
+  return codes.size;
 }

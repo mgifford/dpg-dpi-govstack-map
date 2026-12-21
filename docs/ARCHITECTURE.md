@@ -85,7 +85,7 @@ It is designed for long-term stewardship: no databases to operate, no servers to
 ├── scripts/
 │   ├── lib/
 │   │   ├── io.ts               # JSON read/write helpers
-│   │   ├── normalize.ts        # Country/license normalisation
+│   │   ├── normalize.ts        # Country label/license normalisation
 │   │   └── score.ts            # Activity, sustainability, maturity scoring
 │   ├── ingest-dpg.ts           # DPG Registry ingestion
 │   ├── enrich-github.ts        # GitHub API enrichment
@@ -103,6 +103,7 @@ It is designed for long-term stewardship: no databases to operate, no servers to
 │   ├── layouts/
 │   │   └── Base.astro          # Base layout (skip nav, landmarks, dark mode)
 │   ├── lib/
+│   │   ├── countries.ts        # ISO 3166-1 country names and their variants
 │   │   ├── filters.ts          # Filter state logic + deriveFilterOptions
 │   │   └── schema.ts           # Zod schemas + TypeScript types
 │   ├── pages/

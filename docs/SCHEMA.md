@@ -60,6 +60,37 @@ The top-level data container, stored at `data/processed/atlas.json`.
 | `accessibility_maturity`      | `MaturityBand \| null`                                   | Null unless an accessibility assessment exists                    |
 | `last_updated`                | `string` (ISO 8601)                                      | Last data refresh                                                 |
 
+### Country names
+
+`deployment_countries` holds one canonical name per country. The ingest maps each label a source
+sends to an entry in `src/lib/countries.ts`, keyed by ISO 3166-1 alpha-2 code, with
+`normalizeCountryLabels` in `scripts/lib/normalize.ts`. The DPG import does this per record, and
+the monthly update does it again for every project, so curated records in `data/manual/` follow
+the same names.
+
+- **Canonical name.** The plain English short name. Most are the DPG Registry's own spelling, so
+  most labels do not change. Qualifiers, former names and codes are dropped:
+  `Czechia (Czech Republic)` → `Czechia`, `Myanmar [Burma]` → `Myanmar`,
+  `Democratic Republic of the Congo [DRC]` → `Democratic Republic of the Congo`. CG is
+  `Republic of the Congo`, so that it cannot be read as the Democratic Republic of the Congo.
+- **Malformed labels.** Quote marks around a whole label are removed
+  (`"Eswatini (fmr. "Swaziland")"` → `Eswatini`). The registry sends both this label and a
+  `Côte d` cut at its apostrophe in its API response; the ingest does not create them. `Côte d` is
+  listed as a variant of `Côte d'Ivoire`.
+- **Sub-national labels** such as `Scotland` (ISO 3166-2 `GB-SCT`) are listed as the country that
+  contains them, `United Kingdom`, and the ingest log names the subdivision. They are mapped, not
+  dropped: the field records country coverage, and a source that lists only a subdivision still
+  declares coverage in that country. When the country is already listed, the subdivision adds
+  nothing. Territories with their own ISO 3166-1 code, such as Hong Kong or Greenland, keep their
+  own entry. Kosovo uses the user-assigned code `XK`.
+- **Duplicates** are dropped, keeping the source's order.
+- **Unrecognised labels** are kept, tidied, so no declared coverage is lost. The ingest log and
+  `npm run validate:data` list them; add the spelling to `COUNTRY_ALIASES` in
+  `src/lib/countries.ts`.
+
+The homepage total counts distinct ISO codes across all lists, labelled "Countries and
+territories". Organization and deployment record `country` fields are not normalised this way.
+
 ### Project type flags
 
 `project_types` always contains `project_type` and can add flags. The type filter, badges, CSV
