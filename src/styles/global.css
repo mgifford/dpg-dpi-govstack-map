@@ -400,9 +400,9 @@ a:hover {
 
 /*
  * A sidebar sticks only beside a second column, on a viewport tall enough to keep it in view. It
- * is no taller than the viewport and scrolls inside itself, so a control near its foot can still
- * scroll into view when it takes focus. Use it only for a sidebar of controls; a sidebar of text
- * stays in the page flow, as a scrolling box of text is hard to read and to reach.
+ * is no taller than the viewport and scrolls inside itself, so nothing near its foot is out of
+ * reach: a control scrolls into view when it takes focus. A sidebar with no control in reach, such
+ * as a project's Details, needs tabindex="0" so a keyboard user can focus it and scroll it.
  */
 @media (min-width: 901px) and (min-height: 40rem) {
   .sticky-aside {

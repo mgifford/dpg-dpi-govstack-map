@@ -118,9 +118,11 @@ Future hardening work:
   page, and the navigation wraps on its own row. Until December 2026 it was always sticky: at 320px
   the wrapped navigation made it 387px tall, covering 60% of a 640px screen and the focused element
   (WCAG 1.4.10, 2.4.11). On wide screens `scroll-padding-top` keeps in-page links and focus clear of
-  it. The catalogue's filter sidebar sticks only beside the results, no taller than the viewport, and
-  scrolls inside itself so its last controls can take focus in view. The Details sidebars of project
-  and organization pages are text and stay in the page flow.
+  it. The catalogue's filter sidebar and the Details sidebars of project and organization pages
+  stick only beside the main column, on viewports at least 901px wide and 40rem tall. Each is no
+  taller than the viewport and scrolls inside itself, so its foot is never out of reach. The Details
+  sidebars are focusable (`tabindex="0"`), so keyboard users can scroll a long one, such as Nextcloud
+  Server's 195 declared countries.
 - **Metadata links are separate.** The page has a collapsed “Metadata links” section for links
   derived from catalogue fields. They are not drawn in the recorded canvas, and the section explains
   that they are not integration, partnership or conformance claims.
