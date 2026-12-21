@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { dpgOwnerIdentity, mapDpgItem, type DpgApiItem } from "../scripts/ingest-dpg";
+import {
+  buildDpgOrganizations,
+  dpgOwnerIdentity,
+  mapDpgItem,
+  type DpgApiItem
+} from "../scripts/ingest-dpg";
 
 describe("DPG owner normalization", () => {
   it("uses the reviewed name for a known GitHub owner", () => {
@@ -82,5 +87,29 @@ describe("DPG deployment countries", () => {
     const project = mapDpgItem({ ...item, deploymentCountries: [] });
     expect(project.deployment_countries).toEqual([]);
     expect(project.provenance.deployment_countries).toEqual([]);
+  });
+});
+
+describe("DPG organization country", () => {
+  function organizationCountry(originCountry: string | undefined): string {
+    const item: DpgApiItem = {
+      name: "Fixture Server",
+      slug: "fixture-server",
+      ownerName: "Fixture Owner",
+      originCountry
+    };
+    const [organization] = buildDpgOrganizations([item], [mapDpgItem(item)]);
+    return organization.country;
+  }
+
+  it("records the owner's originCountry as its canonical name", () => {
+    // The registry sends "Czech Republic" for SUSE's owner record.
+    expect(organizationCountry("Czech Republic")).toBe("Czechia");
+    expect(organizationCountry("United States of America")).toBe("United States");
+    expect(organizationCountry("Kosovo")).toBe("Kosovo");
+  });
+
+  it("records Unknown when the registry gives no originCountry", () => {
+    expect(organizationCountry(undefined)).toBe("Unknown");
   });
 });

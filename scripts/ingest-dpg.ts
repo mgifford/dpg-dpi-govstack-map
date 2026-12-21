@@ -228,7 +228,8 @@ export function mapDpgItem(
   });
 }
 
-function buildDpgOrganizations(items: DpgApiItem[], projects: Project[]): Organization[] {
+/** One organization per registry owner; its country is the owner's `originCountry`. */
+export function buildDpgOrganizations(items: DpgApiItem[], projects: Project[]): Organization[] {
   const byId = new Map<string, Organization>();
 
   items.forEach((item, index) => {

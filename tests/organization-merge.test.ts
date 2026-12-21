@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Organization } from "../src/lib/schema";
 import { mergeOrganizationLists } from "../src/lib/organization-merge";
+import { withCanonicalOrganizationCountries } from "../scripts/lib/normalize";
 
 function org(overrides: Partial<Organization> & Pick<Organization, "id" | "name">): Organization {
   return {
@@ -90,5 +91,17 @@ describe("mergeOrganizationLists", () => {
       })
     ];
     expect(mergeOrganizationLists(seed, incoming)[0].id).toBe("drupal-association");
+  });
+
+  it("keeps the earlier record's country, so the monthly update normalises after merging", () => {
+    // The previous snapshot is the merge base. Its "United States of America" survives a merge with
+    // the normalised import; scripts/run-monthly-update.ts rewrites it once the lists are merged.
+    const previous = [org({ id: "dimagi", name: "Dimagi", country: "United States of America" })];
+    const incoming = [org({ id: "dimagi", name: "Dimagi", country: "United States" })];
+    const merged = mergeOrganizationLists(previous, incoming);
+    expect(merged[0].country).toBe("United States of America");
+    expect(withCanonicalOrganizationCountries(merged).organizations[0].country).toBe(
+      "United States"
+    );
   });
 });

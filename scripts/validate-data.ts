@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { atlasDatasetSchema } from "../src/lib/schema.js";
 import { isCanonicalCountryName, resolveCountry } from "../src/lib/countries.js";
+import { withCanonicalOrganizationCountries } from "./lib/normalize.js";
 
 const DATASET_PATH = path.resolve("data/processed/atlas.json");
 
@@ -396,6 +397,37 @@ async function main(): Promise<void> {
   if (unrecognisedLabels.length > 0) {
     console.warn(
       `[validate-data] ⚠ ${unrecognisedLabels.length} declared country labels are not recognised; add them to src/lib/countries.ts: ${unrecognisedLabels.map((label) => JSON.stringify(label)).join(", ")}`
+    );
+  }
+
+  // Organization countries, on the same terms: reported, not errors.
+  const organizationCountries = withCanonicalOrganizationCountries(dataset.organizations);
+  const organizationCountryValues = new Set(
+    dataset.organizations.map((organization) => organization.country)
+  );
+  console.log(
+    `  Organization countries: ${organizationCountryValues.size} distinct values, ` +
+      `${new Set(organizationCountries.organizations.map((organization) => organization.country)).size} after normalisation`
+  );
+  const organizationVariants = organizationCountries.changes.filter(
+    (change) => change.reason !== "unrecognised"
+  );
+  const organizationUnrecognised = organizationCountries.changes.filter(
+    (change) => change.reason === "unrecognised"
+  );
+  if (organizationVariants.length > 0) {
+    const rewrites = new Map<string, number>();
+    for (const change of organizationVariants) {
+      const rewrite = `${JSON.stringify(change.label)} → ${JSON.stringify(change.country)}`;
+      rewrites.set(rewrite, (rewrites.get(rewrite) ?? 0) + 1);
+    }
+    console.warn(
+      `[validate-data] ⚠ ${organizationVariants.length} organization countries are not the canonical name; the next ingest rewrites them: ${Array.from(rewrites, ([rewrite, count]) => `${rewrite} (${count})`).join(", ")}`
+    );
+  }
+  if (organizationUnrecognised.length > 0) {
+    console.warn(
+      `[validate-data] ⚠ ${organizationUnrecognised.length} organization countries are not recognised; add them to src/lib/countries.ts: ${organizationUnrecognised.map((change) => `${change.organization} (${JSON.stringify(change.label)})`).join(", ")}`
     );
   }
 

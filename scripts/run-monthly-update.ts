@@ -31,7 +31,12 @@ import {
 } from "./ingest-ohs.js";
 import { writeJsonFile } from "./lib/io.js";
 import { loadManualDataset } from "./lib/manual.js";
-import { logCountryLabelChanges, withCanonicalCountries } from "./lib/normalize.js";
+import {
+  logCountryLabelChanges,
+  logOrganizationCountryChanges,
+  withCanonicalCountries,
+  withCanonicalOrganizationCountries
+} from "./lib/normalize.js";
 import { checkRepositoryCoverage } from "./lib/publication-guard.js";
 import { mergeOrganizationLists } from "../src/lib/organization-merge.js";
 
@@ -146,6 +151,13 @@ async function main(): Promise<void> {
     await writeJsonFile(SCAN_PATH, ohsReport);
     console.log(`      → ${summarizeScan(ohsReport)}`);
   }
+
+  // Each organization's country as one canonical name, matching deployment_countries. A merge keeps
+  // the earlier record's country, so this pass also rewrites values from curated records and the
+  // previous snapshot, not only new imports.
+  const canonicalOrganizations = withCanonicalOrganizationCountries(organizations);
+  logOrganizationCountryChanges("[run-monthly-update]", canonicalOrganizations.changes);
+  organizations = canonicalOrganizations.organizations;
 
   // 6. Enrich with GitHub metadata
   console.log("[6/8] Enriching with GitHub metadata…");
