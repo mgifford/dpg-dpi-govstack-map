@@ -122,8 +122,8 @@ describe("normalizeCountryLabels", () => {
 
   it("maps the other spellings found in the dataset", () => {
     expect(canonical(["Palestine State"])).toEqual(["Palestine"]);
-    expect(canonical(["United States"])).toEqual(["United States of America"]);
-    expect(canonical(["USA", "United States of America"])).toEqual(["United States of America"]);
+    expect(canonical(["United States of America"])).toEqual(["United States"]);
+    expect(canonical(["USA", "United States of America"])).toEqual(["United States"]);
   });
 
   it("leaves canonical lists unchanged and keeps their order", () => {

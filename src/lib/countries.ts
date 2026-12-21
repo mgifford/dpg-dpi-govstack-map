@@ -10,7 +10,8 @@
  * Naming rule: the canonical name is the plain English short name. Most are the DPG Registry's own
  * spelling, so most labels do not change. Where a source adds a qualifier, a former name or a code,
  * the canonical name drops it. "Republic of the Congo" is used for CG so that it cannot be read as
- * the Democratic Republic of the Congo (CD).
+ * the Democratic Republic of the Congo (CD). US is "United States", the name curated records and
+ * deployment records use, though the registry writes "United States of America".
  *
  * Sub-national labels (an ISO 3166-2 subdivision such as Scotland) resolve to the country that
  * contains them, with the subdivision recorded; see `SUBDIVISIONS`. Dependent territories that have
@@ -266,7 +267,7 @@ const COUNTRY_NAMES: Record<string, string> = {
   UA: "Ukraine",
   UG: "Uganda",
   UM: "United States Minor Outlying Islands",
-  US: "United States of America",
+  US: "United States",
   UY: "Uruguay",
   UZ: "Uzbekistan",
   VA: "Holy See",
@@ -324,7 +325,7 @@ const COUNTRY_ALIASES: Record<string, string> = {
   "Palestinian Territories": "PS",
   USA: "US",
   US: "US",
-  "United States": "US",
+  "United States of America": "US",
   "U.S.": "US",
   "U.S.A.": "US",
   UK: "GB",

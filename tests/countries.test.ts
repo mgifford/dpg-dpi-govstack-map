@@ -48,7 +48,7 @@ describe("resolveCountry", () => {
     ["Czechia (Czech Republic)", "CZ", "Czechia"],
     ["Czech Republic", "CZ", "Czechia"],
     ["Palestine State", "PS", "Palestine"],
-    ["United States", "US", "United States of America"]
+    ["United States of America", "US", "United States"]
   ])("resolves %j to %s (%s)", (label, code, name) => {
     expect(resolveCountry(label)).toEqual({ code, name });
   });
