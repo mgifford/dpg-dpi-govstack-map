@@ -104,4 +104,29 @@ describe("mergeOrganizationLists", () => {
       "United States"
     );
   });
+
+  it("fills in a country recorded as Unknown from a later record", () => {
+    const previous = [org({ id: "ohs-foundation", name: "OHS Foundation", country: "Unknown" })];
+    const incoming = [org({ id: "ohs-foundation", name: "OHS Foundation", country: "Germany" })];
+    expect(mergeOrganizationLists(previous, incoming)[0].country).toBe("Germany");
+  });
+
+  it("does not replace a known country with Unknown or an empty value", () => {
+    const previous = [org({ id: "dimagi", name: "Dimagi", country: "United States" })];
+    expect(
+      mergeOrganizationLists(previous, [
+        org({ id: "dimagi", name: "Dimagi", country: "Unknown" })
+      ])[0].country
+    ).toBe("United States");
+    expect(
+      mergeOrganizationLists(previous, [org({ id: "dimagi", name: "Dimagi", country: "" })])[0]
+        .country
+    ).toBe("United States");
+  });
+
+  it("keeps Unknown when no record knows the country", () => {
+    const previous = [org({ id: "odc", name: "Open Digital Cooperative", country: "Unknown" })];
+    const incoming = [org({ id: "odc", name: "Open Digital Cooperative", country: "" })];
+    expect(mergeOrganizationLists(previous, incoming)[0].country).toBe("Unknown");
+  });
 });

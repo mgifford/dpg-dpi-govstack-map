@@ -163,6 +163,8 @@ export function mergeOrganizationRecords<
       ...(entries as unknown[])
     ];
   }
+  // "Unknown" is a placeholder, not a country: a later record that knows the country fills it in.
+  const knownCountry = (country: string) => (country && country !== "Unknown" ? country : "");
   const aliases = union(canonical.aliases ?? [], [
     incoming.name,
     ...(incoming.aliases ?? [])
@@ -170,7 +172,11 @@ export function mergeOrganizationRecords<
   return {
     ...canonical,
     website: canonical.website || incoming.website || "",
-    country: canonical.country || incoming.country,
+    country:
+      knownCountry(canonical.country) ||
+      knownCountry(incoming.country) ||
+      canonical.country ||
+      incoming.country,
     city: canonical.city || incoming.city || "",
     coordinates: canonical.coordinates ?? incoming.coordinates ?? null,
     associated_projects: union(canonical.associated_projects, incoming.associated_projects),

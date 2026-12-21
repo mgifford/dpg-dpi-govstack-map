@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import YAML from "yaml";
 import {
   canonicalCountries,
   cleanCountryLabel,
@@ -94,5 +97,19 @@ describe("cleanCountryLabel", () => {
   it("trims and collapses whitespace", () => {
     expect(cleanCountryLabel("  Sierra   Leone ")).toBe("Sierra Leone");
     expect(cleanCountryLabel(" ")).toBe("");
+  });
+});
+
+describe("curated deployment records", () => {
+  it("name each country by its canonical name", () => {
+    // npm run validate:data enforces the same rule on the processed dataset.
+    const records = YAML.parse(
+      readFileSync(path.resolve("data/manual/deployments.yml"), "utf8")
+    ) as Array<{ project: string; country: string }>;
+    expect(records.length).toBeGreaterThan(0);
+    const notCanonical = records
+      .filter((record) => !isCanonicalCountryName(record.country))
+      .map((record) => `${record.project}: ${record.country}`);
+    expect(notCanonical).toEqual([]);
   });
 });
