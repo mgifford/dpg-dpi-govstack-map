@@ -72,7 +72,9 @@ the same names.
   most labels do not change. Qualifiers, former names and codes are dropped:
   `Czechia (Czech Republic)` → `Czechia`, `Myanmar [Burma]` → `Myanmar`,
   `Democratic Republic of the Congo [DRC]` → `Democratic Republic of the Congo`. CG is
-  `Republic of the Congo`, so that it cannot be read as the Democratic Republic of the Congo.
+  `Republic of the Congo`, so that it cannot be read as the Democratic Republic of the Congo. US
+  is `United States`, the name curated records and deployment records use, though the registry
+  writes `United States of America`.
 - **Malformed labels.** Quote marks around a whole label are removed
   (`"Eswatini (fmr. "Swaziland")"` → `Eswatini`). The registry sends both this label and a
   `Côte d` cut at its apostrophe in its API response; the ingest does not create them. `Côte d` is
