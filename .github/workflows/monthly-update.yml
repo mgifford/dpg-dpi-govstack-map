@@ -44,6 +44,12 @@ jobs:
       - name: Validate updated dataset
         run: npm run validate:data
 
+      # The data commit below is pushed with GITHUB_TOKEN, which starts no CI run, and some tests
+      # read data/processed/atlas.json. Run them here, so a refresh that breaks a test fails this
+      # job before the commit instead of landing on main unchecked.
+      - name: Test against the updated dataset
+        run: npm test
+
       - name: Commit updated data
         run: |
           git config user.name  "atlas-bot[bot]"
