@@ -60,104 +60,118 @@ const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-setuid
 let failed = false;
 let checks = 0;
 
-for (const scheme of colorSchemes) {
-  for (const width of widths) {
-    const context = await browser.newContext({
-      colorScheme: scheme,
-      viewport: { width, height: 900 }
-    });
-    const page = await context.newPage();
+async function auditCombination(scheme, width) {
+  const context = await browser.newContext({
+    colorScheme: scheme,
+    viewport: { width, height: 900 }
+  });
+  const page = await context.newPage();
 
-    for (const route of routes) {
-      const url = new URL(route.replace(/^\//, ""), base).toString();
-      const label = `${route} [${scheme}, ${width}px]`;
-      checks += 1;
-      try {
-        const response = await page.goto(url, { waitUntil: "networkidle", timeout: 30_000 });
-        // Fail rather than audit an error page: a 404 page can pass axe.
-        if (!response || !response.ok()) {
-          failed = true;
-          const status = response ? `HTTP ${response.status()}` : "no response";
-          console.error(`\n[axe] ${label} — ${status} for ${url}; page not audited`);
-          continue;
-        }
+  for (const route of routes) {
+    const url = new URL(route.replace(/^\//, ""), base).toString();
+    const label = `${route} [${scheme}, ${width}px]`;
+    checks += 1;
+    try {
+      const response = await page.goto(url, { waitUntil: "networkidle", timeout: 30_000 });
+      // Fail rather than audit an error page: a 404 page can pass axe.
+      if (!response || !response.ok()) {
+        failed = true;
+        const status = response ? `HTTP ${response.status()}` : "no response";
+        console.error(`\n[axe] ${label} — ${status} for ${url}; page not audited`);
+        continue;
+      }
 
-        const results = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-          .analyze();
+      // Every rule still runs, and every violation is reported in full. axe only skips listing each
+      // node that passed, which this script never reads.
+      const results = await new AxeBuilder({ page })
+        .options({ resultTypes: ["violations"] })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
 
-        if (results.violations.length > 0) {
-          failed = true;
-          console.error(`\n[axe] ${label} — ${results.violations.length} violation(s)`);
-          for (const violation of results.violations) {
-            console.error(`- ${violation.id}: ${violation.help}`);
-            for (const node of violation.nodes.slice(0, 3)) {
-              console.error(`  target: ${node.target.join(", ")}`);
-            }
-          }
-        } else {
-          console.log(`[axe] ${label} — ok`);
-        }
-
-        // WCAG 2.2 SC 1.4.10: at 320 CSS px, content must reflow without two-dimensional page
-        // scrolling. Tables may scroll inside their own labelled region.
-        if (width <= 320) {
-          const overflow = await page.evaluate(() => ({
-            scrollWidth: document.documentElement.scrollWidth,
-            clientWidth: document.documentElement.clientWidth
-          }));
-          if (overflow.scrollWidth > overflow.clientWidth + 1) {
-            failed = true;
-            console.error(
-              `\n[axe] ${label} — page overflows horizontally: ${overflow.scrollWidth}px content in ${overflow.clientWidth}px viewport`
-            );
+      if (results.violations.length > 0) {
+        failed = true;
+        // One write per page, so pages checked at the same time don't mix their lines.
+        const lines = [`\n[axe] ${label} — ${results.violations.length} violation(s)`];
+        for (const violation of results.violations) {
+          lines.push(`- ${violation.id}: ${violation.help}`);
+          for (const node of violation.nodes.slice(0, 3)) {
+            lines.push(`  target: ${node.target.join(", ")}`);
           }
         }
+        console.error(lines.join("\n"));
+      } else {
+        console.log(`[axe] ${label} — ok`);
+      }
 
-        // WCAG 2.2 SC 2.4.11 and 1.4.10: a header or sidebar that stays in place while the page
-        // scrolls must leave room for the content and the focused element. Scroll to the middle,
-        // scroll 100px further, and measure every sticky or fixed element that did not move and
-        // spans at least half the viewport's width. A narrower one, such as a sidebar beside the
-        // content, sits in its own column rather than over the content.
-        const pinned = await page.evaluate(() => {
-          const scrollable = document.documentElement.scrollHeight - innerHeight;
-          if (scrollable < 200) return [];
-          const middle = Math.round(scrollable / 2);
-          const at = (top) => window.scrollTo({ top, behavior: "instant" });
-          const candidates = [...document.body.querySelectorAll("*")].filter((element) =>
-            ["sticky", "fixed"].includes(getComputedStyle(element).position)
-          );
-          at(middle);
-          const before = candidates.map((element) => element.getBoundingClientRect().top);
-          at(middle + 100);
-          const found = candidates.flatMap((element, index) => {
-            const rect = element.getBoundingClientRect();
-            const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-            if (rect.top !== before[index] || visible <= 0 || rect.width < innerWidth / 2)
-              return [];
-            const name =
-              element.getAttribute("aria-label") ||
-              `${element.tagName.toLowerCase()}.${element.classList[0] ?? ""}`;
-            return [{ name, height: Math.round(visible), share: visible / innerHeight }];
-          });
-          at(0);
-          return found;
-        });
-        for (const element of pinned.filter((entry) => entry.share > 0.25)) {
+      // WCAG 2.2 SC 1.4.10: at 320 CSS px, content must reflow without two-dimensional page
+      // scrolling. Tables may scroll inside their own labelled region.
+      if (width <= 320) {
+        const overflow = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth
+        }));
+        if (overflow.scrollWidth > overflow.clientWidth + 1) {
           failed = true;
           console.error(
-            `\n[axe] ${label} — "${element.name}" stays on screen while scrolling and covers ${element.height}px, ${Math.round(element.share * 100)}% of the viewport`
+            `\n[axe] ${label} — page overflows horizontally: ${overflow.scrollWidth}px content in ${overflow.clientWidth}px viewport`
           );
         }
-      } catch (error) {
-        failed = true;
-        console.error(`\n[axe] ${label} — could not check: ${error.message}`);
       }
-    }
 
-    await context.close();
+      // WCAG 2.2 SC 2.4.11 and 1.4.10: a header or sidebar that stays in place while the page
+      // scrolls must leave room for the content and the focused element. Scroll to the middle,
+      // scroll 100px further, and measure every sticky or fixed element that did not move and
+      // spans at least half the viewport's width. A narrower one, such as a sidebar beside the
+      // content, sits in its own column rather than over the content.
+      const pinned = await page.evaluate(() => {
+        const scrollable = document.documentElement.scrollHeight - innerHeight;
+        if (scrollable < 200) return [];
+        const middle = Math.round(scrollable / 2);
+        const at = (top) => window.scrollTo({ top, behavior: "instant" });
+        const candidates = [...document.body.querySelectorAll("*")].filter((element) =>
+          ["sticky", "fixed"].includes(getComputedStyle(element).position)
+        );
+        at(middle);
+        const before = candidates.map((element) => element.getBoundingClientRect().top);
+        at(middle + 100);
+        const found = candidates.flatMap((element, index) => {
+          const rect = element.getBoundingClientRect();
+          const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+          if (rect.top !== before[index] || visible <= 0 || rect.width < innerWidth / 2) return [];
+          const name =
+            element.getAttribute("aria-label") ||
+            `${element.tagName.toLowerCase()}.${element.classList[0] ?? ""}`;
+          return [{ name, height: Math.round(visible), share: visible / innerHeight }];
+        });
+        at(0);
+        return found;
+      });
+      for (const element of pinned.filter((entry) => entry.share > 0.25)) {
+        failed = true;
+        console.error(
+          `\n[axe] ${label} — "${element.name}" stays on screen while scrolling and covers ${element.height}px, ${Math.round(element.share * 100)}% of the viewport`
+        );
+      }
+    } catch (error) {
+      failed = true;
+      console.error(`\n[axe] ${label} — could not check: ${error.message}`);
+    }
   }
+
+  await context.close();
 }
+
+// Each combination has its own browser context and checks its routes in order. Running them side by
+// side uses the runner's idle cores and shortens the job. Set AUDIT_CONCURRENCY=1 to run them one
+// after another.
+const queue = colorSchemes.flatMap((scheme) => widths.map((width) => [scheme, width]));
+const requested = Number(process.env.AUDIT_CONCURRENCY ?? "4");
+const concurrency = Number.isInteger(requested) && requested > 0 ? requested : 4;
+await Promise.all(
+  Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) await auditCombination(...next);
+  })
+);
 
 await browser.close();
 
