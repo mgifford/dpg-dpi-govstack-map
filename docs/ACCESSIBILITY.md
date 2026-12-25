@@ -169,6 +169,8 @@ least half the viewport wide that stays on screen while the page scrolls and cov
 of the viewport's height. When adding a route, keep the leading `/`; the script resolves it under the base path. The default route
 list excludes `/map/` until nearby markers are clustered: its known `target-size` overlap is a manual
 check and can be reproduced with `AUDIT_ROUTES=/map/`.
+The four combinations of colour scheme and width run at the same time. Set `AUDIT_CONCURRENCY=1` to run them one
+after another, for example when investigating a failure.
 
 What it doesn't see:
 
