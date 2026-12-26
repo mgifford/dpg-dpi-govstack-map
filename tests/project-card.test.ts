@@ -6,16 +6,29 @@ import ProjectCard from "../src/components/ProjectCard.astro";
 import { projectSchema } from "../src/lib/schema";
 
 // ARIA 1.2 does not allow a name on these elements unless they have a role that takes one.
-const UNNAMED_ELEMENTS = "div|span|p|strong|em|b|i|small|code|pre|dt|dd|caption";
+const UNNAMED_TAG = /<(?:div|span|p|strong|em|b|i|small|code|pre|dt|dd|caption)(?=\s)/g;
+
+/** The end of the tag that starts at `start`. A ">" inside quotes or braces does not close it. */
+function tagEnd(source: string, start: number): number {
+  let quote = "";
+  let depth = 0;
+  for (let index = start; index < source.length; index += 1) {
+    const character = source[index];
+    if (quote) {
+      if (character === quote) quote = "";
+    } else if (`"'\``.includes(character)) quote = character;
+    else if (character === "{") depth += 1;
+    else if (character === "}") depth -= 1;
+    else if (character === ">" && depth === 0) return index + 1;
+  }
+  return source.length;
+}
 
 /** Opening tags of generic elements that have an aria-label or aria-labelledby but no role. */
 function prohibitedNames(source: string): string[] {
-  // Attribute values may contain ">", so skip over quoted strings, template literals and braces.
-  const value = /"[^"]*"|'[^']*'|\{(?:`[^`]*`|[^{}])*\}/.source;
-  const tag = new RegExp(`<(?:${UNNAMED_ELEMENTS})(?=\\s)(?:${value}|[^>"'{])*>`, "g");
-  return (source.match(tag) ?? []).filter(
-    (match) => /\saria-label(?:ledby)?=/.test(match) && !/\srole=/.test(match)
-  );
+  return [...source.matchAll(UNNAMED_TAG)]
+    .map(({ index }) => source.slice(index, tagEnd(source, index)))
+    .filter((tag) => /\saria-label(?:ledby)?=/.test(tag) && !/\srole=/.test(tag));
 }
 
 const render = async (overrides: Record<string, unknown>) => {
@@ -89,6 +102,7 @@ describe("accessible names", () => {
   it("finds a name on an element that cannot have one", () => {
     expect(prohibitedNames('<div class="a" aria-label="Summary">')).toHaveLength(1);
     expect(prohibitedNames("<p\n  title={a > b}\n  aria-label={`x ${y}`}\n>")).toHaveLength(1);
+    expect(prohibitedNames('<div style={{ a: "}" }} aria-label="Nested">')).toHaveLength(1);
     expect(prohibitedNames('<div role="group" aria-label="Scores">')).toEqual([]);
     expect(prohibitedNames('<p>text</p><nav aria-label="Main">')).toEqual([]);
   });
