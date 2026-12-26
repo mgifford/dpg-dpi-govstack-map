@@ -1,8 +1,10 @@
 name: Accessibility and Quality Audits
 
 on:
+  # Branches are audited through their pull request. Auditing feat/** and fix/** pushes as well ran
+  # every audit twice on the same commit. Use workflow_dispatch for a branch without a pull request.
   push:
-    branches: [main, "feat/**", "fix/**"]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -10,11 +12,19 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces the audit of the older one. Runs on main always finish.
+concurrency:
+  group: audits-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
-  accessibility:
-    name: Axe (Playwright + axe-core)
+  audits:
+    # One job, so the site is installed and built once. The audits run one after another, because
+    # Lighthouse performance scores are unreliable while something else uses the machine. Each one
+    # runs even if an earlier one failed, so a single run reports every problem.
+    name: Axe, Lighthouse and links
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -33,64 +43,23 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build site
+        id: build
         env:
           SKIP_GITHUB_ENRICHMENT: "true"
         run: npm run build
 
       - name: Run axe-core accessibility audit
-        run: npx start-server-and-test "npm run preview -- --host 127.0.0.1 --port 4321" http://127.0.0.1:4321/dpg-dpi-govstack-map "npm run audit:axe && npm run audit:graph-browser"
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx start-server-and-test "npm run preview -- --host 127.0.0.1 --port 4321" http://127.0.0.1:4321/dpg-dpi-govstack-map "npm run audit:axe"
 
-  lighthouse:
-    name: Lighthouse
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Build site
-        env:
-          SKIP_GITHUB_ENRICHMENT: "true"
-        run: npm run build
+      - name: Run graph and page behaviour audit
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx start-server-and-test "npm run preview -- --host 127.0.0.1 --port 4321" http://127.0.0.1:4321/dpg-dpi-govstack-map "npm run audit:graph-browser"
 
       - name: Run Lighthouse CI
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx start-server-and-test "npm run preview -- --host 127.0.0.1 --port 4321" http://127.0.0.1:4321/dpg-dpi-govstack-map "npm run audit:lighthouse"
 
-  links:
-    name: Link Check
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site
-        env:
-          SKIP_GITHUB_ENRICHMENT: "true"
-        run: npm run build
-
       - name: Run local link check
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx start-server-and-test "npm run preview -- --host 127.0.0.1 --port 4321" http://127.0.0.1:4321/dpg-dpi-govstack-map "npm run audit:links"
