@@ -3,16 +3,22 @@
  * ProjectCard component
  * Accessible card for project listings with score bars, badges, and proper semantics.
  */
-import type { Project } from "../lib/schema";
+import type { Project, Repository } from "../lib/schema";
 import { withBase } from "../lib/paths";
 import ProjectTypeBadges from "./ProjectTypeBadges.astro";
+import { incompleteDataNotice, repositoryCoverage } from "../lib/repository-coverage";
 import { COMMUNITY_HEALTH_STATE_LABELS, signalOf } from "../lib/community-health";
 
 export interface Props {
   project: Project;
+  /** Repository records, to say when some of the project's repositories were not collected. */
+  repositories?: Repository[];
 }
 
-const { project } = Astro.props;
+const { project, repositories } = Astro.props;
+const incompleteData = repositories
+  ? incompleteDataNotice(repositoryCoverage(project, repositories))
+  : null;
 
 const maturityClass = `badge badge--${project.maturity_level}`;
 const footprintCount = project.deployment_countries.length;
@@ -70,6 +76,8 @@ const scoreWidth = (signal: typeof activitySignal) =>
     <span>{namedSummary("Contributors", contributorSignal)}</span>
     <span>{namedSummary("Releases", releaseSignal)}</span>
   </div>
+
+  {incompleteData && <p class="project-card__countries">{incompleteData}</p>}
 
   <!-- Score bars — accessible with labelled values -->
   <div role="group" aria-label="Project scores" style="display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4);">

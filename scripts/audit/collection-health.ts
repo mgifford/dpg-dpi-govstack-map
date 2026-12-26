@@ -12,7 +12,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { atlasDatasetSchema } from "../../src/lib/schema.js";
-import { discoverProjectRepositories, normaliseRepositoryUrl } from "../../src/lib/repository.js";
+import { repositoryCoverage } from "../../src/lib/repository-coverage.js";
 import { findRepositories } from "../../src/lib/community-health.js";
 import { writeJsonFile } from "../lib/io.js";
 
@@ -27,17 +27,11 @@ function ageDays(iso: string | null | undefined): number | null {
 
 async function run(): Promise<void> {
   const dataset = atlasDatasetSchema.parse(JSON.parse(await readFile(ATLAS_PATH, "utf8")));
-  const byUrl = new Map(
-    dataset.repositories.map((repository) => [normaliseRepositoryUrl(repository.url), repository])
-  );
 
   const projects = dataset.projects
     .map((project) => {
-      const discovered = discoverProjectRepositories(project.repository_urls);
+      const coverage = repositoryCoverage(project, dataset.repositories);
       const matched = findRepositories(project, dataset.repositories);
-      const missing = discovered.filter(
-        (repository) => !byUrl.has(normaliseRepositoryUrl(repository.originalUrl))
-      );
       const stale = matched.filter((repository) => {
         const age = ageDays(repository.provenance?.url?.[0]?.retrieved_at);
         return age == null || age > STALE_AFTER_DAYS;
@@ -45,9 +39,9 @@ async function run(): Promise<void> {
       return {
         projectId: project.id,
         projectName: project.name,
-        listedRepositories: discovered.length,
+        listedRepositories: coverage.listed,
         collectedRepositories: matched.length,
-        missing: missing.map((repository) => ({
+        missing: coverage.missing.map((repository) => ({
           role: repository.role,
           canonicalUrl: repository.canonicalUrl,
           originalUrl: repository.originalUrl

@@ -145,7 +145,7 @@ const govstackHighlights = Array.from(
               data-govstack-blocks={project.govstack_building_blocks.join("|")}
               data-license-model={project.license_model}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} repositories={dataset.repositories} />
             </div>
           ))}
         </div>

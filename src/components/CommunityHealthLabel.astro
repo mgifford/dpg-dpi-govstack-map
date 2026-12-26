@@ -11,15 +11,20 @@
 import type { CommunityHealthAssessment, CommunityHealthSignal } from "../lib/schema";
 import type { CommunityLabel } from "../lib/community-label";
 import { COMMUNITY_HEALTH_STATE_LABELS, signalOf } from "../lib/community-health";
+import { incompleteDataNotice, type RepositoryCoverage } from "../lib/repository-coverage";
 import { withBase } from "../lib/paths";
 import CommunityHealthAssessmentPanel from "./CommunityHealthAssessment.astro";
 
 interface Props {
   label: CommunityLabel;
   assessment: CommunityHealthAssessment;
+  repositories: RepositoryCoverage;
+  /** The repository the measurements were read from, if any was collected. */
+  measuredRepository?: string;
 }
 
-const { label, assessment } = Astro.props;
+const { label, assessment, repositories, measuredRepository } = Astro.props;
+const incompleteData = incompleteDataNotice(repositories);
 const forge = label.platform === "gitlab" ? "GitLab" : "GitHub";
 const scored = label.status === "scored";
 const stateLabel = (state: CommunityHealthSignal["state"]) =>
@@ -73,6 +78,34 @@ const headlineCounts = [
       </p>
     ) : (
       <p class="health-label__unscored">{unscoredText}</p>
+    )
+  }
+  {
+    incompleteData && (
+      <div class="health-label__incomplete">
+        <p>
+          <strong>{incompleteData}.</strong>{" "}
+          {measuredRepository
+            ? `The measurements below describe ${measuredRepository.replace(/^https?:\/\//, "")} only.`
+            : "Any figures below are earlier estimates, not measurements."}{" "}
+          This is a gap in the Atlas, not a finding about the project.{" "}
+          <a href={withBase("/data-health/")}>About data collection</a>
+        </p>
+        <details>
+          <summary>
+            {repositories.missing.length === 1
+              ? "Repository not collected"
+              : `${repositories.missing.length} repositories not collected`}
+          </summary>
+          <ul>
+            {repositories.missing.map((repository) => (
+              <li>
+                <a href={repository.canonicalUrl}>{repository.canonicalUrl.replace("https://", "")}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
     )
   }
   <p class="health-evidence__coverage">
