@@ -32,6 +32,13 @@ const sustainabilitySignal = assessment
   : undefined;
 const summaryValue = (signal: typeof contributorSignal) =>
   signal == null || signal.state === "not-measured" ? "Not measured" : signal.display;
+// A measured count names itself ("12 contributors"). Other values, such as "Not measured", need the
+// name added, or nobody can tell what was not measured.
+const namedSummary = (name: string, signal: typeof contributorSignal) => {
+  const value = summaryValue(signal);
+  const alreadyNamed = value.toLowerCase().endsWith(` ${name.toLowerCase()}`);
+  return alreadyNamed ? value : `${name}: ${value}`;
+};
 const scoreWidth = (signal: typeof activitySignal) =>
   typeof signal?.value === "number" ? `${signal.value}%` : "0%";
 ---
@@ -58,10 +65,10 @@ const scoreWidth = (signal: typeof activitySignal) =>
 
   <p class="project-card__desc">{project.description}</p>
 
-  <div class="project-card__stats" aria-label="Project summary">
-    <span><strong>{footprintCount}</strong> countries declared</span>
-    <span>{summaryValue(contributorSignal)}</span>
-    <span>{summaryValue(releaseSignal)}</span>
+  <div class="project-card__stats">
+    <span><strong>{footprintCount}</strong> {footprintCount === 1 ? "country" : "countries"} declared</span>
+    <span>{namedSummary("Contributors", contributorSignal)}</span>
+    <span>{namedSummary("Releases", releaseSignal)}</span>
   </div>
 
   <!-- Score bars — accessible with labelled values -->
@@ -97,14 +104,14 @@ const scoreWidth = (signal: typeof activitySignal) =>
   </div>
 
   {standardsPreview.length > 0 && (
-    <p class="project-card__standards" aria-label="Standards alignment preview">
-      {standardsPreview.join(" · ")}
+    <p class="project-card__standards">
+      Standards: {standardsPreview.join(" · ")}
     </p>
   )}
 
   {govstackPreview.length > 0 && (
-    <p class="project-card__standards" aria-label="GovStack building blocks">
-      GovStack: {govstackPreview.join(" · ")}
+    <p class="project-card__standards">
+      GovStack building blocks: {govstackPreview.join(" · ")}
     </p>
   )}
 

@@ -177,6 +177,10 @@ What it doesn't see:
   finish (otherwise axe measures half-transparent colours), then run axe on `.leaflet-popup`.
 - **Every node.** The script prints the first 3 nodes of each violation; the real count can be much higher.
 
+`tests/project-card.test.ts` fails when an `aria-label` or `aria-labelledby` is put on a plain element such as a
+`div` or `p` with no role. Browsers and screen readers may ignore such a name, and axe reports it as "needs review",
+which `audit:axe` does not print. Use visible text instead, or a role that takes a name.
+
 ### Manual
 
 Manual review should include:
