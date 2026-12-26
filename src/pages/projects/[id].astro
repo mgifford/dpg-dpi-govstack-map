@@ -8,7 +8,8 @@ import ProjectTypeBadges from "../../components/ProjectTypeBadges.astro";
 import CommunityHealthLabel from "../../components/CommunityHealthLabel.astro";
 import ProjectTechnicalProfilePanel from "../../components/ProjectTechnicalProfile.astro";
 import { communityLabel } from "../../lib/community-label";
-import { finalizeCommunityHealth } from "../../lib/community-health";
+import { repositoryCoverage } from "../../lib/repository-coverage";
+import { finalizeCommunityHealth, findRepository } from "../../lib/community-health";
 import {
   projectTechnicalProfile,
   type ProjectTechnicalProfile
@@ -137,7 +138,12 @@ const deployments = deploymentRecordsFor(project.id, dataset.deployments ?? []);
         <!-- Community health -->
         <section aria-labelledby="health-heading" style="margin-bottom: var(--space-10);">
           <h2 id="health-heading" style="margin-bottom: var(--space-6);">Community Health</h2>
-          <CommunityHealthLabel label={healthLabel} assessment={assessment} />
+          <CommunityHealthLabel
+            label={healthLabel}
+            assessment={assessment}
+            repositories={repositoryCoverage(project, dataset.repositories)}
+            measuredRepository={findRepository(project, dataset.repositories)?.url}
+          />
         </section>
 
         {technicalProfile && <ProjectTechnicalProfilePanel profile={technicalProfile} />}

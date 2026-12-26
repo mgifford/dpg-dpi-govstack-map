@@ -119,7 +119,7 @@ const coverageLeaders = [...dataset.projects]
     </div>
     <div class="card-grid">
       {featuredProjects.map((project) => (
-        <ProjectCard project={project} />
+        <ProjectCard project={project} repositories={dataset.repositories} />
       ))}
     </div>
   </section>
